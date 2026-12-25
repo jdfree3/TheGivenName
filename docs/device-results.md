@@ -24,3 +24,10 @@ Josh's X4 Pro, 24 December 2026, Given Lab 0.0.1 and The Given Name 0.1.0. Times
 | The opening and the mask | 6 min 16 s | 1,150 words, a roll, a name and a drawing |
 
 `ctx.perf:info()` gives asset_hit, asset_miss, cmd_count, draw_frame, draw_us, image_count and tick_us, and nothing about memory.
+
+## Given Lab 0.2.0, the first fights
+
+| What Josh saw | What changed in 0.2.1 |
+| --- | --- |
+| The shading on the figures is a little too intense | Drawn again with more light on cloth and softer shadows, 5 to 21 percent less ink and few solid blacks. Settings are in the art archive, `art/figures.py` |
+| The rings for walking are not very clear | Thick rings with white round them, moved up when a head is in the way. People to choose from have the ring at their feet |

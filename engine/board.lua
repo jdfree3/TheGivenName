@@ -166,10 +166,15 @@ end
 function G.free() spr, nspr = {}, 0; ground, ground_key = nil, nil; changed() end
 
 ------------------------------------------------------------------ marks drawn on top, by the host
-local function ring(gg, q, big)
+-- a thick ring with white round it, in the middle of its square, or higher up when somebody's head is there
+local INK = { fill = true }
+local function ring(gg, q, big, S)
   local x, y = centre(q.c, q.r)
-  gg:circle(x, y + BY + 6, big and 12 or 7, { fill = true, color = 0 }); gg:circle(x, y + BY + 6, big and 12 or 7, { line_width = big and 3 or 2 })
-  if q.harm and q.harm > 0 then gg:circle(x, y + BY + 6, 2, { fill = true }) end
+  local below = S and F.at(S, q.c, q.r + 1)
+  y = y + BY + ((below and below.kind ~= 'hull' and not below.under) and -14 or 2)
+  local r = big and 14 or 11
+  gg:circle(x, y, r + 3, WHITE); gg:circle(x, y, r, INK); gg:circle(x, y, r - 5, WHITE)
+  if q.harm and q.harm > 0 then gg:circle(x, y, 3, INK) end
 end
 G.ring = ring
 local function brackets(gg, u)
@@ -180,11 +185,11 @@ local function brackets(gg, u)
   end
 end
 G.brackets = brackets
-local function oval(gg, u)
+local function oval(gg, u, w)
   local x, y = centre(u.c, u.r)
   local p = {}
   for i = 0, 24 do local a = i / 24 * 2 * math.pi; p[#p + 1] = floor(x + 38 * math.cos(a) + 0.5); p[#p + 1] = floor(y + BY + 18 + 15 * math.sin(a) + 0.5) end
-  gg:polyline(p, { line_width = 3 })
+  gg:polyline(p, { line_width = w or 3 })
 end
 G.oval = oval
 
@@ -385,7 +390,7 @@ local function draw_act(gg)
   local S, u, t = G.S, sel(), tgt()
   -- on the board: where you can walk, who you are, who you are looking at
   local walk = u.acts > 0 and reach(S, u) or {}
-  for _i, q in ipairs(walk) do ring(gg, q) end
+  for _i, q in ipairs(walk) do ring(gg, q, false, S) end
   if t then
     oval(gg, t)
     if t.side == 2 then
@@ -535,7 +540,7 @@ end
 local function draw_pick(gg)
   local p = G.pick
   for _i, q in ipairs(p.list) do
-    ring(gg, q, true)
+    if q.id then oval(gg, q, 5) else ring(gg, q, true, G.S) end -- people get theirs at their feet
     local x, y = centre(q.c, q.r)
     U.hit(x - CW // 2, y + BY - CH // 2, CW, CH, function() tick(); return p.go(q) end)
   end

@@ -84,9 +84,9 @@ function Y.draw(gg)
     discs = { { a[1] - 30, a[2] - 40, 1 }, { b[1] + 30, b[2] - 26, 2 }, { c[1] - 28, c[2] - 44, 3 } }
   end
   G.picture(gg, Y.S, { labels = q.labels, discs = discs })
-  for _i, r in ipairs(q.rings or {}) do G.ring(gg, { c = r[1], r = r[2] }) end
+  for _i, r in ipairs(q.rings or {}) do G.ring(gg, { c = r[1], r = r[2] }, false, Y.S) end
   if q.big then
-    G.ring(gg, { c = q.big[1], r = q.big[2] }, true)
+    G.ring(gg, { c = q.big[1], r = q.big[2] }, true, Y.S)
     local x, y = G.centre(q.big[1], q.big[2])
     U.hit(x - 39, y + 13, 78, 66, function() yard_go('2') end)
   end
