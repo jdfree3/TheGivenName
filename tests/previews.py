@@ -1,0 +1,53 @@
+"""Preview pictures for the two apps: only screens that are safe to see (docs/mockups, or the Lab)."""
+import json, math, sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pc import *
+ROOT = Path(__file__).resolve().parent.parent
+circ = lambda cx, cy, r, a=1, n=30: [(cx + r * math.cos(t * 2 * math.pi / n), cy + r * math.sin(t * 2 * math.pi / n)) for t in range(int(n * a) + 1)]
+
+
+def save(app, ims, cols):
+    m = json.loads((ROOT / 'apps' / app / 'app/manifest.json').read_text())
+    icon = Image.open(ROOT / 'apps' / app / 'app/icon.png').convert('L')
+    w, h = ims[0].size
+    r = (len(ims) + cols - 1) // cols
+    s = Image.new('L', (cols * (w + 20) + 20, r * (h + 20) + 150), 255)
+    s.paste(icon, (24, 24))
+    d = ImageDraw.Draw(s)
+    f = ImageFont.truetype(SERIF, 34)
+    d.text((144, 50), '%s %s' % (m['display_name'], m['version']), fill=0, font=f)
+    for i, im in enumerate(ims):
+        s.paste(im, (20 + i % cols * (w + 20), 140 + i // cols * (h + 20)))
+    p = ROOT / 'apps' / app / ('%s %s preview.png' % (m['display_name'], m['version']))
+    for old in p.parent.glob('* preview.png'):
+        old.unlink()
+    s.save(p)
+    print(p.name, s.size)
+
+
+def lab():
+    h = PC(str(ROOT / 'apps/lab/build'), native=('hex', 'base64', 'zlib'))
+    o = [h.shot()]
+    h.api.open('board'); h.api.H.refresh(True); h.run(1500); o.append(h.shot())
+    h.api.open('letters'); h.api.H.refresh(True); h.run(1500); o.append(h.shot())
+    h.api.open('ink'); h.api.H.refresh(True); h.run(1500)
+    h.stroke(circ(170, 350, 40, .8)); press(h, 3); h.stroke([(300, 330), (312, 360), (300, 390), (312, 420)]); o.append(h.shot())
+    save('lab', o, 4)
+
+
+def given():
+    h = PC(str(ROOT / 'apps/given/build'))
+    B = h.api.B
+    o = [h.shot()]
+    press(h, 1); o.append(h.shot())
+    B.go('0B02'); h.api.H.refresh(True); h.run(1500)
+    h.stroke(circ(165, 335, 40, .85)); h.stroke(circ(165, 335, 18, 1)); press(h, 4); h.stroke([(292, 210), (300, 250), (290, 300), (300, 350)])
+    o.append(h.shot())
+    B.S.mark = 'snail'
+    B.go('0B04'); h.api.M.leave(); h.api.H.refresh(True); h.run(1500); o.append(h.shot())
+    save('given', o, 4)
+
+
+for a in sys.argv[1:] or ('lab', 'given'):
+    globals()[a]()

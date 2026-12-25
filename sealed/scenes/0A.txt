@@ -1,0 +1,125 @@
+# Stage 1. The opening, as printed in 03.md. Format: engine/README.md
+.scene 0A The Giving | Eleven years before
+.plate office
+
+.page 01 T
+The lots are kept in a biscuit tin. There was a silver box once, and they sold it the winter the herring failed.
+
+You are ten, and under the table, which is not allowed. The cat is not allowed either. You have agreed to say nothing about each other.
+.turn 02
+
+.page 02
+She is your mother because she found you on the landing in a fish basket, and nobody ever asked for you back. But tonight she has the chain on, so she is the Reeve of Tolcarrow.
+
+She puts her hand in the tin without looking. That is the law. She takes out one slip of paper and holds it to the lamp.
+
+She reads it for a long time, for something so short.
+.turn 03
+
+.page 03
+Then she looks out of the window, the way you do when you want the word for something. There is not much out there. Red sorrel, growing on the sill. Below it the landing, which in Tolcarrow they call the hythe, and the boat waiting with its lamp lit.
+
+She dips the pen, and writes a name in the book.
+* Say it to her back. What does it say? | 04 | set asked 1
+* Push the cat out first. | 05 | set cat 1
+* Keep very still. (Grace, fair) | 06 | check grace 12 3 07 | set still 1
+
+.page 04
+You see her shoulders hear you.
+
+She does not ask how long you have been there. She puts the slip of paper in the stove and shuts the little door on it, and only then turns round.
+
+“Nobody you know,” says the Reeve.
+.turn 08
+
+.page 05
+The cat walks out into the lamplight with its tail up, like a witness. Your mother looks at it, and then at where it came from.
+
+“And is there anybody else under there,” she says, “who would like to make a statement?”
+
+You ask who it is, this year. She takes a moment over it.
+
+“Nobody you know.”
+.turn 08
+
+.page 06
+You are good at still. You hear the stove door open. You hear a small piece of paper burn, which takes no time at all. Then her knees cracking, and her face, upside down, at the edge of the tablecloth.
+
+“Nobody you know,” she says, as if you had asked.
+.turn 08
+
+.page 07
+You are good at still. The cat is better, and is sitting on your foot, and the foot has gone to sleep. You move it by about a toe. A chair goes over.
+
+By the time the chair has finished, the stove door is shut and there is nothing in her hand. Then her knees cracking, and her face, upside down, at the edge of the tablecloth.
+
+“Nobody you know,” she says, before you have asked.
+.turn 08
+
+.page 08
+Then she says your name, the way people touch a pocket to see that the purse is still there. What does she say?
+.name
+She made it up herself. It is the only thing of yours that nobody else had first.
+.lesson Tap the line to write a name of your own. She has said Wyn for ten years, if you would rather leave it.
+.turn 09 That is my name
+
+.page 09
+“{name},” she says. “Get your coat.”
+
+She looks along the pegs for hers. The good one, the blue, with the horn buttons. It is not there.
+
+“I must have lent it,” says the Reeve of Tolcarrow, who has never lent anybody anything.
+.turn 10
+
+.plate quay
+.page 10 A
+All of Tolcarrow is on the quay, and nobody is standing next to anybody’s children. The book is opened. The name is read out.
+
+“Sorrel Hythe.”
+
+Does anybody know a Sorrel Hythe? One of the top lanes, someone says. New people. And you feel it go along the crowd, hand to hand, like a hot bottle. Not ours. Not ours.
+.turn 11
+
+.page 11
+It is remarkable how little a town will ask when the answer is somebody else.
+
+The boat goes out past the light. The one in the stern sits very straight. You cannot see a face. You can see the coat. It is blue.
+
+Your mother is watching it the way she watches you on the harbor ladder.
+* “That is your coat.” | 12 | set coat 1
+* Take her hand. | 13 | set hand 1
+* Count the buttons. | 14 | set button 1
+
+.page 12
+“That is your coat,” you say.
+
+“It was,” says your mother.
+
+She does not say anything else until the lamp is too small to see, and then she says that it is cold, as if somebody had told her so.
+.turn 15
+
+.page 13
+Her hand is cold, and there is ink on it. Some of it comes off on yours.
+
+It does not wash out for a week. You do not try very hard.
+.turn 15
+
+.page 14
+Four. There ought to be five.
+
+You know where the fifth one is. It is in your pocket, because you were the one who pulled it off.
+.item A horn button | It does nothing. Keep it.
+.turn 15
+
+.plate blank
+.page 15 I
+In the morning the tide goes out. Nobody remarks on it. It is what tides do.
+
+By noon people have begun to stand on the quay.
+.turn 16
+
+.plate none
+.page 16 kind=card
+.tag art card1
+.tag line The sea did not dry up. It went to look for someone.
+.turn 0B01 Eleven years after

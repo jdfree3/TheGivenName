@@ -4,7 +4,7 @@ A fantasy CRPG for the Xteink X4 Pro, played as an illustrated book. The sea has
 
 ![Title page](docs/images/title-page-a-ship-aground.png)
 
-**Status:** design finished, nothing built yet. The next step is Stage 0 in the [build process](docs/build-process.md).
+**Status:** Stage 0 (Given Lab 0.0.1) and Stage 1 (The Given Name 0.1.0) are built and tested on the PC, and are waiting for the reader. See the [build process](docs/build-process.md).
 
 ## Josh: what is safe to open
 
@@ -25,8 +25,11 @@ GitHub search can still find text inside `sealed`, so avoid searching this repos
 ```
 docs/      safe to read
 sealed/    the plot, the script, late screens and the art sources
-tools/     a check for leaks, run before every commit, and the art archive
-apps/      the two apps, from Stage 0 onward
+engine/    the code both apps share, and how scene files are written
+apps/      lab is Given Lab, given is The Given Name, each with its package and preview
+tests/     a pretend reader and the tests that run on it
+tools/     packing, the scene checker, a check for leaks, and the art archive
+assets/    icon sources
 ```
 
 The build tools, the test harness and the device notes come from [XteinkStuff](https://github.com/jdfree3/XteinkStuff).

@@ -1,0 +1,10 @@
+{
+  "app_id": "givenlab",
+  "display_name": "Given Lab",
+  "version": "0.0.1",
+  "author": "Josh",
+  "description": "Tests of the reader for The Given Name: pictures, page turns, a battle board, taps, the keyboard and drawing with a finger.",
+  "entry": "index.lua",
+  "api": "2.26",
+  "permissions": []
+}

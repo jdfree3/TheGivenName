@@ -1,0 +1,192 @@
+-- Pictures from the data files. Records are fetched by seeking, or from the top, or from the whole file,
+-- whichever works first (Rim Runner 0.18.1). One reader is open at most. Finished pictures are kept in slots.
+local IDX = require('picidx')
+local P = { off = false, made = 0, fails = 0, way = '', hexway = '' }
+
+function P.entry(name)
+  local a, b, c, d, e, f, g = IDX.idx:match(';' .. name .. '=(%d+),(%d+),(%d+),(%d+),(%d+),(%d+),(%d+);')
+  if a then return { rec = tonumber(a), n = tonumber(b), bytes = tonumber(c), w = tonumber(d), h = tonumber(e), ox = tonumber(f), oy = tonumber(g) } end
+end
+
+------------------------------------------------------------------ hex to bytes
+local HEX, native
+local function table_hex(s)
+  if not HEX then HEX = {}; for i = 0, 255 do HEX[string.format('%02x', i)] = string.char(i) end end
+  return (s:gsub('%x%x', HEX))
+end
+P.table_hex = table_hex
+-- the host's own decoder, taken only if it gives the same bytes on a sample
+local function find_native()
+  native = false
+  for _i, how in ipairs({ function(s) return ctx.hex:decode(s) end, function(s) return ctx.hex.decode(s) end }) do
+    local ok, r = pcall(how, '424d00ff7e0a')
+    if ok and r == 'BM\0\255~\n' then native = how; return end
+  end
+end
+function P.unhex(s)
+  if native == nil then find_native() end
+  if native then
+    local ok, r = pcall(native, s)
+    if ok and type(r) == 'string' and #r * 2 == #s then P.hexway = 'host'; return r end
+    native = false
+  end
+  P.hexway = 'lua'
+  return table_hex(s)
+end
+function P.rest() HEX = nil end              -- let the table go when nothing is being built
+
+------------------------------------------------------------------ reading
+local rd, rfile
+local function close() if rd then local r = rd; pcall(function() r:close() end) end; rd, rfile = nil, nil end
+P.close = close
+local OPTS = { { max_bytes = 2000000, max_line_bytes = 512 }, { max_line_bytes = 512 }, false }
+local optn = 1
+local function reader(name)
+  if rd and rfile == name then return rd end
+  close()
+  local err
+  for k = 0, #OPTS - 1 do
+    local n = (optn - 1 + k) % #OPTS + 1
+    local ok, r, e = pcall(function()
+      if OPTS[n] then return ctx.package:open_text(name, OPTS[n]) end
+      return ctx.package:open_text(name)
+    end)
+    if ok and r and type(r) ~= 'string' then rd, rfile, optn = r, name, n; return r end
+    err = err or tostring(ok and e or r)
+  end
+  error('open ' .. name .. ': ' .. tostring(err))
+end
+P.reader = reader
+
+-- every line of a text file, without its line end; fn returns true to stop
+function P.each(name, fn)
+  close()
+  local ok, r = pcall(reader, name)
+  if ok then
+    while true do
+      local l = r:read_line()
+      if not l or fn((l:gsub('[\r\n]+$', ''))) then break end
+    end
+    close()
+    return
+  end
+  local t = ctx.package:read_text(name)
+  if type(t) ~= 'string' then error(r, 0) end
+  for l in t:gmatch('([^\r\n]*)\r?\n') do if fn(l) then return end end
+end
+
+local LEN = IDX.stride - 1
+local function good(l, rec) return type(l) == 'string' and #l >= LEN and tonumber(l:sub(1, 5), 16) == rec end
+local WAYS = {
+  { 'seek', function(name, at, rec, n, out)
+    local r = reader(name)
+    r:seek(at * IDX.stride)
+    for k = 0, n - 1 do
+      local l = r:read_line()
+      if not good(l, rec + k) then error('got ' .. tostring(l):sub(1, 12)) end
+      out[#out + 1] = l:sub(6, LEN)
+    end
+  end },
+  { 'scan', function(name, at, rec, n, out)
+    close()
+    local r = reader(name)
+    for _k = 1, at do r:read_line() end
+    for k = 0, n - 1 do
+      local l = r:read_line()
+      if not good(l, rec + k) then error('got ' .. tostring(l):sub(1, 12)) end
+      out[#out + 1] = l:sub(6, LEN)
+    end
+    close()
+  end },
+  { 'text', function(name, at, rec, n, out)
+    close()
+    local t, e = ctx.package:read_text(name)
+    if type(t) ~= 'string' then error('read ' .. tostring(e)) end
+    for k = 0, n - 1 do
+      local a = (at + k) * IDX.stride
+      local l = t:sub(a + 1, a + LEN)
+      if not good(l, rec + k) then error('got ' .. l:sub(1, 12)) end
+      out[#out + 1] = l:sub(6)
+    end
+  end },
+}
+local way = 1
+local function fetch(name, at, rec, n, out)
+  local have, errs = #out, {}
+  for k = 0, #WAYS - 1 do
+    local w = (way - 1 + k) % #WAYS + 1
+    local ok, e = pcall(WAYS[w][2], name, at, rec, n, out)
+    if ok then way = w; P.way = WAYS[w][1]; return end
+    for q = #out, have + 1, -1 do out[q] = nil end
+    close()
+    errs[#errs + 1] = WAYS[w][1] .. ' ' .. tostring(e):gsub('^.-:%d+: ', '')
+  end
+  error(table.concat(errs, '; '))
+end
+
+-- the hex text of a picture
+function P.text(name)
+  local e = P.entry(name)
+  if not e then error('no picture ' .. tostring(name)) end
+  local rec, n, out = e.rec, e.n, {}
+  while n > 0 do
+    local f, at = rec // IDX.per, rec % IDX.per
+    local k = math.min(n, IDX.per - at)
+    fetch(string.format('p%02d.txt', f), at, rec, k, out)
+    rec, n = rec + k, n - k
+  end
+  return table.concat(out), e
+end
+function P.bytes(name)
+  local s, e = P.text(name)
+  return P.unhex(s):sub(1, e.bytes), e
+end
+
+------------------------------------------------------------------ slots
+local slots, frame, bad = {}, 0, {}
+function P.begin() frame = frame + 1 end
+local function drop(slot) local p = slots[slot]; if p then pcall(function() p.img:release() end); slots[slot] = nil end end
+-- release what this frame did not draw (it was drawn in earlier frames only)
+function P.sweep()
+  local old = {}
+  for slot, p in pairs(slots) do if p.frame ~= frame then old[#old + 1] = slot end end
+  for _i, slot in ipairs(old) do drop(slot) end
+end
+function P.alive() local n = 0; for _k in pairs(slots) do n = n + 1 end return n end
+function P.has(slot, key) return slots[slot] and slots[slot].key == key end
+
+function P.decode(b)
+  local img, e = ctx.image:decode(b)
+  if type(img) ~= 'table' and type(img) ~= 'userdata' then error('not taken ' .. tostring(img) .. ' ' .. tostring(e)) end
+  return img
+end
+
+-- draw the picture in a slot, building it when its key changed. False when there is no picture to draw
+function P.show(gg, slot, key, x, y, build)
+  if P.off then return false end
+  local p = slots[slot]
+  if not p or p.key ~= key then
+    if (bad[key] or 0) >= 3 then return false end
+    pcall(function() ctx.budget:extend() end)
+    drop(slot)                               -- it was drawn in an earlier frame, so its memory can go first
+    local ok, img = pcall(function() return P.decode(build()) end)
+    if not ok then
+      P.fails = P.fails + 1
+      P.why = tostring(key):sub(1, 12) .. ' ' .. tostring(img):gsub('^.-:%d+: ', '')
+      bad[key] = (bad[key] or 0) + 1         -- one failure may be a full heap: three and it is left alone
+      if P.made == 0 and P.fails >= 9 then P.off = true end
+      return false
+    end
+    P.fails = 0
+    P.made = P.made + 1
+    p = { key = key, img = img }
+    slots[slot] = p
+  end
+  p.frame = frame
+  gg:image(p.img, x, y)
+  return true
+end
+function P.pic(gg, slot, name, x, y)
+  return P.show(gg, slot, name, x, y, function() return (P.bytes(name)) end)
+end
+return P

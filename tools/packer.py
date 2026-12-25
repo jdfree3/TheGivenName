@@ -1,0 +1,170 @@
+"""Packs pictures, figures and letters for the reader. Used by apps/*/prebuild.py.
+
+Pictures go into p00.txt, p01.txt and so on: records of one length, 120 to a file, so that no file passes
+30 KB. A record is five hex digits (its number) and 240 of data. Letters go into f<size>.txt, one a line.
+"""
+import base64, struct, subprocess, sys, zlib
+from pathlib import Path
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parent.parent
+SHOP = ROOT / 'sealed/workshop'
+PAY, PER = 240, 120
+STRIDE = PAY + 6
+
+
+def shop():
+    if not SHOP.exists():
+        subprocess.run([sys.executable, str(ROOT / 'tools/workshop.py'), 'open'], check=True)
+    return SHOP
+
+
+def pic(name):
+    """a finished picture as an array, 1 is white"""
+    return (np.array(Image.open(shop() / 'img' / (name + '.png')).convert('L')) > 127).astype(np.uint8)
+
+
+def bmp(a):
+    """1 bit BMP, bottom row first, 0 black and 1 white: the kind the reader takes"""
+    h, w = a.shape
+    row = (w + 31) // 32 * 4
+    pad = np.ones((h, row * 8), np.uint8)
+    pad[:, :w] = a
+    pix = np.packbits(pad[::-1], axis=1).tobytes()
+    return (b'BM' + struct.pack('<IIIIiiHHIIiiII', 62 + len(pix), 0, 62, 40, w, h, 1, 1, 0, len(pix), 2835, 2835, 2, 0)
+            + bytes([0, 0, 0, 0, 255, 255, 255, 0]) + pix)
+
+
+def figure(a, m):
+    """a masked figure as rows of 24 bit groups, mask then colour"""
+    h, w = a.shape
+    g = (w + 23) // 24
+    A, M = np.zeros((h, g * 24), np.uint8), np.zeros((h, g * 24), np.uint8)
+    M[:, :w] = m
+    A[:, :w] = a & m
+    mb, ab = np.packbits(M, axis=1).reshape(h, g, 3), np.packbits(A, axis=1).reshape(h, g, 3)
+    return np.stack([mb, ab], axis=2).tobytes()
+
+
+class Pack:
+    def __init__(self, build):
+        self.out = Path(build) / 'data'
+        self.out.mkdir(exist_ok=True)
+        self.recs, self.idx = [], []
+
+    def add(self, name, data, w, h, ox=0, oy=0):
+        assert name.isalnum(), name
+        t = data.hex()
+        first = len(self.recs)
+        self.recs += [t[i:i + PAY].ljust(PAY, '0') for i in range(0, len(t), PAY)]
+        self.idx.append('%s=%d,%d,%d,%d,%d,%d,%d' % (name, first, len(self.recs) - first, len(data), w, h, ox, oy))
+
+    def picture(self, name, a):
+        self.add(name, bmp(a), a.shape[1], a.shape[0])
+
+    def figure(self, name, a, m):
+        """cut to what it covers; the offsets keep its place in the frame it was drawn in"""
+        ys, xs = np.where(m)
+        y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+        self.add(name, figure(a[y0:y1, x0:x1], m[y0:y1, x0:x1]), (x1 - x0 + 23) // 24, y1 - y0, x0, y0)
+
+    def write(self, build):
+        for f in range(0, len(self.recs), PER):
+            body = ''.join('%05x%s\n' % (f + i, r) for i, r in enumerate(self.recs[f:f + PER]))
+            (self.out / ('p%02d.txt' % (f // PER))).write_text(body)
+        (Path(build) / 'src/picidx.lua').write_text(
+            '-- made by tools/packer.py: name = first record, records, bytes, width (figures: groups of 24), height, offsets\n'
+            "return { stride = %d, per = %d, idx = ';%s;' }\n" % (STRIDE, PER, ';'.join(self.idx)))
+        return len(self.recs)
+
+
+LATIN = ''.join(chr(c) for c in range(33, 127)) + '\u2018\u2019\u201c\u201d'
+ACCENTS = ''.join(chr(c) for c in range(0xC0, 0x100) if c not in (0xD7, 0xF7))
+
+
+def letters(build, size, chars, font='alm.ttf'):
+    """one line a letter: code, advance in 16ths, left, top (from the baseline), groups, rows, hex"""
+    f = ImageFont.truetype(str(shop() / 'fonts' / font), size)
+    f4 = ImageFont.truetype(str(shop() / 'fonts' / font), size * 16)
+    lines, base = [], size + size // 4
+    for ch in ' ' + chars:
+        a16 = round(f4.getlength(ch))
+        if ch == ' ':
+            lines.append('32\t%d\t0\t0\t0\t0\t' % a16)
+            continue
+        # draw at four times the size, then threshold: truer thin strokes than hinting at size
+        big = ImageFont.truetype(str(shop() / 'fonts' / font), size * 4)
+        im = Image.new('L', (size * 12, size * 8), 0)
+        ImageDraw.Draw(im).text((size * 4, base * 4), ch, fill=255, font=big, anchor='ls')
+        a = np.array(im.resize((size * 3, size * 2), Image.BOX)) > 118
+        ys, xs = np.where(a)
+        if not len(ys):
+            continue
+        y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+        cut = a[y0:y1, x0:x1]
+        g = (cut.shape[1] + 23) // 24
+        full = np.zeros((cut.shape[0], g * 24), np.uint8)
+        full[:, :cut.shape[1]] = cut
+        left, top = int(x0) - size, int(y0) - base
+        line = '%d\t%d\t%d\t%d\t%d\t%d\t%s' % (ord(ch), a16, left, top, g, cut.shape[0], np.packbits(full, axis=1).tobytes().hex())
+        assert len(line) < 500, (ch, size, len(line))
+        lines.append(line)
+    body = '\n'.join(lines) + '\n'
+    assert len(body) <= 30720, (size, len(body))
+    (Path(build) / 'data' / ('f%d.txt' % size)).write_text(body)
+    return len(body)
+
+
+def engine(build):
+    for p in sorted((ROOT / 'engine').glob('*.lua')):
+        (Path(build) / 'src' / p.name).write_text(p.read_text())
+
+
+def b64(data): return base64.b64encode(data).decode()
+def deflate(data): return zlib.compress(data, 9)
+
+
+def bends(build, who, marks=()):
+    """maps from the front view to each tilt, the rim as distances round a middle, and ready made marks"""
+    import json, math
+    out = ['-- made by tools/packer.py', 'return {']
+    for name in who:
+        d = json.loads((shop() / 'out/d' / (name + '.json')).read_text())
+        for tilt in ('level', 'up', 'down'):
+            out.append("%s%s = '%s'," % (name, tilt, ','.join(str(round(v * 10)) for v in d[tilt])))
+        r = d['rim']
+        pts = list(zip(r[0::2], r[1::2]))
+        cx, cy = round(sum(p[0] for p in pts) / len(pts)), round((min(p[1] for p in pts) + max(p[1] for p in pts)) / 2)
+        dist = []
+        for i in range(72):
+            a = 2 * math.pi * i / 72
+            ux, uy = math.cos(a), math.sin(a)
+            best = 0
+            for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]):
+                ex, ey = x1 - x0, y1 - y0
+                den = ux * ey - uy * ex
+                if abs(den) < 1e-9:
+                    continue
+                t = ((x0 - cx) * ey - (y0 - cy) * ex) / den
+                s = ((x0 - cx) * uy - (y0 - cy) * ux) / den
+                if t > 0 and -1e-6 <= s <= 1 + 1e-6:
+                    best = max(best, t)
+            dist.append(int(best))
+        assert min(dist) > 60, dist
+        out.append("%srim = '%s'," % (name, ','.join(map(str, [cx, cy] + dist))))
+    dig = '0123456789abcdefghijklmnopqrstuvwxyz'
+    enc = lambda v: dig[v // 36] + dig[v % 36]
+    out.append('marks = {')
+    for m in marks:
+        out.append("'%s'," % '.'.join(str(w + 1) + ''.join(enc(int(x)) + enc(int(y)) for x, y in p) for w, p in m))
+    out.append('} }')
+    (Path(build) / 'src/bend.lua').write_text('\n'.join(out) + '\n')
+
+
+def ready_marks():
+    src = (shop() / 'canvas/ink.py').read_text()
+    a, b = src.index('def presets():'), src.index('def rnd(')
+    env = {}
+    exec('import math\n' + src[a:b], env)
+    return env['presets']()

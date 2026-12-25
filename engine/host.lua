@@ -1,0 +1,159 @@
+-- Redraws, taps and times. The host can lose a redraw that is asked for while it is busy with another one,
+-- which leaves the old screen up while the game has moved on. So (as in Rim Runner 0.18.2):
+--  * only an event that did something asks for a redraw
+--  * the request is repeated from a timer until a frame was drawn after it, and once more after that
+--  * a tap is not acted on while a frame is owed, nor just after a new screen was drawn (GUARD ms)
+--  * the game is saved from a timer once the frame is out, not before it
+local H = { asked = 0, drawn = 0, asked_at = 0, drawn_at = 0, changed = false, ignored = 0, frames = 0, dirty = false, turns = {}, taps = 0 }
+local GUARD, OWED_MAX, KEEP = 400, 3000, 12
+local app = {}
+
+function H.now() return kit.now_ms() or 0 end
+function H.after(ms, fn) return (pcall(function() ctx:after(ms, fn) end)) end
+local function invalidate() pcall(function() ctx:invalidate() end) end
+
+-- app: draw(gg), tap(x, y), pointer(ev) -> true when it took the event, back() -> false to close,
+-- swipe(d), place() -> what the player is looking at, code() -> short name for the log, save()
+function H.start(a) app = a end
+
+local function flush()
+  if H.dirty then H.dirty = false; if app.save then local ok, e = pcall(app.save); if not ok then H.err = tostring(e) end end end
+end
+H.flush = flush
+
+local cur                                    -- the turn being timed
+local function close_turn()
+  if not cur or not cur.t2 then return end
+  local l = H.turns
+  l[#l + 1] = { code = cur.code, wait = cur.t1 - cur.t0, draw = cur.t2 - cur.t1, free = cur.t3 and cur.t3 - cur.t2 or 0 }
+  if app.noted then app.noted(l[#l]) end
+  if #l > KEEP then table.remove(l, 1) end
+  cur = nil
+end
+
+-- changed: the player now sees something else. light: no second request (used while a line is being drawn)
+function H.refresh(changed, light)
+  H.asked = H.asked + 1
+  H.asked_at = H.now()
+  H.changed = changed
+  if changed then close_turn(); cur = { t0 = H.asked_at, n = H.asked } end
+  local n, tries, extra = H.asked, 0, 0
+  invalidate()
+  local function again()
+    if n ~= H.asked then return end          -- a newer request has its own timer
+    tries = tries + 1
+    if H.drawn >= n then
+      if cur and cur.t2 and not cur.t3 then cur.t3 = H.now(); close_turn() end
+      extra = extra + 1
+      if not light then invalidate() end     -- a frame drawn while the panel was busy may not have shown
+      if extra == 1 then flush() end
+      if extra < 2 and changed then H.after(700, again) end
+    elseif tries < 40 then
+      invalidate()
+      H.after(tries < 12 and 80 or 250, again)
+    end
+  end
+  if not H.after(60, again) then flush() end
+end
+
+function H.owed() return H.drawn < H.asked end
+-- true when a tap now would land on a screen the player may not have seen yet
+function H.too_early()
+  local t = H.now()
+  if H.drawn < H.asked then return t - H.asked_at < OWED_MAX and t >= H.asked_at end
+  return H.changed and t >= H.drawn_at and t - H.drawn_at < GUARD
+end
+
+function H.on_draw(gg)
+  if not gg then return end
+  local owed, t1 = H.asked, H.now()
+  local ok, e = pcall(app.draw, gg)
+  if not ok then
+    H.drawerr = tostring(e)
+    pcall(function() gg:text(12, 772, kit.short('draw ' .. H.drawerr, 46), { font = kit.font('small') }) end)
+  elseif H.err then
+    pcall(function() gg:text(12, 748, kit.short('ERR ' .. H.err, 46), { font = kit.font('small') }) end)
+  end
+  H.frames = H.frames + 1
+  local t2 = H.now()
+  if cur and not cur.t2 and owed >= cur.n then cur.t1, cur.t2 = t1, t2; cur.code = app.code and app.code() or '' end
+  if H.drawn < owed then H.drawn = owed; H.drawn_at = t2 end
+end
+
+local function place() return app.place and app.place() or '' end
+local function act(fn, ...)
+  local before = place()
+  local ok, r = pcall(fn, ...)
+  if not ok then H.err = tostring(r); r = true end
+  if r ~= false then H.dirty = true; H.refresh(place() ~= before) end
+  return r
+end
+H.act = act
+
+local mine = false                           -- a finger that is drawing belongs to the app until it lifts
+function H.on_input(ev)
+  if type(ev) ~= 'table' then return false end
+  if ev.type == 'pointer' then
+    local ph = ev.phase
+    if app.pointer then
+      if ph == 'down' then
+        mine = false
+        if not (H.changed and H.too_early()) then
+          local ok, r = pcall(app.pointer, ev)
+          if not ok then H.err = tostring(r) else mine = r and true or false end
+        end
+        if mine then return true end
+      elseif mine then
+        local ok, r = pcall(app.pointer, ev)
+        if not ok then H.err = tostring(r) end
+        if ph == 'up' then mine = false end
+        return true
+      end
+    end
+    if ph ~= 'up' then return true end
+    H.taps = H.taps + 1
+    if H.too_early() then
+      H.ignored = H.ignored + 1
+      if H.owed() then invalidate() end
+      return true
+    end
+    flush()
+    local g = tostring(ev.gesture or '')
+    if app.swipe and (g == 'swipe_left' or g == 'swipe_right') then act(app.swipe, g == 'swipe_left' and 1 or -1)
+    else act(app.tap, math.floor(ev.x or 0), math.floor(ev.y or 0)) end
+    return true
+  elseif ev.type == 'key' then
+    if not kit.key_accepted(ev) then return true end
+    if H.too_early() then return true end
+    flush()
+    if ev.key == 'back' then return act(app.back) ~= false end
+    if app.swipe and (ev.key == 'right' or ev.key == 'down') then act(app.swipe, 1); return true end
+    if app.swipe and (ev.key == 'left' or ev.key == 'up') then act(app.swipe, -1); return true end
+    return false
+  end
+  return false
+end
+
+function H.leave() H.dirty = true; flush() end
+
+-- memory and speed, whatever the host is willing to say
+function H.vitals()
+  local out = {}
+  local function try(name, f)
+    local ok, v = pcall(f)
+    if ok and v ~= nil then
+      if type(v) == 'table' then
+        local ks = {}
+        for k, x in pairs(v) do if type(x) == 'number' or type(x) == 'string' or type(x) == 'boolean' then ks[#ks + 1] = tostring(k) end end
+        table.sort(ks)
+        for _i, k in ipairs(ks) do out[#out + 1] = { k, tostring(v[k]) } end
+      elseif type(v) ~= 'boolean' then out[#out + 1] = { name, tostring(v) } end
+    end
+  end
+  try('perf', function() return ctx.perf:info() end)
+  try('gc', function() return ctx:gc('count') end)
+  if #out == 0 then try('gc', function() return ctx.gc('count') end) end
+  return out
+end
+
+return H

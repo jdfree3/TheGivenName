@@ -30,6 +30,8 @@ The version number of a build matches its stage, so 0.3.2 is the third build of 
 | 8 Acts Three and Four | Game | 50,000 words and eight endings | Finish the game | You reach an ending. Do not tell me which one you wanted |
 | 9 The whole book | Game | Balance, the deepest setting, the lock screen, the second telling. 10,000 words, for 210,000 in all | Your second playthrough, start to finish | Version 1.0 |
 
+**Where things stand (24 December 2026):** Stage 0 is out as Given Lab 0.0.1 and Stage 1 as The Given Name 0.1.0, both tested on the PC only. Stage 1 came to 1,150 words rather than 2,500: it is the opening and the mask exactly as they were on the canvas, and one page for a roll that fails.
+
 Nothing after Stage 4 is written in full until Stage 4 is good. The sealed folder opens after your first or second playthrough, whenever you say.
 
 ## How the plot gets tested without you

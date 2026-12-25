@@ -1,0 +1,277 @@
+"""A pretend X4 Pro for both apps: screen, clock, timers, data files, storage, keyboard, pictures.
+
+    h = PC('apps/given/build')          options: native=('hex','base64','zlib'), quotes=False, fail_images=True
+    h.shot('x.png'); h.tap(240, 740); h.stroke([(x, y), ..]); h.answer('Wyn'); h.cost(fn)
+
+Fonts are DejaVu Serif at 19, 23 and 28 px, the sizes that matched photos of the reader (XteinkStuff device notes).
+"""
+import base64, os, sys, zlib
+from io import BytesIO
+from lupa import lua55
+from PIL import Image, ImageDraw, ImageFont
+
+SERIF = '/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf'
+PX = {20: 19, 24: 23, 30: 28}
+CTX = r'''
+gg = setmetatable({}, { __index = function(_, k) return function(_, ...) rec(k, ...) return true end end })
+local function font(lh) return { line_height = lh, measure = function(_, s) return pymeasure(s, lh) end } end
+timers = {}
+ctx = {
+  invalidate = function(_, ...) assert(select('#', ...) == 0, 'invalidate takes nothing') pyinv() end,
+  after = function(_, ms, fn) pyafter(ms, fn) return true end,
+  storage = { write = function(_, n, d) pystore(n, d) return true end, read = function(_, n) local v = pyload(n) if v then return v end return nil, 'not_found' end },
+  fonts = { small = font(20), medium = font(24), large = font(30) },
+  clock = { millis = function() return math.floor(pynow()) end },
+  image = { decode = function(_, b) return pydecode(b) end },
+  input = { text = function(_, o, fn) pykeyboard(o.title, o.text, fn) end },
+  budget = { extend = function() end },
+  perf = { info = function() return { heap_used = 412345, heap_free = 611000, fps = 2 } end },
+  package = {},
+}
+collectgarbage = nil
+utf8 = nil
+__TEST = {}
+'''
+
+
+class PC:
+    def __init__(self, build, native=(), quotes=True, fail_images=False, refuse=(), store=None, start=100000, lose=False, busy=0):
+        self.build, self.fail_images, self.refuse = build, fail_images, set(refuse)
+        self.now, self.timers, self.store = start, [], store if store is not None else {}
+        self.want, self.until, self.lose, self.busy = False, 0, lose, busy
+        self.frames, self.lost, self.writes, self.kb, self.quotes = 0, 0, 0, None, quotes
+        self.ops, self.imgs, self.alive, self.most, self.readers, self.kbd_answer = [], {}, set(), 0, 0, None
+        self.most_ops = 0
+        self.L = L = lua55.LuaRuntime(unpack_returned_tuples=True, encoding='latin-1')
+        g = self.G = L.globals()
+        self.fonts = {k: ImageFont.truetype(SERIF, v) for k, v in PX.items()}
+        self.fonts2 = {k: ImageFont.truetype(SERIF, v * 2) for k, v in PX.items()}
+        self.wcache = {}
+        g.rec = lambda *a: self.ops.append(a)
+        g.pymeasure, g.pyinv, g.pyafter, g.pynow = self._measure, self._inv, self._after, lambda: self.now
+        g.pystore, g.pyload, g.pydecode, g.pykeyboard = self._write, lambda n: self.store.get(n), self._decode, self._keyboard
+        L.execute(CTX)
+        c = L.eval('ctx')
+        c.package.open_text, c.package.read_text = self._open, self._read_text
+        if 'hex' in native:
+            c.hex = L.table(decode=lambda _s, s: bytes.fromhex(s).decode('latin-1'))
+        if 'base64' in native:
+            c.base64 = L.table(decode=lambda _s, s: base64.b64decode(s).decode('latin-1'))
+        if 'zlib' in native:
+            c.zlib = L.table(decompress=lambda _s, s: zlib.decompress(s.encode('latin-1')).decode('latin-1'))
+        L.execute("dofile('%s/index.lua')" % os.path.abspath(build))
+        g.on_load(c)
+        self.api = L.eval('__TEST.api')
+        self.panel = self.seen = None
+        self.want = True
+        self.run(50)
+
+    # ---- what the host does
+    def _measure(self, s, lh):
+        k = (s, int(lh))
+        if k not in self.wcache:
+            t = s.encode('latin-1').decode('utf-8', 'replace')
+            if not self.quotes:
+                t = ''.join(c for c in t if c not in '\u2018\u2019\u201c\u201d')
+            self.wcache[k] = int(round(self.fonts[int(lh)].getlength(t)))
+        return self.wcache[k]
+
+    def _inv(self):
+        if self.now < self.until and self.lose:
+            self.lost += 1
+            return
+        self.want = True
+
+    def _after(self, ms, fn): self.timers.append((self.now + ms, fn))
+
+    def _write(self, n, d): self.store[n] = d; self.writes += 1
+
+    def _keyboard(self, title, text, fn):
+        self.kb = (title, text)
+        if self.kbd_answer is not None:
+            a, self.kbd_answer = self.kbd_answer, None
+            fn(self.G.ctx, a.encode().decode('latin-1'))
+
+    def _decode(self, b):
+        if self.fail_images:
+            return None
+        raw = b.encode('latin-1')
+        im = Image.open(BytesIO(raw)); im.load()
+        n = len(self.imgs) + 1
+        self.imgs[n] = im.convert('L')
+        self.alive.add(n)
+        self.most = max(self.most, len(self.alive))
+        assert len(self.alive) <= 8, 'more than 8 pictures open'
+        def release(*a):
+            assert n in self.alive, 'released twice'
+            self.alive.discard(n)
+        return self.L.table(width=im.width, height=im.height, id=n, release=release)
+
+    def _path(self, name): return os.path.join(self.build, 'data', name)
+
+    def _open(self, _self, name, opts=None):
+        if 'open' in self.refuse or not os.path.exists(self._path(name)):
+            return None
+        self.readers += 1
+        assert self.readers <= 1, 'two readers open'
+        data = open(self._path(name), 'rb').read()
+        lim = opts['max_line_bytes'] if opts is not None else 512
+        st = {'p': 0, 'open': True}
+        def read_line(*a):
+            if st['p'] >= len(data):
+                return None
+            e = data.index(b'\n', st['p'])
+            l = data[st['p']:e]; st['p'] = e + 1
+            assert len(l) <= lim, 'line of %d bytes in %s' % (len(l), name)
+            return l.decode('latin-1')
+        def seek(_s, n): st['p'] = int(n)
+        def close(*a):
+            if st['open']:
+                st['open'] = False; self.readers -= 1
+        t = self.L.table(read_line=read_line, close=close)
+        t['seek'] = (lambda _s, n: None) if 'seek' in self.refuse else seek
+        return t
+
+    def _read_text(self, _self, name):
+        return None if 'text' in self.refuse else open(self._path(name), 'rb').read().decode('latin-1')
+
+    # ---- time passing
+    def frame(self):
+        del self.ops[:]
+        self.G.on_draw(self.G.ctx, self.G.gg)
+        for op in self.ops:
+            if op[0] == 'image':
+                assert int(op[1]['id']) in self.alive, 'a released picture was drawn'
+        # opaque pictures go down first: nothing written may lie under one that is drawn later
+        written = []
+        for op in self.ops:
+            if op[0] == 'text' and str(op[3]).strip():
+                x, y = float(op[1]), float(op[2])
+                written.append((x, y + 4, x + self._measure(op[3], op[4]['font']['line_height']), y + 16, op[3]))
+            elif op[0] == 'image':
+                x, y, w, h = int(op[2]), int(op[3]), op[1]['width'], op[1]['height']
+                for a, b, c, d, t in written:
+                    assert c <= x or a >= x + w or d <= y or b >= y + h, 'covered by a picture: %s' % t
+        for i, (a, b, c, d, t) in enumerate(written):
+            assert d <= 798, 'below the paper: %s' % t
+            for a2, b2, c2, d2, t2 in written[:i]:
+                assert c - 2 <= a2 or a + 2 >= c2 or d <= b2 or b >= d2, 'one on the other: %s / %s' % (t, t2)
+        self.most_ops = max(self.most_ops, len(self.ops))
+        assert len(self.ops) < 400, '%d commands' % len(self.ops)
+        self.frames += 1
+        self.panel = list(self.ops)
+        self.seen = self.where()
+        self.until = self.now + self.busy
+
+    def run(self, ms):
+        end = self.now + ms
+        while self.now < end:
+            self.now += 5
+            due = [t for t in self.timers if t[0] <= self.now]
+            self.timers = [t for t in self.timers if t[0] > self.now]
+            for _, f in due:
+                f()
+            if self.want and self.now >= self.until:
+                self.want = False
+                self.frame()
+
+    # ---- what a person does
+    def ev(self, phase, x, y, gesture=None):
+        return self.G.on_input(self.G.ctx, self.L.table(type='pointer', phase=phase, x=x, y=y, gesture=gesture))
+
+    def tap(self, x, y, wait=1500):
+        assert self.ev('down', x, y) is True
+        self.run(40)
+        assert self.ev('up', x, y, 'tap') is True
+        self.run(wait)
+        self.trouble()
+
+    def swipe(self, d, wait=1500):
+        self.ev('down', 300, 400); self.ev('up', 300 - 100 * d, 400, 'swipe_left' if d > 0 else 'swipe_right'); self.run(wait)
+
+    def stroke(self, pts, step=20, wait=900):
+        self.ev('down', *pts[0])
+        for p in pts[1:]:
+            self.run(step); self.ev('move', *p)
+        self.run(step); self.ev('up', *pts[-1], 'swipe_left'); self.run(wait)
+        self.trouble()
+
+    def key(self, k, wait=1500):
+        r = self.G.on_input(self.G.ctx, self.L.table(type='key', key=k, phase='down'))
+        self.G.on_input(self.G.ctx, self.L.table(type='key', key=k, phase='up'))
+        self.run(wait)
+        return r
+
+    def answer(self, s): self.kbd_answer = s
+
+    def trouble(self):
+        H = self.api.H
+        assert not H.err, H.err
+        assert not H.drawerr, H.drawerr
+
+    def cost(self, act):
+        """Lua steps of an action and the frame after it"""
+        self.L.execute('COST = 0 debug.sethook(function() COST = COST + 100 end, "", 100)')
+        act()
+        self.L.execute('debug.sethook()')
+        return int(self.G.COST)
+
+    def where(self):
+        a = self.api
+        s = a.B.S if a.B else None
+        return (a.screen(), s.at, s.leaf) if s else (a.screen(), a.step() if a.step else 0)
+
+    def words(self): return ' '.join(op[3].encode('latin-1').decode('utf-8') for op in self.panel if op[0] == 'text')
+
+    def shot(self, path=None, ss=2, frame=True):
+        im = Image.new('L', (480 * ss, 800 * ss), 255); d = ImageDraw.Draw(im)
+        def og(o, k):
+            try: return o[k] if o is not None else None
+            except Exception: return None
+        for op in self.panel:
+            k, a = op[0], op[1:]
+            if k == 'rect':
+                x, y, w, h = [int(q) * ss for q in a[:4]]; o = a[4] if len(a) > 4 else None
+                if og(o, 'fill'): d.rectangle((x, y, x + w - 1, y + h - 1), fill=255 if og(o, 'color') == 0 else 0)
+                else:
+                    for i in range(int(og(o, 'line_width') or 1) * ss): d.rectangle((x + i, y + i, x + w - 1 - i, y + h - 1 - i), outline=0)
+            elif k == 'circle':
+                x, y, r = [float(q) * ss for q in a[:3]]; o = a[3] if len(a) > 3 else None
+                if og(o, 'fill'): d.ellipse((x - r, y - r, x + r, y + r), fill=255 if og(o, 'color') == 0 else 0)
+                else: d.ellipse((x - r, y - r, x + r, y + r), outline=0, width=int(og(o, 'line_width') or 1) * ss)
+            elif k in ('polyline', 'polygon'):
+                p = [float(q) * ss for q in a[0].values()]; o = a[1] if len(a) > 1 else None
+                xy = list(zip(p[0::2], p[1::2]))
+                if k == 'polygon' and og(o, 'fill'): d.polygon(xy, fill=0)
+                else: d.line(xy + ([xy[0]] if k == 'polygon' else []), fill=0, width=int(og(o, 'line_width') or 1) * ss)
+            elif k == 'line':
+                x1, y1, x2, y2 = [int(q) * ss for q in a[:4]]; o = a[4] if len(a) > 4 else None
+                d.line((x1, y1, x2, y2), fill=0, width=int(og(o, 'line_width') or 1) * ss)
+            elif k == 'image':
+                p = self.imgs[int(a[0]['id'])]
+                im.paste(p.resize((p.width * ss, p.height * ss), Image.NEAREST), (int(a[1]) * ss, int(a[2]) * ss))
+            elif k == 'text':
+                x, y, s = a[:3]; f = og(a[3] if len(a) > 3 else None, 'font'); lh = int(f['line_height']) if f is not None else 24
+                assert float(x) >= 0 and float(x) + self._measure(s, lh) <= 481, 'text off the paper: %s at %s' % (s, x)
+                d.text((float(x) * ss, float(y) * ss - 2 * ss), s.encode('latin-1').decode('utf-8'), fill=0, font=self.fonts2[lh] if ss == 2 else self.fonts[lh])
+        im = im.resize((480, 800), Image.LANCZOS)
+        if frame:
+            f = Image.new('L', (484, 804), 0); f.paste(im, (2, 2)); im = f
+        if path: im.save(path)
+        return im
+
+
+def sheet(ims, path, cols=5, zoom=0.6):
+    w, h = ims[0].size
+    r = (len(ims) + cols - 1) // cols
+    s = Image.new('L', (cols * (w + 10), r * (h + 10)), 170)
+    for i, im in enumerate(ims):
+        s.paste(im, (i % cols * (w + 10), i // cols * (h + 10)))
+    s.resize((int(s.width * zoom), int(s.height * zoom)), Image.LANCZOS).save(path)
+
+
+def press(h, i, wait=1500):
+    """tap the middle of the i-th place that can be tapped on this screen (from 1, or from the end if negative)"""
+    l = list(h.api.U.hits.values())
+    r = l[i - 1 if i > 0 else i]
+    h.tap(int(r[1] + r[3] / 2), int(r[2] + r[4] / 2), wait)

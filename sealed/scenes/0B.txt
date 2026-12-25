@@ -1,0 +1,43 @@
+# Stage 1. Your own mask: cut, hold still, name it, go out. Text as on the canvas.
+.scene 0B Your outdoors | Eleven years after
+.plate none
+
+.page 01 kind=eyes
+.tag a It is white out here from edge to edge. A week of it will take your eyes.
+.tag b So everybody wears a mask. In Tolcarrow they call it your outdoors.
+.tag c You cut your own, out of whalebone, of which there is no shortage. How do you cut the eyes?
+.tag note Tap one to try it on. A thick frame is the one you have. None of them is wrong, and they only change how you look.
+.tag d The mark is not up to you. Somebody who knows you has to put it on. The Reeve has got the ink down already.
+.turn 02 Hold still
+
+.page 02 kind=draw
+.tag head Hold still
+.tag a “Hold still,” says the Reeve. She has the parish ink, and one finger to put it on with.
+.tag none “I have not done anything yet,” says the Reeve. “Sit down.”
+.tag dry “That is all the ink there is,” says the Reeve. “It has to do the whole parish.”
+.tag k1 “Now I would know you anywhere,” she says, and cleans her thumb on you.
+.tag k2 “You were always on it,” says the Reeve.
+.tag k3 “So that you will know it if you see it.”
+.tag k4 One out and one in. She makes you promise the second one.
+.tag k5 “It was a fish basket,” she says. “I did wash you.”
+.tag k6 She does this one from memory, and does not say of what.
+.tag note Draw on the mask with your finger. Wipe it and start again as often as you like. She has all evening.
+.turn 03 There
+
+.page 03 kind=name
+.tag head What is it
+.tag a She stands back, and looks, and puts the lid on the ink.
+.tag b “There,” she says. “What is it?”
+.tag c You would have to be the one to know.
+.tag note Tap the line and write a word. People who do not know your name will call you by this one, all over the sea floor.
+.turn 04 That is what it is
+
+.page 04 kind=out
+.tag head Outdoors
+.tag a It has not been on an hour. You come down the harbor steps with your mother’s ink still wet on you, and somebody at the bottom moves his bucket.
+.tag b “Mind yourselves,” he says. “Here comes the one with the {mark}.”
+.tag note Nobody out here shows a face. Watch how the mask is held. Up catches the light, and down hides from it.
+.turn 05 Go out
+
+.page 05 kind=stop
+.turn 05

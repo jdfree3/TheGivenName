@@ -4,6 +4,7 @@
 * `02.md` the companions and their quests
 * `03.md` the script: house style, the opening, samples, one ending
 * `04.md` the first build plan, with plot in it. `docs/build-process.md` replaces its milestones. Its table of lessons from earlier apps, scene file format and content counts still stand
+* `scenes/` the pages of the game as they are played, one file a scene, named by scene code. The format is in `engine/README.md`
 * `terms.txt` words that must not appear outside this folder, read by `tools/check_seal.py`
 * `decisions.md` plot decisions made without Josh, with reasons
 * pictures used by these files are in `workshop/images` once the archive is open
