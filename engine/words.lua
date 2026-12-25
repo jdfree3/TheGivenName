@@ -78,7 +78,7 @@ local PLAIN = {
   b_no = '{A} [say|says] no. It is not loud. Until your next turn nothing hurts anybody.',
   b_line = '{A} [throw|throws], and [let|lets] out all the line there is, and then [take|takes] it in. {n} harm.',
   b_day = '{A} [take|takes] the shutters off. For a moment it is noon, and everybody has been caught at something.',
-  b_peal = '{A} [ring|rings] the long one, the one for everybody. Those who are down get up. The drowned stand still for it.',
+  b_peal = '{A} [ring|rings] the long one, for everybody. Those who are down get up. The drowned stand still for it.',
 }
 -- one note from the log. Dead foes speak from the bank
 function W.note(S, l)

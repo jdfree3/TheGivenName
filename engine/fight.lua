@@ -384,7 +384,7 @@ K.steady = { name = 'Steady', fits = function(t) return t.under or t.held or t.h
   F.swell(S, u, 1); note(S, 'steadied', u, t, t.hp - was) end }
 -- breakers: once a fight, with a full Swell
 K.no = { name = 'No', gives = 'nothing hurts any of you until your next turn', cost = 1, breaker = true, on = 'self', after = function(S, u) S.shield = S.round; note(S, 'b_no', u) end }
-K.line = { name = 'All the line', gives = '16 harm to one foe, from anywhere, with no roll', cost = 1, breaker = true, reach = 9, on = 'foe', after = function(S, u, t)
+K.line = { name = 'All the line', gives = '16 harm to any one foe, with no roll', cost = 1, breaker = true, reach = 9, on = 'foe', after = function(S, u, t)
   note(S, 'b_line', u, t, hurt(S, t, 16, u, 'blade')); if up(t) then drag(S, u, t, 9); t.trip = true end end }
 K.day = { name = 'Broad day', gives = '4 harm to every foe, and none of them act', lit = true, cost = 1, breaker = true, on = 'self', after = function(S, u)
   note(S, 'b_day', u); for _i, t in ipairs(F.foes(S)) do t.stun = true; t.trip = true; hurt(S, t, 4, u, 'fire') end end }

@@ -70,3 +70,17 @@ Both on the Ebb, with medium letters. **Stage 2 passes:** a fight is fun, and ta
 | --- | --- |
 | Turn the board a little, so it can be a touch bigger | It is turned to about 20 degrees from 45. A column is 61 across and 17 up, a row is 22 across and 47 down. A square covers about a quarter more of the page than before, and the figures are 7 percent bigger |
 | Rings nearer to circles | Rings to walk to are 30 by 26, from 34 by 16. The bases underfoot and the arc round a foe are rounder too. Nobody stands straight in front of anybody now, so there is room |
+
+## What Josh asked for in 0.3.5 (25 December 2026)
+
+He was shown the interface in four styles and chose A, Whalebone, with life as tally marks in fives, and only the etched moon from C. It is on trial in one fight and one conversation, under The new look. Nothing else in the Lab has changed.
+
+| What | What was built |
+| --- | --- |
+| Bone lashed with rope | Panels, buttons, answers and the reading page are cut from bone. What lies behind the words is stored ready drawn, so only the marks and letters are made on the reader |
+| Tally marks | Life is a stroke for each point, the fifth across the other four, and a scratch where one is gone. The number stands beside it |
+| The moon etching | At the top left after dark, and a sun in the same place by day. In a conversation it stands behind whoever is talking, and lies on the water below |
+| Day and night | Sand and pale water by day, black after dark. The hour can be changed in the middle of the fight |
+| Is there ghosting? | Not known until he has seen it. He can have an empty white or black frame before each new page, or none, and five questions ask what he saw. Results lists the draw times for the plain, day and dark pages apart |
+
+On the PC a tap in the bone look takes about a tenth more steps than in the plain one.

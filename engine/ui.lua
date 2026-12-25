@@ -11,7 +11,7 @@ function U.pitch(f) return PITCH[f or U.size] or 26 end
 function U.set_size(s) if U.size ~= s then U.size = s; U.reset() end end
 
 ------------------------------------------------------------------ taps
-function U.begin(gg) gg:clear(0); U.hits, U.holds = {}, {}; P.begin() end
+function U.begin(gg) gg:clear(0); if not U.look then U.forget_strips() end; U.hits, U.holds = {}, {}; P.begin() end
 function U.finish() P.sweep(); P.rest() end
 function U.hit(x, y, w, h, fn) local l = U.hits; l[#l + 1] = { x, y, w, h, fn } end
 -- a finger that stays down: something to read about whatever is under it
@@ -82,7 +82,10 @@ local function op(b, ...) b.ops[#b.ops + 1] = { ... } end
 function B:rect(x, y, w, h) op(self, 'r', x, y, w, h) end
 function B:frame(x, y, w, h, side, cap) op(self, 'f', x, y, w, h, side, cap) end
 -- align: nil from x, 'c' centred in w, 'r' ending at x
-function B:write(size, x, base, s, align, w) op(self, 't', size, x, base, U.q(s), align or '', w or 0) end
+function B:write(size, x, base, s, align, w, white) op(self, 't', size, x, base, U.q(s), align or '', w or 0, white and 1 or 0) end
+function B:stamp(name, x, y) op(self, 's', name, x, y) end
+-- what lies under all of it: stored strips, { name, first row, rows } from the top down
+function B:under(list) self.base = list end
 function B:disc(x, y, d, white) op(self, 'd', x, y, d, white and 1 or 0) end
 -- a small die with a number on it: white and 62 across for one of yours, black and 48 across for one of theirs
 function B:die(x, y, n, theirs) op(self, 'n', x, y, n, theirs and 1 or 0) end
@@ -113,22 +116,40 @@ local function plain_text(gg, o)
 end
 -- small bands that come back often (one a hero in a fight) are kept as bytes, ten at most: about 60 KB
 local kept, order = {}, {}
-function U.forget_bands() kept, order = {}, {} end
+local strips, nstrips = {}, {}                -- the last few stored strips, unpacked: about 40 KB, and only while the bone look is on
+function U.forget_strips() if #nstrips > 0 then strips, nstrips = {}, {} end end
+function U.forget_bands() kept, order = {}, {}; strips, nstrips = {}, {} end
+function U.strip(name)
+  local b = strips[name]
+  if b then return b end
+  b = P.bytes(name)
+  strips[name] = b; nstrips[#nstrips + 1] = name
+  if #nstrips > 6 then strips[table.remove(nstrips, 1)] = nil end
+  return b
+end
 function B:draw(gg)
   local parts, x0 = { self.y, self.h, self.x }, self.x
+  for _i, o in ipairs(self.base or {}) do parts[#parts + 1] = 'u' .. table.concat(o, ',') end
   for _i, o in ipairs(self.ops) do parts[#parts + 1] = table.concat(o, ',') end
   local y0 = self.y
   local key = table.concat(parts, ';')
   local function build()
     if kept[key] then return kept[key] end
-    local cv = R.blank(self.w, self.h)
+    local cv
+    if self.base then
+      local l = {}
+      for i, q in ipairs(self.base) do l[i] = { U.strip(q[1]), q[2], q[3] } end
+      cv = R.from(R.stack(self.w, l))
+      if cv.h ~= self.h then error('strips of ' .. cv.h .. ' rows for ' .. self.h) end
+    else cv = R.blank(self.w, self.h) end
     for _i, o in ipairs(self.ops) do
       local k = o[1]
       if k == 'r' then R.rect(cv, o[2] - x0, o[3] - y0, o[4], o[5])
       elseif k == 'f' then R.frame(cv, o[2] - x0, o[3] - y0, o[4], o[5], o[6], o[7])
       elseif k == 'd' then R.disc(cv, o[2] - x0, o[3] - y0, o[4], o[5] == 1)
       elseif k == 'n' then throw(cv, o[2] - x0, o[3] - y0, o[4], o[5] == 1)
-      else local x = placed(o); if x then R.write(cv, o[2], x - x0, o[4] - y0, o[5]) end end
+      elseif k == 's' then local s, e = P.bytes(o[2]); R.stamp(cv, s, e, o[3] - x0, o[4] - y0)
+      else local x = placed(o); if x then R.write(cv, o[2], x - x0, o[4] - y0, o[5], o[8] == 1) end end
     end
     local b = R.bmp(cv)
     if self.h <= 130 then
@@ -146,6 +167,7 @@ function B:draw(gg)
     if k == 'r' then gg:rect(o[2], o[3], o[4], o[5], { fill = true })
     elseif k == 'f' then gg:rect(o[2], o[3], o[4], o[5], { line_width = o[7] > 3 and 4 or 1 })
     elseif k == 'd' then gg:circle(o[2], o[3], o[4] // 2, { fill = true, color = o[5] == 1 and 0 or 1 })
+    elseif k == 's' then                         -- a small picture: nothing is lost without it
     elseif k == 'n' then
       local d = o[5] == 1 and 24 or 31
       gg:circle(o[2] + d, o[3] + d, d, { line_width = o[5] == 1 and 5 or 2 })

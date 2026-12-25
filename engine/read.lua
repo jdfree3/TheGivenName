@@ -1,6 +1,6 @@
 -- Reading about a fight while it goes on: what a skill does, exactly, with every term in it explained beneath.
 -- Held open over the board, which waits as it is. The words are in terms.txt; the numbers come from the rules.
-local P, R, U, F, W = require('pics'), require('raster'), require('ui'), require('fight'), require('words')
+local P, R, U, F, W, Lk = require('pics'), require('raster'), require('ui'), require('fight'), require('words'), require('look')
 local Rd = { at = nil }
 local T, order                                 -- the texts, while somebody is reading
 local function load()
@@ -80,9 +80,11 @@ end
 Rd.page = function(S, at, t) load(); return page(S, at, t) end
 
 ------------------------------------------------------------------ laid out on as many leaves as it takes
-local X, WIDE, HEAD, FOOT = 16, 448, 26, U.FOOT
+local HEAD = 26
+local function room() if U.look then return Lk.IN[1], Lk.IN[2] - Lk.IN[1], Lk.IN[3] end return 16, 448, U.FOOT end   -- left, width, bottom
 local function measure(o, size)
   local f = kit.font(size)
+  local _x, WIDE = room()
   for _i, q in ipairs(o) do
     local less = q[1] and (R.width(HEAD, q[1]) or kit.width(kit.font('medium'), q[1])) + 12 or nil
     q.less = less or 0
@@ -91,7 +93,8 @@ local function measure(o, size)
   return f
 end
 local function lay(S, at, t, top)
-  local key = table.concat({ U.size, top, at.skill or '', at.term or '', at.foe and at.foe.id or '', at.u and at.u.id or '', at.all and 'a' or '', t and t.id or '', S.round, S.gver }, '.')
+  local _x, _w, FOOT = room()
+  local key = table.concat({ U.look or '', U.size, top, at.skill or '', at.term or '', at.foe and at.foe.id or '', at.u and at.u.id or '', at.all and 'a' or '', t and t.id or '', S.round, S.gver }, '.')
   if Rd.laid and Rd.laid.key == key then return Rd.laid end
   local o = page(S, at, t)
   local size = U.size
@@ -118,28 +121,30 @@ function Rd.draw(gg, S, t, back)
   P.keep('plate')                              -- the board will be wanted again in a moment
   local u, k = at.u, at.u and F.kind(at.u)
   local title = at.all and 'Every word' or at.foe and T['f.' .. at.foe.kind] and T['f.' .. at.foe.kind][1] or at.skill and k.title or 'What it is'
-  U.head(gg, title, at.skill and k.trade or at.all and 'In a fight' or at.foe and 'What it does' or '', nil)
-  local b = U.band('page', U.TOP, 800 - U.TOP)
-  local top = U.TOP + 10
-  if at.skill then
-    local l = { k.does[1], k.does[2], k.does[3], k.breaker }
-    for i, n in ipairs(l) do
-      local x, y = 16 + (i - 1) % 2 * 228, 56 + (i - 1) // 2 * 54
-      U.pick(b, x, y, 220, 46, F.SKILL[n].name, at.skill == n, function() if at.skill == n then return false end Rd.open({ skill = n, u = u, from = at.from }) end)
-    end
-    top = 172
-  end
+  local X, WIDE, FOOT = room()
+  local note = at.skill and k.trade or at.all and 'In a fight' or at.foe and 'What it does' or ''
+  if U.look then Lk.head(gg, title, note == '' and 'A word' or note) else U.head(gg, title, note, nil) end
+  local top = U.TOP + (U.look and 26 or 10)
+  local tabs = top
+  if at.skill then top = top + 116 end
   local l = lay(S, at, t, top)
   if at.leaf > #l.leaves then at.leaf = 1 end
   local leaf = l.leaves[at.leaf]
+  local foot = { { 'Back', function() if at.from then Rd.at = at.from; Rd.laid = nil else back() end end } }
+  if not at.all then foot[#foot + 1] = { 'Every word', function() Rd.open({ all = true, from = at }) end, false, 1.4 } end
+  if #l.leaves > 1 then foot[#foot + 1] = { at.leaf < #l.leaves and 'Go on' or 'From the top', function() at.leaf = at.leaf % #l.leaves + 1 end, at.leaf < #l.leaves, 1.4 } end
+  local b = U.look and Lk.big('page', U.TOP, #foot) or U.band('page', U.TOP, 800 - U.TOP)
+  if at.skill then
+    for i, n in ipairs({ k.does[1], k.does[2], k.does[3], k.breaker }) do
+      local x, y = X + (i - 1) % 2 * (WIDE // 2 + 4), tabs + (i - 1) // 2 * 54
+      U.pick(b, x, y, WIDE // 2 - 4, 46, F.SKILL[n].name, at.skill == n, function() if at.skill == n then return false end Rd.open({ skill = n, u = u, from = at.from }) end)
+    end
+  end
   for i, q in ipairs(leaf) do
     if q[1] then b:write(HEAD, X, q.y + l.pitch // 2 + 9, q[1]) end
     if q.rule and i < #leaf then b:rect(X, q.y + #q.l * l.pitch + 8, WIDE, 2) end
   end
-  local foot = { { 'Back', function() if at.from then Rd.at = at.from; Rd.laid = nil else back() end end } }
-  if not at.all then foot[#foot + 1] = { 'Every word', function() Rd.open({ all = true, from = at }) end, false, 1.4 } end
-  if #l.leaves > 1 then foot[#foot + 1] = { at.leaf < #l.leaves and 'Go on' or 'From the top', function() at.leaf = at.leaf % #l.leaves + 1 end, at.leaf < #l.leaves, 1.4 } end
-  U.buttons(b, foot, FOOT)
+  if U.look then Lk.foot(b, foot) else U.buttons(b, foot, FOOT) end
   b:draw(gg)
   local f, up = kit.font(l.size), (l.pitch - kit.line_h(l.size)) // 2
   for _i, q in ipairs(leaf) do

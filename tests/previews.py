@@ -34,17 +34,14 @@ def lab():
         if day: A.day()
         A.H.refresh(True); h.run(1500); h.trouble(); o.append(h.shot())
     A.open('home'); see(False)
-    A.intro('low'); A.H.refresh(True); h.run(1500); press(h, -1)
-    S = A.G.S; A.G.sel = 3; A.G.say = A.F.KIND.tallow.about; A.F.flame(S, 3, 1, S.units[3]); S.units[4].c, S.units[4].r = 3, 1; S.units[5].c, S.units[5].r = 4, 0; A.G.changed(); see(False)
-    h.hold(250, 589); o.append(h.shot())                       # what a skill does
-    A.G.back(); A.G.sel = 2; A.G.say = A.F.KIND.tam.about; A.G.changed(); see(False); h.hold(90, 589); o.append(h.shot())
-    A.G.back(); A.G.changed(); A.H.refresh(True); h.run(1500)
-    x, y = A.G.centre(3, 2); h.hold(int(x), int(y) + 46 - 20); o.append(h.shot())
-    A.G.S = None
-    T.begin(2); A.K.clock()
-    for l in ('walking', 'party', 'odds'): T.learn(l)
-    T.S.at = 'wreck'; A.K.go('WR03'); A.L.to('roll', h.L.table(c=A.K.page().choices[1], n=1, got=14)); see()
-    T.S.hour = 18; T.S.water = 9; T.S.at = 'gate'; A.L.read(); A.K.go('CA01'); see()
+    A.hour('n'); A.open('look'); see(False)
+    q = [q for q in A.U.hits.values() if q[4] == 60]; h.tap(200, q[0][2] + 30)
+    S = A.G.S; o.append(h.shot())
+    A.G.sel = 2; S.units[2].hp, S.units[2].swell = 13, 4; A.G.tgt = 6; A.G.say = A.F.KIND.tam.about; A.F.flame(S, 3, 1, S.units[3]); A.G.changed(); see(False)
+    A.hour('d'); A.G.sel = 3; S.units[3].hp, S.units[3].swell = 12, 6; A.G.say = None; A.G.changed(); see(False)
+    h.hold(90, 610); o.append(h.shot()); A.G.S = None                 # what a skill does
+    for hour, at in (('n', '1'), ('d', '5')):
+        A.hour(hour); A.open('talk'); A.SAY.at = at; see(False)
     save('lab', o, 4)
 
 

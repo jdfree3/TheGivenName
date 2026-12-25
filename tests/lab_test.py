@@ -106,7 +106,7 @@ def yard():
 DICE = {'yours': 0, 'theirs': 0}
 
 
-READ = [0]
+READ, LOST = [0], set()
 def bare(h, S): return re.sub(r'(time|taps|sel)=[\d.]+', '', h.api.F.pack(S))     # a fight, but for the clock
 
 
@@ -136,6 +136,7 @@ def play(h, rnd, steps, costs=None):
         was = G.place()
         rnd_before = G.S and tuple(G.S.rnd.values())
         c = h.cost(lambda: h.tap(int(x), int(y)))
+        if G.lost: LOST.add((bool(G.S and G.S.look), G.lost)); G.lost = None
         if G.S and A.screen() == 'fight' and tuple(G.S.rnd.values()) != rnd_before:      # a die was thrown: is it on the page?
             if G.mode == 'foes':
                 ds = [e.d for e in G.events.values() if e.d]; DICE['theirs'] += len(ds); assert all(1 <= d <= 20 for d in ds)
@@ -145,7 +146,7 @@ def play(h, rnd, steps, costs=None):
 
 
 def fights(n):
-    costs, ends, seen = [], {}, set()
+    costs, ends, seen = {None: [], 'n': [], 'd': []}, {}, set()
     for k in range(n):
         rnd = random.Random(k)
         h = PC(BUILD, native=ALL, start=100000 + 7919 * k)
@@ -154,8 +155,10 @@ def fights(n):
         h.api.intro(which); h.api.H.refresh(True); h.run(1500); h.shot()
         press(h, (2, 3, 4)[k % 3] - 1)
         press(h, -1)
+        bone = (None, 'n', 'd')[k % 3]                 # two in three in the bone look, on both boards
+        if bone: h.api.G.S.look = bone; h.api.G.changed(); h.api.H.refresh(True); h.run(1500)
         for part in range(40):
-            play(h, rnd, 12, costs)
+            play(h, rnd, 12, costs[bone])
             h.shot(); seen.add(h.api.G.mode)
             if h.api.screen() == 'help': press(h, -1)
             if h.api.screen() != 'fight': break
@@ -165,15 +168,80 @@ def fights(n):
                 h = PC(BUILD, native=ALL, store=h.store, start=h.now)
                 if h.api.kept() is None: break
                 assert h.api.kept() == before, 'the fight came back different'
-                press(h, 2); h.trouble()                    # under A day out
-                assert h.api.screen() == 'fight'
+                press(h, 3); h.trouble()                    # under A day out and The new look
+                assert h.api.screen() == 'fight' and h.api.G.S.look == bone
         ends[h.api.screen()] = ends.get(h.api.screen(), 0) + 1
         h.shot()
         assert h.most <= 6 and h.most_ops < 300
-    for tag in ('still', 'moved'):
-        l = sorted(c for c, m, t in costs if t == tag)
-        print('taps where the board %s: %d, middle %d steps, nine in ten under %d, worst %d' % ('stayed' if tag == 'still' else 'changed', len(l), l[len(l) // 2], l[len(l) * 9 // 10], l[-1]))
+    for name, both in (('plain', costs[None]), ('bone', costs['n'] + costs['d'])):
+        for tag in ('still', 'moved'):
+            l = sorted(c for c, m, t in both if t == tag)
+            print('%s, taps where the board %s: %d, middle %d steps, nine in ten under %d, worst %d' % (name, 'stayed' if tag == 'still' else 'changed', len(l), l[len(l) // 2], l[len(l) * 9 // 10], l[-1]))
+    assert not LOST, LOST                          # nothing that is said is cut off at the end of its panel
     print('fights %d, ended on: %s, modes seen: %s, save %d bytes' % (n, ends, ' '.join(sorted(seen)), len(h.store.get('fight.txt', ''))))
+
+
+def look():
+    """the bone look, on trial (0.3.5): every page of it by day and after dark, in both sizes of letter, and nothing else touched"""
+    h = PC(BUILD, native=ALL); A, G = h.api, h.api.G
+    def show(): A.H.refresh(True); h.run(1500); h.trouble(); return h.shot()
+    def ink(im): return 255 - sum(im.convert('L').resize((48, 80)).tobytes()) / 3840
+    A.open('home'); show(); pages = 0
+    say = {k: [o[2] for o in q.o.values()] if q.o else [q.b[2]] for k, q in A.TALK.items()}
+    for k, l in say.items():
+        for t in l: assert t == 'done' or t in say, (k, t)
+    for size in ('medium', 'small'):
+        A.U.set_size(size)
+        for hour in 'dn':
+            A.hour(hour); A.open('look'); show(); A.open('saw'); show(); dark = []
+            for k in say:                                            # every page, with and without a die
+                for die in (None, 20) if k in ('3', '3x') else (None,):
+                    A.open('talk'); A.SAY.at, A.SAY.die = k, die; dark.append(ink(show())); pages += 1
+                    hits = [q for q in A.U.hits.values()]
+                    assert len(hits) == len(say[k]) and all(q[2] + q[4] <= 800 for q in hits), k
+                    for a, b in zip(hits, hits[1:]): assert a[2] + a[4] <= b[2] + 6, k
+            assert (min(dark) > 90) == (hour == 'n'), (hour, min(dark), max(dark))
+    # from the page of the trial to the end of the talk, by its buttons, both ways through the dice
+    A.U.set_size('medium'); ends = set()
+    for s in range(40):
+        rnd = random.Random(s); A.open('look'); show()
+        q = [q for q in A.U.hits.values() if q[4] == 60][1]; h.tap(200, q[2] + 30)
+        while A.screen() == 'talk': ends.add(A.SAY.at); press(h, rnd.randint(1, len(A.U.hits)))
+        assert A.screen() == 'look'
+    assert ends == set(say), set(say) - ends
+    # one empty frame before a page of another kind, and never without being asked for
+    blank = lambda: A.H.blanks or 0
+    assert blank() == 0
+    for c in ('white', 'black'):
+        A.SET.clear = c; A.open('look'); show(); n = blank()
+        q = [q for q in A.U.hits.values() if q[4] == 60][0]; h.tap(200, q[2] + 30)
+        if A.screen() != 'fight': raise AssertionError(A.screen())
+        assert blank() == n + 1 and h.words().count('Round'), 'the page comes after the empty one'
+        n = blank(); q = [q for q in A.U.hits.values() if q[3] in (38, 40) and q[2] < 454][0]; h.tap(int(q[1] + 19), int(q[2] + 19)); assert blank() == n, 'a walk is the same page'
+        h.tap(100, 20); assert A.screen() == 'help' and blank() == n + 1
+        A.yard('1'); show(); n = blank(); press(h, -1); assert blank() == n, 'the plain pages are left alone'
+        A.G.S = None
+    A.SET.clear = 'none'
+    # the hour changed in the middle of a fight, and put down and picked up in it
+    A.open('look'); show(); q = [q for q in A.U.hits.values() if q[4] == 60][0]; h.tap(200, q[2] + 30); was = bare(h, G.S)
+    for k in range(4):
+        look = G.S.look; h.tap(100, 20); assert A.screen() == 'help'
+        q = [q for q in A.U.hits.values() if 640 < q[2] < 700][1]; h.tap(int(q[1] + 50), 670)
+        assert A.screen() == 'fight' and G.S.look != look and (ink(h.shot()) > 90) == (G.S.look == 'n')
+    assert bare(h, G.S) == was
+    A.hour('n'); show(); one = h.shot(); h.G.on_leave(); h = PC(BUILD, native=ALL, store=h.store, start=h.now); A, G = h.api, h.api.G
+    assert A.SET.hour == 'n'; A.open('look'); A.H.refresh(True); h.run(1500); q = [q for q in A.U.hits.values() if q[4] == 60][0]; h.tap(200, q[2] + 30)
+    assert G.S.look == 'n' and h.shot().tobytes() == one.tobytes(), 'the fight came back looking different'
+    for size in ('medium', 'small'):                 # what is said of everybody's skills fits on the bone
+        A.U.set_size(size)
+        for t in ['It fills when you are hurt, when a friend goes under, and by your trade. At 6: ' + k.gives + '.' for k in A.F.SKILL.values() if k.gives] + [k.about for k in A.F.KIND.values() if k.about]:
+            G.say = t; G.changed(); A.H.refresh(True); h.run(1500); h.trouble(); assert not G.lost, G.lost
+    A.U.set_size('medium')
+    h.tap(100, 20); q = [q for q in A.U.hits.values() if 640 < q[2] < 700]; assert len(q) == 2
+    A.open('results'); A.H.refresh(True); h.run(1500); h.shot(); assert 'New look' in h.words(), h.words()
+    A.open('home'); A.H.refresh(True); h.run(1500)
+    A.G.S = None; A.intro('low'); A.H.refresh(True); h.run(1500); press(h, -1); assert G.S.look is None and ink(h.shot()) < 90, 'the other fights stay plain'
+    print('the new look: %d pages of talk, both hours, both sizes, empty frames only where asked for' % pages)
 
 
 def wild(n, seed, **kw):
@@ -268,7 +336,7 @@ def touching():
 if __name__ == '__main__':
     q = sys.argv[1:] == ['quick']
     t = time.time()
-    words(); terms(); yard(); touching(); bases(); fights(6 if q else 30); print('dice shown: %(yours)d of yours, %(theirs)d of theirs' % DICE, '; read about something %d times' % READ[0])
+    words(); terms(); yard(); look(); touching(); bases(); fights(6 if q else 30); print('dice shown: %(yours)d of yours, %(theirs)d of theirs' % DICE, '; read about something %d times' % READ[0])
     for s in range(1 if q else 4): wild(300 if q else 1000, s, native=ALL if s else ())
     wild(200, 9, fail_images=True); wild(200, 10, refuse=['seek'])
     slow(100 if q else 200)

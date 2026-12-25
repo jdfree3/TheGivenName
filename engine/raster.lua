@@ -33,12 +33,28 @@ R.row = row
 
 local function le16(v) return pack('<I2', v) end
 local function le32(v) return pack('<I4', v) end
+local function header(w, h, size)
+  return 'BM' .. le32(62 + size) .. le32(0) .. le32(62) .. le32(40) .. le32(w) .. le32(h) .. le16(1) .. le16(1)
+    .. le32(0) .. le32(size) .. le32(2835) .. le32(2835) .. le32(2) .. le32(0) .. '\0\0\0\0\255\255\255\0'
+end
+-- stored strips laid under each other, without opening a row. list: { bytes, first row, rows }, from the top down
+function R.stack(w, list)
+  local rb, h, out = (w + 31) // 32 * 4, 0, {}
+  for _i, q in ipairs(list) do h = h + q[3] end
+  out[1] = header(w, h, rb * h)
+  for i = #list, 1, -1 do
+    local b, from, n = list[i][1], list[i][2], list[i][3]
+    local tall, at = unpack('<I4', b, 23), unpack('<I4', b, 11)
+    if unpack('<I4', b, 19) ~= w or from < 0 or from + n > tall then error('strip ' .. i .. ' of ' .. tall .. ' rows') end
+    out[#out + 1] = b:sub(at + (tall - from - n) * rb + 1, at + (tall - from) * rb)
+  end
+  return table.concat(out)
+end
 function R.bmp(cv)
   local G, rb, rows, f = cv.G, cv.rb, cv.rows, fmt(cv.G)
   local out, n, none, spare = {}, 1, blank_row(rb), blank_row(rb - cv.G * 3)
   local size = rb * cv.h
-  out[1] = 'BM' .. le32(62 + size) .. le32(0) .. le32(62) .. le32(40) .. le32(cv.w) .. le32(cv.h) .. le16(1) .. le16(1)
-    .. le32(0) .. le32(size) .. le32(2835) .. le32(2835) .. le32(2) .. le32(0) .. '\0\0\0\0\255\255\255\0'
+  out[1] = header(cv.w, cv.h, size)
   local src, at = cv.src, cv.at
   local run                                    -- untouched rows of a stored picture are copied in one piece
   for y = cv.h - 1, 0, -1 do

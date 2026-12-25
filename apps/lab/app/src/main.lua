@@ -1,12 +1,12 @@
 -- Given Lab, Stage 3: a day on the Practice Shore, a yard to learn in, and two fights. Nothing here is from the story.
 -- The reader tests of Stage 0 are in the history at 0.0.1; their answers are in docs/device-results.md.
 local H, P, U, F, W, G, C = require('host'), require('pics'), require('ui'), require('fight'), require('words'), require('board'), require('cast')
-local B, T, L, D = require('book'), require('trip'), require('land'), require('day')
+local B, T, L, D, Lk = require('book'), require('trip'), require('land'), require('day'), require('look')
 B.start = 'GA01'
 local VERSION = '@VERSION@'
 local W0 = 480
 local screen = 'home'
-local SET = { size = 'medium', depth = 2 }
+local SET = { size = 'medium', depth = 2, hour = 'n', clear = 'none' }
 local LOG = {}                                 -- finished fights: strings, newest last
 local ANS = {}                                 -- answers
 local kept                                     -- text of a fight that was put down
@@ -237,6 +237,76 @@ local function draw_end(gg)                    -- after the far gate
   for _i, f in ipairs(late) do f() end
 end
 
+------------------------------------------------------------------ the new look, on trial: one fight, one conversation, and what they leave behind
+local HOURS = { d = 'By day', n = 'After dark' }
+local SAY = { at = '1' }
+local TALK = {
+  ['1'] = { face = 'copy', who = 'Fair Copy', p = { 'Fair Copy is cutting marks in the sea wall. Four, and one across. Four, and one across.', '\u{201C}Twenty two,\u{201D} says Fair Copy. \u{201C}That is you. I like to keep count of everybody.\u{201D}' },
+    o = { { '\u{201C}What happens when you run out of wall?\u{201D}', '2' }, { 'Count them yourself. (Wits, 14 in 20)', '3', 7 }, { 'Ask who the short row is.', '4' } } },
+  ['2'] = { face = 'copy', who = 'Fair Copy', p = { '\u{201C}There is a great deal of wall,\u{201D} says Fair Copy. \u{201C}I have looked into it. It goes on past the end of us.\u{201D}' }, b = { 'Go on', '5' } },
+  ['3'] = { face = 'copy', who = 'Fair Copy', p = { 'You make it twenty two as well. Fair Copy is pleased, and cuts one small mark lower down, to say that it was checked.' }, b = { 'Go on', '5' } },
+  ['3x'] = { face = 'copy', who = 'Fair Copy', p = { 'You make it twenty five. Fair Copy looks at you for some time, and then counts your fingers.' }, b = { 'Go on', '5' } },
+  ['4'] = { face = 'copy', who = 'Fair Copy', p = { '\u{201C}That is the barrel in the yard,\u{201D} says Fair Copy. \u{201C}It has not had a good year.\u{201D}' }, b = { 'Go on', '5' } },
+  ['5'] = { face = 'tallow', who = 'Mrs Tallow', d = { 'Mrs Tallow has her lamp lit, in the middle of the day. She looks from it to the sun.', '\u{201C}That one goes out at six,\u{201D} she says. \u{201C}This one is mine.\u{201D}' },
+    n = { 'Mrs Tallow has turned her lamp down, and is looking at the moon.', '\u{201C}Somebody has left that on,\u{201D} she says.' },
+    o = { { '\u{201C}It has been on for a long time.\u{201D}', '6' }, { 'Offer to see to it.', '7' } } },
+  ['6'] = { face = 'tallow', who = 'Mrs Tallow', p = { '\u{201C}Then think of the oil,\u{201D} says Mrs Tallow. She does think of it. You can see her doing the sum.' }, b = { 'Go on', '8' } },
+  ['7'] = { face = 'tallow', who = 'Mrs Tallow', p = { 'You reach up as far as you can. It turns out to be a good deal farther than that.', '\u{201C}Well,\u{201D} says Mrs Tallow. \u{201C}Now we know where it is.\u{201D}' }, b = { 'Go on', '8' } },
+  ['8'] = { face = 'tam', who = 'Tam', p = { 'Tam has been listening with his eyes shut. \u{201C}Is mine still up there?\u{201D} he says.', 'Fair Copy counts it. It is twenty six.', '\u{201C}Good,\u{201D} says Tam, and goes back to sleep.' }, b = { 'That is all of it', 'done' } },
+}
+local function talk_go(k, need)
+  SAY.die = nil
+  if need then SAY.die = B.d20(); if SAY.die < need then k = k .. 'x' end end
+  if k == 'done' then open('look') return end
+  SAY.at = k
+end
+local function draw_talk(gg)
+  local q, rows = TALK[SAY.at], nil
+  if q.o then rows = {}; for i, o in ipairs(q.o) do rows[i] = { o[1], function() talk_go(o[2], o[3]) end } end end
+  Lk.talk(gg, { title = 'The sea wall', tag = HOURS[SET.hour], face = q.face, who = q.who, die = SAY.die, text = q.p or q[SET.hour], rows = rows, go = q.b and { q.b[1], function() talk_go(q.b[2]) end } })
+end
+local function set_hour(h) SET.hour = h; if G.S and G.S.look then G.S.look = h; G.changed() end end
+local function draw_look(gg)
+  U.head(gg, 'The new look', 'On trial', nil)
+  local y = U.para(gg, 20, 58, 440, 'Bone, rope and tally marks, by day and after dark. Play some of each, and watch for shadows of the page before.') + 10
+  local b = U.band('page', y, 800 - y)
+  b:write(26, 20, y + 26, 'What time is it?')
+  for i, h in ipairs({ 'd', 'n' }) do U.pick(b, 20 + (i - 1) * 224, y + 38, 216, 50, HOURS[h], SET.hour == h, function() if SET.hour == h then return false end set_hour(h) end) end
+  b:write(26, 20, y + 128, 'Before each new page, show')
+  for i, c in ipairs({ { 'none', 'Nothing' }, { 'white', 'White' }, { 'black', 'Black' } }) do U.pick(b, 20 + (i - 1) * 149, y + 140, 142, 50, c[2], SET.clear == c[1], function() if SET.clear == c[1] then return false end SET.clear = c[1] end) end
+  local y1 = y + 206
+  local on = kept and kept:match('look="(%l)"')
+  local late = rows(b, y1, 60, {
+    { on and 'Go on with the fight' or 'A fight', not on and 'The Low Landing' or nil, function()
+      T.undress(); dayfight = false
+      if on and G.resume(C.fights.low, kept) then set_hour(SET.hour); screen = 'fight' return end
+      G.begin(C.fights.low, SET.depth, H.now()); kept = nil
+      G.S.look = SET.hour; G.changed()
+      open('fight')
+    end },
+    { 'A conversation', 'Two minutes', function() talk_go('1'); screen = 'talk' end },
+    { 'What did you see?', ANS.lk_day and ANS.lk_dark and 'Answered' or 'Five questions', function() open('saw') end } })
+  foot(b, { { 'Home', function() open('home') end } })
+  b:draw(gg); late(gg)
+  U.para(gg, 20, y1 + 190, 440, 'Under the heading of the fight you can change the time without leaving it.', 'small')
+end
+local function draw_saw(gg)
+  U.head(gg, 'What did you see?', 'The new look', nil)
+  local b, late = U.band('page', 50, 750), {}
+  for i, q in ipairs({ { 'Shadows of the last page, by day', 'lk_day', { 'None', 'Faint', 'Bad' } }, { 'Shadows, after dark', 'lk_dark', { 'None', 'Faint', 'Bad' } },
+    { 'Showing white or black first', 'lk_clear', { 'White helps', 'Black helps', 'No use' } }, { 'After dark, taps felt', 'lk_quick', { 'The same', 'Slower', 'Too slow' } },
+    { 'Which would you keep?', 'lk_keep', { 'Both', 'Day only', 'Neither' } } }) do
+    local yy = 62 + (i - 1) * 98
+    late[i] = function() U.line(gg, 20, yy, q[1]) end
+    ask(b, yy + 36, q[2], q[3])
+  end
+  b:rect(20, 556, 440, 1)
+  foot(b, { { 'Back', function() open('look') end }, { 'Results', function() open('results') end, true, 1.4 } })
+  b:draw(gg)
+  for _i, f in ipairs(late) do f() end
+  U.para(gg, 20, 566, 440, 'If a shadow stays, a photo of it would help. So would the page of Results.', 'small')
+end
+
 ------------------------------------------------------------------ before a fight, and after it
 local pickd                                    -- the fight about to begin
 local ABOUT = { 'For the story. Foes are gentler and slower.', 'The game as meant. Foes press hard.', 'Foes hit harder, last longer and gang up.' }
@@ -260,7 +330,7 @@ end
 local function finished()                      -- called once, when a fight is decided
   local S = G.S
   if dayfight then log_fight(S, D.fights[S.id].title) return end
-  last = log_fight(S, (C.fights[S.id].title:gsub('^The ', '')))
+  last = log_fight(S, (C.fights[S.id].title:gsub('^The ', '')) .. (S.look and ' ' .. HOURS[S.look]:lower() or ''))
   kept = nil
 end
 G.ended = finished
@@ -323,7 +393,9 @@ local function draw_help(gg)
     if dayfight then return day_after(true) end
     G.S = nil; G.free(); kept = nil; open('home')
   end }, { 'Put it down', function() open('home') end, false, 1.2 }, { 'Fight on', function() screen = 'fight' end, true, 1.2 } })
-  U.buttons(b, { { 'Who does what', function() screen = 'who' end } }, 650, 50)
+  local k = { { 'Who does what', function() screen = 'who' end } }
+  if G.S and G.S.look then local h = SET.hour == 'n' and 'd' or 'n'; k[2] = { HOURS[h], function() set_hour(h); screen = 'fight' end } end
+  U.buttons(b, k, 650, 50)
   b:draw(gg)
   for _i, s in ipairs(HELP) do
     for _k, l in ipairs(U.wrap(s, 448, size)) do gg:text(16, y + (pitch - kit.line_h(size)) // 2, l, { font = kit.font(size) }); y = y + pitch end
@@ -343,6 +415,7 @@ local function draw_home(gg)
     l[1] = { over and 'The end' or 'Go on', over and 'The day is done' or T.S.fighting and 'In a fight' or T.cap(T.clock()) .. ', ' .. D.places[T.S.at].name:gsub('^The', 'the'), day_go }
   end
   l[#l + 1] = { 'A day out', day_on() and 'Begin again' or 'About 40 minutes', function() sure = false; open('begin') end }
+  l[#l + 1] = { 'The new look', ANS.lk_keep and 'Answered' or 'New: a fight and a talk', function() open('look') end }
   if on and C.fights[on] then l[#l + 1] = { 'Fight on', C.fights[on].title, function() T.undress(); dayfight = false; if G.resume(C.fights[on], kept) then screen = 'fight' else kept = nil end end } end
   l[#l + 1] = { 'The yard', ANS.yard and 'Done' or 'Five minutes, and first', function() yard_go('1'); screen = 'yard' end }
   for _i, k in ipairs({ 'low', 'light' }) do
@@ -351,7 +424,7 @@ local function draw_home(gg)
     l[#l + 1] = { C.fights[k].title, n == 0 and 'Not yet' or n == 1 and 'Once' or n .. ' times', function() pickd = k; open('intro') end }
   end
   l[#l + 1] = { 'Letters', SET.size == 'medium' and 'Medium' or 'Small', function() SET.size = SET.size == 'medium' and 'small' or 'medium'; U.set_size(SET.size) end }
-  l[#l + 1] = { 'Results', 'One page to photograph', function() open('results') end }
+  l[#l + 1] = { 'Results', 'To photograph', function() open('results') end }
   local late = rows(b, y0, math.min(62, (766 - y0) // #l), l)
   b:draw(gg); late(gg)
   U.right(gg, 464, 772, VERSION, 'small')
@@ -378,27 +451,42 @@ local function result_lines()
   for _i, k in ipairs({ 'low', 'light' }) do if ANS['fun_' .. k] or ANS['long_' .. k] then a[#a + 1] = C.fights[k].title .. ': fun ' .. (ANS['fun_' .. k] or '?') .. ', length ' .. (ANS['long_' .. k] or '?') end end
   a[#a + 1] = 'Letters ' .. SET.size
   o[#o + 1] = table.concat(a, '. ')
+  local lk = {}
+  for _i, k in ipairs({ 'plain', 'day', 'dark' }) do
+    for _k, w in ipairs({ 'f', 't' }) do
+      local n, sum, worst = (ANS['ms_' .. k .. w] or ''):match('^(%d+)/(%d+)/(%d+)$')
+      if n then lk[#lk + 1] = k .. (w == 'f' and ' fight ' or ' talk ') .. tonumber(sum) // tonumber(n) .. ' to ' .. worst end
+    end
+  end
+  if #lk > 0 or ANS.lk_keep then
+    o[#o + 1] = 'New look, ms, usual to worst: ' .. (#lk > 0 and table.concat(lk, ', ') or 'none') .. '. Shadows: day ' .. (ANS.lk_day or '?') .. ', dark ' .. (ANS.lk_dark or '?') .. ', clearing ' .. (ANS.lk_clear or '?') .. ' (now ' .. SET.clear .. '), taps ' .. (ANS.lk_quick or '?') .. ', keep ' .. (ANS.lk_keep or '?')
+  end
   local t, n, sum, worst = {}, 0, 0, 0
   for _i, q in ipairs(H.turns) do if q.code == 'fight' then n = n + 1; sum = sum + q.draw; worst = math.max(worst, q.draw); t[#t + 1] = math.floor(q.wait + q.draw) end end
   o[#o + 1] = 'Board, ms: ' .. (n > 0 and table.concat(t, ' ') .. ', worst ' .. math.floor(worst) or 'none yet')
   o[#o + 1] = 'Taps ' .. H.taps .. ', too early ' .. H.ignored .. ', frames ' .. H.frames .. ', pictures ' .. P.made .. ' by ' .. P.way .. ' and ' .. P.hexway .. (P.why and ', trouble ' .. P.why or ', no trouble')
   return o
 end
+local rleaf = 1
 local function draw_results(gg)
   U.head(gg, 'Results', 'Given Lab ' .. VERSION, nil)
-  local y, f = 54, kit.font('small')
+  local y, f, n = 54, kit.font('small'), 1
   for _i, s in ipairs(result_lines()) do
-    for _k, l in ipairs(U.wrap(s, 452, 'small')) do if y < 684 then gg:text(14, y, l, { font = f }); y = y + 23 end end
+    local l = U.wrap(s, 452, 'small')
+    if y + #l * 23 > 698 then n = n + 1; y = 54 end        -- the rest goes on a second page, and nothing is left out
+    for _k, t in ipairs(l) do if n == rleaf then gg:text(14, y, t, { font = f }) end y = y + 23 end
     y = y + 5
   end
-  local b = U.band('page', 700, 100)
-  foot(b, { { 'Back', function() open('home') end } })
+  local b, k = U.band('page', 700, 100), { { 'Back', function() rleaf = 1; open('home') end } }
+  if rleaf > n then rleaf = 1 end
+  if n > 1 then k[2] = { rleaf < n and 'The rest' or 'From the top', function() rleaf = rleaf % n + 1 end, rleaf < n } end
+  foot(b, k)
   b:draw(gg)
-  U.mid(gg, 0, 772, W0, 'Take a photo of this page, please.', 'small')
+  U.mid(gg, 0, 772, W0, n > 1 and 'A photo of each page, please. ' .. rleaf .. ' of ' .. n or 'Take a photo of this page, please.', 'small')
 end
 
 ------------------------------------------------------------------ wiring
-local DRAW = { home = draw_home, intro = draw_intro, over = draw_over, help = draw_help, who = draw_who, results = draw_results, begin = draw_begin, day = function(gg) if L.screen == 'read' and B.page().kind == 'end' then draw_end(gg) else L.draw(gg) end end, yard = function(gg) Y.draw(gg) end,
+local DRAW = { home = draw_home, look = draw_look, saw = draw_saw, talk = draw_talk, intro = draw_intro, over = draw_over, help = draw_help, who = draw_who, results = draw_results, begin = draw_begin, day = function(gg) if L.screen == 'read' and B.page().kind == 'end' then draw_end(gg) else L.draw(gg) end end, yard = function(gg) Y.draw(gg) end,
   fight = function(gg) G.draw(gg, function() giving_up = false; screen = 'help' end) end }
 function open(name)
   if name == 'home' and G.S and (dayfight or not G.S.over) then   -- one from the day counts even if it was put down at the end
@@ -412,6 +500,7 @@ end
 H.start({
   draw = function(gg)
     if screen == 'fight' and G.mode == 'over' then if dayfight then day_after() else screen = 'over' end end
+    U.look = screen == 'fight' and G.S and G.S.look or screen == 'talk' and SET.hour or nil
     U.begin(gg); DRAW[screen](gg); U.finish()
   end,
   tap = U.tap, hold = U.hold,
@@ -422,17 +511,29 @@ H.start({
     elseif screen == 'fight' then if not G.back() then giving_up = false; screen = 'help' end
     elseif screen == 'help' then screen = 'fight'
     elseif screen == 'who' then screen = 'help'
+    elseif screen == 'talk' or screen == 'saw' then open('look')
     else open('home') end
     return true
   end,
-  place = function() return screen .. (screen == 'fight' and G.place() or '') .. (screen == 'yard' and Y.at or '') .. (screen == 'day' and L.place() or '') end,
+  place = function() return screen .. (screen == 'fight' and G.place() or '') .. (screen == 'yard' and Y.at or '') .. (screen == 'day' and L.place() or '') .. (screen == 'talk' and SAY.at or '') .. (screen == 'results' and rleaf or '') end,
+  -- a page of another kind than the one before, and what to show for a moment in between
+  look = function() return U.look end,
+  scene = function() return screen .. (screen == 'fight' and G.mode or screen == 'talk' and SAY.at or '') .. (U.look or '') end,
+  clear = function() if (screen == 'fight' and G.S and G.S.look or screen == 'talk' or U.look) and SET.clear ~= 'none' then return SET.clear end end,
+  noted = function(l)
+    if l.code ~= 'fight' and l.code ~= 'talk' then return end
+    local k = 'ms_' .. (l.look == 'n' and 'dark' or l.look == 'd' and 'day' or 'plain') .. l.code:sub(1, 1)
+    local n, sum, worst = (ANS[k] or ''):match('^(%d+)/(%d+)/(%d+)$')
+    local ms = math.floor(l.wait + l.draw)
+    ANS[k] = (tonumber(n) or 0) + 1 .. '/' .. (tonumber(sum) or 0) + ms .. '/' .. math.max(tonumber(worst) or 0, ms)
+  end,
   code = function() return screen == 'day' and (L.screen == 'read' and B.S.at or L.screen) or screen end,
   save = function()
     if screen == 'fight' or screen == 'help' or screen == 'who' then
       local t = G.S and (dayfight or not G.S.over) and G.save() or nil
       if dayfight then dkept = t else kept = t end
     end
-    local o = { 'v=2', 'size=' .. SET.size, 'depth=' .. SET.depth }
+    local o = { 'v=2', 'size=' .. SET.size, 'depth=' .. SET.depth, 'hour=' .. SET.hour, 'clear=' .. SET.clear }
     for k, v in pairs(ANS) do o[#o + 1] = 'a_' .. k .. '=' .. v end
     for i, s in ipairs(LOG) do o[#o + 1] = 'log' .. i .. '=' .. s end
     kit.write('lab.txt', table.concat(o, '\n') .. '\n')
@@ -448,6 +549,8 @@ function on_load()
     if k.v == '2' then
       if k.size == 'small' then SET.size = 'small' end
       SET.depth = math.max(1, math.min(3, tonumber(k.depth) or 2))
+      if k.hour == 'd' then SET.hour = 'd' end
+      if k.clear == 'white' or k.clear == 'black' then SET.clear = k.clear end
       for a, v in pairs(k) do local n = a:match('^a_([%w_]+)$'); if n then ANS[n] = v end end
       for i = 1, 8 do LOG[#LOG + 1] = k['log' .. i] end
     end
@@ -469,7 +572,7 @@ function on_input(_c, ev) return H.on_input(ev) end
 function on_leave() H.leave() end
 
 if rawget(_G, '__TEST') then
-  __TEST.api = { H = H, P = P, U = U, F = F, W = W, G = G, Rd = require('read'), C = C, ANS = ANS, LOG = LOG, B = false, T = T, L = L, D = D, K = B, day = function() screen = 'day' end, open = function(n) open(n) end, screen = function() return screen end,
+  __TEST.api = { H = H, P = P, U = U, F = F, W = W, G = G, Rd = require('read'), C = C, ANS = ANS, LOG = LOG, SET = SET, Lk = Lk, TALK = TALK, SAY = SAY, hour = set_hour, B = false, T = T, L = L, D = D, K = B, day = function() screen = 'day' end, open = function(n) open(n) end, screen = function() return screen end,
     intro = function(k) pickd = k; open('intro') end, yard = function(k) yard_go(k); screen = 'yard' end, kept = function() return kept end,
-    step = function() return screen .. (screen == 'fight' and G.place() or screen == 'day' and L.place() or Y.at) end }
+    step = function() return screen .. (screen == 'fight' and G.place() or screen == 'day' and L.place() or screen == 'talk' and SAY.at or Y.at) end }
 end

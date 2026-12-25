@@ -188,6 +188,41 @@ def fight_art(pk, both, one):
             pk.figure('g%d%02d' % (kind, shape), a, m)
 
 
+STRIPS = ('head slab who skl pty ptop stop mid foot1 foot2 foot3 talk wide wbot rtop0 rtop1 rmid rbot0 rbot1 deep').split()
+
+
+def look_art(pk, faces=()):
+    """the bone look, by day (d) and after dark (n): strips as wide as the page, and small pieces to stamp on them"""
+    for h in 'dn':
+        for s in STRIPS:
+            a = pic('lk_%s%s' % (h, s))
+            assert a.shape[1] == 480, s
+            pk.picture(h + s, a)
+    def piece(name, src):
+        a, m = pic(src + 'a'), pic(src + 'm')
+        if a.shape[1] <= 96:
+            return pk.figure(name, a, m)
+        for i in range(0, a.shape[1], 96):          # the reader stamps four groups at a time
+            pk.figure(name + str(i // 96), a[:, i:i + 96], m[:, i:i + 96])
+    for p in sorted((shop() / 'img').glob('lk_i_*a.png')):
+        n = p.name[5:-5]
+        piece('i' + n, 'lk_i_' + n)
+    for i in range(1, 7):
+        for g in ('', 'g'):
+            if i < 6:
+                piece('tw%d%s' % (i, g), 'lk_t_%d%s' % (i, g))
+            pk.figure('sw%d%s' % (i, g), pic('lk_s_%d%sa' % (i, g)), pic('lk_s_%d%sm' % (i, g)))
+    a = m = None                                        # tn2 to tn5: that many strokes in one piece, which is quicker
+    for i in range(1, 6):
+        x, y = pic('lk_t_%da' % i), pic('lk_t_%dm' % i)
+        a, m = (x, y) if a is None else (np.where(y, x, a), m | y)
+        if i > 1:
+            pk.figure('tn%d' % i, a, m)
+    for f in faces:
+        piece('mk' + f, 'lk_m_' + f)
+        piece('fc' + f, 'lk_f_' + f)
+
+
 def words(build, path):
     """what is said in fights: key, tab, text. Lines that could not be read on the page are refused"""
     out, bad = [], []

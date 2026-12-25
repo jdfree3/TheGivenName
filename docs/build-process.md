@@ -15,7 +15,7 @@ They install side by side and keep separate saves. Anything can be broken, photo
 
 ## Stages
 
-The version number of a build matches its stage, so 0.3.4 is the fifth build of Stage 3.
+The version number of a build matches its stage, so 0.3.5 is the sixth build of Stage 3.
 
 | Stage | App | What gets built | What you do | It passes when |
 | --- | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ The version number of a build matches its stage, so 0.3.4 is the fifth build of 
 | 8 Acts Three and Four | Game | 50,000 words and eight endings | Finish the game | You reach an ending. Do not tell me which one you wanted |
 | 9 The whole book | Game | Balance, the deepest setting, the lock screen, the second telling. 10,000 words, for 210,000 in all | Your second playthrough, start to finish | Version 1.0 |
 
-**Where things stand (25 December 2026):** Stages 0, 1 and 2 have passed on the reader. What it told us is in [device results](device-results.md). Both fights were fun and the right length, at 7 min 24 s and 6 min 46 s, so the numbers stay as they are. Stage 3 is out as Given Lab 0.3.4, which holds the fights as well as the whole day. It is tested on the PC only.
+**Where things stand (25 December 2026):** Stages 0, 1 and 2 have passed on the reader. What it told us is in [device results](device-results.md). Both fights were fun and the right length, at 7 min 24 s and 6 min 46 s, so the numbers stay as they are. Stage 3 is out as Given Lab 0.3.5, which holds the fights, the whole day, and a trial of the bone look by day and after dark. It is tested on the PC only. The look goes on to other pages only when Josh has seen it on the reader.
 
 Nothing after Stage 4 is written in full until Stage 4 is good. The sealed folder opens after your first or second playthrough, whenever you say.
 

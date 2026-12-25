@@ -25,7 +25,7 @@ local cur                                    -- the turn being timed
 local function close_turn()
   if not cur or not cur.t2 then return end
   local l = H.turns
-  l[#l + 1] = { code = cur.code, wait = cur.t1 - cur.t0, draw = cur.t2 - cur.t1, free = cur.t3 and cur.t3 - cur.t2 or 0 }
+  l[#l + 1] = { code = cur.code, look = cur.look, wait = cur.t1 - cur.t0, draw = cur.t2 - cur.t1, free = cur.t3 and cur.t3 - cur.t2 or 0 }
   if app.noted then app.noted(l[#l]) end
   if #l > KEEP then table.remove(l, 1) end
   cur = nil
@@ -64,8 +64,17 @@ function H.too_early()
   return H.changed and t >= H.drawn_at and t - H.drawn_at < GUARD
 end
 
+local blank                                  -- 'white' or 'black': one empty frame before the next page, against shadows
 function H.on_draw(gg)
   if not gg then return end
+  if blank then                                -- it does not count as drawn, so the page itself is still owed
+    local c = blank
+    blank = nil
+    H.frames = H.frames + 1
+    H.blanks = (H.blanks or 0) + 1
+    pcall(function() gg:clear(0); if c == 'black' then gg:rect(0, 0, 480, 800, { fill = true }) end end)
+    return
+  end
   local owed, t1 = H.asked, H.now()
   local ok, e = pcall(app.draw, gg)
   if not ok then
@@ -76,16 +85,21 @@ function H.on_draw(gg)
   end
   H.frames = H.frames + 1
   local t2 = H.now()
-  if cur and not cur.t2 and owed >= cur.n then cur.t1, cur.t2 = t1, t2; cur.code = app.code and app.code() or '' end
+  if cur and not cur.t2 and owed >= cur.n then cur.t1, cur.t2 = t1, t2; cur.code = app.code and app.code() or ''; cur.look = app.look and app.look() or nil end
   if H.drawn < owed then H.drawn = owed; H.drawn_at = t2 end
 end
 
 local function place() return app.place and app.place() or '' end
 local function act(fn, ...)
   local before = place()
+  local scene = app.scene and app.scene()
   local ok, r = pcall(fn, ...)
   if not ok then H.err = tostring(r); r = true end
-  if r ~= false then H.dirty = true; H.refresh(place() ~= before) end
+  if r ~= false then
+    H.dirty = true
+    if scene and app.scene() ~= scene then blank = app.clear and app.clear() or nil end
+    H.refresh(place() ~= before)
+  end
   return r
 end
 H.act = act
