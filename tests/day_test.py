@@ -36,6 +36,7 @@ def every_page():
     dear = []
     flagsets = [{}, dict(met_nance=1, nance_sore=1, dropped=1, met_toller=1, talk_tam=1, talk_tallow=1, talk_copy=1, asked_failed=1),
                 dict(sig_nance=1, sig_pell=1, sig_rudge=1, sig_toller=1, sig_bailiff=1, sigs=5, met_nance=1, pell_true=1, fought=1, friend=1, tea_strong=1, lead_tallow=1, gave_back=1, took_note=1, washed=1, knocked=1, saw_post=1, promise_tam=1, forged=1),
+                dict(sig_rudge=1, sig_pell=1, sig_nance=1, sigs=3, walked=1, own_jug=1), dict(sig_rudge=1, had_tea=1, sigs=1, asked_failed=1), dict(sig_rudge=1, sig_toller=1, sig_nance=1, sigs=3, tea_weak=1),
                 dict(sig_nance=1, sig_toller=1, sigs=2, killed_her=1, pell_kind=1, tea_none=1, lead_none=1, kept_dram=1, took_brass=1, true_tam=1)]
     for size in ('medium', 'small'):
         h = PC(BUILD, native=ALL)
@@ -46,7 +47,7 @@ def every_page():
             T, K = h.api.T, h.api.K
             for k, v in fl.items(): K.S.flags[k] = v
             if n: T.give('jug'); T.give('rope'); T.S.wound.you = True
-            T.S.hour = (8, 18, 12, 19)[n]
+            T.S.hour = (8, 18, 12, 9, 10, 11, 19)[n]
             for c in CODES:
                 cost = h.cost(lambda: show(h, c))
                 i = 1
@@ -93,6 +94,9 @@ def every_screen():
             for s in ('party', 'mend', 'journal', 'lessons', 'menu', 'recap'): see(s)
             for i in range(2, 8): see('journal', leaf=i)
             for c in CODES: A.K.S.at = c; A.K.forget(); see('recap')
+            for n in ('tam', 'you'):                 # a thing that somebody else has on, named for who has it
+                T.S.kit.you.cord = T.S.kit.tam.cord = None; T.S.kit[n].cord = 'cork'; see('swap', n='tallow', slot='cord')
+                assert ('You have it' if n == 'you' else 'Tam has it') in h.words(), h.words()
             A.K.S.at = 'WR03'; A.K.forget()
             for c in range(1, 4): see('roll', c=A.K.page().choices[c], n=c); see('roll', c=A.K.page().choices[c], n=c, got=2); see('roll', c=A.K.page().choices[c], n=c, got=20)
     dear.sort(reverse=True)

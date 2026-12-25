@@ -8,8 +8,8 @@ crake	sluice,tide,flood,five o clock,under		“The lower half goes under,” say
 crake	gate,far gate,six,out,outside		“It is exactly like this one,” says Miss Crake. “People are always disappointed.”
 crake	bell		“That is for people who have been too long,” says Miss Crake. “I ring it, and they come. Mostly I think that they had only lost count.”
 crake	watch,time,clock,hour		She tells you the time to the minute. She does not look at the watch to do it.
-crake	keyhole,mask,mark,outdoors		“My mother put it on,” says Miss Crake, and touches the keyhole. “She said that I always looked as if I were through it.”
-crake	boy,bees,failed,honey		“He sends a jar every autumn,” says Miss Crake. “I have not opened any of them.”
+crake	keyhole,mask,mark,outdoors		“My mother put it on,” says Miss Crake, and touches the keyhole. “She said that I always looked at people as if I were looking through one.”
+crake	boy,bees,failed,honey		“He sends a jar every autumn,” says Miss Crake. She looks up at a shelf, which is full. “I have not opened any of them.”
 crake	you,miss crake,crake,yourself		“I am the gate,” says Miss Crake, and thinks. “I mean that I keep it.”
 crake	water,drams,pump		“There is the pump,” says Miss Crake. “Sleep costs a dram each as well. People never believe that until it is dark.”
 crake	?		“That will be on the board,” says Miss Crake. It is not on the board.
@@ -49,7 +49,7 @@ nance	tally,mask,mark		“Five to a gate,” says Mrs Nance. “My mother put it
 nance	?		“I do not stock it,” says Mrs Nance.
 nance	?		“If I had one of those, I would have sold it to you,” says Mrs Nance.
 nance	?		She looks under the counter for it, to be polite.
-rudge	daisy,flower,mask,mark		“It was hers,” says Rudge. “She was eight. She is all right, she has a shop. She got a better one, and I kept this.” He looks at you. “What did you think?”
+rudge	daisy,flower,mask,mark		“My girl drew it,” says Rudge. “She was eight.” He sees how you are standing, and shakes his head. “No, she is all right. She has a shop. She got a better mask, and I kept this.”
 rudge	tea,four,cup,kettle	knows_tea:1	“On the dot,” says Rudge. “And hot. I am not a hard man, but I have had it cold.”
 rudge	sandwich,food,lunch,denny		“That is Denny’s,” says Rudge. “He does his own. We do not talk about what is in it.”
 rudge	wreckers,wrecker,wrecking,work,job		“There was no future in it,” says Rudge. “You need ships. We had a lamp, and a rock, and nobody came for six years.”
@@ -59,13 +59,14 @@ rudge	crake,miss crake,gate		“She set about us with a broom, for her ticket,�
 rudge	toller,hole,drop,her,little drop		“We do not go up there,” says Rudge. He looks at his boots. He has odd ones.
 rudge	nance,mrs nance,stall,jug		“That is a proper robber,” says Rudge, with great respect.
 rudge	targets,target,straw,arrows		“They do not hit back,” says Rudge. “It gives people ideas.”
-rudge	knee,left		“You want to see to that,” says Rudge, “while you are young.”
+rudge	knee,leg,fourteen		“That is Denny’s,” says Rudge, and pats his own, to show you which. “He got it from getting up again. He was always the first to get up.”
+rudge	left,drop		Rudge swings at nothing, and lets his left hand fall, to show you. “That is you,” he says. “You want to see to that while you are young.”
 rudge	?		“You would have to ask Denny,” says Rudge. Denny shakes his head.
 rudge	?		He turns his paper over to see if it is on the back.
 rudge	?		“No idea,” says Rudge. He is a happy man.
 toller	duchess,her,pet,name		“I do not know who you mean,” says Mr Toller, and looks at the hole, to be sure that it did not hear him.
 toller	wicks,lamps,lamp,light,oil		“You trim them from underneath,” says Mr Toller. “That is why I was down there. It was going to be ten minutes.”
-toller	tuesday,week,long		“You lose count,” says Mr Toller. “I went by the ham.”
+toller	tuesday,week,long		“You lose count,” says Mr Toller. “I went by how much of the ham was left.”
 toller	tea,cup,biscuit,saucer		“Is it still hot?” says Mr Toller.
 toller	board,parish,sign		“It was going to say DO NOT FEED IT,” says Mr Toller. “I had them change that.”
 toller	moon,mask,mark		“My wife put it on,” says Mr Toller. “She said that it was so that she would know which way was up, if I came home late.”

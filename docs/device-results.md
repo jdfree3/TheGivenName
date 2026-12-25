@@ -84,3 +84,16 @@ He was shown the interface in four styles and chose A, Whalebone, with life as t
 | Is there ghosting? | Not known until he has seen it. He can have an empty white or black frame before each new page, or none, and five questions ask what he saw. Results lists the draw times for the plain, day and dark pages apart |
 
 On the PC a tap in the bone look takes about a tenth more steps than in the plain one.
+
+## What Josh asked for in 0.3.6 (25 December 2026)
+
+He sent a photo of page BU04 in the day out and asked what it meant. The remark about the knee was not clear, and he asked for context clues wherever a line is ambiguous.
+
+| What | What changed |
+| --- | --- |
+| Clues for ambiguous lines | Rules 11 and 12 in `house-style.md`. All the pages of the day, the typed answers and the trial conversation were read again, and about thirty lines were reworded |
+| Whose signature, on what | The page says so when it is your ticket that is signed |
+| “You has it”, on the page for changing what somebody carries | It says “You have it”. It was the only place. Every page that a test looks at is now read for the player with somebody else's verb |
+| Found on the way | At the far gate Miss Crake said that Rudge had written walked, whichever way he had signed. She now says what fits. The journal also tells the three ways apart |
+
+The first photo shows a portrait, letters at medium and the heading of a page drawn as they should be. The second shows very faint marks of the page before on a plain white page, so a little shadow is there without any bone look. Compare what he says of the bone look with that.

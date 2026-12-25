@@ -46,7 +46,7 @@ You go down forty feet of ladder in the dark, with nobody saying anything, not e
 
 Mr Toller takes hold of your sleeve. You all go up past her in a line, like people leaving church early.
 
-“She will wonder where I have got to,” he says, at the top. He signs.
+“She will wonder where I have got to,” he says at the top, and looks back down. He signs your ticket.
 .set sig_toller 1 sigs +1 hour +1 note_toller 1
 .turn 02 Give him his stool
 
@@ -106,8 +106,8 @@ He is out, which comes to the same thing. He signs.
 .turn 02 Unfold your hands
 
 .page 13
-?friend “She will be asking after you,” says Mr Toller. “In her way. She does it with a boot.”
-?!friend&!killed_her “I thought that I would be glad to be up here,” says Mr Toller. “I am. It is only that it is loud.”
+?friend “She has been asking after you,” says Mr Toller. “She brings me a boot, and looks behind me to see who is in it.”
+?!friend&!killed_her “I thought that I would be glad to be up here,” says Mr Toller. “I am. It is only that it is loud.” He looks over the rail, to where it is not.
 ?killed_her “I shall have to tell the parish that the board was right,” says Mr Toller.
 
 * Ask about something. (Type a word) | ask:toller

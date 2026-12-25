@@ -28,7 +28,7 @@ There is a man lying over the rail with one arm hanging down. It is a very good 
 * “In a minute.” | 02
 
 .page 04
-He comes down like a dream. Halfway, he says “Oh, well done,” and it is not in the voice at all.
+He comes down like a dream. Halfway, he says “Oh, well done,” quite quietly, and not in his stage voice at all.
 
 On the salt he dies for a moment, for form’s sake. Then he sits up, and asks to see the ticket.
 .set sig_pell 1 sigs +1 hour +1 note_pell 1
@@ -91,7 +91,7 @@ There is a silence with a good deal of sea in it.
 
 “How much too long?” says Mr Pell.
 
-“By about half.”
+“By about half,” you say.
 
 He nods. He tries it again, shorter, not looking at anybody. It is the best groan that you have ever heard.
 

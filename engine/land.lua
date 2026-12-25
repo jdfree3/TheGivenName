@@ -422,7 +422,7 @@ local function draw_swap(gg)
   if now then list[1] = { T.good(now).name, 'Now', function() aside('thing', { id = now }) end } end
   for _i, q in ipairs(T.fits(s, n)) do
     local g = T.good(q.id)
-    list[#list + 1] = { g.name, q.with and T.name(q.with) .. ' has it' or 'In the bag', function() T.wear(n, s, q.id); go_back() end }
+    list[#list + 1] = { g.name, q.with and T.does(q.with, 'have', 'has') .. ' it' or 'In the bag', function() T.wear(n, s, q.id); go_back() end }
   end
   local b = U.band('page', TOP, 800 - TOP)
   local late = rows(b, TOP + 6, 60, list)

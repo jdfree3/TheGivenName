@@ -31,3 +31,4 @@ Josh does not know the plot and wants it kept from him until he has finished one
 
 * No emojis. No dashes in replies, documents or game text. Concise and factual, little praise.
 * Faces are always masks. Nobody's face is drawn.
+* Ambiguous lines need context clues: a gesture, a look, something put down (rules 11 and 12 in `docs/house-style.md`). He asked for this on 25 December 2026, after a dry remark left him asking what a page meant. Check every new page for it.

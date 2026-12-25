@@ -3,7 +3,7 @@
 .page 01 kind=camp
 ?at_gate&late You camp by the gate, against the wall. Everybody who ever camped here has written a name on it.
 ?at_village&late You camp behind the middle house. It keeps off the wind as well as any other house.
-?at_drop&late You camp well back from the rail. Somebody small and distant is breathing.
+?at_drop&late You camp well back from the rail. The wind in the hole sounds like somebody asleep.
 ?!late It is early to stop, but nobody says so.
 
 * Tam: waxing a line | 02 | if late&!talk_tam
@@ -44,7 +44,7 @@ He looks at you as if you had said that you could fly.
 
 “It is the mask.”
 
-“Oh,” says Tam. After a moment he puts a hand up to his own, to see.
+“Oh,” says Tam. After a moment he puts a hand up to his own, to feel if it shows.
 .turn 01 Say good night
 
 .page 07
@@ -70,7 +70,7 @@ It is a long while since anybody asked how you took a thing, and then remembered
 * Drink it, and say thank you. | 01
 
 .page 11
-“He went out one February to see to a light,” says Mrs Tallow. “It was lit when they got there. So he had done that.”
+“He went out one February to see to a light,” says Mrs Tallow. “They never found him. The light was lit when they got there. So he had done that.”
 
 She turns her cup round by the handle, all the way.
 
@@ -81,7 +81,7 @@ She turns her cup round by the handle, all the way.
 .page 12
 ?killed_her “I would have put the lamps out, and waited,” says Mrs Tallow. “I ought to have said.” That is all that she says about it.
 ?friend “There was a blanket down there,” says Mrs Tallow. “For a thing that size. He had hemmed it.”
-?!killed_her&!friend “Eight hours a night, and he never let one go out,” says Mrs Tallow, to a lamp. It is not clear which of them she is praising.
+?!killed_her&!friend “Mr Tallow did eight hours a night, and never let one go out,” says Mrs Tallow, to the lamp. She gives it a pat. It is not clear which of them it is for.
 .turn 01 Leave her to it
 
 .face copy Fair Copy
@@ -100,7 +100,7 @@ It considers the fire, from a careful distance.
 .page 21
 Fair Copy does not say anything for so long that you look to see if it has gone out.
 
-“From the front,” it says at last. “Yes. They would have had to be in the water. But I see what you mean.”
+“You only see a figurehead from in front,” it says at last. “He would have had to be in the water.” It turns this over, and puts its hand to its own cheek. “But I see what you mean.”
 .turn 01 Say good night
 
 .page 22

@@ -35,6 +35,7 @@ end
 ------------------------------------------------------------------ people
 function T.max(n) return F.KIND[n].life - (T.S.wound[n] and 6 or 0) end
 function T.name(n) return F.KIND[n].title end
+function T.does(n, yours, theirs) return T.name(n) .. ' ' .. (n == 'you' and yours or theirs) end   -- 'You have', 'Tam has': never a verb straight after a name
 function T.good(id) return T.D.goods[id] end
 local SLOTS = { 'arm', 'worn', 'cord' }
 T.SLOTS = SLOTS

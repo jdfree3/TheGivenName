@@ -5,6 +5,7 @@
 
 Fonts are DejaVu Serif at 19, 23 and 28 px, the sizes that matched photos of the reader (XteinkStuff device notes).
 """
+import re
 import base64, os, sys, zlib
 from io import BytesIO
 from lupa import lua55
@@ -33,6 +34,9 @@ utf8 = nil
 __TEST = {}
 '''
 
+
+# 'You has it' was on the reader in 0.3.5: every page a test looks at is read for that
+YOU = re.compile(r'\bYou (has|is|was|does|goes|gets|takes|adds|gives|puts|keeps|carries|needs|wears|stands|falls|comes|says|misses|holds|throws)\b.{0,30}')
 
 class PC:
     def __init__(self, build, native=(), quotes=True, fail_images=False, refuse=(), store=None, start=100000, lose=False, busy=0):
@@ -215,6 +219,8 @@ class PC:
         H = self.api.H
         assert not H.err, H.err
         assert not H.drawerr, H.drawerr
+        wrong = YOU.search(self.words())
+        assert not wrong, 'the player with somebody else\'s verb: ' + wrong.group(0)
 
     def cost(self, act):
         """Lua steps of an action and the frame after it"""

@@ -7,7 +7,10 @@ forged	Mr Quill	We have a ticket with five signatures on it, and I am not to say
 wreck	The wreck	She has gone aground nineteen times, and has never once got it wrong. A gentleman lives on her. He would like to be rescued. A rope would help.
 pell	Mr Pell	Rescued. That is four hundred and thirteen. He wants it known that he helped.
 butts	The butts	Three men on a cart, who are hired to set upon people. They have a paper. They stop for tea, and I think that they would stop for less.
-rudge	Rudge	Has signed, and nobody was hit. It was put to a vote.
+rudge	Rudge	Has signed, and nobody was hit.
+vote	Rudge	Has signed, and nobody was hit. They are paid the same if they lose, and had not noticed. It was put to a vote.
+tea	Rudge	Has signed, and nobody was hit. It was time for their tea, or near enough.
+walked	Rudge	Has signed. They went home early. They did not run.
 fought	Rudge	Has signed. We won. They showed us how we had done it, twice, slowly.
 beaten	Rudge	Has signed. We lost. He says that you drop your left. I looked, and it is still there.
 drop	The hole	There is a man at the bottom of it who came down on Tuesday. There is somebody else at the bottom of it who did not.

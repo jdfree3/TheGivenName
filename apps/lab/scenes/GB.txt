@@ -20,8 +20,10 @@ She reads the names as if they were people.
 ?gave_jug “Nance,” she says. “I heard about the jug. That was well done.”
 ?sig_pell “Pell. With both flourishes.”
 ?sig_rudge&fought “Rudge. There is some of him on it.”
-?sig_rudge&!fought “Rudge. He has written walked, and underlined it.”
-?sig_toller&!killed_her “And Toller. So he is up, then.” Something goes out of her shoulders.
+?walked “Rudge. He has written walked, and underlined it.”
+?had_tea “Rudge. There is a ring on it, from a cup.”
+?sig_rudge&!fought&!walked&!had_tea “Rudge. He says that you won.” She looks the four of you over for bruises, and does not find any.
+?sig_toller&!killed_her “And Toller. So he is up, then.” Her shoulders come down by about an inch.
 ?killed_her “And Toller,” she says, and looks at that one for some time. “It is very steady, for him.”
 .set passed 1
 .turn 05 Wait

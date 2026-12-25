@@ -241,7 +241,7 @@ end
 local HOURS = { d = 'By day', n = 'After dark' }
 local SAY = { at = '1' }
 local TALK = {
-  ['1'] = { face = 'copy', who = 'Fair Copy', p = { 'Fair Copy is cutting marks in the sea wall. Four, and one across. Four, and one across.', '\u{201C}Twenty two,\u{201D} says Fair Copy. \u{201C}That is you. I like to keep count of everybody.\u{201D}' },
+  ['1'] = { face = 'copy', who = 'Fair Copy', p = { 'Fair Copy is cutting marks in the sea wall. Four, and one across. Four, and one across.', '\u{201C}Twenty two,\u{201D} says Fair Copy, and looks you up and down, to check. \u{201C}That is how much of you there is. I like to keep count of everybody.\u{201D}' },
     o = { { '\u{201C}What happens when you run out of wall?\u{201D}', '2' }, { 'Count them yourself. (Wits, 14 in 20)', '3', 7 }, { 'Ask who the short row is.', '4' } } },
   ['2'] = { face = 'copy', who = 'Fair Copy', p = { '\u{201C}There is a great deal of wall,\u{201D} says Fair Copy. \u{201C}I have looked into it. It goes on past the end of us.\u{201D}' }, b = { 'Go on', '5' } },
   ['3'] = { face = 'copy', who = 'Fair Copy', p = { 'You make it twenty two as well. Fair Copy is pleased, and cuts one small mark lower down, to say that it was checked.' }, b = { 'Go on', '5' } },

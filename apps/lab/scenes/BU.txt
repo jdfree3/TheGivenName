@@ -1,7 +1,7 @@
 .scene BU The butts
 .plate lbutts
 .page 01
-The butts are where you learn to hit things that hold still. In front of them is a cart with three men on it, who do not. The parish hires them by the day. They were real wreckers once, and are very reasonable.
+The butts are three straw targets, where you learn to hit things that hold still. In front of them is a cart with three men on it, who do not. The parish hires them by the day. They were real wreckers once, and are very reasonable.
 
 “Four drams an hour,” one is telling the others, “and our tea.”
 .set note_butts 1
@@ -31,43 +31,43 @@ There is a daisy on his mask. He sees you look at it.
 * “We will come back.” | 02
 
 .page 04
-Rudge reads the paper again. He turns it over, and does a sum on one of the others.
+Rudge reads the paper again. He turns it over, and works out the pay in pencil, on the side of the cart.
 
-“It is the same,” he says. “Win or lose. It is the same.”
+“It is the same money,” he says slowly. “Win or lose.”
 
-“Fourteen years,” says the one with the sandwich. “I have a knee from this.”
+The one with the sandwich puts it down. He looks from Rudge to the paper, and rubs his bad knee with both hands. “Fourteen years,” he says. “I could have just lain down.”
 
-They vote. Rudge signs on the wheel of the cart, and asks that if anybody wants to know, you won.
-.set sig_rudge 1 sigs +1 hour +1 note_rudge 1
+They vote, and nobody is for fighting. Rudge signs your ticket. If anybody asks, he says, you won.
+.set sig_rudge 1 sigs +1 hour +1 note_vote 1
 .turn 02 Promise
 
 .page 05
-“That is all in there, is it?” says Rudge.
+Rudge looks for it in the paper, on the front and then on the back. It does not say. The other two have stopped to hear the answer.
 
 He is not offended. He is a man who has been asked a hard question in front of people, and has thought of a way round it.
 
-“Lads,” he says.
+“Lads,” he says, and rolls up his sleeves.
 .turn fight:butts Here they come
 
 .page 06
-“Four,” says Rudge. “On the dot. He cannot hit a thing after four, if he has not had it.”
+“Four,” says Rudge. “On the dot.” He nods at the one with the sandwich. “Denny cannot hit a thing after four, if he has not had it.”
 
 You say that it must be nearly four. All three of them look at the sun, and ask themselves whether they are thirsty, and find that they are.
 
-They sign, to get it over with. It is very good tea. You all feel better for it.
-.set sig_rudge 1 sigs +1 hour +1 life +6 had_tea 1 note_rudge 1
+They sign your ticket, to get it out of the way, and pour you a cup each. It is very good tea. You all feel better for it.
+.set sig_rudge 1 sigs +1 hour +1 life +6 had_tea 1 note_tea 1
 .turn 02 Say thank you
 
 .page 07
 “Oh, we have had it,” says Rudge, kindly.
 
-He folds up his paper, and then his sleeves.
+He folds up his paper, and then his sleeves. He bends one arm, and lets you feel the top of it.
 
-“That is what all this is,” he says, and shows you. “Tea.”
+“That is what all this is,” he says. “Tea.”
 .turn fight:butts Here they come
 
 .page 09
-?fought “You went for him, and I thought that you would go for me,” says Rudge. “I was just telling them. I thought that was very nice.”
+?fought “I thought that you were coming for me, and you went for Denny,” says Rudge. He gets up and does it again for the others, with his hat for you. “Lovely, that was.”
 ?!fought “We ought to do this more,” says Rudge. He means sitting down.
 
 * Ask about something. (Type a word) | ask:rudge
@@ -88,7 +88,7 @@ They have gone home early. Rudge comes back for his hat, and signs while he is t
 “They will want to put on the paper that we ran,” he says. “We walked. Put walked.”
 
 You put walked.
-.set sig_rudge 1 sigs +1 hour +1 note_rudge 1
+.set sig_rudge 1 sigs +1 hour +1 walked 1 note_walked 1
 .turn 02 Give him his hat
 
 .page 22
@@ -96,7 +96,7 @@ You come round under the cart. There is a coat under your head, and somebody has
 
 “You drop your left,” says Rudge. “Everybody drops their left.”
 
-He has signed it. He shows you the paper. “It says set upon,” he says. “It does not say win.”
+He has signed your ticket. He holds up his own paper for you to see. “It says set upon,” he says. “It does not say win.”
 .set sig_rudge 1 sigs +1 hour +2 fought 1 lost_butts 1 note_beaten 1
 .turn 02 Sit up slowly
 

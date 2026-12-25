@@ -81,14 +81,14 @@ Tam has seen it. Nobody else has.
 .page 09
 Old Mrs Nance has to be walked right round the village, so as to arrive. She holds your arm. She tells you about everybody who has ever been rude to her, in order, and you come in at the end.
 
-“This one is not so bad,” she says through the door, to nobody.
+“This one is not so bad,” she says, to the front door, and loudly enough for the stall.
 
-Her daughter signs without looking up.
+Her daughter signs your ticket without looking up.
 .set hour +1 sig_nance 1 sigs +1 note_nance 1
 .turn 08 Take it back
 
 .page 11
-“I know,” says Mrs Nance. “I wanted to see.”
+“I know,” says Mrs Nance. “I put it there. I wanted to see what you would do.”
 
 She puts it away. Then she gets it out again and gives it to you, so that you have the water after all, and her good opinion with it, which is heavier.
 .set water +1
@@ -150,7 +150,7 @@ He is gone before anybody can think of an answer. Tam thinks of one an hour late
 
 It has never said so about anything before. It has come to stand between you and Mr Quill, and it is quite wide.
 
-“I am a copy,” it says. “I tell people. It is only two words. He could put them at the bottom.”
+“I am a copy,” it says. “I tell people. Fair copy, I say. It is only two words. He could put them at the bottom.”
 
 “It is only eight drams,” says Tam.
 

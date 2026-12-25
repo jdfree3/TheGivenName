@@ -65,7 +65,7 @@ When you hold the lamp to it, what it has written is a receipt. PAID IN FULL, it
 .page 21
 “Paid,” says the Bailiff. It tears something off, and signs it, and gives you the part that is not important.
 
-You find a use for it.
+It has a signature on it. You pin it to your ticket.
 .set sig_bailiff 1 sigs +1 note_rent 1
 .turn 09 Go back to bed
 
@@ -80,7 +80,7 @@ There is a receipt pinned to your coat. It is, whatever else you may say about i
 .page 09
 You all sleep after that, or three of you do.
 
-When you wake it is five, and somebody has already carried you most of the way to the gate, and is putting you down very carefully against the wall.
+When you wake it is five, and somebody with wooden arms has already carried you most of the way to the gate, and is putting you down very carefully against the wall.
 
 ?water>3 Mrs Tallow shares out the water, to the drop.
 ?water<4 There is not enough water to go round. Mrs Tallow shares it out all the same, to the drop.

@@ -61,9 +61,9 @@ Tam gives his. Mrs Tallow gives hers, and her late husband’s. Fair Copy, who i
 * Leave her to it. | 05
 
 .page 07
-“Everybody, once,” says Miss Crake. “It is a practice shore. There was a boy who failed nine times. He is a very careful man now. He keeps bees. He has never been outside.”
+“Everybody, once,” says Miss Crake. “It is a practice shore. There was a boy who failed nine times. He is a very careful man now. He keeps bees. He has never been through the far gate.”
 
-She straightens the pencil.
+She looks out at it, and what is on the other side, and straightens the pencil.
 
 “I failed him every time,” she says. “I would do it again.”
 .set asked_failed 1
@@ -82,8 +82,8 @@ That is four drams. Tam drinks his at once, and then watches everybody else’s.
 .page 09
 The board has been painted over so often that it is mostly paint. NO RUNNING, it says. NO LYING DOWN IN THE HOLE. THE SLUICE IS OPENED AT FIVE AND THE LOWER HALF GOES UNDER. The parish is sorry about this, and will not be doing anything.
 
-?depth<2 Somebody has added, in pencil: he sleeps in.
-?depth>1&depth<3 Somebody has added, in pencil: he is never late.
-?depth>2 Somebody has added, in pencil: three. He has grandchildren.
+?depth<2 Somebody has added, in pencil: the man who opens it sleeps in.
+?depth>1&depth<3 Somebody has added, in pencil: the man who opens it is never late.
+?depth>2 FIVE is crossed out in pencil. Three, it says. He has grandchildren.
 .set note_sluice 1
 .turn 05 Stop reading
