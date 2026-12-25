@@ -40,3 +40,26 @@ Josh's X4 Pro, 24 December 2026, Given Lab 0.0.1 and The Given Name 0.1.0. Times
 | The board was flat and the figures were not | The board is a slab seen from a corner. A column goes up to the right and a row down to the right, so his side starts along the near left edge. Squares are 86 across and 60 deep. The rules did not change |
 | He wants a die on the page for every check, small enough not to hide the board | From 0.3.2 your throw is a white die beside the words under the board, and each of theirs a black one beside its line. The last blow of a fight has a page of its own, so its die is seen too |
 | Friend, neutral and foe should be told apart at a glance | Everybody stands on a base: white is yours, black is theirs, gray is somebody who is nobody's, and things have none |
+
+## Given Lab 0.2.1, the results of Stage 2 (25 December 2026)
+
+Both on the Ebb, with medium letters. **Stage 2 passes:** a fight is fun, and takes 5 to 7 minutes.
+
+| Fight | Rounds | Time | Taps | Foes | His people under | Said to foes | Fun | Length |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| The False Light | 10 | 7 min 24 s | 109 | 4 killed, 1 left | 3 | 0 | Yes | Right |
+| The Low Landing | 7 | 6 min 46 s | 83 | 5 killed | 0 | 0 | Yes | Right |
+
+| What | Result | What it means |
+| --- | --- | --- |
+| Board, ms | 95, 124, 78, 117, 133, 119, 68, 68, 107 | A quarter of what he already called quick |
+| Taps | 217, none too early | The guard is still in nobody's way |
+| Frames, pictures | 568 and 327, by seek and host | No trouble noted |
+| The False Light | 3 went under, against 0 or 1 for the bots that play well | It is harder than the bots say. Do not make fights harder than these |
+| Said to foes | 0 in both | He did not find it, or did not need it. From 0.3.3 the button says Talk when somebody can be spoken to |
+
+| What Josh saw | What changed in 0.3.3 |
+| --- | --- |
+| Should fog be in front of the people in it? | Yes. Wisps of it are drawn over whoever stands there, up to the chest, and the head stays clear |
+| Somebody's head came through the tent in the camp picture | The sheet hangs higher. The other pictures of the Practice Shore were looked at for the same fault |
+| He wants to read more about each ability in a fight, with the terms explained, as in Marginalia | Hold a skill, a foe, a friend or a square, or tap the question mark by a name. Every term is explained on the same page, and there is a list of them all |

@@ -2,7 +2,7 @@
 -- page kept as one picture each. Body text is the reader's own font on top. If pictures fail, a band
 -- draws itself with the reader's font and plain lines, so nothing is ever lost.
 local P, R = require('pics'), require('raster')
-local U = { hits = {}, straight = false }
+local U = { hits = {}, holds = {}, straight = false }
 local W, H = 480, 800
 local BODY = 'small'
 U.size = BODY
@@ -11,11 +11,12 @@ function U.pitch(f) return PITCH[f or U.size] or 26 end
 function U.set_size(s) if U.size ~= s then U.size = s; U.reset() end end
 
 ------------------------------------------------------------------ taps
-function U.begin(gg) gg:clear(0); U.hits = {}; P.begin() end
+function U.begin(gg) gg:clear(0); U.hits, U.holds = {}, {}; P.begin() end
 function U.finish() P.sweep(); P.rest() end
 function U.hit(x, y, w, h, fn) local l = U.hits; l[#l + 1] = { x, y, w, h, fn } end
-function U.tap(x, y)
-  local l = U.hits
+-- a finger that stays down: something to read about whatever is under it
+function U.held(x, y, w, h, fn) local l = U.holds; l[#l + 1] = { x, y, w, h, fn } end
+local function find(l, x, y)
   for k = #l, 1, -1 do
     local r = l[k]
     if x >= r[1] and x < r[1] + r[3] and y >= r[2] and y < r[2] + r[4] then
@@ -25,6 +26,8 @@ function U.tap(x, y)
   end
   return false
 end
+function U.tap(x, y) return find(U.hits, x, y) end
+function U.hold(x, y) return find(U.holds, x, y) end
 
 ------------------------------------------------------------------ body text
 local STRAIGHT = { ['\u{2018}'] = "'", ['\u{2019}'] = "'", ['\u{201C}'] = '"', ['\u{201D}'] = '"' }

@@ -18,6 +18,7 @@ Shared by both apps. `apps/*/prebuild.py` copies these modules into the build, s
 | `foes.lua` | What each kind of foe means to do, does, and can be told |
 | `words.lua` | What happened, as sentences. The foes' own lines come from a `words.txt` |
 | `board.lua` | The board, your turn, and theirs as a numbered plate |
+| `read.lua` | Reading about a skill, a foe or a term in the middle of a fight. The words are in `terms.txt`, and a test holds their numbers against the rules |
 
 `tools/packer.py` packs pictures and letters, `tools/scenes.py` packs and checks the scenes.
 

@@ -285,12 +285,12 @@ end
 local HELP = {
   'White underfoot is yours, black is theirs, gray is nobody\u{2019}s. The dice are the same.',
   'You each have two actions a turn. A walk is one, and so is a blow, a push or a word.',
+  'Hold a finger on a skill, a foe or a square to read all about it. So does the question mark.',
   'Tap a foe to hear what it means to do. The dashes run to its target.',
   '\u{201C}Walk, 12\u{201D} on a button: you walk up first, and then have 12 chances in 20.',
   'Squares are counted along the lines, never across a corner.',
-  'Brine is slow going. Oil is slippery, and burns. Fire is 4 harm. Nobody can aim through fog.',
   'At 0 you go under. The others have 3 rounds to reach you.',
-  'More has the talking in it. You can talk to all of them but one, and that one minds the light.',
+  'When More says Talk, you can talk to that foe. All of them but one will answer, and that one minds the light.',
 }
 local giving_up = false
 local function draw_who(gg)                    -- what each of the four can do
@@ -414,7 +414,7 @@ H.start({
     if screen == 'fight' and G.mode == 'over' then if dayfight then day_after() else screen = 'over' end end
     U.begin(gg); DRAW[screen](gg); U.finish()
   end,
-  tap = U.tap,
+  tap = U.tap, hold = U.hold,
   swipe = function(d) return screen == 'day' and L.swipe(d) end,
   back = function()
     if screen == 'home' then return false end
@@ -469,7 +469,7 @@ function on_input(_c, ev) return H.on_input(ev) end
 function on_leave() H.leave() end
 
 if rawget(_G, '__TEST') then
-  __TEST.api = { H = H, P = P, U = U, F = F, W = W, G = G, C = C, ANS = ANS, LOG = LOG, B = false, T = T, L = L, D = D, K = B, day = function() screen = 'day' end, open = function(n) open(n) end, screen = function() return screen end,
+  __TEST.api = { H = H, P = P, U = U, F = F, W = W, G = G, Rd = require('read'), C = C, ANS = ANS, LOG = LOG, B = false, T = T, L = L, D = D, K = B, day = function() screen = 'day' end, open = function(n) open(n) end, screen = function() return screen end,
     intro = function(k) pickd = k; open('intro') end, yard = function(k) yard_go(k); screen = 'yard' end, kept = function() return kept end,
     step = function() return screen .. (screen == 'fight' and G.place() or screen == 'day' and L.place() or Y.at) end }
 end

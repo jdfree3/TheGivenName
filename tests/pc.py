@@ -186,6 +186,13 @@ class PC:
         self.run(wait)
         self.trouble()
 
+    def hold(self, x, y, wait=1500, says=True):
+        """a finger that stays down. says: the reader tells us while it is still there, and not only when it lifts"""
+        self.ev('down', x, y); self.run(700)
+        if says: self.ev('hold', x, y); self.run(200); self.ev('hold', x, y); self.run(100)
+        self.ev('up', x, y, 'long'); self.run(wait)
+        self.trouble()
+
     def swipe(self, d, wait=1500):
         self.ev('down', 300, 400); self.ev('up', 300 - 100 * d, 400, 'swipe_left' if d > 0 else 'swipe_right'); self.run(wait)
 

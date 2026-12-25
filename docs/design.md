@@ -240,7 +240,7 @@ Each kind of foe has 12 to 20 captions, chosen by what happened and to whom, so 
 | Brine | Slows. Heals selk and the drowned | Rung with a bell, everyone standing in it is stunned. Fire turns it to fog |
 | Lamp oil | Slippery | Any flame sets the whole pool alight for 2 rounds |
 | Fire | 4 harm to enter or stay | Salt puts it out |
-| Fog | Nobody can aim past 1 square | A bell clears it. A lamp makes it glow, which hides you and blinds them |
+| Fog | Nobody can aim past 1 square. It is drawn in front of whoever stands in it | A bell clears it. A lamp makes it glow, which hides you and blinds them |
 | Salt | The drowned will not cross it | Brine washes it away |
 
 Barrels, masts, ice, ladders and the edges of things can be pushed, dropped or cut.

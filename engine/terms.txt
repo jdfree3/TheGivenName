@@ -1,0 +1,77 @@
+# What everything in a fight is called, and exactly what it does. Read by read.lua.
+# key, tab, name, tab, the terms explained beneath it, tab, text. Keys: t. a term, s. a skill, f. a foe, m. what a foe may do
+# {n} is worked out from the rules. tests/lab_test.py checks the numbers against them.
+t.action	Action		Everybody has two each turn. Walking is one. So is each skill, each push, each thing out of the bag, and most things said to a foe.
+t.brine	Brine		Slow going: each square of it is two steps. The drowned swim in it, and those standing in it mend 2 Life a round. Any flame turns the whole pool to fog.
+t.breath	Breath		What some skills cost. It does not come back during a fight. A night’s sleep brings it back.
+t.covered	Covered		While the lamp is covered nothing can find you by it. Its blows are blunt, light nothing, and Set light and Broad day will not work. Covering it is an action, and so is uncovering it.
+t.dazed	Dazed		They do nothing at all on their next turn.
+t.dragged	Dragged		Brought nearer a square at a time, through whatever is on the ground. They stop beside you, or at anything in the way. It breaks any hold.
+t.drowned	Drowned		They swim, they mend in brine, and they will not cross salt.
+t.fire	Fire		4 harm to anybody standing there when it goes up, to anybody who goes into it, and again at the end of each round. It burns for two rounds. Salt puts it out.
+t.flies	Flies		It goes over people, brine, salt and fire as if they were not there.
+t.fog	Fog		Nobody in it can be aimed at from more than a square away, and they cannot aim out of it either. After two rounds it settles, and is brine again.
+t.guard	Guard		How hard somebody is to hit. A roll has to come to this, or more.
+t.harm	Harm		What it takes off somebody’s Life. A foe at 0 is dead. One of yours at 0 goes under.
+t.heavy	Heavy		It moves one square less than anybody else would, and it cannot be pushed.
+t.held	Held		They cannot walk, and no bandage reaches them. The hold breaks if either one is moved, or with Steady.
+t.oak	Oak		Blades do it 2 less harm, and fire does it 4 more. Nails and pitch mend it. Bandages do not.
+t.oil	Oil		Anybody shoved on to it slides a square further. Any flame sets the whole pool alight.
+t.opened	Opened up		Their Guard is 2 less for the rest of the fight. It can be done to them twice.
+t.pinned	Pinned		They cannot walk on their next turn. They can still strike from where they are.
+t.reach	Reach		How many squares away it works. Count along the lines, never across a corner.
+t.roll	Roll		A die with 20 sides, and what you add to it. 5 more than you needed is half as much harm again. A 20 always hits, and is double. A 1 always misses.
+t.salt	Salt		The drowned will not cross it. It puts out fire, and it stays down for the whole fight.
+t.shoved	Shoved		Sent back in a straight line. Anybody who meets something solid stops there, and both take 3. It breaks any hold.
+t.swell	Swell		It fills to 6: 1 whenever you are hurt, 2 when a friend goes under, and more from some of your skills. A full one pays for the last of your four skills, once a fight.
+t.theirs	Their rolls		A die with 20 sides, and what they add to it, against your Guard. A 20 always hits, and is half as much harm again. A 1 always misses.
+t.under	Under		Off their feet, with 3 rounds left. A bandage gets them up, and so does Steady. After that they are out of this fight.
+t.poorly	Poorly		At less than half of their Life.
+s.lead	Strike	roll,guard,harm	5 harm to somebody beside you. There is nothing else to it, which is what people like about it.
+s.stand	Stand	guard,swell	Until your next turn you have 2 more Guard, and a blow meant for a friend beside you falls on you instead. Being called, squeezed or burned is not a blow. 1 Swell, and 1 more for each blow you take for somebody else.
+s.ram	Ram	shoved,roll,swell	3 harm to somebody beside you. If it lands, they are shoved 2 squares. 1 Swell if they move.
+s.throw	Throw	dragged,reach,roll,heavy,swell	7 harm from up to 3 squares away. If it lands, the line comes back with them on it, and they are dragged 1 square. 1 Swell if they move.
+s.haul	Haul	dragged,reach,heavy,swell	Anybody up to 3 squares away, friend or foe, is dragged 2 squares. There is no roll, and no harm in it. It works on a barrel. 1 Swell if they move.
+s.pin	Pin	pinned,reach,roll	4 harm from up to 2 squares away. If it lands, they are pinned.
+s.lamp	Lamp	oil,fire,roll,swell,covered	5 harm from up to 2 squares away. If it lands on somebody standing in oil, the oil goes up. 1 Swell when it does.
+s.flare	Set light	oil,brine,fire,fog,swell,covered	Lights any square of oil or brine up to 4 squares away. Oil burns. Brine goes up as fog. No roll, and nobody has to be standing there. 2 Swell.
+s.leave	Night light	under,breath,swell	Leaves a light on for you, or for a friend up to 3 squares away. The next time they would go under they get up again at once, with 1 Life, and the light goes out. 1 Swell.
+s.bell	Bell	shoved,roll,heavy,swell	5 harm to somebody beside you. If it lands, they are shoved 1 square. 1 Swell if they move.
+s.toll	Toll	dazed,brine,fog,breath,swell	Every foe standing in brine is dazed, however far away. All the fog on the board settles at once. 1 Swell if anybody was dazed by it.
+s.steady	Steady	under,held,breath,swell	7 Life back for you, or for a friend up to 3 squares away. It gets them up if they are under, and out of anything that is holding them. It works on oak. 1 Swell.
+s.hew	Hew	opened,roll,guard	6 harm to somebody beside you. If it lands, they are opened up.
+s.trip	Trip	pinned,reach,roll	4 harm from up to 2 squares away. If it lands, they are pinned.
+s.cut	Cut	action,roll,harm	4 harm to somebody beside you. The first one to land each turn gives you the action back.
+s.whack	Whack	dazed,roll	1 harm to somebody beside you. The first time it lands on them they are dazed, mostly by the shame. It will not work on the same one twice.
+s.no	No	swell,harm	Until your next turn nothing hurts any of you. The blows still land. They do not do anything.
+s.line	All the line	dragged,pinned,fog,swell	16 harm to one foe, from anywhere you can see it, with no roll. Then it is dragged the whole way to you, heavy or not, and pinned.
+s.day	Broad day	dazed,covered,swell	4 harm to every foe, wherever they are, and all of them are dazed.
+s.peal	The long peal	under,held,dazed,swell	Everybody who is under gets up, everybody who is held is let go, and each of you has 8 Life back. The drowned are dazed.
+s.push	Push	shoved,heavy,action	Anybody beside you, friend or foe, is shoved 1 square. There is no roll. A barrel goes over instead, and comes open.
+s.bandage	Bandage	under,held,oak	9 Life back for you, or for somebody beside you. It gets them up if they are under.
+s.pitch	Nails and pitch	oak,under,held	12 Life back for somebody made of oak, if they are beside you. It gets them up if they are under.
+s.oil	Flask of oil	oil,fire,reach	Breaks up to 3 squares away, and covers that square and the four round it. If any of it lands on fire, all of it goes up.
+s.salt	Bag of salt	salt,drowned,reach	Spills up to 3 squares away, on that square and the four round it. It does nothing to brine.
+s.cover	The lamp	covered,action	Some things hunt by light. Cover the lamp and they will have to find something else.
+s.speak	Speaking	action,roll,reach	Most foes can be spoken to from up to 3 squares away. What there is to say depends on who they are, and on how things are going. Some of it is a roll and some is not. The same line is harder to swallow each time.
+f.bailiff	The Bailiff	theirs,heavy,held	It is a crab. It takes hold of people first, and squeezes them afterwards.
+f.caller	A Caller	theirs,drowned,brine,salt	It has come for one of you in particular, and has the name ready.
+f.curate	The Curate	theirs,flies,poorly	A gull, the height of a man. It does not care to be near anybody who is well.
+f.wrecker	A Wrecker	theirs	He does this for the money, and stops when there is no money in it.
+f.linkman	The Linkman	theirs,fire,oil,brine	He carries the light for the others. If he is moved into brine it goes out, and he goes home.
+f.lanternmouth	The Lanternmouth	theirs,heavy,fire	It bites whatever is lit, and is not particular whose side it is on.
+m.grip	Grip	held	{n} harm to somebody beside it. If it lands, they are held.
+m.squeeze	Holds	held	{n} harm to whoever it is holding. There is no roll.
+m.grasp	Grasp		{n} harm to somebody beside it.
+m.calls	Calls	dragged	From brine, at any distance: {n} harm with no roll, and they are dragged 2 squares nearer.
+m.attends	Pecks	poorly	{n} harm to somebody beside it who is poorly.
+m.cuts	Cuts		{n} harm to somebody beside him.
+m.gang	Gang		2 more if another foe is beside the same person.
+m.throws	Throws	fire	{n} harm from up to 3 squares away. It is fire, and oak feels it more.
+m.lights	Fire	oil,fire	Lights the oil that somebody is standing in, from up to 4 squares away. There is no roll.
+m.bites	Bites		{n} harm to whatever it has seen, beside it.
+m.waits	Waits		It is waiting for somebody to be poorly. After {n} turns of that it goes home.
+m.drifts	Dark		It can see no light. After 2 turns of that it leaves.
+m.runs	Runs		He has had enough. He will be gone as soon as your turn is over.
+m.home	Leaves		His light is out, and he is going home.
+m.comes	Comes		On the way to somebody, and too far off to do anything this turn.

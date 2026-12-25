@@ -31,6 +31,69 @@ def words():
     assert not missing and not hitmiss
 
 
+def terms():
+    """everything in a fight is explained, the numbers are the ones in the rules, and every page fits"""
+    h = PC(BUILD, native=ALL); A = h.api; F, G = A.F, A.G
+    T = {l.split('\t')[0]: l.split('\t')[1:] for l in (ROOT / 'engine/terms.txt').read_text().split('\n') if '\t' in l and l[0] != '#'}
+    A.intro('low'); A.H.refresh(True); h.run(1500); press(h, -1); S = G.S
+    used = set()
+    for n, s in F.SKILL.items():
+        name, by, t = T['s.' + n]
+        assert name == s.name, n
+        if s.harm: assert t.startswith('%d harm' % s.harm), n
+        if s.reach and 1 < s.reach < 9: assert 'up to %d squares away' % s.reach in t, n
+        if s.reach == 1: assert 'beside you' in t, n
+        used |= set(by.split(','))
+    for n, i in F.ITEM.items():
+        assert n in T['s.' + n][0].lower() or T['s.' + n][0] == i.name, n
+        if i.reach > 1: assert 'up to %d squares away' % i.reach in T['s.' + n][2], n
+    for n, x in F.KIND.items():
+        if x.side != 2: continue
+        moves = set(A.Rd.MOVES[n].split(','))
+        does = {str(k)[3:] for k in x if str(k).startswith('do_')} - {'comes'} | ({'waits'} if n == 'curate' else set())
+        assert moves - {'gang'} == does, (n, moves, does)
+        for m in moves: assert 'm.' + m in T, m
+        by = set(T['f.' + n][1].split(',')); used |= by
+        for flag, term in (('heavy', 'heavy'), ('drowned', 'drowned'), ('flies', 'flies')): assert bool(x[flag]) == (term in by), (n, flag)
+        assert T['f.' + n][0].lower() == x.name.lower(), n
+    # a good stretch of the rules themselves, against what is said of them
+    def t(k): return T['t.' + k][2]
+    assert 'Everybody has two' in t('action') and '3 rounds' in t('under') and 'fills to 6' in t('swell')
+    pages = leaves = 0
+    for size in ('medium', 'small'):
+        A.U.set_size(size)
+        for depth in (1, 2, 3):
+            S.depth = depth
+            ats = []
+            for u in S.units.values():
+                if u.side == 1: ats += [dict(skill=n, u=u) for n in list(F.KIND[u.kind].does.values()) + [F.KIND[u.kind].breaker]]
+                if u.side == 2: ats.append(dict(foe=u))
+            who = S.units[1]
+            ats += [dict(skill=n, u=who) for n in ('hew', 'trip', 'cut', 'whack')] + [dict(term=k) for k in T if k[0] in 'st'] + [dict(all=True)]
+            for k in ('linkman', 'wrecker', 'lanternmouth'):
+                f = h.L.table_from(dict(S.units[5].items())); f.kind = k; ats.append(dict(foe=f))
+            for at in ats:
+                G.mode = 'read'; A.Rd.open(h.L.table_from(at)); pages += 1
+                for leaf in range(9):
+                    A.H.refresh(True); h.run(1500); h.trouble(); leaves += 1
+                    if leaf == 0: first = len(h.panel)
+                    if leaf < 2 and depth == 2: h.shot()
+                    foot = [q for q in A.U.hits.values() if q[2] >= 700]
+                    if G.place().split('.')[-1] != str(leaf + 1): break
+                    if len(foot) < (2 if at.get('all') else 3): break
+                    press(h, -1)
+    # held, read and put away again: the board is the same picture, and nothing has been spent
+    A.U.set_size('medium'); S.depth = 2; G.mode = 'act'; G.changed(); A.H.refresh(True); h.run(1500)
+    was = bare(h, S); made = A.P.made
+    for q, says in ((A.U.holds[2], True), (A.U.holds[3], False), (A.U.holds[5], True)):
+        h.hold(int(q[1] + q[3] / 2), int(q[2] + q[4] / 2), says=says); assert G.mode == 'read', q[2]
+        c = h.cost(lambda: press(h, 1 + sum(x[2] < 700 for x in A.U.hits.values()))); assert G.mode == 'act', G.place()
+    assert bare(h, S) == was, (was, F.pack(S))
+    h.tap(16 + 22 + 45, 454 + 20); assert G.mode == 'read', 'the question mark'
+    assert h.key('back') is not False and G.mode == 'act'
+    print('terms: %d explained, %d pages on %d leaves, back to the board in %d steps' % (sum(k[0] == 't' for k in T), pages, leaves, c))
+
+
 def yard():
     h = PC(BUILD, native=ALL)
     for size in ('medium', 'small'):
@@ -43,6 +106,10 @@ def yard():
 DICE = {'yours': 0, 'theirs': 0}
 
 
+READ = [0]
+def bare(h, S): return re.sub(r'(time|taps|sel)=[\d.]+', '', h.api.F.pack(S))     # a fight, but for the clock
+
+
 def play(h, rnd, steps, costs=None):
     """somebody who mostly presses sensible things"""
     A, G = h.api, h.api.G
@@ -50,6 +117,11 @@ def play(h, rnd, steps, costs=None):
         if A.screen() != 'fight': return
         m = G.mode
         l = [q for q in A.U.hits.values() if q[2] > 46]
+        if m in ('act', 'more') and len(A.U.holds) and rnd.random() < .06:    # reads about something. The fight waits
+            q = rnd.choice(list(A.U.holds.values())); was = bare(h, G.S)
+            h.hold(int(q[1] + rnd.random() * q[3]), int(q[2] + rnd.random() * q[4]), says=rnd.random() < .7)
+            if G.mode == 'read': READ[0] += 1; assert bare(h, G.S) == was, 'reading changed something'
+            continue
         if m == 'act':
             r = rnd.random()
             if r < .5: x, y = 90 + 155 * rnd.choice((0, 0, 0, 1, 2)), 589
@@ -113,7 +185,8 @@ def wild(n, seed, **kw):
         if rnd.random() < .8:
             l = list(h.api.U.hits.values())
             if l: r = rnd.choice(l); x, y = min(479, max(0, int(r[1] + rnd.random() * r[3]))), min(799, int(r[2] + rnd.random() * r[4]))
-        if k < .93: h.tap(x, y, rnd.choice((50, 300, 600, 1500)))
+        if k < .1: h.hold(x, y, rnd.choice((50, 600, 1500)), rnd.random() < .7)
+        elif k < .93: h.tap(x, y, rnd.choice((50, 300, 600, 1500)))
         elif k < .97: h.key('back')
         else: h.swipe(rnd.choice((1, -1)))
         h.trouble(); been.add(h.api.screen())
@@ -195,7 +268,7 @@ def touching():
 if __name__ == '__main__':
     q = sys.argv[1:] == ['quick']
     t = time.time()
-    words(); yard(); touching(); bases(); fights(6 if q else 30); print('dice shown: %(yours)d of yours, %(theirs)d of theirs' % DICE)
+    words(); terms(); yard(); touching(); bases(); fights(6 if q else 30); print('dice shown: %(yours)d of yours, %(theirs)d of theirs' % DICE, '; read about something %d times' % READ[0])
     for s in range(1 if q else 4): wild(300 if q else 1000, s, native=ALL if s else ())
     wild(200, 9, fail_images=True); wild(200, 10, refuse=['seek'])
     slow(100 if q else 200)

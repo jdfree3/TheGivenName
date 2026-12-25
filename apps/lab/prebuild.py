@@ -13,6 +13,7 @@ for p in ('maker.lua', 'ink.lua'):                   # no drawing on masks in th
 pk = packer.Pack(build)
 packer.fight_art(pk, both=(1, 2, 3, 4, 5, 6, 12, 13, 14, 17, 20), one=(16, 19, 21, 22))
 packer.words(build, HERE / 'words.txt')
+packer.terms(build)
 # the day: its pages, its places, its people, and what they carry
 scenes.SHOW = True
 sc = scenes.load(HERE / 'scenes')

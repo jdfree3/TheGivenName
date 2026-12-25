@@ -181,6 +181,7 @@ def fight_art(pk, both, one):
             pk.figure('f%02dr' % k, pic('is_r%02da' % k), pic('is_r%02dm' % k))
     for n in ('basew', 'baseb', 'baseg', 'basewbig', 'basebbig', 'diew', 'dieb'):
         pk.figure(n.replace('die', 'small'), pic('is_%sa' % n), pic('is_%sm' % n))
+    pk.figure('bank', pic('is_banka'), pic('is_bankm'))
     for kind in range(4):
         for shape in range(16):
             a, m = pic('is%d%02da' % (kind, shape)), pic('is%d%02dm' % (kind, shape))
@@ -206,6 +207,23 @@ def words(build, path):
     assert len(body.encode()) <= 30720
     (Path(build) / 'data/words.txt').write_text(body)
     return len(out)
+
+
+def terms(build):
+    """what everything in a fight is called: key, name, the terms explained beneath it, text"""
+    out, keys, wants = [], set(), []
+    for n, l in enumerate((ROOT / 'engine/terms.txt').read_text().split('\n'), 1):
+        if not l or l.startswith('#'):
+            continue
+        c = l.split('\t')
+        if len(c) != 4 or len(l.encode()) > 480 or c[0] in keys or re.search('[\u2013\u2014!"]| - ', l) or re.search(r"(?<=\w)[-'](?=\w)", l):
+            sys.exit('terms line %d' % n)
+        keys.add(c[0]); wants += [(n, 't.' + x) for x in c[2].split(',') if x]
+        out.append(l)
+    lost = [n for n, k in wants if k not in keys]
+    if lost:
+        sys.exit('terms: not explained, lines %s' % lost)
+    (Path(build) / 'data/terms.txt').write_text('\n'.join(out) + '\n')
 
 
 def table(build, path, columns):

@@ -90,6 +90,7 @@ local function act(fn, ...)
 end
 H.act = act
 
+local held = false                           -- a finger that has been read about: its lifting is not a tap
 local mine = false                           -- a finger that is drawing belongs to the app until it lifts
 function H.on_input(ev)
   if type(ev) ~= 'table' then return false end
@@ -110,7 +111,17 @@ function H.on_input(ev)
         return true
       end
     end
+    -- a finger held on something that can be read about. The reader says so while it is still down (0.3.3),
+    -- or, if it does not, calls it a long touch when it lifts. Held on anything else it is only a slow tap
+    if ph == 'down' then held = false; return true end
+    if ph == 'hold' and app.hold and not held and not H.too_early() then
+      flush()
+      held = act(app.hold, math.floor(ev.x or 0), math.floor(ev.y or 0)) ~= false
+      if held then H.taps = H.taps + 1 end
+      return true
+    end
     if ph ~= 'up' then return true end
+    if held then held = false; return true end
     H.taps = H.taps + 1
     if H.too_early() then
       H.ignored = H.ignored + 1
@@ -119,6 +130,7 @@ function H.on_input(ev)
     end
     flush()
     local g = tostring(ev.gesture or '')
+    if (g == 'long' or g == 'hold') and app.hold and act(app.hold, math.floor(ev.x or 0), math.floor(ev.y or 0)) ~= false then return true end
     if app.swipe and (g == 'swipe_left' or g == 'swipe_right') then act(app.swipe, g == 'swipe_left' and 1 or -1)
     else act(app.tap, math.floor(ev.x or 0), math.floor(ev.y or 0)) end
     return true

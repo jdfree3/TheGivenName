@@ -182,6 +182,8 @@ function P.sweep()
   for slot, p in pairs(slots) do if p.frame ~= frame then old[#old + 1] = slot end end
   for _i, slot in ipairs(old) do drop(slot) end
 end
+-- it is not on this page, but the next one is likely to want it back
+function P.keep(slot) if slots[slot] then slots[slot].frame = frame end end
 function P.alive() local n = 0; for _k in pairs(slots) do n = n + 1 end return n end
 function P.has(slot, key) return slots[slot] and slots[slot].key == key end
 
