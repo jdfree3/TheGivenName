@@ -1,0 +1,83 @@
+crake	ticket,signature,signatures,names,sign		“Three,” says Miss Crake. “Not two and a good reason.”
+crake	pell,mr pell,wreck,ship		“He was an actor,” says Miss Crake. “He still is, but now he is paid.”
+crake	nance,mrs nance,village,stall,shop		“Count your change,” says Miss Crake. “Then count your fingers. She is a very good woman.”
+crake	rudge,butts,wreckers,wrecker,men,cart		“They are paid by the day, and fed at four,” says Miss Crake. “I would not get between them and the second thing.”
+crake	toller,mr toller,hole,drop,little drop,her		“Mr Toller does not keep a pet,” says Miss Crake. “It says so on the board. I painted it myself, both times.”
+crake	fifth,five,bailiff,rent,night		“It comes at about two,” says Miss Crake. “It signs anything. It cannot help itself. Do keep something back for it.”
+crake	sluice,tide,flood,five o clock,under		“The lower half goes under,” says Miss Crake. “The wreck and the butts. People like to be shown that sort of thing once, somewhere it is only wet.”
+crake	gate,far gate,six,out,outside		“It is exactly like this one,” says Miss Crake. “People are always disappointed.”
+crake	bell		“That is for people who have been too long,” says Miss Crake. “I ring it, and they come. Mostly I think that they had only lost count.”
+crake	watch,time,clock,hour		She tells you the time to the minute. She does not look at the watch to do it.
+crake	keyhole,mask,mark,outdoors		“My mother put it on,” says Miss Crake, and touches the keyhole. “She said that I always looked as if I were through it.”
+crake	boy,bees,failed,honey		“He sends a jar every autumn,” says Miss Crake. “I have not opened any of them.”
+crake	you,miss crake,crake,yourself		“I am the gate,” says Miss Crake, and thinks. “I mean that I keep it.”
+crake	water,drams,pump		“There is the pump,” says Miss Crake. “Sleep costs a dram each as well. People never believe that until it is dark.”
+crake	?		“That will be on the board,” says Miss Crake. It is not on the board.
+crake	?		“I could not say,” says Miss Crake. She means that she could, and has thought better of it.
+crake	?		She writes the word down, in a column of words like it. “Go on,” she says.
+pell	rescue,rescued,saved,saving,four hundred		“The best was a girl of nine,” says Mr Pell. “She did not use the ladder. She told me that my supper was getting cold.”
+pell	dropped,nineteen,twenty,fall		“One was a bishop,” says Mr Pell. “He said he was sorry on the way down, which was generous. It was I who was falling.”
+pell	arm,groan,voice,acting,actor,theater,stage		“I gave my Drowned Father in eleven towns,” says Mr Pell. “In the end I was asked to stop. There were a lot of fathers in.”
+pell	egg,eggs,food,lunch		“It is a real egg,” says Mr Pell. “One has to have something to be interrupted at.”
+pell	toller,hole,drop,her,lamp		“He and I do not speak,” says Mr Pell. “He told me once that he had seen better falls. He has, too. That is what hurt.”
+pell	crake,miss crake,gate		“She came to see me drown,” says Mr Pell. “She sat right at the front. Afterward she told me what time it was.”
+pell	nance,mrs nance,stall,village,jug		“I have one of her jugs,” says Mr Pell. “I have four.”
+pell	brass,diver,suit,peg,pegs,hole in her side		“Take it,” says Mr Pell. “Leave something on the peg, though. I worry about the peg.”
+pell	barrel,rain,water,brine		“What barrel?” says Mr Pell, a little too fast, and in the wrong voice.
+pell	ship,wreck,second attempt,first attempt,boat		“The First Attempt floated,” says Mr Pell. “They were very embarrassed.”
+pell	sister,letter,family		“She keeps a public house, and has never been rescued from anything,” says Mr Pell. “We write.”
+pell	sluice,tide,flood,wet		“I am taken off at a quarter to,” says Mr Pell, “in a small boat, by a man called Eric. I do not count those.”
+pell	anchor,mask,mark		“It is an anchor,” says Mr Pell, “but it is upside down, so that I can see it is an anchor. One needs reminding.”
+pell	?		“I am unconscious,” says Mr Pell.
+pell	?		He gives it some thought, and then groans, which seems to be the answer.
+pell	?		“Now that,” says Mr Pell, “is what I would call a good word to go down with.”
+nance	toller,mr toller,hole,drop,oil,lamp,lamps,her,name,pet,little drop	heard_duchess:1,note_duchess:1	“That will be for Duchess,” says Mrs Nance. “He says it is for the lamps. He has four lamps. He buys oil for a cathedral.”
+nance	duchess	heard_duchess:1,note_duchess:1	“I never said it,” says Mrs Nance. “She likes a boot. He has mine.”
+nance	mother,mothers,old mrs nance		“She had this stall,” says Mrs Nance. “I have not changed anything. I have not been let.”
+nance	jug,jugs,pot		“I have them sent,” says Mrs Nance. “By my mother.”
+nance	scale,scales,thumb,weight		“It is a very old thumb,” says Mrs Nance. “It gets tired, and I put it down somewhere.”
+nance	rudge,butts,wreckers,wrecker,tea,four	knows_tea:1	“They stop at four for their tea,” says Mrs Nance. “He cannot abide it cold. You could rob them blind at five past, if they had anything.”
+nance	quill,mr quill,hat,forger,man,signatures	asked_quill:1	“I have not seen him,” says Mrs Nance. “If I had, I would say that he is behind the left hand house, and that he owes me for ink.”
+nance	houses,house,doors,door,knock,village		“They were going to put backs on,” says Mrs Nance. “Then they saw that nobody went round to look.”
+nance	pell,mr pell,wreck,rescue		“He bought a jug from me, and wept,” says Mrs Nance. “I gave him another one, to make him stop.”
+nance	crake,miss crake,gate		“Pays what it says on the label,” says Mrs Nance, as if it were an illness.
+nance	water,drams,dram,price,prices,money		“Everything is dear,” says Mrs Nance, “and you can always put it back. That is all that there is to know about buying.”
+nance	bailiff,rent,night,fifth		“It took a jug from me once,” says Mrs Nance. “It cried. I did not know that they could.”
+nance	practice,sword,wooden		“That one is called Practice,” says Mrs Nance. “Two drams. I have sold it six times. They will bring it back.”
+nance	rope,line		“Mr Pell likes a rope,” says Mrs Nance. “It makes him feel that somebody has gone to trouble.”
+nance	tally,mask,mark		“Five to a gate,” says Mrs Nance. “My mother put it on. She was counting something, and I was the nearest thing.”
+nance	?		“I do not stock it,” says Mrs Nance.
+nance	?		“If I had one of those, I would have sold it to you,” says Mrs Nance.
+nance	?		She looks under the counter for it, to be polite.
+rudge	daisy,flower,mask,mark		“It was hers,” says Rudge. “She was eight. She is all right, she has a shop. She got a better one, and I kept this.” He looks at you. “What did you think?”
+rudge	tea,four,cup,kettle	knows_tea:1	“On the dot,” says Rudge. “And hot. I am not a hard man, but I have had it cold.”
+rudge	sandwich,food,lunch,denny		“That is Denny’s,” says Rudge. “He does his own. We do not talk about what is in it.”
+rudge	wreckers,wrecker,wrecking,work,job		“There was no future in it,” says Rudge. “You need ships. We had a lamp, and a rock, and nobody came for six years.”
+rudge	parish,paper,pay,paid,money		“Four drams an hour,” says Rudge. “And you get to meet people.”
+rudge	win,lose,lost,beaten		“It is all in how you go down,” says Rudge. “I have been to watch Mr Pell. I took notes.”
+rudge	crake,miss crake,gate		“She set about us with a broom, for her ticket,” says Rudge. “All three of us. She was seventy.”
+rudge	toller,hole,drop,her,little drop		“We do not go up there,” says Rudge. He looks at his boots. He has odd ones.
+rudge	nance,mrs nance,stall,jug		“That is a proper robber,” says Rudge, with great respect.
+rudge	targets,target,straw,arrows		“They do not hit back,” says Rudge. “It gives people ideas.”
+rudge	knee,left		“You want to see to that,” says Rudge, “while you are young.”
+rudge	?		“You would have to ask Denny,” says Rudge. Denny shakes his head.
+rudge	?		He turns his paper over to see if it is on the back.
+rudge	?		“No idea,” says Rudge. He is a happy man.
+toller	duchess,her,pet,name		“I do not know who you mean,” says Mr Toller, and looks at the hole, to be sure that it did not hear him.
+toller	wicks,lamps,lamp,light,oil		“You trim them from underneath,” says Mr Toller. “That is why I was down there. It was going to be ten minutes.”
+toller	tuesday,week,long		“You lose count,” says Mr Toller. “I went by the ham.”
+toller	tea,cup,biscuit,saucer		“Is it still hot?” says Mr Toller.
+toller	board,parish,sign		“It was going to say DO NOT FEED IT,” says Mr Toller. “I had them change that.”
+toller	moon,mask,mark		“My wife put it on,” says Mr Toller. “She said that it was so that she would know which way was up, if I came home late.”
+toller	wife,mrs toller		“She was the one who heard it first,” says Mr Toller. “Down there. She said, that is only somebody who wants their supper.”
+toller	nance,mrs nance,stall		“She tells people things,” says Mr Toller. He does not seem to mind.
+toller	?		“I could not tell you,” says Mr Toller. “I have been down a hole.”
+toller	?		He cups a hand to his ear, and then listens to something else.
+all	tam		Tam looks round at his name, and is handed something to hold.
+all	mrs tallow,tallow		“She is worth the three of you,” you are told. Mrs Tallow does not dispute it.
+all	fair copy,copy,oak,figurehead		“I am standing here,” says Fair Copy. It is not a complaint. It thought that you might be looking for it.
+all	sea,her,tide,ocean		There is a short silence, of the kind that people leave for the sea.
+all	weather,rain,sky		You are told that it looks like being fine. It has looked like being fine for years.
+all	jug		Everybody has one of Mrs Nance’s jugs. Nobody has ever seen anyone buy one.
+all	practice,practice shore,shore		“You get out of it what you put in,” you are told. “Mostly people put in a foot.”
+all	parish		“They mean well,” you are told, in the voice that people keep for it.

@@ -1,0 +1,138 @@
+.scene BU The butts
+.plate lbutts
+.page 01
+The butts are where you learn to hit things that hold still. In front of them is a cart with three men on it, who do not. The parish hires them by the day. They were real wreckers once, and are very reasonable.
+
+“Four drams an hour,” one is telling the others, “and our tea.”
+.set note_butts 1
+.turn 02 Go up to them
+
+.page 02 kind=hub
+?!sig_rudge They have seen you. One of them has put down his sandwich.
+?sig_rudge&fought The men on the cart are comparing bruises. They seem very happy with them.
+?sig_rudge&!fought The men on the cart are having a sit down, which is what they were having before.
+
+* The men on the cart | 03 | if !sig_rudge | at 298 120
+* Rudge, on the cart | 09 | if sig_rudge | at 298 120
+* The targets | 08 | if !shot | at 148 135
+
+.face rudge Rudge
+.page 03
+“Afternoon,” says Rudge, whatever time it is. “It says here that you are to be set upon.” He has a paper, and shows you where.
+
+There is a daisy on his mask. He sees you look at it.
+
+“We are not to hurt you,” he says. “Much.”
+
+* “Begin, then.” (A fight) | fight:butts
+* “What do you get if you lose?” | 04 | check wits lore 14 05 | help tallow
+* “When is your tea?” | 06 | check voice persuade 15 07 | help knows_tea
+* Ask about a word. (Type it) | ask:rudge
+* “We will come back.” | 02
+
+.page 04
+Rudge reads the paper again. He turns it over, and does a sum on one of the others.
+
+“It is the same,” he says. “Win or lose. It is the same.”
+
+“Fourteen years,” says the one with the sandwich. “I have a knee from this.”
+
+They vote. Rudge signs on the wheel of the cart, and asks that if anybody wants to know, you won.
+.set sig_rudge 1 sigs +1 hour +1 note_rudge 1
+.turn 02 Promise
+
+.page 05
+“That is all in there, is it?” says Rudge.
+
+He is not offended. He is a man who has been asked a hard question in front of people, and has thought of a way round it.
+
+“Lads,” he says.
+.turn fight:butts Here they come
+
+.page 06
+“Four,” says Rudge. “On the dot. He cannot hit a thing after four, if he has not had it.”
+
+You say that it must be nearly four. All three of them look at the sun, and ask themselves whether they are thirsty, and find that they are.
+
+They sign, to get it over with. It is very good tea. You all feel better for it.
+.set sig_rudge 1 sigs +1 hour +1 life +6 had_tea 1 note_rudge 1
+.turn 02 Say thank you
+
+.page 07
+“Oh, we have had it,” says Rudge, kindly.
+
+He folds up his paper, and then his sleeves.
+
+“That is what all this is,” he says, and shows you. “Tea.”
+.turn fight:butts Here they come
+
+.page 09
+?fought “You went for him, and I thought that you would go for me,” says Rudge. “I was just telling them. I thought that was very nice.”
+?!fought “We ought to do this more,” says Rudge. He means sitting down.
+
+* Ask about something. (Type a word) | ask:rudge
+* Leave them to it. | 02
+
+.page 20
+Rudge signs from where he is, which is on his back.
+
+“That was very nice,” he says. “Did you see that, Denny? With the feet? That is what I was telling you.”
+
+He pays you four drams. It turns out that there is a prize. Nobody has ever asked for it.
+.set sig_rudge 1 sigs +1 hour +1 fought 1 water +4 note_fought 1
+.turn 02 Help them up
+
+.page 21
+They have gone home early. Rudge comes back for his hat, and signs while he is there.
+
+“They will want to put on the paper that we ran,” he says. “We walked. Put walked.”
+
+You put walked.
+.set sig_rudge 1 sigs +1 hour +1 note_rudge 1
+.turn 02 Give him his hat
+
+.page 22
+You come round under the cart. There is a coat under your head, and somebody has put a wet cloth on Tam.
+
+“You drop your left,” says Rudge. “Everybody drops their left.”
+
+He has signed it. He shows you the paper. “It says set upon,” he says. “It does not say win.”
+.set sig_rudge 1 sigs +1 hour +2 fought 1 lost_butts 1 note_beaten 1
+.turn 02 Sit up slowly
+
+.plate lbutts
+.page 08
+Tam hits the second target in the middle, and then does it again, to show that it was on purpose. Mrs Tallow hits the post four times. She does it so exactly that it must be what she was aiming at.
+
+“Have a go,” says Tam.
+
+* Throw at the third one. | 10 | check grace handle 13 11 | help tam
+* Let Fair Copy try. | 12 | set shot 1 like_copy +1 pennies +1
+
+.page 10
+It goes in so near the middle that for a moment nobody says anything.
+
+There is a penny in the straw behind it, left over from somebody’s bet, some other summer.
+.lesson A penny buys one more throw of the die, after a bad one. You can carry three.
+.set shot 1 pennies +1 learn_penny 1
+.turn 02 Keep the penny
+
+.page 11
+It goes over the target, and over the wall behind that, and into the parish.
+
+After a while, somebody over there says “Oy.”
+
+You all lie down for a bit. That is how you come to find the penny.
+.lesson A penny buys one more throw of the die, after a bad one. You can carry three.
+.set shot 1 pennies +1 learn_penny 1
+.turn 02 Get up again
+
+.page 12
+Fair Copy walks up to the third target with the harpoon and puts it in the middle, by hand.
+
+“Is that not it?” it says.
+
+It is, when you think it over, exactly it. Tam gives it the penny that he had bet himself. It gives the penny to you.
+.lesson A penny buys one more throw of the die, after a bad one. You can carry three.
+.set learn_penny 1
+.turn 02 Keep it safe

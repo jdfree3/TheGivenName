@@ -84,7 +84,7 @@ def fights(n):
                 h = PC(BUILD, native=ALL, store=h.store, start=h.now)
                 if h.api.kept() is None: break
                 assert h.api.kept() == before, 'the fight came back different'
-                press(h, 1); h.trouble()
+                press(h, 2); h.trouble()                    # under A day out
                 assert h.api.screen() == 'fight'
         ends[h.api.screen()] = ends.get(h.api.screen(), 0) + 1
         h.shot()

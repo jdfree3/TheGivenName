@@ -13,6 +13,7 @@
 ## Workshop
 
 * `art/` C ray marcher (`eng.h`) that prints true one bit wood engravings. `cast.c` masks, `plates.c` places, `spr.c` board figures, `title.c`, `board.py` and `yard.py` battle boards, `map.py`, `initials.py`, `sheet.py` for contact sheets. Build with `gcc -O3 -march=native -ffast-math -fopenmp cast.c -o cast -lm`, run as `K=0 ./cast out.pgm 3`
+* `art/lab.c`, `art/things.c` and `art/labart.py` draw the Practice Shore for Given Lab. Nothing in them is plot
 * `canvas/` `mk.py` and `ink.py` write every mockup into `canvas/project`. `prev.py NAME` draws one, `play.py` runs one with real clicks
 * `img/` finished pictures. `out/d/*.json` are the maps that bend a drawing onto a tilted mask (`GRID=file ./cast x`)
 * `canvas/ids.txt` picture names and their ids on the live canvas

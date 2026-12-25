@@ -1,9 +1,9 @@
 {
   "app_id": "givenlab",
   "display_name": "Given Lab",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "author": "Josh",
-  "description": "Where the rules of The Given Name are tried first. Stage 2: a yard to learn in, and two invented fights.",
+  "description": "Where the rules of The Given Name are tried first. Stage 3: a whole invented day, with a chart, water, people, gear and a night out.",
   "entry": "index.lua",
   "api": "2.26",
   "permissions": []

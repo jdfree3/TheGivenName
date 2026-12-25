@@ -1,0 +1,172 @@
+.scene VI The village
+.plate lvillage
+.page 01
+The Practice Village is three house fronts, held up from behind with poles. They are for practicing knocking. Each has a brass plate on the door, and behind each door there is more sea floor.
+
+The stall is real. So is the woman at it. She is more real than anybody you have met today.
+.set note_village 1 learn_place 1
+.turn 02 Look round
+
+.page 02 kind=hub
+?!sig_nance Somebody has chalked a clean step in front of every door. Somebody else has been standing on them.
+?sig_nance Mrs Nance is polishing the scale. She does the side that customers see.
+
+* The stall | 03 | at 325 175
+* The middle door | 10 | if !knocked | at 178 180
+* A man round the back, in a hat | 14 | if !quill_done | at 262 160
+
+.face nance Mrs Nance
+.page 03
+?!met_nance “This is a practice stall,” says Mrs Nance. “I have been practicing since I was nine.” Her thumb is on the scale. She sees you see it, and she leaves it there.
+?met_nance&!nance_sore “Back again,” says Mrs Nance. “That is how it starts.”
+?met_nance&nance_sore&!sig_nance “My mother is still upset,” says Mrs Nance. Her mother can be heard being upset, inside a house that has no inside.
+?met_nance&nance_sore&sig_nance “Mother says that you are not so bad,” says Mrs Nance. “She says it of very few.”
+.set met_nance 1
+
+* See what she has. | shop:nance
+* Ask her to sign. | 04 | if !sig_nance
+* Ask about something. (Type a word) | ask:nance
+* Leave the stall. | 02
+
+.page 04
+?!nance_sore “I sign for people who can buy a thing without being sold it,” says Mrs Nance. She puts a jug on the counter. It is a nice jug. “Nine drams. It was my mother’s.” There is one just like it under the counter. There are several.
+?nance_sore “You know what I want,” says Mrs Nance. The jug is still on the counter. It is still nine drams. From behind the house comes a sniff.
+
+* “How many mothers did you have?” | 05 | if !nance_sore | check wits notice 13 06 | help copy
+* Offer three, and start to walk off. | 05 | if !nance_sore | check voice persuade 15 06 | help tam
+* See her mother home. (An hour) | 09 | if nance_sore
+* Buy the jug for nine. | 07 | if water>8 | set water -9
+* Not today. | 03
+
+.page 05
+Mrs Nance looks at you for some time. Then she takes her thumb off the scale, which is how you know that you have been promoted.
+
+“Put your water away,” she says. “I would only have to carry it.”
+
+She signs your ticket like a woman slicing ham.
+.set sig_nance 1 sigs +1 note_nance 1
+.turn 08 Take it back
+
+.page 06
+“My mother,” says Mrs Nance, “is standing behind you.”
+
+She is, too. She is about a hundred. She has come out of the left hand house, which is as thick as a plank, and she has heard all of it.
+
+“What was that about my jug?” she says.
+
+It takes an hour to be sorry enough, and two drams, for the shock.
+.set nance_sore 1 hour +1 water -2
+.turn 03 Say sorry again
+
+.page 07
+You give nine drams for a jug. Mrs Nance looks almost sorry.
+
+“That is the worst bargain I have made anybody this year,” she says, and signs. “There. You have learned that in here, for nine. It costs more outside.”
+
+She wraps it up. It is, when you look at it properly, a very nice jug.
+
+“I like it,” says Mrs Tallow.
+.item A jug | It was somebody’s mother’s.
+.set own_jug 1 sig_nance 1 sigs +1 like_tallow +1 note_jug 1
+.turn 08 Take the ticket
+
+.page 08
+She hands the ticket back, folded. Inside the fold is a dram of water in a twist of oilskin, and it was not yours a minute ago.
+
+Tam has seen it. Nobody else has.
+
+* Give it back. | 11 | set gave_back 1
+* Say nothing. | 02 | set kept_dram 1 water +1
+
+.page 09
+Old Mrs Nance has to be walked right round the village, so as to arrive. She holds your arm. She tells you about everybody who has ever been rude to her, in order, and you come in at the end.
+
+“This one is not so bad,” she says through the door, to nobody.
+
+Her daughter signs without looking up.
+.set hour +1 sig_nance 1 sigs +1 note_nance 1
+.turn 08 Take it back
+
+.page 11
+“I know,” says Mrs Nance. “I wanted to see.”
+
+She puts it away. Then she gets it out again and gives it to you, so that you have the water after all, and her good opinion with it, which is heavier.
+.set water +1
+.turn 02 Thank her
+
+.plate lvillage
+.page 10
+You knock, since that is what it is for.
+
+“Who is it?” says somebody.
+
+There is nothing behind that door. You can see round the side of it. There is a pole, and a mile of sea floor.
+
+* Say who it is. | 12 | set knocked 1
+* Go round and look. | 13 | set knocked 1
+
+.page 12
+“Oh,” says the voice. “We thought that you would be taller.”
+
+There is a wait, and the sound of a chain going on. Then two drams are pushed out under the door in a saucer, as if for a cat.
+.set water +2
+.turn 02 Thank them
+
+.page 13
+There is nobody there. There is a pole, and beside the pole a rocking chair, which is still going, and a card on a nail that says BACK IN TEN MINUTES.
+
+Mrs Tallow sits down to wait. It takes three of you to get her up.
+.set waited 1
+.turn 02 Come away
+
+.face quill Mr Quill
+.page 14
+“Signatures,” says the man round the back, without moving his lips, which is no great trick in a mask. “All five, and dry by tomorrow. Eight drams.”
+
+He shows you some. They are beautiful. His Miss Crake is better than hers.
+
+* Buy them. | 15 | if water>7
+* “Whose have you done?” | 16 | if !asked_quill
+* “No, thank you.” | 17 | set quill_done 1
+
+.page 16
+“Bishops,” says Mr Quill. “Two wills. A christening. A love letter, once, for a man whose hands were full. They have four children.”
+
+He thinks about that one.
+
+“I would do that one again for nothing,” he says.
+.set asked_quill 1
+.turn 14 Go on
+
+.page 17
+“Suit yourself,” says Mr Quill. “It is a practice conscience as well, I dare say.”
+
+He is gone before anybody can think of an answer. Tam thinks of one an hour later, and is very pleased with it.
+.turn 02 Let him go
+
+.face copy Fair Copy
+.page 15
+“I would rather that you did not,” says Fair Copy.
+
+It has never said so about anything before. It has come to stand between you and Mr Quill, and it is quite wide.
+
+“I am a copy,” it says. “I tell people. It is only two words. He could put them at the bottom.”
+
+“It is only eight drams,” says Tam.
+
+* Buy them all the same. | 18 | set forged 1 water -8 like_copy -2 quill_done 1
+* Leave it. | 19 | set like_copy +2 quill_done 1
+
+.page 18
+Mr Quill does all five in the time that it takes to say them, and blows on the ink.
+
+Fair Copy has gone to look at one of the houses. It looks for a long while, for something with nothing behind it.
+.item Five signatures | In five hands, by one hand.
+.set note_forged 1
+.turn 02 Put them away
+
+.page 19
+“Thank you,” says Fair Copy. “I was going to be disappointed. I do not know yet what I do when I am.”
+
+Behind it, Mr Quill has picked up his hat and gone. He has left a very good drawing of the four of you, on the wall, in one line.
+.turn 02 Leave it there

@@ -1,0 +1,87 @@
+.scene GB The far gate | Six o’clock
+.face crake Miss Crake
+.page 01
+Miss Crake is in her box, with the lamp lit, as if she had been put away there for the night.
+
+“Ticket,” she says.
+.covered
+
+* Give her the ticket. | 02 | if sigs>2&!forged
+* Give her the ticket. | 03 | if sigs<3&!forged
+* Give her your own, with the names you got. | 02 | if sigs>2&forged
+* Give her your own, with the gaps in it. | 03 | if sigs<3&forged
+* Give her the one that Mr Quill did. | 04 | if forged
+
+.page 02
+She reads the names as if they were people.
+
+?sig_nance&!own_jug&!gave_jug “Nance,” she says. “And you have not got a jug. Well.”
+?sig_nance&own_jug “Nance,” she says. “I see that you have the jug. I have two.”
+?gave_jug “Nance,” she says. “I heard about the jug. That was well done.”
+?sig_pell “Pell. With both flourishes.”
+?sig_rudge&fought “Rudge. There is some of him on it.”
+?sig_rudge&!fought “Rudge. He has written walked, and underlined it.”
+?sig_toller&!killed_her “And Toller. So he is up, then.” Something goes out of her shoulders.
+?killed_her “And Toller,” she says, and looks at that one for some time. “It is very steady, for him.”
+.set passed 1
+.turn 05 Wait
+
+.page 03
+She counts the names. Then she counts the spaces.
+
+“It is three,” says Miss Crake. “It has always been three.”
+
+She looks at the four of you for about as long as it takes to boil an egg. Then she takes out her own pen, and signs on every line that is left.
+
+?asked_failed “I failed a boy nine times,” she says. “He keeps bees.”
+?!asked_failed “You will be bad at it out there as well,” she says. “Everybody is. Go on.”
+.set let_off 1
+.turn 05 Say thank you
+
+.page 04
+She holds it up to the lamp.
+
+“This is a very good Toller,” she says. “It is a better Nance than Nance.” She comes to the last one. “This is me.”
+
+Nobody says anything.
+
+“I have not had a hand as steady as that since my sister died,” says Miss Crake. She folds it up, and puts it inside her coat, and signs you a new one. “Which of you did not like it?”
+
+Everybody looks at Fair Copy.
+
+“That one can go first,” she says.
+.set caught 1
+.turn 05 Let it go first
+
+.page 05
+“There is a space for remarks,” says Miss Crake. “I have filled it in.”
+
+?lead_you Said who was in charge. Was.
+?lead_tam Said that Tam was in charge. Tam has asked for a copy.
+?lead_tallow Said that Mrs Tallow was in charge. Correct.
+?lead_none Took turns. Nobody could say whose it was.
+?gave_back Gave back a dram.
+?kept_dram One dram out, at Nance’s. We know.
+?pell_true Told Mr Pell the truth. He has not stopped talking about it.
+?pell_kind Lied to Mr Pell. He is delighted.
+?took_note Borrowed one diver’s brass. Left a note. Nobody has ever left a note.
+?took_brass Owes the wreck one diver’s brass.
+?washed Washed up after Toller.
+?knocked Knocked.
+.set note_out 1
+.turn 06 Go through
+
+.plate lout
+.page 06
+The far gate is just like the near one, except that nobody has painted it. At six it opens. On the other side is the same white floor, with no wall round it.
+
+?saw_post There is a board on this side too, put up by the parish, for morale. It says YOU ARE NOT IN PRACTICE NOW.
+?promise_tam “Is it now?” says Tam, very low. “Not yet,” you tell him. “I will say.”
+?true_tam “All the time?” says Tam, very low. “All the time.” He nods, and settles his hat.
+?!promise_tam&!true_tam Tam looks as if he would like to ask you something. He settles his hat.
+.turn 07 Go out
+
+.plate none
+.page 07 kind=end
+The end of the day.
+.turn 07 Again

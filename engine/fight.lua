@@ -99,6 +99,7 @@ function F.hurt(S, t, n, from, sort)
   local k = F.kind(t)
   if sort == 'blade' and k.oak then n = max(1, n - 2) end
   if sort == 'fire' and k.oak then n = n + 4 end
+  if sort == 'fire' and k.burns then n = n + 1 end
   if t.side == 1 and S.shield and S.shield == S.round then note(S, 'spared', t); return 0 end
   t.hp = t.hp - n
   S.harm = S.harm or { 0, 0 }
@@ -630,8 +631,9 @@ function F.your_turn(S)
 end
 
 ------------------------------------------------------------------ starting
--- def: units = { { kind, c, r, name = .. } }, ground = { brine = { c, r, c, r .. } }, bag, gift
-function F.new(def, depth, seed)
+-- party: { kind = { hp, max, breath } } for heroes who come as they are
+-- def: units = { { kind, c, r, life = .. } }, ground = { brine = { c, r, c, r .. } }, bag, gift
+function F.new(def, depth, seed, party)
   seed = floor(seed or 1)
   local S = { v = 1, id = def.id, depth = depth or 2, round = 1, units = {}, ground = {}, log = {}, gver = 1,
     rnd = { seed % 30000 + 1, seed // 7 % 30000 + 1, seed // 49 % 30000 + 1 }, bag = {}, gift = {}, lesson = def.lesson }
@@ -639,15 +641,18 @@ function F.new(def, depth, seed)
   local d = F.DEPTH[S.depth]
   for i, q in ipairs(def.units) do
     local k = F.KIND[q[1]]
-    local life = k.life or 1
+    local life = q.life or k.life or 1
     if k.side == 2 then life = floor(life * d.life + 0.5) end
     S.units[i] = { id = i, kind = q[1], side = k.side or 0, c = q[2], r = q[3], hp = life, max = life, acts = 0, breath = k.breath, swell = k.side == 1 and 0 or nil }
     if k.gift or (k.side == 1 and S.depth == 1) then S.gift[i] = true end
+    local p = party and party[q[1]]
+    if p then local u = S.units[i]; u.hp, u.max, u.breath = p.hp, p.max, p.breath; u.light = k.lit end
   end
   for k, l in pairs(def.ground or {}) do for i = 1, #l, 2 do S.ground[key(l[i], l[i + 1])] = { k = k } end end
   for _i = 1, 5 do F.rand(S) end
   for _i, f in ipairs(S.units) do local s = F.kind(f).start; if s then s(S, f) end end
   F.your_turn(S)
+  for _i, u in ipairs(S.units) do if u.side == 1 and F.kind(u).quick then u.acts = u.acts + 1 end end
   return S
 end
 F.pick = pick

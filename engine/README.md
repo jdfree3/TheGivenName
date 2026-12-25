@@ -11,6 +11,9 @@ Shared by both apps. `apps/*/prebuild.py` copies these modules into the build, s
 | `ink.lua` | Drawing on a mask, and the same ink bent onto a head held another way |
 | `book.lua` | The scene player, the save, and laying pages out on leaves |
 | `maker.lua` | Cutting, drawing and naming a mask |
+| `trip.lua` | The rules of a day: water, hours, the tide, who carries what, mending, sleeping, what is added to a die, typed words |
+| `land.lua` | The screens of a day: the die, chart, people, gear, stall, camp, journal, and where you were when you put it down |
+| `gear.lua` | What a thing in the hand, on the back or on the cord does in a fight |
 | `fight.lua` | The rules of a fight. No drawing and no words, so bots can play it. A fight is a plain table that can be saved as it stands |
 | `foes.lua` | What each kind of foe means to do, does, and can be told |
 | `words.lua` | What happened, as sentences. The foes' own lines come from a `words.txt` |
@@ -20,7 +23,8 @@ Shared by both apps. `apps/*/prebuild.py` copies these modules into the build, s
 
 ## Scene files
 
-They live in `sealed/scenes` and are packed at build time, so no page text is in the open part of the repo.
+The game's live in `sealed/scenes` and are packed at build time, so none of its text is in the open part of the repo.
+The Lab's invented day is in `apps/lab/scenes`.
 
 ```
 .scene 9Z Title of the heading | Note at its right
@@ -41,6 +45,25 @@ First paragraph, on one line or several.
 ```
 
 A check gives the skill, the number to reach, what is added to the die, and the page for failing.
+
+With `trip.lua` a scene can do more:
+
+```
+.face pell Mr Pell             a portrait at the left, with the name, on the pages that follow
+.page 02 kind=hub              a place: its choices are a numbered list, with Party, Camp and Chart under it
+* The barrel | 09 | if !barrel_done | at 388 242          the number is put on the picture as well
+* Carry him. | 04 | check brawn haul 15 05 | help tam.rope    attribute, knack, number, page for failing.
+                               What is added is worked out on the day. help: people, things, or flags
+.set water +4 hour +1 own_rope 1 note_pell 1 life_tam -4    not flags, but the real thing. See trip.lua
+```
+
+Ways on that are not pages: `ON` (whatever is due next, or the place itself), `chart`, `camp`, `ask:who`, `say:where`,
+`shop:whose`, `fight:which`. Conditions can use `water>7`, `hour>17`, `late`, `flooded`, `poorly`, `own_rope`, `at_gate`,
+`been_wreck` and `heard_name`. `.covered` says that the conditions on a page's choices leave nobody out.
+
+An app gives `T.D`: places, legs, goods, shops, fights and lessons, as in `apps/lab/app/src/day.lua`. What people know is in
+`asks.txt` (who, words, what it sets, text), and the journal is in `journal.txt`.
+
 `{name}` and `{mark}` are filled in. Pages with `kind=` are drawn by code and take their words from `.tag` lines.
 A page code is the scene and the page together: `9Z01`. Codes never change once a build has shipped, because
 saves and notes point at them.
@@ -59,11 +82,11 @@ The board is painted again only when somebody moves or the ground changes. Bars,
 host on top, so a blow costs almost nothing.
 
 `python3 tests/fights.py 200 novice` plays bots straight on the rules: `novice` presses the first button, `plain` thinks one
-step ahead, `good` uses everything, `talker` never strikes, `random` is random. Add `low`, `light`, `1`, `2` or `3` to narrow it.
+step ahead, `good` uses everything, `talker` never strikes, `random` is random. Add `low`, `light`, `butts`, `hole`, `rent`, `1`, `2` or `3` to narrow it.
 
 ## Tests
 
-`python3 tests/given_test.py` and `python3 tests/lab_test.py` run on `tests/pc.py`, a pretend reader with the
+`python3 tests/given_test.py`, `python3 tests/lab_test.py` and `python3 tests/day_test.py` run on `tests/pc.py`, a pretend reader with the
 device's font sizes, one reader at a time, at most eight pictures, and a panel that can be slow and lose redraws.
 Text that leaves the paper, lies on other text or lies under a picture stops the test.
 `python3 tests/previews.py` makes the preview pictures from safe screens only.

@@ -1,0 +1,121 @@
+.scene CA Camp
+.plate lcamp
+.page 01 kind=camp
+?at_gate&late You camp by the gate, against the wall. Everybody who ever camped here has written a name on it.
+?at_village&late You camp behind the middle house. It keeps off the wind as well as any other house.
+?at_drop&late You camp well back from the rail. Somebody small and distant is breathing.
+?!late It is early to stop, but nobody says so.
+
+* Tam: waxing a line | 02 | if late&!talk_tam
+* Tam: asleep, he says | 08 | if talk_tam
+* Tam: throwing at a post | 08 | if !late&!talk_tam
+* Mrs Tallow: has the kettle on | 10 | if late&!talk_tallow
+* Mrs Tallow: doing the wicks | 12 | if talk_tallow
+* Mrs Tallow: counting drams | 12 | if !late&!talk_tallow
+* Fair Copy: well back from the fire | 20 | if late&!talk_copy
+* Fair Copy: writing it all down | 24 | if talk_copy
+* Fair Copy: looking straight ahead | 24 | if !late&!talk_copy
+
+.face tam Tam
+.page 02
+“I keep thinking that I shall be frightened,” says Tam. “Out there. I get ready for it, and then there is something to do.”
+
+He is waxing a line that he waxed this morning.
+
+“What if I am,” he says, “and I just have not noticed?”
+.set talk_tam 1
+
+* “Then I will tell you when.” | 05 | set promise_tam 1 like_tam +1
+* “I am frightened all the time.” | 06 | set true_tam 1 like_tam +1
+* “Go to sleep, Tam.” | 07
+
+.page 05
+“Would you?” says Tam.
+
+He thinks it over, and it seems to be a weight off him.
+
+“Not in front of people, though,” he says.
+.turn 01 Promise him that as well
+
+.page 06
+He looks at you as if you had said that you could fly.
+
+“You don’t look it,” says Tam.
+
+“It is the mask.”
+
+“Oh,” says Tam. After a moment he puts a hand up to his own, to see.
+.turn 01 Say good night
+
+.page 07
+“I am asleep,” says Tam, and goes on waxing.
+.turn 01 Say good night
+
+.page 08
+?late “I am asleep,” says Tam. “I was asleep before, too.”
+?!late “I can hit it from here,” says Tam. “I could hit it from there as well, but you would not have seen.”
+.turn 01 Leave him to it
+
+.face tallow Mrs Tallow
+.page 10
+?tea_strong Mrs Tallow hands you a cup. It is black. You could stand a nail in it.
+?tea_weak Mrs Tallow hands you a cup. You can see the bottom. There is a spoon in it, and she has said nothing about the spoon.
+?tea_none Mrs Tallow hands you a cup of hot water. “It is not tea,” she says. “I would not do that to you.”
+?!tea_strong&!tea_weak&!tea_none Mrs Tallow hands you a cup, and watches to see what you do with it.
+
+It is a long while since anybody asked how you took a thing, and then remembered.
+.set talk_tallow 1 life_you +2
+
+* Ask why she gave her husband’s name. | 11
+* Drink it, and say thank you. | 01
+
+.page 11
+“He went out one February to see to a light,” says Mrs Tallow. “It was lit when they got there. So he had done that.”
+
+She turns her cup round by the handle, all the way.
+
+“I give his name at doors,” she says. “So that they know there is somebody who would ask.”
+.set mr_tallow 1 like_tallow +1
+.turn 01 Sit with her a while
+
+.page 12
+?killed_her “I would have put the lamps out, and waited,” says Mrs Tallow. “I ought to have said.” That is all that she says about it.
+?friend “There was a blanket down there,” says Mrs Tallow. “For a thing that size. He had hemmed it.”
+?!killed_her&!friend “Eight hours a night, and he never let one go out,” says Mrs Tallow, to a lamp. It is not clear which of them she is praising.
+.turn 01 Leave her to it
+
+.face copy Fair Copy
+.page 20
+“On the ship I looked straight ahead for nineteen years,” says Fair Copy. “I thought that I would miss it. But people go by on both sides now.”
+
+It considers the fire, from a careful distance.
+
+“I was carved from somebody,” it says. “They told me that much. What if she would not have liked it?”
+.set talk_copy 1
+
+* “Somebody wanted to see her every day.” | 21 | set like_copy +1
+* “She might have been flattered.” | 22
+* “Are you like her?” | 23 | set like_copy +1
+
+.page 21
+Fair Copy does not say anything for so long that you look to see if it has gone out.
+
+“From the front,” it says at last. “Yes. They would have had to be in the water. But I see what you mean.”
+.turn 01 Say good night
+
+.page 22
+“I would like that,” says Fair Copy. “I have been wondering whether to have the nose seen to.”
+.turn 01 Say good night
+
+.page 23
+“I have her nose,” says Fair Copy, “and I am told her temper, though I have not had occasion to use it.”
+
+It looks at its hands.
+
+“The rest I have had to make up as I went.”
+.turn 01 Tell it that so has everybody
+
+.page 24
+?late “I do not sleep,” says Fair Copy. “I will be here. It is what I am best at.”
+?!late “I have been told to rest,” says Fair Copy. “I am doing it now. How long does it go on for?”
+.turn 01 Leave it to that

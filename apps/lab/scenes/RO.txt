@@ -1,0 +1,81 @@
+.scene RO On the way
+.face tallow Mrs Tallow
+.page 01
+The salt keeps a print of everybody. Mrs Tallow walks on it as if somebody else had just washed the floor.
+
+“How do you take it?” she says, a good while after anybody has said anything.
+
+She means tea. There is no tea for a mile in any direction.
+
+* “Strong.” | 02 | set tea_strong 1
+* “Weak, with the spoon left in.” | 02 | set tea_weak 1
+* “I don’t, really.” | 02 | set tea_none 1
+
+.page 02
+?tea_strong “Hm,” says Mrs Tallow, and puts that away somewhere.
+?tea_weak “With the spoon in,” says Mrs Tallow. She has met such people before, and been civil to them.
+?tea_none She goes ten yards without a word. “Well,” she says, “you are young.” It is not true. She is saving you embarrassment.
+
+“Strong, for me,” says Tam.
+
+Nobody asked him. She has known how he takes it since he was four.
+.turn ON Walk on
+
+.plate none
+.face tam Tam
+.page 03
+There is something small and round out in the open, where the wind has cleared the salt from about it. Tam has it in his hand before anybody can say don’t.
+
+It is a cork on a string. Somebody has written SPARE on it, and been sure enough to underline it.
+
+“Spare what?” says Tam.
+.item A cork | For the cord. The first time its owner goes under in a fight, they come up again.
+.set own_cork 1
+.turn ON Keep it
+
+.face copy Fair Copy
+.page 04
+A post stands here with a board on it, put up by the parish, for morale. It says YOU ARE DOING VERY WELL.
+
+Fair Copy reads it twice, and then looks at the tracks. A good many people have stopped at this post. Some of them sat down.
+
+“Is it about us?” it says.
+
+* “Yes.” | 05 | set like_copy +1
+* “It says that to everybody.” | 06
+* “What do you think?” | 07 | set like_copy +1
+
+.page 05
+“I see,” says Fair Copy.
+
+It walks the next half mile a good deal taller, and tells a rock about it, in passing.
+.set saw_post 1
+.turn ON Walk on
+.page 06
+“Then it must have been true of some of them,” says Fair Copy, and is perfectly happy.
+.set saw_post 1
+.turn ON Walk on
+.page 07
+Fair Copy thinks. It takes the best part of a quarter of a mile.
+
+“I think that we are doing well,” it says at last. “Very was a kindness.”
+.set saw_post 1
+.turn ON Walk on
+
+.plate lwreck
+.page 08
+A bell goes, a long way off, and after it comes a sound like a church being told to hush. The sluice is open.
+
+It comes over the flat at a walk, ankle high, carrying straw. You pick up what you have and go uphill in front of it, all the way back to the gate, and it is polite enough to keep its distance.
+.set at_gate 1 water -2 hour +1 note_flooded 1
+.turn ON Keep walking
+
+.plate none
+.page 09
+The water runs out before the walk does.
+
+Nobody says so. Mrs Tallow has a button in her mouth. Tam begins a story about a well, and is asked not to. By the time you can see where you are going, the four of you are walking like people with a wardrobe on a stair.
+
+You have each lost some life. There will be water somewhere. There generally is.
+.set note_dry 1
+.turn ON Get there

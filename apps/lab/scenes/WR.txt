@@ -1,0 +1,133 @@
+.scene WR The wreck
+.plate lwreck
+.page 01
+She was built to be wrecked. The parish runs her aground every spring, and in the autumn six men and a horse put her back. The board says that she is The Second Attempt, and under that, PLEASE RESCUE ONE AT A TIME.
+
+There is a man lying over the rail with one arm hanging down. It is a very good arm.
+.set note_wreck 1
+.turn 02 Go closer
+
+.page 02 kind=hub
+?!sig_pell “Help,” says the man on the rail, in a voice made for the back row.
+?sig_pell Mr Pell is sitting up on the rail, eating an egg. He lifts it to you.
+
+* The man on the rail | 03 | if !sig_pell | at 283 122
+* Mr Pell, resting | 13 | if sig_pell | at 283 122
+* The hole in her side | 10 | if !hole_done | at 193 195
+* The barrel under the stern | 09 | if !barrel_done | at 388 242
+
+.face pell Mr Pell
+.page 03
+?!dropped “I have been rescued four hundred and twelve times,” says Mr Pell, with his eyes shut. “I have been dropped nineteen. I mention it, so that we all know where we are.”
+?dropped “Whenever you are ready,” says Mr Pell, with his eyes shut. “I am not going anywhere. That is the whole idea.”
+
+* Carry him down the ladder. | 04 | check brawn haul 15 05 | help tam.rope
+* Get a line to him. | 04 | check grace handle 14 06 | help tam.rope
+* “You can get up now, Mr Pell.” | 07 | check voice persuade 17 08 | help tallow
+* Ask about something. (Type a word) | ask:pell
+* “In a minute.” | 02
+
+.page 04
+He comes down like a dream. Halfway, he says “Oh, well done,” and it is not in the voice at all.
+
+On the salt he dies for a moment, for form’s sake. Then he sits up, and asks to see the ticket.
+.set sig_pell 1 sigs +1 hour +1 note_pell 1
+.turn 14 Show him
+
+.page 05
+You get him as far as the fourth rung.
+
+“Twenty,” says Mr Pell, from the ground.
+
+He is not hurt. You and Tam were underneath. When everybody has got up, he holds out an arm, so that somebody can help him to be lying down again.
+
+“From the top,” he says.
+.set hour +1 life_you -4 life_tam -4 dropped 1
+.turn 03 Put him back
+
+.page 06
+The line goes over the rail, round the lamp, and twice round Mr Pell, who had not been tangled until then.
+
+“This is new,” he says, with interest.
+
+It takes most of an hour to get him back to being shipwrecked.
+.set hour +1 dropped 1
+.turn 03 Undo the last knot
+
+.page 07
+Nobody has ever told him that. He opens one eye, to see if it is a trick.
+
+“I did not know that we could,” says Mr Pell.
+
+He comes down the ladder by himself, one rung at a time, like a man trying on shoes. At the bottom he turns round and looks up at where he was.
+.set sig_pell 1 sigs +1 told_pell 1 note_pell 1
+.turn 14 Show him the ticket
+
+.page 08
+“Can I?” says Mr Pell. “In this condition?”
+
+His voice breaks on condition. It is so well done that Tam takes off his hat.
+
+“You would leave a man,” says Mr Pell, “to the gulls,” and he faints. It all has to be begun again from the beginning, with more feeling.
+.set hour +1 dropped 1
+.turn 03 Begin again
+
+.page 14
+He signs with a flourish, and adds another for the back row.
+
+“And how was I?” says Mr Pell. “Be honest. Nobody ever is.”
+
+* “I believed every word.” | 11 | set pell_kind 1
+* “The arm was good. The groan was too long.” | 12 | set pell_true 1
+
+.page 11
+“Every word,” says Mr Pell.
+
+He says it over to himself, twice, in two different ways. Then he goes to find his hat, so that he can write to his sister.
+.turn 02 Let him
+
+.page 12
+There is a silence with a good deal of sea in it.
+
+“How much too long?” says Mr Pell.
+
+“By about half.”
+
+He nods. He tries it again, shorter, not looking at anybody. It is the best groan that you have ever heard.
+
+“Nineteen years,” says Mr Pell. “You would think that somebody would have said.”
+.turn 02 Leave him to it
+
+.page 13
+?pell_true He is practicing. He does the short groan, and stops, and listens to where the rest of it used to be.
+?pell_kind “I am between wrecks,” says Mr Pell. “Do sit down. Mind the egg.”
+
+* Ask about something. (Type a word) | ask:pell
+* Leave him to his egg. | 02
+
+.plate lwreck
+.page 09
+It is full of rain, and nobody is supposed to know. Somebody has hung a slate on it that says BRINE, DO NOT DRINK, and has spelled brine wrong.
+
+Mrs Tallow takes six drams, and corrects the spelling.
+.set barrel_done 1 water +6
+.turn 02 Put the lid back
+
+.page 10
+Inside it is dark, and smells of glue. This is where they keep the things that are put in her to be lost, each on a peg. LAMP. SMALL ANCHOR. BOY, which is a sack with a cap on.
+
+On the last peg hangs a diver’s brass, and it is real.
+
+* Take it, and leave a note. | 15 | set own_brass 1 took_note 1 hole_done 1
+* Take it. | 16 | set own_brass 1 took_brass 1 hole_done 1
+* Leave it where it is. | 02 | set hole_done 1
+
+.page 15
+BORROWED, WITH THANKS, you write, and sign for the four of you. Mrs Tallow reads it through and puts in the date.
+.item Diver’s brass | Guard 6. Whoever wears it walks two squares, and not three.
+.turn 02 Climb out
+
+.page 16
+It comes off the peg as if it had been waiting. The label underneath says DIVER, and now there isn’t one.
+.item Diver’s brass | Guard 6. Whoever wears it walks two squares, and not three.
+.turn 02 Climb out

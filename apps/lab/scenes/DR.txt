@@ -1,0 +1,128 @@
+.scene DR The Little Drop
+.plate ldrop
+.page 01
+The real Drop is said to have no bottom. The parish could not afford that. This one is forty feet, with a rail.
+
+A board says DO NOT LEAN. DO NOT CALL DOWN. DO NOT FEED HER. There is a stool, and a cup of tea gone cold, and nobody about.
+
+“Good morning,” says the hole, very quietly.
+.set note_drop 1
+.turn 02 Look round
+
+.page 02 kind=hub
+?!sig_toller The basket turns a little on its rope. There is a lamp in it. It has been put out, and by somebody careful.
+?sig_toller&!killed_her&!friend Mr Toller is back on his stool. From time to time he looks down.
+?sig_toller&friend Mr Toller is letting down the basket. There is a whole ham in it.
+?killed_her Mr Toller is on his stool. The lamps are out, all of them. The rope hangs straight down.
+
+* Look over the rail | 03 | if !sig_toller | at 228 175
+* Mr Toller | 13 | if sig_toller | at 405 170
+* The cup of tea | 09 | if !washed | at 405 200
+* The board | 08 | at 34 130
+
+.face toller Mr Toller
+.page 03
+?!met_toller An old man is at the bottom, in the dark, with his hands round a lamp. “Toller,” he whispers. “I came down on Tuesday to do the wicks.” Behind him something the size of a cart turns over. It has a light of its own, on a stalk. “She is no trouble,” he says. “Only, I am on the wrong side of her, and she does come to a light.”
+?met_toller “Still here,” whispers Mr Toller. Behind him the small light on the stalk goes up, and down, and up.
+.set met_toller 1
+
+* Cover the lamps, and climb down. | 04 | check nerve none 14 05 | help tallow
+* Go down with the lamps lit. (A fight) | fight:hole
+* “What do you call her?” | 06 | if !asked_her
+* Say something to her. (Type it) | say:hole
+* Leave him there for now. | 02
+
+.page 06
+“The parish says that I am not to call her anything,” whispers Mr Toller. “It is on the board. If you give them a name you cannot send them back.”
+
+He looks at her, and away.
+
+“I would not want it thought that I had told you,” he says. “Mrs Nance knows. I have my oil from her.”
+.set asked_her 1 note_her 1
+.turn 03 Nod
+
+.page 04
+You go down forty feet of ladder in the dark, with nobody saying anything, not even Tam. At the bottom you can hear her breathe. There is a whistle in it, like a kettle thinking.
+
+Mr Toller takes hold of your sleeve. You all go up past her in a line, like people leaving church early.
+
+“She will wonder where I have got to,” he says, at the top. He signs.
+.set sig_toller 1 sigs +1 hour +1 note_toller 1
+.turn 02 Give him his stool
+
+.page 05
+Eleven rungs from the bottom, Tam sneezes. He says afterward that it was only a small one.
+
+The light on the stalk goes up. It goes slowly round the wall. It stops on you.
+.turn fight:hole Here she comes
+
+.page 10
+You lean over the rail and say it, not very loud.
+
+The light on the stalk goes up like an ear. The rest of her comes round after it, and looks up. What she does then takes a moment to make out, in something that size, with those teeth. She is wagging.
+
+“Well,” says Mr Toller. “You did not have that from me.”
+
+He comes up in his own time, and signs, and gives you his whistle.
+.item A whistle | For the cord. Its owner has one more action in the first round of a fight.
+.set own_whistle 1 friend 1 sig_toller 1 sigs +1 note_friend 1
+.turn 02 Wave to her
+
+.page 11
+“{mark},” you say, down the hole.
+
+It goes all the way to the bottom, and comes back a little better than you said it. The light on the stalk does not move.
+
+“Not her,” whispers Mr Toller. “Nice to hear it, though.”
+.turn 03 Think again
+
+.page 20
+It is very quiet.
+
+Mr Toller comes up the ladder and goes to his stool. He picks up the cup, and looks into it, and puts it down.
+
+“She was no trouble,” he says.
+
+He signs. He does not look at the ticket, or at you. After a while he goes round and puts the lamps out, one at a time, since there is nobody to keep them lit for.
+.set killed_her 1 sig_toller 1 sigs +1 hour +1 like_tallow -1 note_killed 1
+.turn 02 Leave him be
+
+.page 21
+She has gone back down whatever it is that she comes up by. Mr Toller looks after her for some time.
+
+“She will be back on Thursday,” he says. “Thursday is liver.”
+
+He climbs the ladder like a man who has had his chair back, and signs.
+.set sig_toller 1 sigs +1 hour +1 note_toller 1
+.turn 02 Give him a hand up
+
+.page 22
+You come round at the top, laid out in a row, with your hands folded. Mr Toller has done it nicely.
+
+“She carried you up,” he says. “One at a time. She did that for the last lot.”
+
+He is out, which comes to the same thing. He signs.
+.set sig_toller 1 sigs +1 hour +2 lost_hole 1 note_carried 1
+.turn 02 Unfold your hands
+
+.page 13
+?friend “She will be asking after you,” says Mr Toller. “In her way. She does it with a boot.”
+?!friend&!killed_her “I thought that I would be glad to be up here,” says Mr Toller. “I am. It is only that it is loud.”
+?killed_her “I shall have to tell the parish that the board was right,” says Mr Toller.
+
+* Ask about something. (Type a word) | ask:toller
+* Leave him to his tea. | 02
+
+.plate ldrop
+.page 08
+Under DO NOT FEED HER, somebody has written: who?
+
+Under that, in the same hand as the board, it says: never you mind.
+.turn 02 Never mind
+
+.page 09
+It has been here since Tuesday. There is a saucer on top, to keep it warm, and on the saucer a biscuit, with one bite out of it. He was coming straight back.
+
+Mrs Tallow pours the tea away and washes the cup, with a mouthful of your water. She does not ask you. She puts the saucer back on top.
+.set washed 1 water -1 like_tallow +1
+.turn 02 Say nothing

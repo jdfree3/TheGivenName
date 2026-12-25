@@ -1,0 +1,88 @@
+.scene NI The night
+.plate lcamp
+.page 01
+The fire goes down. The stars are very close and nobody has put a wall round them.
+
+At about two in the morning there is a knock. There is nothing out here to knock on.
+
+“There is somebody to see you,” says Fair Copy. “They are knocking on me.”
+.set note_knock 1
+.turn 02 Get up
+
+.plate none
+.page 02 I
+It is a crab the size of a cart, with a wreck lantern on it for a hat of office. It has a great many papers, and it does not say good evening.
+
+“For the use of one shore,” it says, in a voice like a drawer. “One day. Three persons, and timber. The sea would like its rent.”
+
+“This is a practice shore,” says Tam.
+
+“Then this,” says the Bailiff, “is practice rent.”
+
+* Pay it six drams. | 03 | if water>5 | set water -6
+* Give it the jug. | 04 | if own_jug | set own_jug 0
+* Read the paper first. | 05 | check wits lore 16 06 | help copy
+* Send it away. (A fight) | fight:rent
+
+.page 03
+It counts them, and then counts them the other way.
+
+There is a receipt. The Bailiff signs it, and signs the copy, and signs the copy of the copy. It would sign a fish. You are holding out the ticket before you have thought about it.
+.set sig_bailiff 1 sigs +1 note_rent 1
+.turn 09 Say good night
+
+.page 04
+It turns the jug over and looks at the bottom of it for a long time.
+
+“This was somebody’s mother’s,” says the Bailiff.
+
+It is quite different about the claws after that. It wraps the jug in a summons. It signs everything that you hold out, and goes away over the salt on the tips of its feet.
+.set sig_bailiff 1 sigs +1 gave_jug 1 note_rent 1
+.turn 09 Watch it go
+
+.page 05
+You read it by the fire, all of it, and then the back.
+
+It is made out to the people before last.
+
+“Ah,” says the Bailiff, and the lantern goes down a little. It is not used to being read. It signs a paper to say that it was never here, and, while it has the pen out, the ticket.
+.set sig_bailiff 1 sigs +1 read_it 1 note_rent 1
+.turn 09 Fold it up
+
+.page 06
+It is in the old spelling, and there is a great deal of it. By the time that you have got as far as WHEREAS, it has hold of Tam.
+
+“The party was shown the paper,” says the Bailiff, “and did not object.”
+.turn fight:rent Object
+
+.page 20
+It goes over on its back like a table. One claw is still writing.
+
+When you hold the lamp to it, what it has written is a receipt. PAID IN FULL, it says, and it is signed.
+.set sig_bailiff 1 sigs +1 note_beat 1
+.turn 09 Go back to bed
+
+.page 21
+“Paid,” says the Bailiff. It tears something off, and signs it, and gives you the part that is not important.
+
+You find a use for it.
+.set sig_bailiff 1 sigs +1 note_rent 1
+.turn 09 Go back to bed
+
+.page 22
+In the morning you find that it has had its rent. It has had six drams, and the bandages, and one of Tam’s boots, which it seems to have thought better of a few yards off.
+
+There is a receipt pinned to your coat. It is, whatever else you may say about it, signed.
+.set sig_bailiff 1 sigs +1 water -6 bag_bandage 0 note_robbed 1
+.turn 09 Unpin it
+
+.plate lcamp
+.page 09
+You all sleep after that, or three of you do.
+
+When you wake it is five, and somebody has already carried you most of the way to the gate, and is putting you down very carefully against the wall.
+
+?water>3 Mrs Tallow shares out the water, to the drop.
+?water<4 There is not enough water to go round. Mrs Tallow shares it out all the same, to the drop.
+.set sleep 1 at_gate 1
+.turn ON Get up

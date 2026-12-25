@@ -214,8 +214,8 @@ local function aim()                           -- somebody sensible to point at:
   local n = F.nearest(S, u, #best > 0 and best or foes)
   G.tgt = n and n.id or nil
 end
-function G.begin(def, depth, seed)
-  G.S = F.new(def, depth, seed)
+function G.begin(def, depth, seed, party)
+  G.S = F.new(def, depth, seed, party)
   changed()
   G.def, G.mode, G.say, G.sure, G.events = def, 'act', nil, false, nil
   G.time, G.since, G.taps = 0, H.now(), 0

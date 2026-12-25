@@ -28,11 +28,17 @@ def save(app, ims, cols):
 
 def lab():
     h = PC(str(ROOT / 'apps/lab/build'), native=('hex', 'base64', 'zlib'), start=103000)
-    A, G = h.api, h.api.G
+    A, T = h.api, h.api.T
     o = [h.shot()]
-    A.yard('4'); A.H.refresh(True); h.run(1500); o.append(h.shot())
-    A.intro('low'); A.H.refresh(True); h.run(1500); press(h, -1); o.append(h.shot())
-    h.tap(400, 649); h.tap(400, 649); o.append(h.shot())
+    def see(): A.day(); A.H.refresh(True); h.run(1500); h.trouble(); o.append(h.shot())
+    T.begin(2); A.K.clock(); see()
+    A.K.go('GA02'); see()
+    T.learn('walking'); T.learn('party'); T.learn('odds')
+    T.S.hour = 10; A.L.to('chart', h.L.table(on='wreck')); see()
+    A.L.to('who', h.L.table(n='tallow')); see()
+    T.S.at = 'wreck'; A.K.go('WR03'); A.L.to('roll', h.L.table(c=A.K.page().choices[1], n=1, got=14)); see()
+    T.S.hour = 18; T.S.water = 9; T.S.at = 'gate'; A.L.read(); A.K.go('CA01'); see()
+    A.L.read(); A.K.S.flags.sig_nance = 1; T.S.at = 'village'; T.S.hour = 11; A.K.go('VI03'); A.L.to('recap'); see()
     save('lab', o, 4)
 
 

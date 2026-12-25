@@ -1,19 +1,40 @@
 """Fills build/ with the engine, the board pictures, the words and the letters. Run by build_app.py."""
-import json, sys
+import json, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
-import packer
+import packer, scenes
 
 HERE = Path(__file__).resolve().parent
 build = Path(sys.argv[1])
 (build / 'data').mkdir(exist_ok=True)
 packer.engine(build)
-for p in ('book.lua', 'maker.lua', 'ink.lua'):       # no pages and no drawing in this stage
+for p in ('maker.lua', 'ink.lua'):                   # no drawing on masks in this stage
     (build / 'src' / p).unlink()
 pk = packer.Pack(build)
 packer.fight_art(pk, figs=(1, 2, 3, 6, 5, 12, 13, 14, 16, 17, 19, 20, 21, 22), flips=(1, 4, 17))
 packer.words(build, HERE / 'words.txt')
-for size in (26, 32):
+# the day: its pages, its places, its people, and what they carry
+scenes.SHOW = True
+sc = scenes.load(HERE / 'scenes')
+day = (HERE / 'app/src/day.lua').read_text()
+want = {'dieb', 'lchart', 'lflood'} | set(re.findall(r"pic = '(\w+)'", day)) | set(re.findall(r"'(l\w+)'", re.search(r'D\.faces = (.*)', day)[1]))
+for s in sc.values():
+    for p in s['pages'].values():
+        want |= {p['plate']} - {'', 'blank'} | ({'l' + p['face'][0]} if p['face'] else set()) | ({'init' + p['cap']} if p['cap'] else set())
+        if p['face']:
+            p['face'] = ('l' + p['face'][0], p['face'][1])
+special = {'lharpoon': 'harpoon'}
+for n in sorted(want):
+    pk.picture(n, packer.pic(special.get(n) or (n.replace('init', 'init_') if n.startswith('init') else 'l_' + n[1:] if n[0] == 'l' else n)))
+asked = packer.table(build, HERE / 'asks.txt', 4)
+packer.table(build, HERE / 'journal.txt', 3)
+known = {x.split(':')[0] for l in asked for x in l[2].split(',')}
+bad = scenes.check(sc, want, ['GA01'] + re.findall(r"'([A-Z]{2}\d\d)'", day), known)
+if bad:
+    sys.exit('scenes: ' + ', '.join(' '.join(b) for b in bad))
+scenes.pack(build, sc)
+packer.letters(build, 50, '0123456789A')
+for size in (26, 32, 38):
     packer.letters(build, size, packer.LATIN + packer.ACCENTS)
 
 

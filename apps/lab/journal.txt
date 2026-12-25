@@ -1,0 +1,26 @@
+ticket	The ticket	Three signatures, by six tomorrow morning. Mr Pell at the wreck, Mrs Nance in the village, the men at the butts, and Mr Toller at the hole. A fifth will find us. I do not care for that one.
+sluice	The sluice	It is opened in the afternoon, and then the wreck and the butts are under water until morning. The board says five. Somebody with a pencil has a view.
+village	The village	Three houses with no insides. I liked them. A person knows where they are with the front of a thing.
+nance	Mrs Nance	Has signed. She sells rope, blades, bandages, and other people’s mothers.
+jug	The jug	We have bought a jug. Mrs Tallow is carrying it so that nobody else has to be careful.
+forged	Mr Quill	We have a ticket with five signatures on it, and I am not to say anything about it unless I am asked. I hope that I am asked.
+wreck	The wreck	She has gone aground nineteen times, and has never once got it wrong. A gentleman lives on her. He would like to be rescued. A rope would help.
+pell	Mr Pell	Rescued. That is four hundred and thirteen. He wants it known that he helped.
+butts	The butts	Three men on a cart, who are hired to set upon people. They have a paper. They stop for tea, and I think that they would stop for less.
+rudge	Rudge	Has signed, and nobody was hit. It was put to a vote.
+fought	Rudge	Has signed. We won. They showed us how we had done it, twice, slowly.
+beaten	Rudge	Has signed. We lost. He says that you drop your left. I looked, and it is still there.
+drop	The hole	There is a man at the bottom of it who came down on Tuesday. There is somebody else at the bottom of it who did not.
+her	Her name	Mr Toller will not say what he calls her. He says that Mrs Nance knows, and that he never said so.
+duchess	Something heard	Mrs Nance has let slip what he calls her. I have not written it here, in case this is the kind of thing one is not to write down.
+toller	Mr Toller	Is up, and has signed, and has gone to see about his tea.
+friend	Mr Toller	Is up, and has signed. She came when she was called. I would not have thought that a thing with so many teeth could look pleased to see somebody. People say it of me.
+killed	Mr Toller	Has signed. She is dead. He put the lamps out. I do not have anything to add.
+carried	Mr Toller	Has signed. She carried us up the ladder, one at a time. I am told that I was last, and that she stopped for breath.
+flooded	The water	Came in, as it said on the board. We were in front of it the whole way. It was quite well behaved.
+dry	Thirst	We ran out of water before we ran out of shore. I do not drink, but I was sorry to see it.
+knock	A knock	Somebody came in the night. They knocked on me.
+rent	The Bailiff	Has signed, in three places, and gone.
+beat	The Bailiff	Came for the rent and was sent away without it. It signed on the way over.
+robbed	The Bailiff	Took what it came for, and signed for it. Tam has his boot back.
+out	Out	Miss Crake has filled in the space for remarks. We are to go through the other gate. I have asked whether I may go on keeping this.

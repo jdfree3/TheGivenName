@@ -9,7 +9,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'sealed/scenes'
+SPECIAL = re.compile(r'(ON|chart|camp|(ask|say|shop|fight):\w+)$')   # ways on that are not pages
 LINE, FILE = 400, 30720
+SHOW = False                                   # names of flags may give things away, so only the Lab prints them
 
 
 class Bad(Exception):
@@ -17,7 +19,7 @@ class Bad(Exception):
 
 
 def parse(path):
-    scenes, scene, page, plate = [], None, None, ''
+    scenes, scene, page, plate, face = [], None, None, '', None
     para = []
 
     def flush():
@@ -50,19 +52,24 @@ def parse(path):
                 scenes.append(scene)
                 page = None
             elif k == 'plate':
-                plate, page = '' if a == 'none' else a, None
+                plate, face, page = '' if a == 'none' else a, None, None
+            elif k == 'face':
+                f, _, who = a.partition(' ')
+                plate, face, page = '', (f, who), None
             elif k == 'page':
                 w = a.split()
                 kind = next((x[5:] for x in w if x.startswith('kind=')), '')
                 cap = next((x for x in w[1:] if len(x) == 1), '')
                 if not re.fullmatch(r'\d\d', w[0]) or w[0] in scene['pages']:
                     raise Bad(where + ': page number')
-                page = {'code': scene['code'] + w[0], 'plate': plate, 'cap': cap, 'kind': kind, 'lines': [], 'choices': [], 'turn': None, 'where': where}
+                page = {'code': scene['code'] + w[0], 'plate': plate, 'cap': cap, 'kind': kind, 'face': face, 'lines': [], 'choices': [], 'turn': None, 'where': where}
                 scene['pages'][w[0]] = page
             elif k == 'turn':
                 go, _, label = a.partition(' ')
                 page['turn'] = go
                 page['lines'].append(('>', go + '\t' + (label or 'Turn the page')))
+            elif k == 'covered':                     # the conditions on its choices leave nobody out
+                page['covered'] = True
             elif k == 'name':
                 page['lines'].append(('n', ''))
             elif k == 'lesson':
@@ -80,7 +87,7 @@ def parse(path):
         elif l.startswith('* '):
             flush()
             parts = [x.strip() for x in l[2:].split('|')]
-            c = {'text': parts[0], 'go': parts[1], 'if': '', 'set': '', 'check': ''}
+            c = {'text': parts[0], 'go': parts[1], 'if': '', 'set': '', 'check': '', 'at': ''}
             for o in parts[2:]:
                 k, _, v = o.partition(' ')
                 if k == 'if':
@@ -89,12 +96,21 @@ def parse(path):
                     c['set'] = sets(v, where)
                 elif k == 'check':
                     s, need, plus, fail = v.split()
-                    c['check'], c['fail'] = '%s,%s,%s,%s' % (s, need, plus, fail), fail
+                    if need.isdigit():
+                        c['check'], c['fail'] = '%s,%s,%s,%s' % (s, need, plus, fail), fail
+                    else:                       # attribute, knack, number, page: what is added is worked out on the day
+                        c['check'], c['fail'] = '%s.%s,%s,a,%s,' % (s, need, plus, fail), fail
+                elif k == 'help':
+                    c['check'] += v
+                elif k == 'at':
+                    c['at'] = v.replace(' ', ',')
                 else:
                     raise Bad(where + ': unknown option')
             page['choices'].append(c)
-            page['lines'].append(('c', '\t'.join(c[k] for k in ('text', 'go', 'if', 'set', 'check'))))
+            page['lines'].append(('c', '\t'.join(c[k] for k in ('text', 'go', 'if', 'set', 'check', 'at'))))
         else:
+            if l[0] == '?':                         # every condition starts a paragraph of its own
+                flush()
             para.append(l.strip())
     if page:
         flush()
@@ -108,9 +124,9 @@ def sets(a, where):
     return ','.join('%s:%s' % (w[i], w[i + 1]) for i in range(0, len(w), 2))
 
 
-def load():
+def load(src=SRC):
     out = {}
-    for p in sorted(SRC.glob('*.txt')):
+    for p in sorted(Path(src).glob('*.txt')):
         for s in parse(p):
             if s['code'] in out:
                 raise Bad('scene %s twice' % s['code'])
@@ -122,23 +138,23 @@ def full(scene, go):
     return go if len(go) > 2 else scene['code'] + go
 
 
-def check(scenes, pics=None, start='0A01', fits=None):
+def check(scenes, pics=None, start=('0A01',), known=()):
     """problems, as page codes and reasons only"""
     bad, pages = [], {p['code']: (s, p) for s in scenes.values() for p in s['pages'].values()}
     given, asked = set(), set()
     for s, p in pages.values():
         exits = [c['go'] for c in p['choices']] + [c['fail'] for c in p['choices'] if c.get('fail')] + ([p['turn']] if p['turn'] else [])
         for e in exits:
-            if full(s, e) not in pages:
+            if not SPECIAL.match(e) and full(s, e) not in pages:
                 bad.append((p['code'], 'goes nowhere'))
         if not exits:
             bad.append((p['code'], 'has no way on'))
         if p['choices'] and p['turn']:
             bad.append((p['code'], 'has choices and a turn'))
-        if p['choices'] and all(c['if'] for c in p['choices']):
+        if p['choices'] and all(c['if'] for c in p['choices']) and not p.get('covered') and p['kind'] not in ('hub', 'camp'):
             bad.append((p['code'], 'may have no choice open'))
         if pics is not None:
-            for want in ([p['plate']] if p['plate'] not in ('', 'blank') else []) + (['init' + p['cap']] if p['cap'] else []):
+            for want in ([p['face'][0]] if p['face'] else []) + ([p['plate']] if p['plate'] not in ('', 'blank') else []) + (['init' + p['cap']] if p['cap'] else []):
                 if want not in pics:
                     bad.append((p['code'], 'picture missing'))
         for k, t in p['lines']:
@@ -150,17 +166,19 @@ def check(scenes, pics=None, start='0A01', fits=None):
             if re.search('["\']', plain) and k in 'plic=?':
                 bad.append((p['code'], 'straight quote'))
             for v in re.findall(r'\{(\w*)\}', t):
-                if v not in ('name', 'mark', 'roll', 'plus', 'need', 'total'):
+                if v not in ('name', 'mark', 'roll', 'plus', 'need', 'total', 'water', 'clock'):
                     bad.append((p['code'], 'unknown {}'))
             if k == '?':
                 asked |= set(re.findall(r'[a-z_]\w*', t.split('\t')[0]))
+            if k == '!':
+                given |= {x.split(':')[0] for x in t.split(',')}
         for c in p['choices']:
             given |= {x.split(':')[0] for x in c['set'].split(',') if x}
             asked |= set(re.findall(r'[a-z_]\w*', c['if']))
         words = sum(len(t.split()) for k, t in p['lines'] if k == 'p')
         if words > 110:
             bad.append((p['code'], 'is %d words' % words))
-    seen, todo = set(), [start]
+    seen, todo = set(), list(start)
     while todo:
         c = todo.pop()
         if c in seen or c not in pages:
@@ -169,7 +187,8 @@ def check(scenes, pics=None, start='0A01', fits=None):
         s, p = pages[c]
         todo += [full(s, e) for e in [x['go'] for x in p['choices']] + [x['fail'] for x in p['choices'] if x.get('fail')] + ([p['turn']] if p['turn'] else [])]
     bad += [(c, 'cannot be reached') for c in sorted(set(pages) - seen)]
-    bad += [('flag', 'asked for and never given: %d' % len(asked - given))] if asked - given else []
+    lost = {a for a in asked - given - set(known) if not re.match(r'(water|hour|day|depth|late|flooded|poorly|wounded|dry)$|(bag|own|heard|at|been)_', a)}
+    bad += [('flag', 'asked for and never given: %d %s' % (len(lost), ' '.join(sorted(lost)) if SHOW else ''))] if lost else []
     return bad
 
 
@@ -184,7 +203,7 @@ def pack(build, scenes):
         s = scenes[code]
         out = ['@%s\t%s\t%s' % (code, s['title'], s['note'])]
         for num, p in s['pages'].items():
-            out.append('#%s\t%s\t%s\t%s' % (num, p['plate'], p['cap'], p['kind']))
+            out.append('#%s\t%s\t%s\t%s' % (num, p['plate'], p['cap'], p['kind']) + ('\t%s\t%s' % p['face'] if p['face'] else ''))
             for k, t in p['lines']:
                 line = k + t
                 while len(line.encode()) > LINE:

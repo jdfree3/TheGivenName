@@ -1,0 +1,89 @@
+# Given Lab: a day on the Practice Shore. Nothing here is from the story of The Given Name.
+.scene GA The gate
+.plate lgate
+
+.page 01 T
+The parish keeps a mile of sea floor with a wall round it, so that people can be bad at it in private. This is the Practice Shore. You have walked past it every Sunday of your life, and heard the shouting.
+
+Today somebody has left the gate open, and it is for you.
+.turn 02 Go in
+
+.face crake Miss Crake
+.page 02
+“Names,” says Miss Crake. She has them already. She is checking that you do.
+
+Tam gives his. Mrs Tallow gives hers, and her late husband’s. Fair Copy, who is oak, and used to be the front of a ship, says that it is a fair copy, and has always said so.
+
+“And which of you is in charge?”
+
+* “I am.” | 03 | set lead_you 1
+* “Tam is. He has the harpoon.” | 03 | set lead_tam 1
+* “Mrs Tallow. We have not told her.” | 03 | set lead_tallow 1
+* “Nobody. We take turns.” | 03 | set lead_none 1
+
+.page 03
+?lead_you “Then it will be your fault,” she says, and writes that down.
+?lead_tam Tam stands up straighter. It lasts until she looks at him. “Then it will be his fault,” she says, and writes that down.
+?lead_tallow “I know,” says Mrs Tallow. Miss Crake writes it down as if it had been plain from the start.
+?lead_none “Then it will be everybody’s fault,” says Miss Crake. “That is a lot of writing.” She does it, though.
+
+“Nobody goes out on the real one without a ticket. A ticket wants three signatures. There are five on this shore who can sign. The far gate opens at six tomorrow morning, and it shuts at one minute past.”
+.item A ticket | Three dotted lines, and a space for remarks.
+.set note_ticket 1
+.turn 04 Ask who they are
+
+.page 04
+“Mr Pell, on the wreck, likes to be rescued. Mrs Nance, in the village, likes to be paid. The men at the butts like to be hit, or say they do. Mr Toller minds the hole.”
+
+“That is four,” says Fair Copy.
+
+“The fifth will find you,” says Miss Crake.
+.lesson Water is what you walk on, and what you pay with. Every hour of walking costs each of you a dram. The number is under the heading of every page.
+.set learn_water 1
+.turn 05 Look about
+
+.plate lgate
+.page 05 kind=hub
+?day<2 The gate is shut behind you. Ahead there is a mile of white with four things on it, and a bell that she rings for people who have been too long.
+
+* Miss Crake, in her box | 06 | at 370 185
+* The pump | 08 | if !pumped | at 325 215
+* The board over the gate | 09 | at 245 75
+
+.face crake Miss Crake
+.page 06
+?!asked_failed “If it is about the rules, they are on the board,” says Miss Crake. “If it is about anything else, so are those.”
+?asked_failed “You are still here,” says Miss Crake. She looks at the watch that hangs from her coat. It has never been wrong. You can tell by how it is held.
+?sigs>0 She looks at the ticket upside down, from where she is. She does not say anything about it. She does not need to.
+
+* Ask her about something. (Type a word) | ask:crake
+* “Has anybody ever failed?” | 07 | if !asked_failed
+* Leave her to it. | 05
+
+.page 07
+“Everybody, once,” says Miss Crake. “It is a practice shore. There was a boy who failed nine times. He is a very careful man now. He keeps bees. He has never been outside.”
+
+She straightens the pencil.
+
+“I failed him every time,” she says. “I would do it again.”
+.set asked_failed 1
+.turn 06 Ask nothing else about that
+
+.plate lgate
+.page 08
+The pump is on a chain. There is one fill in it for each of you, on the parish, and a notice with the name of the last person who asked for two.
+
+It was Tam’s aunt.
+
+That is four drams. Tam drinks his at once, and then watches everybody else’s.
+.set water +4 pumped 1
+.turn 05 Fill up
+
+.page 09
+The board has been painted over so often that it is mostly paint. NO RUNNING, it says. NO LYING DOWN IN THE HOLE. THE SLUICE IS OPENED AT FIVE AND THE LOWER HALF GOES UNDER. The parish is sorry about this, and will not be doing anything.
+
+?depth<2 Somebody has added, in pencil: he sleeps in.
+?depth>1&depth<3 Somebody has added, in pencil: he is never late.
+?depth>2 Somebody has added, in pencil: three. He has grandchildren.
+.set note_sluice 1
+.turn 05 Stop reading

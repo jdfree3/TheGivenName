@@ -73,7 +73,8 @@ end
 ------------------------------------------------------------------ bands
 local B = {}
 B.__index = B
-function U.band(slot, y, h) return setmetatable({ slot = slot, y = y, h = h, ops = {} }, B) end
+-- x, w: for a band that stands beside something. It is still written to in the coordinates of the page
+function U.band(slot, y, h, x, w) return setmetatable({ slot = slot, y = y, h = h, x = x or 0, w = w or W, ops = {} }, B) end
 local function op(b, ...) b.ops[#b.ops + 1] = { ... } end
 function B:rect(x, y, w, h) op(self, 'r', x, y, w, h) end
 function B:frame(x, y, w, h, side, cap) op(self, 'f', x, y, w, h, side, cap) end
@@ -100,19 +101,19 @@ end
 local kept, order = {}, {}
 function U.forget_bands() kept, order = {}, {} end
 function B:draw(gg)
-  local parts = { self.y, self.h }
+  local parts, x0 = { self.y, self.h, self.x }, self.x
   for _i, o in ipairs(self.ops) do parts[#parts + 1] = table.concat(o, ',') end
   local y0 = self.y
   local key = table.concat(parts, ';')
   local function build()
     if kept[key] then return kept[key] end
-    local cv = R.blank(W, self.h)
+    local cv = R.blank(self.w, self.h)
     for _i, o in ipairs(self.ops) do
       local k = o[1]
-      if k == 'r' then R.rect(cv, o[2], o[3] - y0, o[4], o[5])
-      elseif k == 'f' then R.frame(cv, o[2], o[3] - y0, o[4], o[5], o[6], o[7])
-      elseif k == 'd' then R.disc(cv, o[2], o[3] - y0, o[4], o[5] == 1)
-      else local x = placed(o); if x then R.write(cv, o[2], x, o[4] - y0, o[5]) end end
+      if k == 'r' then R.rect(cv, o[2] - x0, o[3] - y0, o[4], o[5])
+      elseif k == 'f' then R.frame(cv, o[2] - x0, o[3] - y0, o[4], o[5], o[6], o[7])
+      elseif k == 'd' then R.disc(cv, o[2] - x0, o[3] - y0, o[4], o[5] == 1)
+      else local x = placed(o); if x then R.write(cv, o[2], x - x0, o[4] - y0, o[5]) end end
     end
     local b = R.bmp(cv)
     if self.h <= 130 then
@@ -121,7 +122,7 @@ function B:draw(gg)
     end
     return b
   end
-  if P.show(gg, self.slot, key, 0, y0, build) then
+  if P.show(gg, self.slot, key, x0, y0, build) then
     for _i, o in ipairs(self.ops) do if o[1] == 't' and not placed(o) then plain_text(gg, o) end end
     return true
   end

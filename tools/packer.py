@@ -204,3 +204,19 @@ def words(build, path):
     assert len(body.encode()) <= 30720
     (Path(build) / 'data/words.txt').write_text(body)
     return len(out)
+
+
+def table(build, path, columns):
+    """lines of text cut by tabs, checked like everything else that is read on the page"""
+    out = []
+    for n, l in enumerate(Path(path).read_text().split('\n'), 1):
+        if not l or l.startswith('#'):
+            continue
+        c = l.split('\t')
+        if len(c) != columns or len(l.encode()) > 480 or re.search('[\u2013\u2014!"]| - ', c[-1]) or re.search(r"(?<=\w)[-'](?=\w)", c[-1]):
+            sys.exit('%s line %d' % (Path(path).name, n))
+        out.append(c)
+    body = '\n'.join('\t'.join(c) for c in out) + '\n'
+    assert len(body.encode()) <= 30720
+    (Path(build) / 'data' / Path(path).name).write_text(body)
+    return out
