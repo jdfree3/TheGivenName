@@ -1,8 +1,98 @@
-"""Given Lab on the pretend reader: every test played through, hosts with and without native decoders, a wild finger, a slow panel."""
-import random, sys, time
-sys.path.insert(0, __file__.rsplit('/', 1)[0])
+"""Given Lab on the pretend reader: every word spoken for, whole fights played by tapping, saves, broken hosts, a slow panel.
+
+    python3 tests/lab_test.py [quick]
+"""
+import random, re, sys, time
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pc import *
-BUILD = __file__.rsplit('/', 2)[0] + '/apps/lab/build'
+ROOT = Path(__file__).resolve().parent.parent
+BUILD = str(ROOT / 'apps/lab/build')
+ALL = ('hex', 'base64', 'zlib')
+
+
+def words():
+    """every caption the rules can ask for is there, and none is there for nothing"""
+    have = {l.split('\t')[0] for l in (ROOT / 'apps/lab/words.txt').read_text().split('\n') if '\t' in l and l[0] != '#'}
+    h = PC(BUILD, native=ALL)
+    want = set()
+    for name, k in h.api.F.KIND.items():
+        if k.side != 2: continue
+        for key in k:
+            m = re.match(r'do_(\w+)$', str(key))
+            if m: want.add('%s.%s' % (name, m[1]))
+        want |= {name + '.dazed', name + '.dead'}
+        for l in (k.says.values() if k.says else []):
+            want |= {'say.' + x for x in (l.yes, l.no) if x}
+    base = {re.sub(r'\.(hit|miss)$', '', x) for x in have}
+    missing = sorted(w for w in want if w not in base)
+    hitmiss = sorted(b for b in base if (b + '.hit' in have) != (b + '.miss' in have))
+    print('captions %d, missing: %s, half: %s' % (len(have), ' '.join(missing) or 'none', ' '.join(hitmiss) or 'none'))
+    assert not missing and not hitmiss
+
+
+def yard():
+    h = PC(BUILD, native=ALL)
+    for size in ('medium', 'small'):
+        h.api.U.set_size(size)
+        for k in ('1', '2', '3', '4', '5', '6', '7', '8a', '8b', '8c'):
+            h.api.yard(k); h.api.H.refresh(True); h.run(1500); h.trouble(); h.shot()
+    print('the yard: ten pages, two sizes')
+
+
+def play(h, rnd, steps, costs=None):
+    """somebody who mostly presses sensible things"""
+    A, G = h.api, h.api.G
+    for _ in range(steps):
+        if A.screen() != 'fight': return
+        m = G.mode
+        l = [q for q in A.U.hits.values() if q[2] > 46]
+        if m == 'act':
+            r = rnd.random()
+            if r < .5: x, y = 90 + 155 * rnd.choice((0, 0, 0, 1, 2)), 589
+            elif r < .72:
+                q = rnd.choice([q for q in l if q[3] == 78 and q[2] < 454]); x, y = q[1] + 39, q[2] + 33
+            elif r < .82: x, y = 250, 649
+            elif r < .86: x, y = 80, 649
+            elif r < .95: x, y = 400, 649
+            else: x, y = rnd.choice((60, 220, 380)), 710
+        else:
+            q = rnd.choice(l); x, y = q[1] + q[3] / 2, q[2] + q[4] / 2
+        was = G.place()
+        c = h.cost(lambda: h.tap(int(x), int(y)))
+        if costs is not None: costs.append((c, m, 'moved' if G.place().split('.')[2:-1] != was.split('.')[2:-1] else 'still'))
+
+
+def fights(n):
+    costs, ends, seen = [], {}, set()
+    for k in range(n):
+        rnd = random.Random(k)
+        h = PC(BUILD, native=ALL, start=100000 + 7919 * k)
+        which = ('low', 'light')[k % 2]
+        if k % 5 == 4: h.api.U.set_size('small')
+        h.api.intro(which); h.api.H.refresh(True); h.run(1500); h.shot()
+        press(h, (2, 3, 4)[k % 3] - 1)
+        press(h, -1)
+        for part in range(40):
+            play(h, rnd, 12, costs)
+            h.shot(); seen.add(h.api.G.mode)
+            if h.api.screen() == 'help': press(h, -1)
+            if h.api.screen() != 'fight': break
+            if part % 3 == 2:                    # put the reader down, and pick it up
+                before = h.api.G.save()
+                h.G.on_leave()
+                h = PC(BUILD, native=ALL, store=h.store, start=h.now)
+                if h.api.kept() is None: break
+                assert h.api.kept() == before, 'the fight came back different'
+                press(h, 1); h.trouble()
+                assert h.api.screen() == 'fight'
+        ends[h.api.screen()] = ends.get(h.api.screen(), 0) + 1
+        h.shot()
+        assert h.most <= 6 and h.most_ops < 300
+    for tag in ('still', 'moved'):
+        l = sorted(c for c, m, t in costs if t == tag)
+        print('taps where the board %s: %d, middle %d steps, nine in ten under %d, worst %d' % ('stayed' if tag == 'still' else 'changed', len(l), l[len(l) // 2], l[len(l) * 9 // 10], l[-1]))
+    print('fights %d, ended on: %s, modes seen: %s, save %d bytes' % (n, ends, ' '.join(sorted(seen)), len(h.store.get('fight.txt', ''))))
 
 
 def wild(n, seed, **kw):
@@ -10,42 +100,41 @@ def wild(n, seed, **kw):
     h = PC(BUILD, **kw)
     been = set()
     for i in range(n):
-        k = rnd.random()
-        x, y = rnd.randint(0, 479), rnd.randint(0, 799)
-        if rnd.random() < .7:
+        k, x, y = rnd.random(), rnd.randint(0, 479), rnd.randint(0, 799)
+        if rnd.random() < .8:
             l = list(h.api.U.hits.values())
-            if l: r = rnd.choice(l); x, y = min(479, int(r[1] + rnd.random() * r[3])), min(799, int(r[2] + rnd.random() * r[4]))
-        h.answer(rnd.choice(['', 'Kit', 'Éloïse', 'long name of nobody in particular at all']))
-        if k < .8: h.tap(x, y, rnd.choice((50, 300, 600, 1500, 4000)))
-        elif k < .95: h.stroke([(x, y)] + [(x + rnd.randint(-60, 60), y + rnd.randint(-60, 60)) for _ in range(rnd.randint(0, 20))], wait=rnd.choice((50, 900)))
+            if l: r = rnd.choice(l); x, y = min(479, max(0, int(r[1] + rnd.random() * r[3]))), min(799, int(r[2] + rnd.random() * r[4]))
+        if k < .93: h.tap(x, y, rnd.choice((50, 300, 600, 1500)))
         elif k < .97: h.key('back')
         else: h.swipe(rnd.choice((1, -1)))
         h.trouble(); been.add(h.api.screen())
         if i % 25 == 0: h.shot()
-    print('wild finger: %d moves, screens %d of 9, %d commands at most, %d pictures at most' % (n, len(been), h.most_ops, h.most))
+    print('wild finger: %d moves, screens %s, %d commands at most, %d pictures at most' % (n, ' '.join(sorted(been)), h.most_ops, h.most))
 
 
 def slow(n):
     for busy in (200, 450, 900):
         for lose in (False, True):
-            rnd = random.Random(busy); h = PC(BUILD, busy=busy, lose=lose); blind = stale = acted = 0
+            rnd = random.Random(busy); h = PC(BUILD, busy=busy, lose=lose, native=ALL); blind = stale = acted = 0
+            h.api.intro('low'); h.api.H.refresh(True); h.run(4000); press(h, -1); h.run(4000)
             for i in range(n):
                 r = rnd.choice(list(h.api.U.hits.values()))
-                x, y = int(r[1] + r[3] / 2), int(r[2] + r[4] / 2)
-                h.answer('Kit'); h.ev('down', x, y); h.run(60)
+                x, y = max(0, min(479, int(r[1] + r[3] / 2))), int(r[2] + r[4] / 2)
+                h.ev('down', x, y); h.run(60)
                 seen, was, ig = h.seen, h.where(), h.api.H.ignored
                 h.ev('up', x, y, 'tap')
-                if h.api.H.ignored == ig: acted += 1; blind += seen != was and h.api.screen() != 'pictures'
+                if h.api.H.ignored == ig: acted += 1; blind += seen != was
                 h.run(rnd.choice((80, 250, 600, 1200)))
-                if i % 10 == 9: h.run(5000); stale += h.seen != h.where() and h.api.screen() != 'pictures'
+                if i % 10 == 9: h.run(5000); stale += h.seen != h.where()
             print('panel busy %d ms, loses requests %s: acted on %d, too early %d, unseen %d, stale %d' % (busy, lose, acted, h.api.H.ignored, blind, stale))
             assert not blind + stale
 
 
 if __name__ == '__main__':
+    q = sys.argv[1:] == ['quick']
     t = time.time()
-    every = ('hex', 'base64', 'zlib')
-    for s in range(3): wild(800, s, native=every if s else ())
-    wild(200, 9, fail_images=True)
-    slow(200)
+    words(); yard(); fights(6 if q else 30)
+    for s in range(1 if q else 4): wild(300 if q else 1000, s, native=ALL if s else ())
+    wild(200, 9, fail_images=True); wild(200, 10, refuse=['seek'])
+    slow(100 if q else 200)
     print('all passed in %d s' % (time.time() - t))

@@ -35,6 +35,36 @@ function P.unhex(s)
 end
 function P.rest() HEX = nil end              -- let the table go when nothing is being built
 
+------------------------------------------------------------------ base64 to bytes: how pictures are kept
+local ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
+local function table_64(s)                   -- only if the host will not: about a fifth of a second a plate
+  local v = {}
+  for i = 1, 64 do v[ABC:sub(i, i)] = i - 1 end
+  return (s:gsub('(.)(.)(.)(.)', function(a, b, c, d)
+    a, b = v[a] or 0, v[b] or 0
+    local e, f = v[c], v[d]
+    local n = ((a * 64 + b) * 64 + (e or 0)) * 64 + (f or 0)
+    local x, y, z = n // 65536, n // 256 % 256, n % 256
+    if not e then return string.char(x) elseif not f then return string.char(x, y) end
+    return string.char(x, y, z)
+  end))
+end
+P.table_64 = table_64
+local host64
+function P.un64(s)
+  if host64 == nil then
+    local ok, r = pcall(function() return ctx.base64:decode('Qk0A/34K') end)
+    host64 = ok and r == 'BM\0\255~\n'
+  end
+  if host64 then
+    local ok, r = pcall(function() return ctx.base64:decode(s) end)
+    if ok and type(r) == 'string' and #r >= #s * 3 // 4 - 2 then P.hexway = 'host'; return r end
+    host64 = false
+  end
+  P.hexway = 'lua'
+  return table_64(s)
+end
+
 ------------------------------------------------------------------ reading
 local rd, rfile
 local function close() if rd then local r = rd; pcall(function() r:close() end) end; rd, rfile = nil, nil end
@@ -124,7 +154,7 @@ local function fetch(name, at, rec, n, out)
   error(table.concat(errs, '; '))
 end
 
--- the hex text of a picture
+-- the text of a picture
 function P.text(name)
   local e = P.entry(name)
   if not e then error('no picture ' .. tostring(name)) end
@@ -139,7 +169,7 @@ function P.text(name)
 end
 function P.bytes(name)
   local s, e = P.text(name)
-  return P.unhex(s):sub(1, e.bytes), e
+  return P.un64(s):sub(1, e.bytes), e
 end
 
 ------------------------------------------------------------------ slots

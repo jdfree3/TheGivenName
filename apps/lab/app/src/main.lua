@@ -1,454 +1,336 @@
--- Given Lab: measures what the reader can do, for The Given Name. Nothing here is from the story.
-local H, P, R, U, K = require('host'), require('pics'), require('raster'), require('ui'), require('ink')
+-- Given Lab, Stage 2: a yard to learn in and two invented fights. Nothing here is from the story.
+-- The reader tests of Stage 0 are in the history at 0.0.1; their answers are in docs/device-results.md.
+local H, P, U, F, W, G, C = require('host'), require('pics'), require('ui'), require('fight'), require('words'), require('board'), require('cast')
 local VERSION = '@VERSION@'
-local W = 480
+local W0 = 480
 local screen = 'home'
-local step = 1                                 -- where a test has got to
-local T = {}                                   -- results
-local DONE = {}
-local NAMES = { 'pictures', 'pages', 'letters', 'board', 'taps', 'keys', 'ink' }
-local open                                     -- open(name): start a test
+local SET = { size = 'medium', depth = 2 }
+local LOG = {}                                 -- finished fights: strings, newest last
+local ANS = {}                                 -- answers
+local kept                                     -- text of a fight that was put down
+local last                                     -- the fight just finished
+local back_to
+local open
 
-local function ms(a) return tostring(math.floor((a or 0) + 0.5)) end
-local function next_of(name) for i, n in ipairs(NAMES) do if n == name then return NAMES[i + 1] or 'results' end end end
-local function finish() DONE[screen] = true; H.dirty = true; open(next_of(screen)) end
 local function foot(b, list) U.buttons(b, list, U.FOOT) end
-local function skip() return { 'Leave it', function() open('home') end } end
--- a question with one answer of a few
 local function ask(b, y, key, list)
   for i, a in ipairs(list) do
     local w = (440 - 8 * (#list - 1)) // #list
-    U.pick(b, 20 + (i - 1) * (w + 8), y, w, 48, a, T[key] == a, function() if T[key] == a then return false end T[key] = a end)
+    U.pick(b, 20 + (i - 1) * (w + 8), y, w, 46, a, ANS[key] == a, function() if ANS[key] == a then return false end ANS[key] = a end)
   end
+end
+local function rows(b, y0, h, list)            -- large labels with a small note at the right
+  local late = {}
+  for i, r in ipairs(list) do
+    local y = y0 + (i - 1) * h
+    b:write(32, 28, y + h // 2 + 11, r[1])
+    if i < #list then b:rect(28, y + h - 1, 424, 1) end
+    U.hit(0, y, W0, h, r[3])
+    late[i] = function(gg) if r[2] then U.right(gg, 452, y + h // 2 - 12, r[2], 'small') end end
+  end
+  return function(gg) for _i, f in ipairs(late) do f(gg) end end
 end
 
------------------------------------------------------------------- 1 pictures, read six ways
-local PIC = {}
-local function records(prefix, per, first, n)   -- the data of n records, by seeking
-  local out = {}
-  local rec = first
-  while n > 0 do
-    local f, at = rec // per, rec % per
-    local k = math.min(n, per - at)
-    local r = P.reader(prefix and string.format(prefix, f) or 'big.txt')
-    r:seek(at * 246)
-    for _i = 1, k do
-      local l = r:read_line()
-      if type(l) ~= 'string' or #l < 245 then error('short line') end
-      out[#out + 1] = l:sub(6, 245)
-    end
-    rec, n = rec + k, n - k
-  end
-  P.close()
-  return table.concat(out)
-end
-local X = require('extra')                     -- made by prebuild.py: where the other copies are
-local WAYS = {
-  { 'Hex, unpacked here', function() return P.text('ribs') end, P.table_hex },
-  { 'Hex, by the host', function() return P.text('ribs') end, function(s) return ctx.hex:decode(s) end },
-  { 'Whole files at once', function()
-    local e, o = P.entry('ribs'), {}
-    for f = e.rec // 120, (e.rec + e.n - 1) // 120 do
-      local t = ctx.package:read_text(string.format('p%02d.txt', f))
-      if type(t) ~= 'string' then error('no read_text') end
-      local a, b = math.max(0, e.rec - f * 120), math.min(119, e.rec + e.n - 1 - f * 120)
-      o[#o + 1] = t:sub(a * 246 + 1, (b + 1) * 246)
-    end
-    return table.concat(o)
-  end, function(s) return P.table_hex((s:gsub('%x%x%x%x%x(%x+)\n', '%1'))) end },
-  { 'Base64, by the host', function() return records('b%02d.txt', 120, 0, X.b_n):sub(1, X.b_len) end, function(s) return ctx.base64:decode(s) end },
-  { 'Zlib, by the host', function() return records('z%02d.txt', 120, 0, X.z_n):sub(1, X.z_len) end, function(s) return ctx.zlib:decompress(ctx.base64:decode(s)) end },
-  { 'End of a 240 KB file', function() return records(nil, 1000000, X.big_at, P.entry('ribs').n) end, P.table_hex },
+------------------------------------------------------------------ the yard, a lesson in eight pages
+local Y = { at = '1' }
+F.KIND.watcher = { side = 0, fig = 1, flip = true, name = 'Tam' }
+local YARD = {
+  ['1'] = { n = 1, p = { 'Everyone here learned to fight on that barrel. It has a better record than most of them. \u{201C}Show me how you walk,\u{201D} says Tam.' },
+    l = 'You get two actions a turn. A walk of up to three squares is one. Tap the big ring by the barrel.', rings = { { 1, 3 }, { 0, 2 }, { 1, 2 }, { 2, 3 }, { 1, 4 }, { 0, 4 } }, big = { 2, 2 },
+    b = { { 'I know all this', 'home' }, { 'Walk there', '2' } } },
+  ['2'] = { n = 2, p = { 'The barrel lets you come.' }, l = 'Tap a foe, and then a blow. You always see the odds before you commit to it.', aim = true,
+    b = { { 'Strike the barrel', '3', '5 harm, 16 in 20' } } },
+  ['3'] = { n = 3, p = { '12 and 5 is 17, and it needed 10. That was your two actions. The barrel spends its own turn being a barrel. \u{201C}Now move it,\u{201D} says Tam.' },
+    l = 'Some things are better pushed than hit. A push takes one action and no roll.', aim = true, b = { { 'Push the barrel', '4', 'One square, no roll' } } },
+  ['4'] = { n = 4, p = { 'It goes over, and comes open. It turns out to have been full of lamp oil since before you were born.' },
+    l = 'Look at the ground. This hatching is oil. It is slippery, and it burns. Water and salt have tricks of their own.', b = { { 'Tam looks at the wall', '5' } } },
+  ['5'] = { n = 5, p = { 'A Curate has come over the wall. They come for whoever is doing worst, which at present is the barrel.' }, labels = true,
+    l = 'The word over a foe is what it means to do next. It is never a lie. You have one action left. Keep it, and see.', b = { { 'End your turn', '6' } } },
+  ['6'] = { n = 5, nums = { 'The Curate steps nearer and folds its hands, or what it has.', 'The barrel leaks.', 'Tam finishes his biscuit.' },
+    l = 'Their whole turn comes as one picture. Read it by the numbers.', b = { { 'Your turn', '7' } } },
+  ['7'] = { n = 6, p = { '\u{201C}You could hit it,\u{201D} says Tam. \u{201C}Think of something else first.\u{201D}' }, l = 'There is always another way past a foe. Fighting is only the loud one.', labels = true,
+    o = { { 'Hit it. (12 in 20)', '8a' }, { 'Say that the barrel is feeling much better.', '8b' }, { 'Light the oil.', '8c' } } },
+  ['8a'] = { n = 6, p = { 'You hit it. It is deeply offended, and also hit. It leaves by the gate, like a person.', '\u{201C}You will do,\u{201D} says Tam, which is not true yet, and is kind.' } },
+  ['8b'] = { n = 6, p = { 'The Curate looks at the barrel. Then it unfolds its hands and goes, like somebody got out of bed for nothing.', '\u{201C}Well,\u{201D} says Tam. He writes that one down.' } },
+  ['8c'] = { n = 6, p = { 'The yard is very bright for two rounds. Somebody comes to a window and looks at Tam. Tam looks at you.', 'The Curate has gone. So have your eyebrows, under there.' } },
 }
-local function run_way(i)
-  local w, t = WAYS[i], { H.now() }
-  pcall(function() ctx.budget:extend() end)
-  P.close()
-  local ok, s = pcall(w[2])
-  t[2] = H.now()
-  local ok2, b, img
-  if ok then ok2, b = pcall(w[3], s) end
-  t[3] = H.now()
-  local why
-  if not ok then why = 'read ' .. tostring(s) elseif not ok2 then why = tostring(b) elseif type(b) ~= 'string' then why = 'gave ' .. type(b)
-  else
-    b = b:sub(1, P.entry('ribs').bytes)
-    if b:sub(1, 2) ~= 'BM' or #b ~= P.entry('ribs').bytes then why = 'wrong bytes'
-    else
-      local ok3, e = pcall(P.decode, b)
-      if ok3 then img = e else why = tostring(e) end
+for _i, k in ipairs({ '8a', '8b', '8c' }) do YARD[k].l = 'That is all of it. The rest comes up as you go, and is kept under the heading of every fight.'; YARD[k].b = { { 'Out by the gate', 'done' } } end
+local function yard_state(at)
+  local S = F.new({ id = 'yard', lesson = true, units = { { 'you', 0, 3 }, { 'barrel', 3, 2 }, { 'watcher', 5, 1 }, { 'curate', 3, 0 }, { 'rock', 0, 0 }, { 'rock', 5, 4 }, { 'barrel', 1, 0 }, { 'barrel', 0, 1 } } }, 2, 7)
+  local you, cask, cur = S.units[1], S.units[2], S.units[4]
+  local n = tonumber(at:sub(1, 1))
+  cur.gone = 'left'
+  if n >= 2 then you.c, you.r = 2, 2 end
+  if n >= 4 then
+    cask.c, cask.kind = 4, 'hull'
+    for _i, q in ipairs({ { 3, 2 }, { 4, 2 }, { 4, 3 } }) do F.lay(S, q[1], q[2], at == '8c' and 'fire' or 'oil', 9) end
+  end
+  if n >= 5 and n < 8 then cur.gone = nil; if n >= 6 then cur.r = 1 end end
+  S.gver = 'y' .. at
+  return S
+end
+local function yard_go(k)
+  if k == 'home' then open('home') return end
+  if k == 'done' then ANS.yard = 'done'; open('home') return end
+  Y.at, Y.S = k, yard_state(k)
+  G.changed()
+end
+function Y.draw(gg)
+  local q = YARD[Y.at]
+  U.head(gg, 'The yard', 'Lesson ' .. q.n .. ' of 6', nil)
+  local discs
+  if q.nums then
+    local a, b, c = { G.centre(3, 1) }, { G.centre(4, 2) }, { G.centre(5, 1) }
+    discs = { { a[1] - 30, a[2] - 40, 1 }, { b[1] + 30, b[2] - 26, 2 }, { c[1] - 28, c[2] - 44, 3 } }
+  end
+  G.picture(gg, Y.S, { labels = q.labels, discs = discs })
+  for _i, r in ipairs(q.rings or {}) do G.ring(gg, { c = r[1], r = r[2] }) end
+  if q.big then
+    G.ring(gg, { c = q.big[1], r = q.big[2] }, true)
+    local x, y = G.centre(q.big[1], q.big[2])
+    U.hit(x - 39, y + 13, 78, 66, function() yard_go('2') end)
+  end
+  G.brackets(gg, Y.S.units[1])
+  if q.aim then G.oval(gg, Y.S.units[2]) end
+  local top = G.BOTTOM
+  -- your size of letter if it fits, small if not
+  local size, pitch
+  local FOOT = 736
+  local floor_y = q.o and 800 - 8 - 46 * #q.o or FOOT - 4
+  for _i, s in ipairs({ { U.size, U.pitch() }, { U.size, U.pitch() - (U.size == 'medium' and 3 or 0) }, { 'small', 26 } }) do
+    size, pitch = s[1], s[2]
+    local h = 8
+    for _k, p in ipairs(q.p or {}) do h = h + #U.wrap(p, 448, size) * pitch + 6 end
+    for _k, p in ipairs(q.nums or {}) do h = h + #U.wrap(p, 416, size) * pitch + 4 end
+    if q.l then h = h + 26 + #U.wrap(q.l, 431, size) * pitch end
+    if top + h <= floor_y then break end
+  end
+  local b = U.band('panel', top, 800 - top)
+  b:rect(0, top, W0, 3)
+  local late, y = {}, top + 8
+  local function para(x, w, s) for _k, t in ipairs(U.wrap(s, w, size)) do local yy = y; late[#late + 1] = function() gg:text(x, yy + (pitch - kit.line_h(size)) // 2, t, { font = kit.font(size) }) end; y = y + pitch end end
+  for i, p in ipairs(q.nums or {}) do b:write(26, 18, y + pitch // 2 + 9, tostring(i)); para(48, 416, p); y = y + 4 end
+  for _i, p in ipairs(q.p or {}) do para(16, 448, p); y = y + 6 end
+  if q.l then
+    local h = 26 + #U.wrap(q.l, 431, size) * pitch
+    b:rect(16, y, 5, h); b:write(26, 33, y + 20, 'How it is done')
+    y = y + 26; para(33, 431, q.l)
+  end
+  local subs
+  if q.o then
+    for i, o in ipairs(q.o) do
+      local yy = floor_y + 4 + (i - 1) * 46
+      b:write(26, 22, yy + 31, tostring(i)); b:rect(20, yy, 440, 1)
+      late[#late + 1] = function() U.line(gg, 56, yy + 10, o[1], 'small') end
+      U.hit(0, yy, W0, 46, function() yard_go(o[2]) end)
     end
-  end
-  t[4] = H.now()
-  P.close()
-  if img then pcall(function() img:release() end) end  -- it was never drawn
-  if why and tostring(why):find('nil value') then why = 'not offered' end
-  T['way' .. i] = why and ('no, ' .. tostring(why):gsub('^.-:%d+: ', ''):gsub('[\n|]', ' '):sub(1, 24)) or (ms(t[2] - t[1]) .. ' + ' .. ms(t[3] - t[2]) .. ' + ' .. ms(t[4] - t[3]))
-end
-function PIC.start()
-  step = 1
-  local function go()
-    if screen ~= 'pictures' or step > #WAYS then return end
-    if H.owed() then H.after(100, go) return end
-    run_way(step); P.rest()
-    step = step + 1
-    H.refresh(false)
-    H.after(300, go)
-  end
-  H.after(600, go)
-end
-function PIC.draw(gg)
-  U.head(gg, 'Pictures', 'Test 1 of 7', nil)
-  P.pic(gg, 'plate', 'ribs', 0, U.TOP)
-  local y = 356
-  U.line(gg, 20, y, step > #WAYS and 'Read, unpacked, taken. In ms.' or 'Reading one picture six ways. No need to tap.'); y = y + 34
-  for i, w in ipairs(WAYS) do U.line(gg, 20, y, w[1]); U.right(gg, 460, y, T['way' .. i] and i < step and kit.short(T['way' .. i], 18) or (i == step and 'now' or '')); y = y + 30 end
-  local b = U.band('page', 700, 100)
-  if step > #WAYS then foot(b, { { 'Next test', finish, true } }) else foot(b, { skip() }) end
-  b:draw(gg)
-end
-
------------------------------------------------------------------- 2 page turns
-local PG = {}
-local TEXT = {
-  'This is a page. You turn it, and the machine writes down how long that took. The picture stays where it is for the first four, and only the words change.',
-  'Read at your usual speed. There is no story in here. If you find yourself wondering what happens next, what happens next is page three.',
-  'A good page turn is one that you do not notice. The book this is for has about two thousand of them, so it matters more than anything else in the Lab.',
-  'The picture has not moved. It was read once and kept. If you saw it flicker anyway, that is worth telling me.',
-  'Now the picture changes as well. This is the dear kind of page. It has to be fetched, unpacked and inked before you see it.',
-  'And back again. In the real book this happens when you walk into another place, which is seldom, and is allowed to take a moment longer.',
-  'One more. By now you know whether it feels like a book or like a machine pretending to be one.',
-  'Last page. How were they?',
-}
-local PLATES = { 'ribs', 'ribs', 'ribs', 'ribs', 'camp', 'ribs', 'camp', 'camp' }
-function PG.start() step = 1; T.turn = {} end
-local function turn_noted(l)                   -- called from the log when a turn is finished
-  if l.code:match('^page') and T.turn then T.turn[#T.turn + 1] = l end
-end
-function PG.draw(gg)
-  U.head(gg, 'Page turns', 'Test 2 of 7', nil)
-  P.pic(gg, 'plate', PLATES[step], 0, U.TOP)
-  local b = U.band('page', 346, 454)
-  if step < #TEXT then foot(b, { { 'Turn the page', function() step = step + 1 end } })
   else
-    ask(b, 420, 'feel_pages', { 'Quick', 'All right', 'Slow' })
-    foot(b, { { 'Next test', finish, true } })
+    local l = {}
+    for i, o in ipairs(q.b) do l[i] = { o[1], function() yard_go(o[2]) end, i == #q.b, 1, o[3] } end
+    subs = U.buttons(b, l, FOOT, 56)
   end
   b:draw(gg)
-  U.para(gg, 20, 360, 440, TEXT[step])
+  for _i, f in ipairs(late) do f() end
+  if subs then U.subs(gg, subs) end
 end
 
------------------------------------------------------------------- 3 letters
-local LT = {}
-local SAMPLE = '\u{201C}I must have lent it,\u{201D} said the clerk, who had never lent anybody anything.'
-function LT.start()
-  step = 1
-  local w = {}
-  for _i, f in ipairs({ 'small', 'medium', 'large' }) do w[#w + 1] = kit.width(kit.font(f), 'Morale') .. '/' .. kit.width(kit.font(f), 'The lots are kept in a biscuit t') end
-  T.widths = table.concat(w, ' ')
-  U.find_quotes()
-end
-function LT.draw(gg)
-  U.head(gg, 'Letters', 'Test 3 of 7', nil)
-  local y = U.para(gg, 20, 56, 440, 'Which of these would you read for ten hours? Tap it.') + 8
+------------------------------------------------------------------ before a fight, and after it
+local pickd                                    -- the fight about to begin
+local ABOUT = { 'For the story. Foes are gentler and slower.', 'The game as meant. Foes press hard.', 'Foes hit harder, last longer and gang up.' }
+local function draw_intro(gg)
+  local d = C.fights[pickd]
+  U.head(gg, d.title, 'The Practice Shore', nil)
+  local y = 58
+  for _i, t in ipairs(W.all(pickd .. '.intro')) do y = U.para(gg, 20, y, 440, t) + 12 end
+  y = math.max(y + 6, 420)
   local b = U.band('page', y, 800 - y)
-  for i, f in ipairs({ 'small', 'medium', 'large' }) do
-    local l = U.wrap(SAMPLE, 412, f)
-    local h = #l * U.pitch(f) + 16
-    local on = T.size == f
-    U.pick(b, 20, y, 440, h, nil, on, function() if T.size == f then return false end T.size = f end)
-    LT[i] = { y + 8, l, f }
-    y = y + h + 10
-  end
-  local y1 = y + 4
-  local y2 = y1 + 34
-  -- the same three lines, drawn by the host on the left and by us on the right
-  local pts = { 0, 40, 40, 0, 60, 50, 110, 20, 150, 44 }
-  for i, w in ipairs({ 3, 8, 13 }) do
-    local dx, dy = 250 + 20, y2 + 16
-    local o = {}
-    for k = 1, #pts, 2 do o[k], o[k + 1] = pts[k] + dx + (i - 1) * 2, pts[k + 1] * 0.7 + dy + (i - 1) * 34 end
-    b.raw = b.raw or {}
-    b.raw[i] = { o, w }
-  end
-  foot(b, { { 'Next test', function() if not T.size then return false end finish() end, true } })
-  local q2 = y2 + 132
-  ask(b, q2, 'lines', { 'The same', 'Different' })
+  b:write(26, 20, y + 24, 'How deep?')
+  for i = 1, 3 do U.pick(b, 20 + (i - 1) * 149, y + 36, 142, 50, ({ 'Slack', 'The Ebb', 'The Flood' })[i], SET.depth == i, function() if SET.depth == i then return false end SET.depth = i end) end
+  foot(b, { { 'Back', function() open('home') end }, { 'Begin', function()
+    G.begin(d, SET.depth, H.now()); kept = nil
+    open('fight')
+  end, true, 1.6 } })
   b:draw(gg)
-  for _i, s in ipairs({ LT[1], LT[2], LT[3] }) do for k, t in ipairs(s[2]) do U.line(gg, 34, s[1] + (k - 1) * U.pitch(s[3]), t, s[3]) end end
-  U.para(gg, 20, y1, 440, 'Left and right, are these lines the same?')
-  P.show(gg, 'lines', 'lines', 256, y2, function()
-    local cv = R.blank(192, 128)
-    for _i, r in ipairs(b.raw) do local o = {}; for k = 1, #r[1], 2 do o[k], o[k + 1] = r[1][k] - 256, r[1][k + 1] - y2 end R.stroke(cv, o, r[2]) end
-    return R.bmp(cv)
-  end)
-  for _i, r in ipairs(b.raw) do local o = {}; for k = 1, #r[1], 2 do o[k], o[k + 1] = math.floor(r[1][k] - 230), math.floor(r[1][k + 1]) end gg:polyline(o, { line_width = r[2] }) end
+  U.para(gg, 20, y + 98, 440, ABOUT[SET.depth])
+end
+local function finished()                      -- called once, when a fight is decided
+  local S = G.S
+  local dead, left = 0, 0
+  for _i, e in ipairs(S.ended or {}) do if S.units[e[1]].side == 2 then if e[2] == 'dead' then dead = dead + 1 else left = left + 1 end end end
+  local rounds = G.mode == 'foes' and S.round - 1 or S.round
+  last = { id = S.id, won = S.over == 'won', depth = S.depth, rounds = rounds, secs = math.floor(G.elapsed()), taps = G.taps, dead = dead, left = left, fell = S.fell or 0, talk = S.talked or 0 }
+  LOG[#LOG + 1] = C.fights[S.id].title:gsub('^The ', '') .. ', ' .. ({ 'Slack', 'Ebb', 'Flood' })[S.depth] .. ': ' .. S.over .. ', ' .. rounds .. ' rounds, ' .. last.secs // 60 .. ' min ' .. last.secs % 60 .. ' s, ' .. G.taps .. ' taps, '
+    .. dead .. ' killed, ' .. left .. ' left, ' .. last.fell .. ' under, ' .. last.talk .. ' said'
+  if #LOG > 8 then table.remove(LOG, 1) end
+  kept = nil
+end
+G.ended = finished
+local function draw_over(gg)
+  local l = last
+  U.head(gg, l.won and 'Won' or 'Lost', C.fights[l.id].title, nil)
+  local key = not l.won and 'lost' or l.dead == 0 and 'won.talked' or l.left == 0 and 'won.killed' or 'won.mixed'
+  local y = U.para(gg, 20, 60, 440, W.all(key)[1] or '') + 16
+  local lines = { 'Rounds: ' .. l.rounds .. '. Time: ' .. l.secs // 60 .. ' min ' .. l.secs % 60 .. ' s. Taps: ' .. l.taps .. '.', 'Killed: ' .. l.dead .. '. Went home: ' .. l.left .. '. Your people who went under: ' .. l.fell .. '.' }
+  for _i, s in ipairs(lines) do y = U.para(gg, 20, y, 440, s) + 4 end
+  y = math.max(y + 14, 380)
+  local b = U.band('page', y, 800 - y)
+  b:rect(20, y, 440, 3)
+  ask(b, y + 46, 'fun_' .. l.id, { 'Yes', 'Nearly', 'No' })
+  ask(b, y + 138, 'long_' .. l.id, { 'Short', 'Right', 'Long' })
+  foot(b, { { 'Home', function() open('home') end }, { 'Again', function() pickd = l.id; open('intro') end, true, 1.4 } })
+  b:draw(gg)
+  U.line(gg, 20, y + 12, 'Was it fun?'); U.line(gg, 20, y + 104, 'How long did it feel?')
 end
 
------------------------------------------------------------------- 4 the board
-local BD = {}
-local CW, CH, OX, OY, BY = 78, 66, 6, 68, 46
-local START = { { 17, 0, 0 }, { 17, 5, 4, true }, { 16, 2, 3 }, { 5, 3, 1, false, 8 }, { 4, 4, 0, true }, { 4, 5, 2, true }, { 6, 1, 0 }, { 3, 2, 2 }, { 1, 1, 2 }, { 2, 0, 3 }, { 0, 1, 4 } }
-local units, moved, ground
-function BD.start() units = {}; for i, u in ipairs(START) do units[i] = { u[1], u[2], u[3], u[4], u[5] } end; moved = 0; T.board = {} end
-local function centre(c, r) return OX + CW * c + CW // 2, OY + CH * r + CH // 2 end
-local function free(c, r)
-  if c < 0 or c > 5 or r < 0 or r > 4 then return false end
-  for _i, u in ipairs(units) do if u[2] == c and u[3] == r then return false end end
-  return true
-end
-local function board_picture()
-  ground = ground or (P.bytes('ground0'))
-  local cv, order = R.from(ground), {}
-  for i, u in ipairs(units) do order[i] = u end
-  table.sort(order, function(a, b) if a[3] == b[3] then return a[2] < b[2] end return a[3] < b[3] end)
-  for _i, u in ipairs(order) do
-    local b, e = P.bytes(string.format('f%02d%s', u[1], u[4] and 'r' or ''))
-    local x, y = centre(u[2], u[3])
-    R.stamp(cv, b, e, x - 45, y + 26 - 97 + (u[5] or 0))
-  end
-  return R.bmp(cv)
-end
-function BD.draw(gg)
-  U.head(gg, 'The board', 'Test 4 of 7', nil)
-  local key = {}
-  for i, u in ipairs(units) do key[i] = u[2] .. u[3] end
-  P.show(gg, 'plate', 'board' .. table.concat(key), 0, BY, board_picture)
-  local me = units[9]
-  for c = me[2] - 2, me[2] + 2 do
-    for r = me[3] - 2, me[3] + 2 do
-      if math.abs(c - me[2]) + math.abs(r - me[3]) <= 2 and free(c, r) and moved < 6 then
-        local x, y = centre(c, r)
-        gg:circle(x, y + BY + 6, 6, { fill = true, color = 0 }); gg:circle(x, y + BY + 6, 6, { line_width = 2 })
-        U.hit(x - CW // 2, y + BY - CH // 2, CW, CH, function() me[2], me[3] = c, r; moved = moved + 1 end)
-      end
-    end
-  end
-  local x, y = centre(me[2], me[3])
-  gg:rect(x - 22, y + BY + 29, 44, 5, { line_width = 1 }); gg:rect(x - 22, y + BY + 29, 36, 5, { fill = true })
-  local b = U.band('page', 456, 344)
-  b:rect(0, 456, W, 3)
-  local say
-  if moved < 6 then
-    say = ('You are the one with the bar underfoot. Tap a ring to walk there. Six walks, please. You have made ' .. moved .. '.')
-    foot(b, { skip() })
-  else
-    say = ('That is six. A whole turn of a fight comes as one picture like these. How did it feel?')
-    ask(b, 570, 'feel_board', { 'Quick', 'All right', 'Slow' })
-    foot(b, { { 'Next test', function() ground = nil; finish() end, true } })
+------------------------------------------------------------------ under the heading of a fight
+local HELP = {
+  'Each of you has two actions a turn. A walk is one. So is a blow, a push, or a word.',
+  'Tap a foe to hear what it means to do. The dashes run to whoever it means to do it to.',
+  'A button that says \u{201C}Walk, 12\u{201D} walks you up first, and then you need 12 numbers in 20.',
+  'Squares are counted along the lines, never across a corner.',
+  'Brine is slow going. Oil is slippery, and burns. Fire is 4 harm. Nobody can aim through fog.',
+  'At 0 you go under. The others have 3 rounds to reach you.',
+  'More has the talking in it. Everything out here can be talked to except one, and that one minds the light.',
+}
+local giving_up = false
+local function draw_who(gg)                    -- what each of the four can do
+  U.head(gg, 'Who does what', '', nil)
+  local b = U.band('page', 46, 754)
+  foot(b, { { 'Back', function() screen = 'help' end }, { 'Fight on', function() screen = 'fight' end, true, 1.2 } })
+  local late, y = {}, 54
+  for _i, n in ipairs(C.party) do
+    local k = F.KIND[n]
+    b:write(26, 16, y + 24, k.title .. ', ' .. k.trade)
+    local br = F.SKILL[k.breaker]
+    local t = k.about .. ' With a full Swell, ' .. br.name .. ': ' .. br.gives .. '.'
+    local y1 = y + 32
+    late[#late + 1] = function() local q = y1; for _k, l in ipairs(U.wrap(t, 448, 'small')) do gg:text(16, q + 1, l, { font = kit.font('small') }); q = q + 24 end end
+    y = y1 + #U.wrap(t, 448, 'small') * 24 + 12
   end
   b:draw(gg)
-  U.para(gg, 20, 472, 440, say)
+  for _i, f in ipairs(late) do f() end
 end
-
------------------------------------------------------------------- 5 fast taps
-local TP = {}
-local SPOTS = { 5, 9, 1, 12, 6, 3, 10, 7, 4, 11, 2, 8 }
-local hits, misses, ign0, last_hit, sum
-function TP.start() hits, misses, ign0, last_hit, sum = 0, 0, H.ignored, nil, 0 end
-function TP.draw(gg)
-  U.head(gg, 'Fast taps', 'Test 5 of 7', nil)
-  local b = U.band('page', 60, 740)
-  if hits < #SPOTS then
-    for i = 1, 12 do
-      local x, y = 20 + (i - 1) % 3 * 150, 160 + (i - 1) // 3 * 132
-      b:frame(x, y, 140, 122, 1, 1)
-      if i == SPOTS[hits + 1] then b:rect(x + 40, y + 31, 60, 60) end
-      U.hit(x, y, 140, 122, function()
-        if i == SPOTS[hits + 1] then
-          local t = H.now()
-          if last_hit then sum = sum + t - last_hit end
-          last_hit = t; hits = hits + 1
-        else misses = misses + 1 end
-      end)
-    end
-    foot(b, { skip() })
-    b:draw(gg)
-    U.para(gg, 20, 66, 440, 'Tap the black square. Then the next one, as fast as you like. Twelve in all, and this is number ' .. hits + 1 .. '.')
-  else
-    T.taps = '12 hit, ' .. misses .. ' missed, ' .. (H.ignored - ign0) .. ' too early, ' .. ms(sum / 11) .. ' ms apart'
-    ask(b, 200, 'feel_taps', { 'Quick', 'All right', 'Slow' })
-    foot(b, { { 'Next test', finish, true } })
-    b:draw(gg)
-    U.para(gg, 20, 66, 440, T.taps .. '. Did every tap do what you meant?')
-  end
-end
-
------------------------------------------------------------------- 6 the keyboard
-local KB = {}
-local word, kb_at
-function KB.start() word = '' end
-local function type_word()
-  kb_at = H.now()
-  local ok, e = pcall(function()
-    ctx.input:text({ title = 'Any word at all', text = word }, function(_c, s)
-      word = tostring(s or ''):gsub('[%c|]', ' ')
-      while #word > 40 do word = kit.drop_last(word) end
-      T.word = 'yes, ' .. #R.letters(word) .. ' letters'
-      H.refresh(true)
-    end)
-  end)
-  if not ok then T.word = 'no, ' .. tostring(e):sub(1, 40) end
-end
-function KB.draw(gg)
-  U.head(gg, 'The keyboard', 'Test 6 of 7', nil)
-  local y = U.para(gg, 20, 66, 440, 'In the game you name yourself, name your mask, and call people by names you have worked out. Tap the line and type something, with a capital and an odd letter if you can find one.')
-  local b = U.band('page', 260, 540)
-  if word ~= '' then local w = word; while #R.letters(w) > 20 do w = kit.drop_last(w) end b:write(38, 24, 302, w) end
-  b:rect(20, 316, 440, 3)
-  U.hit(20, 250, 440, 80, type_word)
-  if word ~= '' then ask(b, 440, 'feel_keys', { 'Fine', 'Fiddly' }) end
-  foot(b, word ~= '' and { { 'Next test', finish, true } } or { skip(), { 'Type', type_word, true } })
+local function draw_help(gg)
+  U.head(gg, 'How it is done', '', nil)
+  local y, size, pitch = 56, 'small', 26
+  local n = 0
+  for _i, s in ipairs(HELP) do n = n + #U.wrap(s, 448, U.size) end
+  if U.size == 'medium' and n * 28 + #HELP * 10 <= 586 then size, pitch = 'medium', 28 end
+  local b = U.band('page', 640, 160)
+  foot(b, { { giving_up and 'Sure?' or 'Give up', function()
+    if not giving_up then giving_up = true return end
+    giving_up = false; G.S = nil; G.free(); kept = nil; open('home')
+  end }, { 'Put it down', function() kept = G.save(); H.dirty = true; open('home') end, false, 1.2 }, { 'Fight on', function() screen = 'fight' end, true, 1.2 } })
+  U.buttons(b, { { 'Who does what', function() screen = 'who' end } }, 650, 50)
   b:draw(gg)
-  if word ~= '' then U.para(gg, 20, 340, 440, 'Our letters above. The reader\u{2019}s own: ' .. word); U.para(gg, 20, 406, 440, 'How was the typing?') end
-end
-
------------------------------------------------------------------- 7 ink
-local IK = {}
-local board, marks, pen, inkver = nil, {}, 2, 0
-local function fresh_stats() return { downs = 0, moves = 0, gap = 0, time = 0, frames = H.frames } end
-local function stat_text(s) return s.downs .. ' lines, ' .. s.moves .. ' moves, ' .. ms(s.moves > 0 and s.time / s.moves or 0) .. ' ms apart, worst ' .. ms(s.gap) .. ', ' .. (H.frames - s.frames) .. ' frames' end
-local function new_board()
-  board = K.board({ who = 'you', pic = 'mf3', x = 40, y = 122, list = {}, w = pen })
-end
-function IK.start() step = 1; K.live = true; new_board(); K.stats = fresh_stats() end
-function IK.draw(gg)
-  if step <= 2 then
-    U.head(gg, step == 1 and 'Ink, the first way' or 'Ink, the second way', 'Test 7 of 7', nil)
-    U.para(gg, 20, 56, 440, step == 1 and 'Draw on the mask with a finger. The line tries to follow you.' or 'Draw again. This time the line comes when you lift the finger.')
-    board.w = pen
-    board:draw(gg)
-    local b = U.band('page', 530, 270)
-    for i, dia in ipairs({ 8, 13, 24 }) do
-      U.pick(b, 20 + (i - 1) * 74, 534, 66, 48, nil, pen == i, function() if pen == i then return false end pen = i end)
-      b:disc(20 + (i - 1) * 74 + 33, 558, dia)
-    end
-    U.pick(b, 242, 534, 105, 48, 'Undo', false, function() if #board.list == 0 then return false end board:undo() end)
-    U.pick(b, 355, 534, 105, 48, 'Wipe', false, function() if #board.list == 0 then return false end board:wipe() end)
-    foot(b, { skip(), { step == 1 and 'The second way' or 'Done drawing', function()
-      if #board.list == 0 then return false end
-      T['ink' .. step] = stat_text(K.stats)
-      marks = board.list; inkver = inkver + 1
-      step = step + 1
-      if step == 2 then K.live = false; new_board(); K.stats = fresh_stats() else K.stats = nil; board = nil end
-    end, true, 1.6 } })
-    b:draw(gg)
-    U.para(gg, 20, 598, 440, 'Try the thick pen as well, a quick line and a slow one. Undo takes back one line.')
-  else
-    U.head(gg, 'Ink', 'Test 7 of 7', nil)
-    local t = H.now()
-    local made = P.made
-    for i, k in ipairs({ { 'ml3', 'level' }, { 'mu3', 'up' }, { 'md3', 'down' } }) do
-      -- three at 180 wide do not fit side by side: two above, one below
-      local x, y = i == 2 and 260 or 40, i == 3 and 270 or 54
-      K.portrait(gg, 'mask' .. i, 'you', k[1], k[2], x, y, marks, inkver)
-    end
-    if P.made > made then T.bend = ms(H.now() - t) .. ' ms for three, ' .. K.points(marks) .. ' points' end
-    U.para(gg, 240, 290, 220, 'The same ink, on a head held level, up and down. Does it still look like your mark?')
-    local b = U.band('page', 482, 318)
-    ask(b, 500, 'bent', { 'Yes', 'No' })
-    ask(b, 604, 'way', { 'The first', 'The second' })
-    foot(b, { { 'Results', finish, true } })
-    b:draw(gg)
-    U.para(gg, 20, 566, 440, 'Which way of drawing was better?')
+  for _i, s in ipairs(HELP) do
+    for _k, l in ipairs(U.wrap(s, 448, size)) do gg:text(16, y + (pitch - kit.line_h(size)) // 2, l, { font = kit.font(size) }); y = y + pitch end
+    y = y + 10
   end
 end
 
 ------------------------------------------------------------------ home and results
-local LABEL = { pictures = 'Pictures', pages = 'Page turns', letters = 'Letters', board = 'The board', taps = 'Fast taps', keys = 'The keyboard', ink = 'Ink' }
 local function draw_home(gg)
-  U.head(gg, 'Given Lab', 'About ten minutes', nil)
-  local y0 = U.para(gg, 28, 60, 424, 'Seven short tests of this reader, for a game that is not in here. Start at the top. At the end there is one page to photograph.') + 10
-  local b, late = U.band('page', y0, 800 - y0), {}
-  local h = 56
-  for i, n in ipairs(NAMES) do
-    local y = y0 + (i - 1) * h
-    b:write(32, 28, y + h // 2 + 11, LABEL[n]); b:rect(28, y + h - 1, 424, 1)
-    U.hit(0, y, W, h, function() open(n) end)
-    late[i] = { DONE[n] and 'Done' or 'Not yet', y + h // 2 - 12 }
+  U.head(gg, 'Given Lab', 'Stage 2, fights', nil)
+  local y0 = U.para(gg, 28, 58, 424, 'A yard to learn in, and two fights that are not in the game. Win one, lose one, and talk your way out of one.') + 12
+  local b = U.band('page', y0, 800 - y0)
+  local l = {}
+  local on = kept and kept:match('id="(%w+)"')
+  if on and C.fights[on] then l[1] = { 'Go on', C.fights[on].title, function() if G.resume(C.fights[on], kept) then screen = 'fight' else kept = nil end end } end
+  l[#l + 1] = { 'The yard', ANS.yard and 'Done' or 'Five minutes, and first', function() yard_go('1'); screen = 'yard' end }
+  for _i, k in ipairs({ 'low', 'light' }) do
+    local n = 0
+    for _k, s in ipairs(LOG) do if s:find(C.fights[k].title:gsub('^The ', ''), 1, true) then n = n + 1 end end
+    l[#l + 1] = { C.fights[k].title, n == 0 and 'Not yet' or n == 1 and 'Once' or n .. ' times', function() pickd = k; open('intro') end }
   end
-  local n = 'results'
-  for i = #NAMES, 1, -1 do if not DONE[NAMES[i]] then n = NAMES[i] end end
-  foot(b, { { 'Results', function() open('results') end }, { n == 'pictures' and 'Start' or 'Go on', function() open(n) end, true, 1.6 } })
-  b:draw(gg)
-  for _i, l in ipairs(late) do U.right(gg, 452, l[2], l[1]) end
+  l[#l + 1] = { 'Letters', SET.size == 'medium' and 'Medium' or 'Small', function() SET.size = SET.size == 'medium' and 'small' or 'medium'; U.set_size(SET.size) end }
+  l[#l + 1] = { 'Results', 'One page to photograph', function() open('results') end }
+  local late = rows(b, y0, 62, l)
+  b:draw(gg); late(gg)
   U.right(gg, 464, 772, VERSION, 'small')
-end
-local function turns_line(l, from, to)
-  local o = {}
-  for i = from, math.min(to, #l) do o[#o + 1] = ms(l[i].wait) .. '/' .. ms(l[i].draw) .. '/' .. ms(l[i].free) end
-  return table.concat(o, ' ')
 end
 local function result_lines()
   local o = {}
-  local function add(s) o[#o + 1] = s end
-  add('Pictures: read + unpacked + taken, ms')
-  for i, w in ipairs(WAYS) do add('  ' .. w[1] .. ': ' .. (T['way' .. i] or 'not run')) end
-  add('Turns, wait/draw/free: ' .. (T.turn and #T.turn > 0 and turns_line(T.turn, 1, 7) or 'not run'))
-  add('Board: ' .. (T.board and #T.board > 0 and turns_line(T.board, 1, 6) or 'not run'))
-  add('Taps: ' .. (T.taps or 'not run'))
-  add('Ink 1: ' .. (T.ink1 or 'not run'))
-  add('Ink 2: ' .. (T.ink2 or 'not run'))
-  add('Bent: ' .. (T.bend or 'not run'))
-  add('Widths ' .. (T.widths or 'not run') .. ', quotes ' .. (U.qwidths or ''))
-  add('You: pages ' .. (T.feel_pages or '?') .. ', board ' .. (T.feel_board or '?') .. ', taps ' .. (T.feel_taps or '?') .. ', keys ' .. (T.feel_keys or '?') .. ' ' .. (T.word or '') .. ', letters ' .. (T.size or '?') .. ', lines ' .. (T.lines or '?') .. ', mark ' .. (T.bent or '?') .. ', ink ' .. (T.way or '?'))
-  local v, h = H.vitals(), {}
-  for i = 1, math.min(10, #v) do h[i] = v[i][1] .. ' ' .. v[i][2] end
-  add('Host: ' .. (#h > 0 and table.concat(h, ', ') or 'says nothing') .. '. Frames ' .. H.frames .. ', too early ' .. H.ignored .. (P.why and ', trouble ' .. P.why or ''))
+  for i = #LOG, 1, -1 do o[#o + 1] = LOG[i] end
+  if #LOG == 0 then o[1] = 'No fights finished yet.' end
+  local a = {}
+  for _i, k in ipairs({ 'low', 'light' }) do a[#a + 1] = C.fights[k].title .. ': fun ' .. (ANS['fun_' .. k] or '?') .. ', length ' .. (ANS['long_' .. k] or '?') end
+  o[#o + 1] = 'You: ' .. table.concat(a, '. ') .. '. Letters ' .. SET.size
+  local t, n, sum, worst = {}, 0, 0, 0
+  for _i, q in ipairs(H.turns) do if q.code == 'fight' then n = n + 1; sum = sum + q.draw; worst = math.max(worst, q.draw); t[#t + 1] = math.floor(q.wait + q.draw) end end
+  o[#o + 1] = 'Board, ms: ' .. (n > 0 and table.concat(t, ' ') .. ', worst ' .. math.floor(worst) or 'none yet')
+  o[#o + 1] = 'Taps ' .. H.taps .. ', too early ' .. H.ignored .. ', frames ' .. H.frames .. ', pictures ' .. P.made .. ' by ' .. P.way .. ' and ' .. P.hexway .. (P.why and ', trouble ' .. P.why or ', no trouble')
   return o
 end
 local function draw_results(gg)
   U.head(gg, 'Results', 'Given Lab ' .. VERSION, nil)
-  local y, f = 52, kit.font('small')
+  local y, f = 54, kit.font('small')
   for _i, s in ipairs(result_lines()) do
-    for _k, l in ipairs(U.wrap(s, 456, 'small')) do if y < 684 then gg:text(12, y, l, { font = f }); y = y + 22 end end
+    for _k, l in ipairs(U.wrap(s, 452, 'small')) do if y < 684 then gg:text(14, y, l, { font = f }); y = y + 23 end end
+    y = y + 5
   end
   local b = U.band('page', 700, 100)
   foot(b, { { 'Back', function() open('home') end } })
   b:draw(gg)
-  U.mid(gg, 0, 772, W, 'Take a photo of this page, please.', 'small')
+  U.mid(gg, 0, 772, W0, 'Take a photo of this page, please.', 'small')
 end
 
 ------------------------------------------------------------------ wiring
-local SCREENS = { pictures = PIC, pages = PG, letters = LT, board = BD, taps = TP, keys = KB, ink = IK }
+local DRAW = { home = draw_home, intro = draw_intro, over = draw_over, help = draw_help, who = draw_who, results = draw_results, yard = function(gg) Y.draw(gg) end,
+  fight = function(gg) G.draw(gg, function() giving_up = false; screen = 'help' end) end }
 function open(name)
-  screen, step = name, 1
-  board = nil; K.stats = nil
-  if SCREENS[name] and SCREENS[name].start then SCREENS[name].start() end
-end
-local function draw(gg)
-  U.begin(gg)
-  if screen == 'home' then draw_home(gg) elseif screen == 'results' then draw_results(gg) else SCREENS[screen].draw(gg) end
-  U.finish()
+  if name == 'home' and G.S and not kept and not G.S.over then kept = G.save() end
+  if name == 'home' or name == 'intro' then G.free() end
+  screen = name
 end
 H.start({
-  draw = draw, tap = U.tap,
-  pointer = function(ev) if screen == 'ink' and board then return board:pointer(ev) end return false end,
-  swipe = function(d) if screen == 'pages' and d > 0 and step < #TEXT then step = step + 1; return true end return false end,
-  back = function() if screen == 'home' then return false end open('home'); return true end,
-  place = function() return screen .. step .. (screen == 'board' and moved or '') .. (screen == 'taps' and hits or '') end,
-  code = function() return screen == 'pages' and 'page' .. step or screen end,
-  noted = function(l) turn_noted(l); if l.code == 'board' and T.board then T.board[#T.board + 1] = l end end,
+  draw = function(gg)
+    if screen == 'fight' and G.mode == 'over' then screen = 'over' end
+    U.begin(gg); DRAW[screen](gg); U.finish()
+  end,
+  tap = U.tap,
+  back = function()
+    if screen == 'home' then return false end
+    if screen == 'fight' then if not G.back() then giving_up = false; screen = 'help' end
+    elseif screen == 'help' then screen = 'fight'
+    elseif screen == 'who' then screen = 'help'
+    else open('home') end
+    return true
+  end,
+  place = function() return screen .. (screen == 'fight' and G.place() or '') .. (screen == 'yard' and Y.at or '') end,
+  code = function() return screen end,
   save = function()
-    local o = {}
-    for k, v in pairs(T) do if type(v) == 'string' then o[#o + 1] = k .. '=' .. v end end
-    table.sort(o)
-    for _i, n in ipairs(NAMES) do if DONE[n] then o[#o + 1] = 'done_' .. n .. '=1' end end
-    o[#o + 1] = ''
-    for _i, s in ipairs(result_lines()) do o[#o + 1] = '# ' .. s end
-    kit.write('results.txt', table.concat(o, '\n') .. '\n')
+    if screen == 'fight' or screen == 'help' or screen == 'who' then kept = G.S and not G.S.over and G.save() or nil end
+    local o = { 'v=2', 'size=' .. SET.size, 'depth=' .. SET.depth }
+    for k, v in pairs(ANS) do o[#o + 1] = 'a_' .. k .. '=' .. v end
+    for i, s in ipairs(LOG) do o[#o + 1] = 'log' .. i .. '=' .. s end
+    kit.write('lab.txt', table.concat(o, '\n') .. '\n')
+    kit.write('fight.txt', kept or 'none')
   end,
 })
 function on_load()
-  U.straight = not U.find_quotes()
-  local k = kit.kv(kit.read('results.txt'))
-  for a, v in pairs(k) do local d = a:match('^done_(%w+)$'); if d then DONE[d] = true else T[a] = v end end
+  local ok, e = pcall(function()
+    U.straight = not U.find_quotes()
+    local k = kit.kv(kit.read('lab.txt'))
+    if k.v == '2' then
+      if k.size == 'small' then SET.size = 'small' end
+      SET.depth = math.max(1, math.min(3, tonumber(k.depth) or 2))
+      for a, v in pairs(k) do local n = a:match('^a_([%w_]+)$'); if n then ANS[n] = v end end
+      for i = 1, 8 do LOG[#LOG + 1] = k['log' .. i] end
+    end
+    U.set_size(SET.size)
+    W.load('words.txt')
+    local t = kit.read('fight.txt')
+    if t and t:sub(1, 1) == '{' and F.unpack(t) then kept = t end
+  end)
+  if not ok then H.err = tostring(e) end
 end
 function on_draw(_c, gg) H.on_draw(gg) end
 function on_input(_c, ev) return H.on_input(ev) end
 function on_leave() H.leave() end
 
 if rawget(_G, '__TEST') then
-  __TEST.api = { H = H, P = P, R = R, U = U, K = K, T = T, open = function(n) open(n) end, screen = function() return screen end, DONE = DONE,
-    step = function() return step .. '/' .. tostring(moved) .. '/' .. tostring(hits) end }
+  __TEST.api = { H = H, P = P, U = U, F = F, W = W, G = G, C = C, ANS = ANS, LOG = LOG, open = function(n) open(n) end, screen = function() return screen end,
+    intro = function(k) pickd = k; open('intro') end, yard = function(k) yard_go(k); screen = 'yard' end, kept = function() return kept end,
+    step = function() return screen .. (screen == 'fight' and G.place() or Y.at) end }
 end

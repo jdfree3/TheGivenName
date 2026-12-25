@@ -1,0 +1,26 @@
+# What the reader told us
+
+Josh's X4 Pro, 24 December 2026, Given Lab 0.0.1 and The Given Name 0.1.0. Times in ms.
+
+| What | Result | What it means |
+| --- | --- | --- |
+| Page turn, same picture | 15 to 19 to draw | Free |
+| Page turn, new picture | 178 to 200 | Fine. He called pages quick |
+| Board, a walk | 456 to 465, and 704 the first time | He called it quick. Do not go above this |
+| Read one plate as hex, unpacked in Lua | 65 + 114 + 124 | The old way |
+| Hex unpacked by the host | 75 + 4 + 76 | `ctx.hex:decode` works |
+| Base64 by the host | 31 + 5 + 121 | `ctx.base64:decode` works. Smaller and quicker, so pictures are kept this way from 0.2.0 |
+| Zlib and base64 by the host | 43 + 9 + 120 | `ctx.zlib:decompress` works, for when the package gets large |
+| End of a 240 KB file | 204 + 121 + 77 | Works. Seeking far into a file costs time, so files stay small |
+| `ctx.package:read_text` | not offered | Never rely on it |
+| Taps | 12 hit, none too early, 1,064 apart | The guard is not in anyone's way |
+| Finger movement | 60 to 77 apart, worst 194 | About 15 points a second. Enough for marks, coarse for writing |
+| Ink that follows the finger | 52 frames for 12 lines | He preferred ink that comes when the finger lifts. Now the default |
+| The host's thick lines against ours | Different | Finished ink is always painted by us |
+| Three portraits with ink bent onto them | 386 | Fine |
+| Widths of `Morale` and a 32 character line | small 71 and 290, medium 84 and 342, large 104 and 417 | The harness fonts are within 4 percent |
+| Curly quotes | 11, 11, against 15 for a missing letter | The font has them |
+| Letters he would read for ten hours | medium | Now the default |
+| The opening and the mask | 6 min 16 s | 1,150 words, a roll, a name and a drawing |
+
+`ctx.perf:info()` gives asset_hit, asset_miss, cmd_count, draw_frame, draw_us, image_count and tick_us, and nothing about memory.

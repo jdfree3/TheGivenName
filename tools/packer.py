@@ -3,7 +3,7 @@
 Pictures go into p00.txt, p01.txt and so on: records of one length, 120 to a file, so that no file passes
 30 KB. A record is five hex digits (its number) and 240 of data. Letters go into f<size>.txt, one a line.
 """
-import base64, struct, subprocess, sys, zlib
+import base64, re, struct, subprocess, sys, zlib
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -55,9 +55,10 @@ class Pack:
 
     def add(self, name, data, w, h, ox=0, oy=0):
         assert name.isalnum(), name
-        t = data.hex()
+        whole = data + bytes(-len(data) % (PAY * 3 // 4))
+        t = base64.b64encode(whole).decode()    # 180 bytes a record; the host unpacks it (docs/device-results.md)
         first = len(self.recs)
-        self.recs += [t[i:i + PAY].ljust(PAY, '0') for i in range(0, len(t), PAY)]
+        self.recs += [t[i:i + PAY] for i in range(0, len(t), PAY)]
         self.idx.append('%s=%d,%d,%d,%d,%d,%d,%d' % (name, first, len(self.recs) - first, len(data), w, h, ox, oy))
 
     def picture(self, name, a):
@@ -168,3 +169,38 @@ def ready_marks():
     env = {}
     exec('import math\n' + src[a:b], env)
     return env['presets']()
+
+
+def fight_art(pk, figs, flips=()):
+    """board figures (f05, f04r for one that faces left) and the ground tiles (g<kind><shape>)"""
+    for k in sorted(set(figs) | set(flips)):
+        a, m = pic('sp%02da' % k), pic('sp%02dm' % k)
+        if k in figs:
+            pk.figure('f%02d' % k, a, m)
+        if k in flips:
+            pk.figure('f%02dr' % k, a[:, ::-1], m[:, ::-1])
+    for kind in range(4):
+        for shape in range(16):
+            a, m = pic('gr%d%02da' % (kind, shape)), pic('gr%d%02dm' % (kind, shape))
+            pk.figure('g%d%02d' % (kind, shape), a, m)
+
+
+def words(build, path):
+    """what is said in fights: key, tab, text. Lines that could not be read on the page are refused"""
+    out, bad = [], []
+    for n, l in enumerate(Path(path).read_text().split('\n'), 1):
+        if not l or l.startswith('#'):
+            continue
+        k, _, t = l.partition('\t')
+        if not t or len(l.encode()) > 480 or re.search('[\u2013\u2014!"]| - ', t) or re.search(r"(?<=\w)[-'](?=\w)", t):
+            bad.append(n)
+        for v in re.findall(r'\{(\w+)\}', t):
+            if v not in ('T', 'Ts', 'U', 'F', 'A', 'B', 'n'):
+                bad.append(n)
+        out.append(l)
+    if bad:
+        sys.exit('words: lines %s' % ' '.join(map(str, bad)))
+    body = '\n'.join(out) + '\n'
+    assert len(body.encode()) <= 30720
+    (Path(build) / 'data/words.txt').write_text(body)
+    return len(out)

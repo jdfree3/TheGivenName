@@ -27,12 +27,12 @@ def save(app, ims, cols):
 
 
 def lab():
-    h = PC(str(ROOT / 'apps/lab/build'), native=('hex', 'base64', 'zlib'))
+    h = PC(str(ROOT / 'apps/lab/build'), native=('hex', 'base64', 'zlib'), start=103000)
+    A, G = h.api, h.api.G
     o = [h.shot()]
-    h.api.open('board'); h.api.H.refresh(True); h.run(1500); o.append(h.shot())
-    h.api.open('letters'); h.api.H.refresh(True); h.run(1500); o.append(h.shot())
-    h.api.open('ink'); h.api.H.refresh(True); h.run(1500)
-    h.stroke(circ(170, 350, 40, .8)); press(h, 3); h.stroke([(300, 330), (312, 360), (300, 390), (312, 420)]); o.append(h.shot())
+    A.yard('4'); A.H.refresh(True); h.run(1500); o.append(h.shot())
+    A.intro('low'); A.H.refresh(True); h.run(1500); press(h, -1); o.append(h.shot())
+    h.tap(400, 649); h.tap(400, 649); o.append(h.shot())
     save('lab', o, 4)
 
 

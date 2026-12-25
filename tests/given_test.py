@@ -56,7 +56,7 @@ def tellings(n):
     seen, ends = set(), 0
     for k in range(n):
         rnd = random.Random(k)
-        h = PC(BUILD, native=('hex',) if k % 2 else (), start=100000 + k * 7919)
+        h = PC(BUILD, native=('hex', 'base64') if k % 2 else (), start=100000 + k * 7919)
         press(h, 1)
         B = h.api.B
         for _ in range(60):

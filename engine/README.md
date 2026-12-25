@@ -11,6 +11,10 @@ Shared by both apps. `apps/*/prebuild.py` copies these modules into the build, s
 | `ink.lua` | Drawing on a mask, and the same ink bent onto a head held another way |
 | `book.lua` | The scene player, the save, and laying pages out on leaves |
 | `maker.lua` | Cutting, drawing and naming a mask |
+| `fight.lua` | The rules of a fight. No drawing and no words, so bots can play it. A fight is a plain table that can be saved as it stands |
+| `foes.lua` | What each kind of foe means to do, does, and can be told |
+| `words.lua` | What happened, as sentences. The foes' own lines come from a `words.txt` |
+| `board.lua` | The board, your turn, and theirs as a numbered plate |
 
 `tools/packer.py` packs pictures and letters, `tools/scenes.py` packs and checks the scenes.
 
@@ -43,6 +47,19 @@ saves and notes point at them.
 
 A page that does not fit runs on to another leaf by itself. `python3 tools/scenes.py check` finds ways that lead
 nowhere, pages nobody can reach, missing pictures, dashes, straight quotes and exclamation marks. It prints codes only.
+
+## Fights
+
+A fight is a list of units and some ground, as in `apps/lab/app/src/cast.lua`. A foe is an entry in `foes.lua`: `plan` says
+what it means to do, `do_<what>` does it, and `says` holds the lines that can be tried on it. The word over its head comes
+from the same `plan`, so it cannot be wrong. Captions go in `words.txt` under `kind.what`, with `.hit` and `.miss` where there
+is a roll. `tests/lab_test.py` fails if a caption is missing.
+
+The board is painted again only when somebody moves or the ground changes. Bars, words, rings and numbers are drawn by the
+host on top, so a blow costs almost nothing.
+
+`python3 tests/fights.py 200 novice` plays bots straight on the rules: `novice` presses the first button, `plain` thinks one
+step ahead, `good` uses everything, `talker` never strikes, `random` is random. Add `low`, `light`, `1`, `2` or `3` to narrow it.
 
 ## Tests
 

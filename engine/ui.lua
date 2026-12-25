@@ -96,11 +96,16 @@ local function plain_text(gg, o)
   if o[6] == 'c' then x = x + (o[7] - w) // 2 elseif o[6] == 'r' then x = x - w end
   gg:text(x, o[4] - kit.line_h(fname) * 4 // 5, o[5], { font = f })
 end
+-- small bands that come back often (one a hero in a fight) are kept as bytes, ten at most: about 60 KB
+local kept, order = {}, {}
+function U.forget_bands() kept, order = {}, {} end
 function B:draw(gg)
   local parts = { self.y, self.h }
   for _i, o in ipairs(self.ops) do parts[#parts + 1] = table.concat(o, ',') end
-  local y0, late = self.y, {}
+  local y0 = self.y
+  local key = table.concat(parts, ';')
   local function build()
+    if kept[key] then return kept[key] end
     local cv = R.blank(W, self.h)
     for _i, o in ipairs(self.ops) do
       local k = o[1]
@@ -109,9 +114,14 @@ function B:draw(gg)
       elseif k == 'd' then R.disc(cv, o[2], o[3] - y0, o[4], o[5] == 1)
       else local x = placed(o); if x then R.write(cv, o[2], x, o[4] - y0, o[5]) end end
     end
-    return R.bmp(cv)
+    local b = R.bmp(cv)
+    if self.h <= 130 then
+      kept[key] = b; order[#order + 1] = key
+      if #order > 10 then kept[table.remove(order, 1)] = nil end
+    end
+    return b
   end
-  if P.show(gg, self.slot, table.concat(parts, ';'), 0, y0, build) then
+  if P.show(gg, self.slot, key, 0, y0, build) then
     for _i, o in ipairs(self.ops) do if o[1] == 't' and not placed(o) then plain_text(gg, o) end end
     return true
   end

@@ -140,29 +140,44 @@ function R.stroke(cv, p, d, white)
 end
 
 -- a masked figure (tools/packer.py): rows of groups, mask then colour. x, y: its frame's top left
-function R.stamp(cv, b, e, x, y, flip)
-  local g, G = e.w, cv.G
-  local f = fmt(g * 2)
-  x, y = x + e.ox, y + e.oy
-  local gx, sh = x // 24, x % 24
-  local up = 24 - sh
-  for k = 0, e.h - 1 do
-    local r = row(cv, y + k)
-    if r then
-      local v = { unpack(f, b, k * g * 6 + 1) }
-      for i = 1, g do
-        local m, c = v[2 * i - 1], v[2 * i]
-        if m ~= 0 then
-          local at = gx + i
-          if at >= 1 and at <= G then r[at] = (r[at] & (WHITE ~ (m >> sh))) | (c >> sh) end
-          if sh > 0 and at >= 0 and at < G then
-            local m2 = (m << up) & WHITE
-            if m2 ~= 0 then r[at + 1] = (r[at + 1] & (WHITE ~ m2)) | ((c << up) & WHITE) end
+local function groups(cv, y0, b, f, g, h, gx, sh)
+  -- up to four groups a row, without a table for each: this is the busiest loop there is
+  local up, G = 24 - sh, cv.G
+  local i1, i2, i3, i4, i5 = gx + 1, gx + 2, gx + 3, gx + 4, gx + 5
+  local rows, step = cv.rows, g * 6
+  for k = 0, h - 1 do
+    local y = y0 + k
+    if y >= 0 and y < cv.h then
+      local r = rows[y] or row(cv, y)
+      local m1, c1, m2, c2, m3, c3, m4, c4 = unpack(f, b, 1 + k * step)
+      if g == 3 then m4 = nil elseif g == 2 then m3 = nil elseif g == 1 then m2 = nil end -- unpack ends with a position
+      -- the groups after shifting: mask and colour of five columns
+      local M, C = m1 >> sh, c1 >> sh
+      if M ~= 0 and i1 >= 1 and i1 <= G then r[i1] = (r[i1] & (WHITE ~ M)) | C end
+      M, C = (m1 << up) & WHITE, (c1 << up) & WHITE
+      if m2 then M = M | (m2 >> sh); C = C | (c2 >> sh) end
+      if M ~= 0 and i2 >= 1 and i2 <= G then r[i2] = (r[i2] & (WHITE ~ M)) | C end
+      if m2 then
+        M, C = (m2 << up) & WHITE, (c2 << up) & WHITE
+        if m3 then M = M | (m3 >> sh); C = C | (c3 >> sh) end
+        if M ~= 0 and i3 >= 1 and i3 <= G then r[i3] = (r[i3] & (WHITE ~ M)) | C end
+        if m3 then
+          M, C = (m3 << up) & WHITE, (c3 << up) & WHITE
+          if m4 then M = M | (m4 >> sh); C = C | (c4 >> sh) end
+          if M ~= 0 and i4 >= 1 and i4 <= G then r[i4] = (r[i4] & (WHITE ~ M)) | C end
+          if m4 then
+            M = (m4 << up) & WHITE
+            if M ~= 0 and i5 >= 1 and i5 <= G then r[i5] = (r[i5] & (WHITE ~ M)) | ((c4 << up) & WHITE) end
           end
         end
       end
     end
   end
+end
+function R.stamp(cv, b, e, x, y)
+  if e.w > 4 then error('a figure of ' .. e.w .. ' groups') end
+  x, y = x + e.ox, y + e.oy
+  groups(cv, y, b, fmt(e.w * 2), e.w, e.h, x // 24, x % 24)
 end
 
 ------------------------------------------------------------------ letters
@@ -215,8 +230,8 @@ function R.width(size, s)
   end
   return (w + 15) // 16
 end
--- black letters with their left edge at x and their feet on base
-function R.write(cv, size, x, base, s)
+-- black letters (or white ones, on black) with their left edge at x and their feet on base
+function R.write(cv, size, x, base, s, white)
   local f, pen = face(size), x * 16
   for _p, c in ipairs(letters(s)) do
     local g = glyph(f, c)
@@ -230,8 +245,13 @@ function R.write(cv, size, x, base, s)
           local v = g[i]; i = i + 1
           if r and v ~= 0 then
             local a = at + q
-            if r[a] then r[a] = r[a] & (WHITE ~ (v >> sh)) end
-            if sh > 0 and r[a + 1] then r[a + 1] = r[a + 1] & (WHITE ~ ((v << up) & WHITE)) end
+            if white then
+              if r[a] then r[a] = r[a] | (v >> sh) end
+              if sh > 0 and r[a + 1] then r[a + 1] = r[a + 1] | ((v << up) & WHITE) end
+            else
+              if r[a] then r[a] = r[a] & (WHITE ~ (v >> sh)) end
+              if sh > 0 and r[a + 1] then r[a + 1] = r[a + 1] & (WHITE ~ ((v << up) & WHITE)) end
+            end
           end
         end
       end

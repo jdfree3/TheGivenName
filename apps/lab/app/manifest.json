@@ -1,9 +1,9 @@
 {
   "app_id": "givenlab",
   "display_name": "Given Lab",
-  "version": "0.0.1",
+  "version": "0.2.0",
   "author": "Josh",
-  "description": "Tests of the reader for The Given Name: pictures, page turns, a battle board, taps, the keyboard and drawing with a finger.",
+  "description": "Where the rules of The Given Name are tried first. Stage 2: a yard to learn in, and two invented fights.",
   "entry": "index.lua",
   "api": "2.26",
   "permissions": []

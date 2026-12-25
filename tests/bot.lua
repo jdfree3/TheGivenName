@@ -1,0 +1,161 @@
+-- Players who never tire, for tests/fights.py. style: 'random', 'plain' (hits what is near), 'good', 'talker'
+local F = ...
+local dist, up = F.dist, F.up
+local B = {}
+local function rnd(S2, n) S2.x = (S2.x * 171 + 7) % 30269; return S2.x % n + 1 end
+-- everything a hero could do now: { act = function, score }
+local function options(S, u)
+  local o = {}
+  local function add(name, fn, ...) o[#o + 1] = { name = name, fn = fn, a = { ... } } end
+  if u.acts < 1 or not up(u) then return o end
+  for _, q in ipairs(F.reach(S, u)) do add('move', F.move, S, u, q) end
+  local does = {}
+  for _, d in ipairs(F.kind(u).does) do does[#does + 1] = d end
+  does[#does + 1] = F.kind(u).breaker
+  for _, d in ipairs(does) do
+    local s = F.SKILL[d]
+    if s.on == 'self' then if F.can(S, u, d) then add(d, F.act, S, u, d) end
+    elseif s.on == 'square' then for i, g in pairs(S.ground) do local q = { c = (i - 1) % F.W, r = (i - 1) // F.W }; if (g.k == 'oil' or g.k == 'brine') and F.can(S, u, d, q) then add(d, F.act, S, u, d, q) end end
+    else for _, t in ipairs(S.units) do if F.can(S, u, d, t) then add(d, F.act, S, u, d, t) end end end
+  end
+  for _, t in ipairs(S.units) do
+    if not t.gone and F.can_push(S, u, t) then add('push', F.push, S, u, t) end
+    if t.side == 2 and up(t) and F.can_speak(S, u, t) then for _, l in ipairs(F.lines(S, u, t)) do add('speak', F.speak, S, u, t, l) end end
+    for _, i in ipairs({ 'bandage', 'pitch' }) do if t.side == 1 and F.can_use(S, u, i, t) then add(i, F.use, S, u, i, t) end end
+  end
+  for _, i in ipairs({ 'oil', 'salt' }) do for c = 0, 5 do for r = 0, 4 do local q = { c = c, r = r }; if F.can_use(S, u, i, q) then add(i, F.use, S, u, i, q) end end end end
+  if F.kind(u).lamp then add('cover', F.cover, S, u) end
+  return o
+end
+B.options = options
+-- how good things look: used to weigh a try on a copy of the fight
+local function copy(v) if type(v) ~= 'table' then return v end local o = {}; for k, x in pairs(v) do o[k] = type(x) == 'table' and copy(x) or x end return o end
+local function value(S, talker)
+  if S.over == 'won' then return 1000 end
+  if S.over == 'lost' then return -1000 end
+  local v = 0
+  for _, u in ipairs(S.units) do
+    if u.side == 1 then
+      if u.gone then v = v - 60 elseif u.under then v = v - 45 else
+        v = v + u.hp + 8 + (u.swell or 0) * 0.8 + (u.breath or 0) * 0.7 + (u.light and 5 or 0) - (u.held and 9 or 0)
+        if u.hp * 2 < u.max then v = v - 6 end
+        if F.ground(S, u.c, u.r) == 'fire' then v = v - 6 end
+        if F.ground(S, u.c, u.r) == 'oil' then v = v - 1 end
+      end
+    elseif u.side == 2 and up(u) then
+      v = v - u.hp * 0.9 - 16
+      if u.stun then v = v + 5 end
+      if u.wait then v = v + u.wait * 3 end
+      if u.paid then v = v + 14 end
+      if u.doused then v = v + 12 end
+    end
+  end
+  for i, n in pairs(S.bag) do v = v + n * 2 end
+  -- what is about to happen
+  for _, f in ipairs(F.foes(S)) do
+    local it = F.intent(S, f)
+    if it.t and it.n and S.units[it.t].side == 1 then
+      local t = F.stands_for(S, S.units[it.t])
+      local p = it.what == 'squeeze' and 1 or math.min(0.95, math.max(0.05, (21 - (F.guard(S, t) - F.kind(f).atk - F.DEPTH[S.depth].atk)) / 20))
+      v = v - it.n * p * ((t.hp <= it.n) and 2.5 or 1) * ((S.shield == S.round) and 0 or 1)
+    end
+  end
+  return v
+end
+-- somebody on a first evening: hits what is near with the first button, walks at the nearest foe, mends the badly hurt
+local function novice(S, S2)
+  for _, u in ipairs(F.heroes(S)) do
+    for _ = 1, 2 do
+      if S.over or not up(u) or u.acts < 1 then break end
+      local d = F.kind(u).does[1]
+      local done
+      for _, t in ipairs(S.units) do
+        if t.side == 1 and not t.gone and not done and t.hp * 5 < t.max * 2 then
+          if F.kind(u).does[3] == 'steady' and F.can(S, u, 'steady', t) then done = F.act(S, u, 'steady', t); B.taps = B.taps + 2
+          else for _, i in ipairs({ 'bandage', 'pitch' }) do if not done and F.can_use(S, u, i, t) then F.use(S, u, i, t); done = true; B.taps = B.taps + 3 end end end
+        end
+      end
+      if not done and u.used == nil and u.swell == 6 then
+        local b = F.kind(u).breaker
+        for _, t in ipairs(F.foes(S)) do if not done and F.can(S, u, b, t) then done = F.act(S, u, b, t); B.taps = B.taps + 1 end end
+      end
+      if not done then
+        local best
+        for _, t in ipairs(F.foes(S)) do if F.can(S, u, d, t) and (not best or t.hp < best.hp) then best = t end end
+        if best then F.act(S, u, d, best); done = true; B.taps = B.taps + 1.5
+        else
+          local f = F.nearest(S, u, F.foes(S))
+          local q, bd
+          for _, w in ipairs(F.reach(S, u)) do local x = dist(w, f) + w.harm; if not bd or x < bd then q, bd = w, x end end
+          if q and bd < dist(u, f) then F.move(S, u, q); B.taps = B.taps + 1; done = true
+          elseif F.can(S, u, F.kind(u).does[2]) and rnd(S2, 2) == 1 then F.act(S, u, F.kind(u).does[2]); done = true end
+        end
+      end
+      if not done then break end
+    end
+  end
+end
+local function play_turn(S, style, S2)
+  if style == 'novice' then return novice(S, S2) end
+  local guard = 0
+  while not S.over and guard < 40 do
+    guard = guard + 1
+    local all = {}
+    for _, u in ipairs(F.heroes(S)) do for _, o in ipairs(options(S, u)) do o.u = u.id; all[#all + 1] = o end end
+    if #all == 0 then return end
+    local best
+    if style == 'random' then
+      best = all[rnd(S2, #all)]
+      if rnd(S2, 9) == 1 then return end
+    else
+      local base = value(S)
+      local bv = base + 0.3
+      for _, o in ipairs(all) do
+        local allowed = true
+        if style == 'plain' then allowed = o.name == 'move' or o.name == F.kind(S.units[o.u]).does[1] or o.name == 'bandage' or o.name == 'steady'
+        elseif style == 'talker' then allowed = o.name == 'move' or o.name == 'speak' or o.name == 'stand' or o.name == 'steady' or o.name == 'bandage' or o.name == 'pitch' or o.name == 'cover' or o.name == 'haul' or o.name == 'push' end
+        if allowed then
+          -- try it a few times on copies
+          local v, n = 0, (F.SKILL[o.name] and F.SKILL[o.name].attr or o.name == 'speak') and 4 or 1
+          for k = 1, n do
+            local T = copy(S)
+            T.rnd = { rnd(S2, 30000), rnd(S2, 30000), rnd(S2, 30000) } -- the bot must not see the dice
+            local a = { T, T.units[o.u] }
+            for i = 3, #o.a do local x = o.a[i]; a[i] = (type(x) == 'table' and x.id and T.units[x.id]) or x end
+            o.fn(table.unpack(a, 1, #o.a))
+            v = v + value(T) / n
+          end
+          if o.name == 'move' then
+            -- a walk is worth what it lets the hero do next
+            local T = copy(S); local u = T.units[o.u]; F.move(T, u, o.a[3])
+            local f = F.nearest(T, u, F.foes(T))
+            local s = F.SKILL[F.kind(u).does[1]]
+            if f and u.acts > 0 and style ~= 'talker' and F.can(T, u, F.kind(u).does[1], f) and not F.can(S, S.units[o.u], F.kind(u).does[1], S.units[f.id]) then v = v + s.harm * F.odds(T, u, f, s.attr) / 20 * 0.9 end
+            if f and style == 'talker' and dist(u, f) <= 3 then v = v + 1.2 end
+            local g = F.nearest(S, S.units[o.u], F.foes(S))
+            if g and dist(S.units[o.u], g) > s.reach then v = v + (dist(S.units[o.u], g) - dist(u, T.units[g.id])) * 0.9 end
+          end
+          v = v + rnd(S2, 100) / 400
+          if v > bv then best, bv = o, v end
+        end
+      end
+      if not best then return end
+    end
+    B.taps = B.taps + (best.name == 'move' and 1 or best.name == 'speak' and 3 or (F.ITEM[best.name] and 3) or 1.5)
+    B.used[best.name] = (B.used[best.name] or 0) + 1
+    best.fn(table.unpack(best.a))
+  end
+end
+function B.play(def, depth, seed, style)
+  local S = F.new(def, depth, seed)
+  local S2 = { x = seed % 30000 + 3 }
+  B.taps, B.used, B.events = 0, {}, 0
+  while not S.over and S.round < 25 do
+    play_turn(S, style, S2)
+    if not S.over then local ev = F.their_turn(S); B.events = math.max(B.events, #ev); B.taps = B.taps + 2 end
+  end
+  local dead, left = 0, 0
+  for _, e in ipairs(S.ended or {}) do if S.units[e[1]].side == 2 then if e[2] == 'dead' then dead = dead + 1 else left = left + 1 end end end
+  return S.over or 'long', S.round, B.taps, dead, left, S.fell or 0, S
+end
+return B

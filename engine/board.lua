@@ -1,0 +1,616 @@
+-- The fight on the page: the board as one picture, your turn beneath it, and theirs as a numbered plate.
+-- The picture is built again only when something on the board has changed; choosing costs nothing.
+local H, P, R, U, F, W = require('host'), require('pics'), require('raster'), require('ui'), require('fight'), require('words')
+local G = { S = nil }
+local CW, CH, OX, OY, BY, BH = 78, 66, 6, 68, 46, 408
+local floor = math.floor
+G.BOTTOM = BY + BH
+local function centre(c, r) return OX + CW * c + CW // 2, OY + CH * r + CH // 2 end
+G.centre = centre
+
+-- what foes mean to do and where a hero can walk are worked out once for each state of the board
+local ver, memo = 0, {}
+local function changed() ver = ver + 1; memo = {} end
+G.changed = changed
+local function intent(S, f)
+  local k = 'i' .. f.id
+  if not memo[k] then memo[k] = F.intent(S, f) end
+  return memo[k]
+end
+local function reach(S, u)
+  local k = 'r' .. u.id
+  if not memo[k] then memo[k] = F.reach(S, u) end
+  return memo[k]
+end
+
+------------------------------------------------------------------ the picture
+local spr, nspr = {}, 0                        -- figures stay unpacked while a fight is on
+local function figure(name)
+  local s = spr[name]
+  if not s then local b, e = P.bytes(name); s = { b, e }; spr[name] = s; nspr = nspr + 1 end
+  return s[1], s[2]
+end
+local TILE = { salt = 3, fog = 2, brine = 0, oil = 1, fire = 1 }
+local LAYERS = { 'salt', 'fog', 'brine', 'oil' }
+local ground, ground_key
+-- what lies on each square, one character a square. Fire is drawn on the oil it burns, so it changes nothing here
+local function ground_of(S)
+  local o = {}
+  for i = 1, F.W * F.H do local g = S.ground[i]; o[i] = g and TILE[g.k] or '.' end
+  return table.concat(o) .. (S.lesson and 'y' or '')
+end
+-- the ground alone. When some squares have changed, only those and their neighbors are painted again
+local function lay_ground(S, key)
+  local old = ground and ground_key and #ground_key == #key and ground_key or nil
+  local cv = old and R.from(ground) or R.blank(480, BH)
+  local todo = {}
+  for i = 1, F.W * F.H do
+    if not old then todo[i] = true
+    elseif old:sub(i, i) ~= key:sub(i, i) then
+      local c, r = (i - 1) % F.W, (i - 1) // F.W
+      R.rect(cv, OX + CW * c - 6, OY + CH * r - 6, CW + 12, CH + 12, true)
+      for y = math.max(0, r - 1), math.min(F.H - 1, r + 1) do for x = math.max(0, c - 1), math.min(F.W - 1, c + 1) do todo[F.key(x, y)] = true end end
+    end
+  end
+  local function is(c, r, n) return F.on(c, r) and key:sub(F.key(c, r), F.key(c, r)) == n end
+  for _i, l in ipairs(LAYERS) do
+    local n = tostring(TILE[l])
+    for r = 0, F.H - 1 do
+      for c = 0, F.W - 1 do
+        if todo[F.key(c, r)] and is(c, r, n) then
+          local b = (is(c, r - 1, n) and 1 or 0) + (is(c + 1, r, n) and 2 or 0) + (is(c, r + 1, n) and 4 or 0) + (is(c - 1, r, n) and 8 or 0)
+          local d, e = P.bytes(string.format('g%s%02d', n, b))
+          R.stamp(cv, d, e, OX + CW * c - 6, OY + CH * r - 6)
+        end
+      end
+    end
+  end
+  for c = 0, F.W do
+    for r = 0, F.H do
+      local x, y = OX + CW * c, OY + CH * r
+      R.rect(cv, x - 3, y, 7, 1); R.rect(cv, x, y - 3, 1, 7)
+    end
+  end
+  for _i, u in ipairs(S.units) do
+    if u.kind == 'rock' and not u.gone then
+      local near = todo[F.key(u.c, u.r)] or (u.r > 0 and todo[F.key(u.c, u.r - 1)])
+      if near then
+        local x, y = centre(u.c, u.r)
+        local b, e = figure(u.c > 2 and 'f17r' or 'f17')
+        R.stamp(cv, b, e, x - 45, y - 71)
+      end
+    end
+  end
+  return R.bmp(cv)
+end
+-- words, bars and numbers are drawn by the host on top, so a blow that moves nobody costs no new picture
+local WHITE = { fill = true, color = 0 }
+local function box(gg, x, y, s, taken)         -- a word over a head, clear of the other words
+  local f = kit.font('small')
+  local w = kit.width(f, s) + 8
+  x = math.max(1, math.min(479 - w, x - w // 2)); y = math.max(BY + 1, y)
+  local y0 = y
+  for _k, d in ipairs({ 0, -23, 23, 46, -46, 69 }) do
+    local free = y0 + d >= BY + 1
+    for _i, q in ipairs(taken) do if x < q[1] + q[3] and x + w > q[1] and y0 + d < q[2] + 23 and y0 + d + 23 > q[2] then free = false end end
+    if free then y = y0 + d; break end
+  end
+  taken[#taken + 1] = { x, y, w }
+  gg:rect(x, y, w, 22, WHITE); gg:rect(x, y, w, 22, { line_width = 2 })
+  gg:text(x + 4, y + 1, s, { font = f })
+end
+local function disc(gg, x, y, n)               -- a number for the plate
+  x = math.max(15, math.min(464, x)); y = math.max(BY + 15, math.min(BY + BH - 15, y))
+  gg:circle(x, y, 15, WHITE); gg:circle(x, y, 13, { line_width = 3 })
+  local f, s = kit.font('small'), tostring(n)
+  gg:text(x - kit.width(f, s) // 2, y - 10, s, { font = f })
+end
+local function build(S)
+  local key = ground_of(S)
+  if ground_key ~= key then ground = lay_ground(S, key); ground_key = key end
+  local cv, order = R.from(ground), {}
+  for _i, u in ipairs(S.units) do if not u.gone and u.kind ~= 'rock' then order[#order + 1] = u end end
+  for i = 1, F.W * F.H do
+    local g = S.ground[i]
+    if g and g.k == 'fire' then order[#order + 1] = { c = (i - 1) % F.W, r = (i - 1) // F.W, fire = true, id = 0 } end
+  end
+  table.sort(order, function(a, b) if a.r ~= b.r then return a.r < b.r end if a.fire ~= b.fire then return a.fire and true or false end return a.c < b.c end)
+  for _i, u in ipairs(order) do
+    local x, y = centre(u.c, u.r)
+    local name = u.fire and 'f22' or u.under and 'f19' or string.format('f%02d%s', F.kind(u).fig, F.kind(u).flip and 'r' or '')
+    local b, e = figure(name)
+    R.stamp(cv, b, e, x - 45, y - 71)
+  end
+  return R.bmp(cv)
+end
+G.build = build
+local function stamp_of(S)                     -- what the picture depends on
+  if memo.s then return memo.s end
+  local k = { S.gver }
+  for _i, u in ipairs(S.units) do if u.gone then k[#k + 1] = 'x' else k[#k + 1] = u.kind:sub(1, 3) .. u.c .. u.r .. (u.under and 'u' or '') end end
+  memo.s = table.concat(k, '.')
+  return memo.s
+end
+-- o: labels (the words over the foes), discs = { { x, y, n } }
+function G.picture(gg, S, o)
+  o = o or {}
+  if P.show(gg, 'plate', 'B' .. stamp_of(S), 0, BY, function() return build(S) end) then
+    for _i, u in ipairs(S.units) do
+      if u.side ~= 0 and F.up(u) then
+        local x, y = centre(u.c, u.r)
+        gg:rect(x - 24, y + BY + 27, 48, 10, WHITE); gg:rect(x - 22, y + BY + 29, 44, 6, { line_width = 1 })
+        gg:rect(x - 22, y + BY + 29, math.max(1, floor(44 * u.hp / u.max + 0.5)), 6, { fill = true })
+      end
+    end
+    if o.labels then
+      local taken = {}
+      for _i, f in ipairs(F.foes(S)) do
+        local x, y = centre(f.c, f.r)
+        box(gg, x, y + BY - (F.kind(f).low and 64 or 88), W.label(intent(S, f)), taken)
+      end
+    end
+    for _i, d in ipairs(o.discs or {}) do disc(gg, d[1], d[2] + BY, d[3]) end
+    return true
+  end
+  -- no pictures: letters on a grid
+  for _i, u in ipairs(S.units) do
+    if not u.gone then
+      local x, y = centre(u.c, u.r)
+      gg:rect(x - 30, y + BY - 26, 60, 52, { line_width = u.side == 1 and 3 or 1 })
+      gg:text(x - 26, y + BY - 20, W.cap(F.kind(u).name:gsub('^the ', ''):gsub('^an? ', '')):sub(1, 5), { font = kit.font('small') })
+      if u.side > 0 then gg:text(x - 26, y + BY, tostring(floor(u.hp)), { font = kit.font('small') }) end
+    end
+  end
+  return false
+end
+function G.free() spr, nspr = {}, 0; ground, ground_key = nil, nil; changed() end
+
+------------------------------------------------------------------ marks drawn on top, by the host
+local function ring(gg, q, big)
+  local x, y = centre(q.c, q.r)
+  gg:circle(x, y + BY + 6, big and 12 or 7, { fill = true, color = 0 }); gg:circle(x, y + BY + 6, big and 12 or 7, { line_width = big and 3 or 2 })
+  if q.harm and q.harm > 0 then gg:circle(x, y + BY + 6, 2, { fill = true }) end
+end
+G.ring = ring
+local function brackets(gg, u)
+  local x, y = centre(u.c, u.r)
+  local a, b, c, d = x - 36, y + BY - 30, x + 36, y + BY + 32
+  for _i, q in ipairs({ { a, b, 1, 1 }, { c, b, -1, 1 }, { a, d, 1, -1 }, { c, d, -1, -1 } }) do
+    gg:polyline({ q[1] + 14 * q[3], q[2], q[1], q[2], q[1], q[2] + 14 * q[4] }, { line_width = 3 })
+  end
+end
+G.brackets = brackets
+local function oval(gg, u)
+  local x, y = centre(u.c, u.r)
+  local p = {}
+  for i = 0, 24 do local a = i / 24 * 2 * math.pi; p[#p + 1] = floor(x + 38 * math.cos(a) + 0.5); p[#p + 1] = floor(y + BY + 18 + 15 * math.sin(a) + 0.5) end
+  gg:polyline(p, { line_width = 3 })
+end
+G.oval = oval
+
+------------------------------------------------------------------ a fight in play
+-- mode: act, more, pick (a friend or a square), speak, foes (their turn), over
+local function sel() return G.S.units[G.sel] end
+local function tgt() local t = G.tgt and G.S.units[G.tgt]; return t and not t.gone and t or nil end
+local function first_ready(S, after)
+  local l = F.heroes(S)
+  for i = 1, #l do if l[i].acts > 0 and l[i].id > (after or 0) then return l[i] end end
+  for i = 1, #l do if l[i].acts > 0 then return l[i] end end
+  return l[1]
+end
+local function aim()                           -- somebody sensible to point at: in reach, then nearest
+  local S, u = G.S, sel()
+  local t = tgt()
+  if t and t.side == 2 and F.up(t) then return end
+  G.tgt = nil
+  local foes = F.foes(S)
+  local best = {}
+  for _i, f in ipairs(foes) do if F.can(S, u, F.kind(u).does[1], f) then best[#best + 1] = f end end
+  local n = F.nearest(S, u, #best > 0 and best or foes)
+  G.tgt = n and n.id or nil
+end
+function G.begin(def, depth, seed)
+  G.S = F.new(def, depth, seed)
+  changed()
+  G.def, G.mode, G.say, G.sure, G.events = def, 'act', nil, false, nil
+  G.time, G.since, G.taps = 0, H.now(), 0
+  G.sel = first_ready(G.S).id
+  G.tgt = nil
+  aim()
+  G.say = F.kind(sel()).about
+end
+function G.save()
+  if not G.S or G.S.lesson then return nil end
+  local t = G.S
+  t.time = floor(G.elapsed()); t.taps = G.taps; t.sel = G.sel
+  return F.pack(t)
+end
+function G.resume(def, text)
+  local S = F.unpack(text)
+  if not S or S.v ~= 1 or not S.units or S.id ~= def.id then return false end
+  S.log = S.log or {}
+  changed()
+  G.S, G.def, G.mode, G.say, G.sure, G.events = S, def, S.over and 'over' or 'act', nil, false, nil
+  G.time, G.since, G.taps = S.time or 0, H.now(), S.taps or 0
+  local u = S.sel and S.units[S.sel]
+  G.sel = u and F.up(u) and u.id or (first_ready(S) or S.units[1]).id
+  G.tgt = nil
+  if not S.over then aim() end
+  return true
+end
+-- seconds of play, not counting long pauses
+function G.elapsed() return (G.time or 0) end
+local function tick() local t = H.now(); G.time = (G.time or 0) + math.max(0, math.min(60, (t - (G.since or t)) / 1000)); G.since = t; G.taps = (G.taps or 0) + 1 end
+
+local function finish_action(lines)
+  local S = G.S
+  changed()
+  for _i, l in ipairs(W.notes(S, F.take_log(S))) do lines[#lines + 1] = l end
+  if S.again then lines[#lines + 1] = 'That roll may be thrown again, once a fight.' end
+  G.say = nil
+  if #lines > 0 then                           -- three small lines is all the room there is
+    local function long() return #U.wrap(table.concat(lines, ' '), 448, 'small') > 3 end
+    if S.roll and long() then lines[1] = W.short_roll(S.roll) end
+    while long() and #lines > 1 do table.remove(lines, #lines) end
+    G.say = table.concat(lines, ' ')
+  end
+  G.sure = false
+  G.mode = 'act'
+  if S.over then
+    G.mode = 'over'
+    if G.ended then G.ended() end
+    return
+  end
+  if not F.up(sel()) or (sel().acts < 1 and not S.again) then
+    local n = first_ready(S, G.sel)
+    if n and n.acts > 0 then G.sel = n.id end
+  end
+  aim()
+end
+local function did(name, t)                    -- a skill, at t
+  local S, u = G.S, sel()
+  F.take_log(S)
+  if not F.act(S, u, name, t) then return false end
+  local lines = {}
+  if S.roll then lines[1] = W.roll(S.roll) end
+  finish_action(lines)
+end
+local function press(name)                     -- a skill button
+  tick()
+  local S, u, s = G.S, sel(), F.SKILL[name]
+  if s.on == 'self' then return did(name) end
+  if s.on == 'square' then
+    local l = {}
+    for i = 1, F.W * F.H do
+      local g, q = S.ground[i], { c = (i - 1) % F.W, r = (i - 1) // F.W }
+      if g and (g.k == 'oil' or g.k == 'brine') and F.can(S, u, name, q) then l[#l + 1] = q end
+    end
+    if #l == 0 then G.say = 'There is no oil or brine near enough to light.' return end
+    G.mode, G.pick = 'pick', { list = l, ask = 'Light which square? Oil burns. Brine turns to fog.', go = function(q) did(name, q) end }
+    return
+  end
+  if s.on == 'friend' or s.on == 'any' then
+    local l = {}
+    for _i, t in ipairs(S.units) do if F.can(S, u, name, t) then l[#l + 1] = t end end
+    if #l == 0 then G.say = 'Nobody near enough needs that.' return end
+    if s.on == 'any' and tgt() and F.can(S, u, name, tgt()) and #l == 1 then return did(name, tgt()) end
+    G.mode, G.pick = 'pick', { list = l, ask = s.name .. ': who? Tap one of the rings.', go = function(q) did(name, q) end }
+    return
+  end
+  local t = tgt()
+  if not t then return false end
+  if F.can(S, u, name, t) then return did(name, t) end
+  -- too far, but a walk would do it
+  if u.acts >= s.cost + 1 then
+    local q = F.approach(S, u, t, s.reach)
+    if q then
+      F.take_log(S)
+      F.move(S, u, q)
+      if F.up(u) and F.can(S, u, name, t) then return did(name, t) end
+      return finish_action({})
+    end
+  end
+  local _ok, why = F.can(S, u, name, t)
+  G.say = why .. '.'
+end
+local function under_button(name)              -- the small line on a skill button
+  local S, u, s, t = G.S, sel(), F.SKILL[name], tgt()
+  if u.acts < 1 then return 'No actions' end
+  if s.on ~= 'foe' then
+    if s.breath and (u.breath or 0) < s.breath then return 'No Breath' end
+    if s.lit and u.dark then return 'Covered' end
+    return s.sub or ''
+  end
+  if not t or t.side ~= 2 then return 'Nobody' end
+  local ok, why = F.can(S, u, name, t)
+  if ok then return s.attr and F.odds(S, u, t, s.attr) .. ' in 20' or 'No roll' end
+  if why == 'Too far' and u.acts >= s.cost + 1 and F.approach(S, u, t, s.reach) then return 'Walk, ' .. F.odds(S, u, t, s.attr) end
+  return why
+end
+local function describe(t)                     -- what is known of the one you are looking at
+  local S, k = G.S, F.kind(t)
+  if t.side == 0 then
+    if t.kind == 'barrel' then return 'A barrel of lamp oil. Stand beside it and push, and it goes over.' end
+    return W.cap(k.name) .. '. It is in the way.'
+  end
+  return W.cap(k.name) .. ', ' .. floor(t.hp) .. ' of ' .. t.max .. '. ' .. W.means(S, t, intent(S, t))
+end
+local function end_turn()
+  tick()
+  local S = G.S
+  local left = 0
+  for _i, u in ipairs(F.heroes(S)) do left = left + u.acts end
+  if left > 1 and not G.sure then G.sure = true; G.say = 'You have ' .. left .. ' actions left between you. Tap Done again to let them go.' return end
+  G.sure = false
+  local ev = F.their_turn(S)
+  changed()
+  G.events = {}
+  local n = 0
+  for _i, e in ipairs(ev) do
+    local text = W.event(S, e)
+    if text ~= '' then
+      n = n + 1
+      local x, y
+      if e.f then
+        local at = S.units[e.f].gone and e.from or e.to
+        local cx, cy = centre(at.c, at.r)
+        for _k, d in ipairs({ { -28, -40 }, { 28, -40 }, { -28, -6 }, { 28, -6 }, { 0, -66 }, { 0, 26 } }) do
+          x, y = math.max(15, math.min(464, cx + d[1])), math.max(15, math.min(BH - 15, cy + d[2]))
+          local free = true
+          for i = 1, n - 1 do local q = G.events[i]; if q.x and math.abs(q.x - x) < 32 and math.abs(q.y - y) < 32 then free = false end end
+          if free then break end
+        end
+      end
+      G.events[n] = { n = n, text = text, x = x, y = y, from = e.from, to = e.to, f = e.f }
+    end
+  end
+  G.mode, G.leaf, G.say = 'foes', 1, nil
+  if S.over and G.ended then G.ended() end
+end
+G.end_turn = end_turn
+
+------------------------------------------------------------------ the panels
+local TOP = BY + BH                            -- 454
+local function fit(gg, x, y, w, h, s)          -- body text at your size, or smaller if it must
+  local size = U.size
+  local l = U.wrap(s, w, size)
+  if #l * U.pitch(size) > h then size = 'small'; l = U.wrap(s, w, size) end
+  local pitch = #l * U.pitch(size) > h and 22 or U.pitch(size)
+  for i, t in ipairs(l) do if i * pitch <= h then gg:text(x, y + (pitch - kit.line_h(size)) // 2, t, { font = kit.font(size) }) end y = y + pitch end
+end
+local function panel(gg, h) local b = U.band('panel', TOP, 800 - TOP); b:rect(0, TOP, 480, 3); return b end
+local SM = 'small'
+
+local function draw_act(gg)
+  local S, u, t = G.S, sel(), tgt()
+  -- on the board: where you can walk, who you are, who you are looking at
+  local walk = u.acts > 0 and reach(S, u) or {}
+  for _i, q in ipairs(walk) do ring(gg, q) end
+  if t then
+    oval(gg, t)
+    if t.side == 2 then
+      local it = intent(S, t)
+      if it.t and it.n then
+        local ax, ay = centre(t.c, t.r); local v = S.units[it.t]; local bx, by = centre(v.c, v.r)
+        local d = math.max(1, math.sqrt((bx - ax) ^ 2 + (by - ay) ^ 2))
+        for i = 40, d - 30, 14 do gg:line(floor(ax + (bx - ax) * i / d), floor(ay + BY + (by - ay) * i / d), floor(ax + (bx - ax) * (i + 7) / d), floor(ay + BY + (by - ay) * (i + 7) / d), { line_width = 2 }) end
+      end
+    end
+  end
+  brackets(gg, u)
+  for _i, q in ipairs(walk) do local x, y = centre(q.c, q.r); U.hit(x - CW // 2, y + BY - CH // 2, CW, CH, function() tick(); F.take_log(S); F.move(S, u, q); finish_action({}) end) end
+  for _i, o in ipairs(S.units) do
+    if not o.gone then
+      local x, y = centre(o.c, o.r)
+      U.hit(x - CW // 2, y + BY - CH // 2, CW, CH, function()
+        tick(); G.sure = false
+        if o.side == 1 then
+          if o.under then G.say = W.cap(W.name(o)) .. (o.kind == 'you' and ' have ' or ' has ') .. o.under .. (o.under == 1 and ' round left.' or ' rounds left.') .. ' Reach them with a bandage, or steady them.' return end
+          if o.id == G.sel then return false end
+          G.sel = o.id; G.say = S.round <= 2 and F.kind(o).about or nil; aim()
+        else G.tgt = o.id; G.say = describe(o) end
+      end)
+    end
+  end
+  local b, k = U.band('who', TOP, 38), F.kind(u)
+  b:rect(0, TOP, 480, 3); b:write(26, 16, TOP + 30, k.title)
+  b:draw(gg)
+  for i = 1, 2 do gg:circle(436 + (i - 1) * 22, TOP + 22, 8, i <= u.acts and { fill = true } or { line_width = 2 }) end
+  b = U.band('panel', TOP + 106, 125)
+  local names = {}
+  for i, n in ipairs(k.does) do names[i] = { F.SKILL[n].name, function() return press(n) end, false, 1, under_button(n) } end
+  if S.again and S.again.u == u.id then
+    names[1] = { 'Roll again', function() tick(); F.take_log(S); F.again(S); finish_action({ W.roll(S.roll) }) end, true, 1, 'Once a fight' }
+  elseif t and t.side == 0 and F.kind(t).push then
+    local ok, why = F.can_push(S, u, t)
+    names[1] = { 'Push', function() tick(); F.take_log(S); if F.push(S, u, t) then G.tgt = nil; finish_action({}) else G.say = why .. '.' end end, true, 1, ok and 'No roll' or why }
+  end
+  local subs = U.buttons(b, names, TOP + 108, 56, 12, 456, 8)
+  local br = F.SKILL[k.breaker]
+  local full = (u.swell or 0) >= 6 and not u.used
+  U.buttons(b, {
+    { full and br.name or 'Swell ' .. (u.used and 'spent' or (u.swell or 0) .. ' of 6'), function()
+      if full then return press(k.breaker) end
+      tick(); G.say = u.used and 'That was the one for this fight.' or 'Swell fills when you are hurt, when a friend goes under, and by your trade. At 6: ' .. br.gives .. '.'
+    end, full, full and 1.5 or 1.3 },
+    { 'More', function() tick(); G.mode = 'more' end },
+    { 'Done', end_turn, S.over ~= nil or first_ready(S) == nil or first_ready(S).acts < 1 } }, TOP + 172, 48, 12, 456, 8)
+  b:rect(12, TOP + 230, 456, 1)
+  local others, n = {}, 0
+  for _i, o in ipairs(S.units) do if o.side == 1 and o.id ~= u.id and o.gone == nil then n = n + 1; others[n] = o end end
+  for i, o in ipairs(others) do
+    local x = 12 + (i - 1) * 156
+    U.hit(x, TOP + 232, 152, 66, function()
+      tick(); G.sure = false
+      if o.under then G.say = W.cap(W.name(o)) .. (o.kind == 'you' and ' have ' or ' has ') .. o.under .. (o.under == 1 and ' round left.' or ' rounds left.') return end
+      G.sel = o.id; G.say = S.round <= 2 and F.kind(o).about or nil; aim()
+    end)
+  end
+  b:draw(gg)
+  U.right(gg, 420, TOP + 9, 'Life ' .. floor(u.hp) .. ' of ' .. u.max .. (u.breath and ', Breath ' .. u.breath or '') .. (u.held and ', held' or ''), SM)
+  fit(gg, 16, TOP + 40, 448, 66, G.say or (t and describe(t)) or '')
+  U.subs(gg, subs)
+  for i, o in ipairs(others) do
+    local x = 14 + (i - 1) * 156
+    U.line(gg, x, TOP + 237, F.kind(o).title, SM)
+    for q = 1, o.acts do gg:circle(x + 109 + q * 16, TOP + 251, 6, { fill = true }) end
+    U.line(gg, x, TOP + 263, o.under and 'Under, ' .. o.under or floor(o.hp) .. ' of ' .. o.max, SM)
+  end
+  if S.round <= 2 then U.mid(gg, 0, TOP + 296, 480, S.round == 1 and 'Tap a ring to walk, a foe to look at it.' or 'Tap a friend to act with them next.', SM) end
+end
+
+-- a list in place of the panel: { { text, sub, fn }, .. }
+local function draw_list(gg, title, rows, back)
+  local b = panel(gg)
+  b:write(26, 16, TOP + 30, title)
+  local y, h = TOP + 42, 0
+  local room = 800 - 62 - y
+  for i, r in ipairs(rows) do r.l = U.wrap(r[1], r[2] and 310 or 440, SM); r.h = math.max(44, #r.l * 24 + 10); h = h + r.h end
+  for i, r in ipairs(rows) do
+    if y + r.h <= 800 - 58 then
+      r.y = y
+      if i < #rows then b:rect(16, y + r.h - 1, 448, 1) end
+      if r[3] then U.hit(0, y, 480, r.h, r[3]) end
+      y = y + r.h
+    end
+  end
+  U.buttons(b, { { 'Back', back or function() G.mode = 'act' end } }, 800 - 54, 46)
+  b:draw(gg)
+  for _i, r in ipairs(rows) do
+    if r.y then
+      for i, t in ipairs(r.l) do U.line(gg, 20, r.y + (r.h - #r.l * 24) // 2 - 1 + (i - 1) * 24, t, SM) end
+      if r[2] then U.right(gg, 460, r.y + r.h // 2 - 13, r[2], SM) end
+    end
+  end
+end
+local function draw_more(gg)
+  local S, u, t = G.S, sel(), tgt()
+  local rows = {}
+  local function add(text, sub, fn) rows[#rows + 1] = { text, sub, fn } end
+  local function squares(item, ask)
+    local l = {}
+    for r = 0, F.H - 1 do for c = 0, F.W - 1 do local q = { c = c, r = r }; if F.can_use(S, u, item, q) then l[#l + 1] = q end end end
+    G.mode, G.pick = 'pick', { list = l, ask = ask, go = function(q) F.take_log(S); F.use(S, u, item, q); finish_action({}) end }
+  end
+  if t and t.side == 2 then
+    local ok, why = F.can_speak(S, u, t)
+    add('Speak to ' .. W.name(t), ok and #F.lines(S, u, t) .. ' things to say' or why, ok and function() tick(); G.mode = 'speak' end or nil)
+  end
+  for _i, o in ipairs(S.units) do
+    if not o.gone and o.id ~= u.id and F.dist(o, u) == 1 and #rows < 4 then
+      local ok = F.can_push(S, u, o)
+      if ok then add('Push ' .. W.name(o), 'One square, no roll', function() tick(); F.take_log(S); F.push(S, u, o); finish_action({}) end) end
+    end
+  end
+  for _i, it in ipairs({ 'bandage', 'pitch' }) do
+    local best
+    for _k, o in ipairs(S.units) do if F.can_use(S, u, it, o) and (not best or o.hp < best.hp) then best = o end end
+    if best and #rows < 5 then add(F.ITEM[it].name .. ' for ' .. W.name(best), S.bag[it] .. ' left', function() tick(); F.take_log(S); F.use(S, u, it, best); finish_action({}) end) end
+  end
+  if (S.bag.oil or 0) > 0 then add('Break a flask of oil', u.acts > 0 and S.bag.oil .. ' left' or 'No actions', u.acts > 0 and function() tick(); squares('oil', 'Where? Oil carries fire, and nobody keeps their feet on it.') end or nil) end
+  if (S.bag.salt or 0) > 0 then add('Spill a bag of salt', u.acts > 0 and S.bag.salt .. ' left' or 'No actions', u.acts > 0 and function() tick(); squares('salt', 'Where? Salt puts out fire, and the drowned will not cross it.') end or nil) end
+  if F.kind(u).lamp and #rows < 6 then
+    add(u.dark and 'Uncover the lamp' or 'Cover the lamp', u.acts > 0 and 'Some things hunt by light' or 'No actions', u.acts > 0 and function() tick(); F.take_log(S); F.cover(S, u); finish_action({}) end or nil)
+  end
+  draw_list(gg, 'What else, ' .. F.kind(u).title:gsub('^You$', 'then') .. '?', rows)
+end
+local function draw_speak(gg)
+  local S, u, t = G.S, sel(), tgt()
+  if not t then G.mode = 'act'; return draw_act(gg) end
+  local rows = {}
+  for _i, l in ipairs(F.lines(S, u, t)) do
+    rows[#rows + 1] = { l.l.text, l.need and W.cap(l.l.attr) .. ', ' .. (21 - l.need) .. ' in 20' or 'No roll', function()
+      tick(); F.take_log(S)
+      local _d, _ok, key = F.speak(S, u, t, l)
+      if t.gone and t.paid then key = 'paidup' end
+      local lines = {}
+      if S.roll then lines[1] = W.roll(S.roll) end
+      lines[#lines + 1] = key and W.pick(S, 'say.' .. key, { U = u, F = t }) or nil
+      finish_action(lines)
+    end }
+  end
+  oval(gg, t); brackets(gg, u)
+  draw_list(gg, 'To ' .. W.name(t), rows, function() G.mode = 'more' end)
+end
+local function draw_pick(gg)
+  local p = G.pick
+  for _i, q in ipairs(p.list) do
+    ring(gg, q, true)
+    local x, y = centre(q.c, q.r)
+    U.hit(x - CW // 2, y + BY - CH // 2, CW, CH, function() tick(); return p.go(q) end)
+  end
+  brackets(gg, sel())
+  local b = panel(gg)
+  U.buttons(b, { { 'Back', function() G.mode = 'act' end } }, U.FOOT)
+  b:draw(gg)
+  fit(gg, 16, TOP + 16, 448, 130, p.ask)
+end
+
+-- their turn, as a numbered plate: in your size of letter, a little closer set, on as few leaves as it takes
+local FOOT = 738
+local function foes_layout()
+  if G.laid and G.laid.of == G.events and G.laid.size == U.size then return G.laid end
+  local best
+  for _i, z in ipairs({ { U.size, U.size == 'medium' and 28 or U.pitch() }, { SM, 25 } }) do
+    local leaf, y = {}, TOP + 9
+    local leaves = { leaf }
+    for _k, e in ipairs(G.events) do
+      local l = U.wrap(e.text, 426, z[1])
+      local h = #l * z[2] + 5
+      if y + h > FOOT + 2 and #leaf > 0 then leaf = {}; leaves[#leaves + 1] = leaf; y = TOP + 9 end
+      leaf[#leaf + 1] = { e = e, l = l, y = y }; y = y + h
+    end
+    if not best or #leaves < #best.leaves then best = { of = G.events, size = U.size, leaves = leaves, font = z[1], pitch = z[2] } end
+    if #best.leaves == 1 then break end
+  end
+  G.laid = best
+  return best
+end
+local function draw_foes(gg)
+  local S = G.S
+  local l = foes_layout()
+  local leaf = l.leaves[G.leaf] or l.leaves[1]
+  for _i, q in ipairs(G.events) do
+    if q.from and q.to and (q.from.c ~= q.to.c or q.from.r ~= q.to.r) then
+      local ax, ay = centre(q.from.c, q.from.r); local bx, by = centre(q.to.c, q.to.r)
+      local p = {}
+      for i = 0, 10 do local a = i / 10; p[#p + 1] = floor(ax + (bx - ax) * a); p[#p + 1] = floor(ay + (by - ay) * a + BY + 14 - 26 * math.sin(a * math.pi)) end
+      gg:polyline(p, { line_width = 2 })
+      gg:circle(p[1], p[2], 3, { fill = true })
+    end
+  end
+  local b = panel(gg)
+  for _i, q in ipairs(leaf or {}) do b:write(26, 14, q.y + l.pitch // 2 + 9, tostring(q.e.n)) end
+  local more = G.leaf < #l.leaves
+  U.buttons(b, { { more and 'Go on' or S.over and 'So that is that' or 'Your turn', function()
+    tick()
+    if more then G.leaf = G.leaf + 1 return end
+    if S.over then G.mode = 'over' return end
+    G.mode, G.say, G.events, G.laid = 'act', nil, nil, nil
+    if not F.up(sel()) then G.sel = first_ready(S).id end
+    aim()
+  end, true } }, FOOT, 52)
+  b:draw(gg)
+  for _i, q in ipairs(leaf or {}) do for i, t in ipairs(q.l) do gg:text(40, q.y + (i - 1) * l.pitch + (l.pitch - kit.line_h(l.font)) // 2, t, { font = kit.font(l.font) }) end end
+end
+
+-- the whole page. menu: what the heading does
+function G.draw(gg, menu)
+  local S = G.S
+  local foes = G.mode == 'foes'
+  U.head(gg, G.def.title, 'Round ' .. (foes and S.round - 1 or S.round) .. (foes and ', their turn' or ', your turn'), menu)
+  local discs = {}
+  if foes then for _i, e in ipairs(G.events) do if e.x then discs[#discs + 1] = { e.x, e.y, e.n } end end end
+  G.picture(gg, S, { labels = not foes, discs = discs })
+  if foes then draw_foes(gg) elseif G.mode == 'more' then draw_more(gg) elseif G.mode == 'speak' then draw_speak(gg) elseif G.mode == 'pick' then draw_pick(gg) else draw_act(gg) end
+end
+function G.back()
+  if G.mode == 'speak' then G.mode = 'more' elseif G.mode == 'more' or G.mode == 'pick' then G.mode = 'act' else return false end
+  return true
+end
+function G.place()
+  local S = G.S
+  if not S then return '' end
+  return (G.mode or '') .. S.round .. '.' .. (G.leaf or 0) .. '.' .. (G.mode == 'act' and stamp_of(S) .. G.sel or '')
+end
+return G

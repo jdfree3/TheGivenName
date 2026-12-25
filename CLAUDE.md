@@ -22,6 +22,7 @@ Josh does not know the plot and wants it kept from him until he has finished one
 * Every build: Lua 5.5 compile check, harness screens looked at, click fuzzer, checker, bots, at most 150,000 Lua steps a tap, data files of 30 KB or less, one text reader and one art reader open at most, the `refresh` and `too_early` guard from Rim Runner.
 * Deliver the `.xtapp` and a preview PNG, named with display name and version. Say what was tested only on the PC.
 * Code both apps share is in `engine/`, copied in by each `prebuild.py`. Scenes are in `sealed/scenes`; the format is in `engine/README.md`. Run `python3 tools/scenes.py check`, `python3 tests/lab_test.py` and `python3 tests/given_test.py` on every build, then `python3 tests/previews.py`. After changing art, run `python3 tools/workshop.py pack`.
+* What the reader itself told us is in `docs/device-results.md`: add to it whenever Josh sends a photo. Letters default to medium and ink comes when the finger lifts, both his choice. Balance fights with `python3 tests/fights.py`.
 * Show the version at the bottom right of the title page.
 * Icon: thin line style, no border, see `docs/icon-style.md` in XteinkStuff.
 

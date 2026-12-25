@@ -1,0 +1,128 @@
+# What the foes do, in words. key, tab, text. {T} the one it happens to, {Ts} theirs, {U} the one who speaks, {F} the foe,
+# [a|b] a when that person is you. Harm is added by the program. Read by tools/packer.py into words.txt
+bailiff.grip.hit	The Bailiff takes hold of {T}, and will not say what for.
+bailiff.grip.hit	The Bailiff has {T} by the arm. It appears to have brought the arm’s paperwork.
+bailiff.grip.hit	One claw closes on {T}. The other makes a note of the time.
+bailiff.grip.hit	The Bailiff collects {T}, gently, in the sense that nothing has come off.
+bailiff.grip.miss	The claw shuts where {T} [were|was]. The Bailiff holds it up and looks inside.
+bailiff.grip.miss	The Bailiff reaches for {T}, and signs for a handful of air.
+bailiff.grip.miss	The Bailiff lunges at {T}, apologetically, and misses.
+bailiff.squeeze	The Bailiff leans on {T} a little, to help the memory along.
+bailiff.squeeze	The grip on {T} goes up by one. There seem to be ten.
+bailiff.squeeze	The Bailiff reads {T} the charge. It is a long charge, and it squeezes at the commas.
+bailiff.comes	The Bailiff comes on, sideways, and in order.
+bailiff.comes	The Bailiff crosses the sand without hurrying. It has the whole afternoon put down for this.
+bailiff.comes	Six legs at a time, the Bailiff approaches {T}.
+bailiff.dazed	The Bailiff stops to write something down.
+bailiff.dazed	The Bailiff goes back over its figures, moving its mouth, or mouths.
+bailiff.dead	The Bailiff folds its legs, sets its hat straight, and does not get up.
+bailiff.dead	The Bailiff puts down its pen. That is the end of the Bailiff.
+caller.grasp.hit	A Caller puts a wet hand on {T}, as if to say, there you are.
+caller.grasp.hit	A Caller walks past the others as if they were chairs. It has come for {T}.
+caller.grasp.hit	A Caller has {T} by the wrist. The cold goes up as far as the elbow.
+caller.grasp.hit	A Caller holds on to {T} the way you hold a rail in the dark.
+caller.grasp.miss	A Caller reaches for {T}, and gets sleeve.
+caller.grasp.miss	A wet hand goes by {T}, closes on nothing, and is embarrassed.
+caller.grasp.miss	The Caller has the right person and the wrong inch.
+caller.calls	A Caller says {Ts} name, quietly, from the brine, and {Ts} feet go.
+caller.calls	Something in the brine says {Ts} name the way it is said at the back door, at dusk.
+caller.calls	A Caller gets {Ts} name nearly right. It turns out that nearly is enough.
+caller.calls	From the water, {Ts} name, twice. By the second time {T} [are|is] walking.
+caller.comes	A Caller walks toward {T}, and has nothing to say to anybody else.
+caller.comes	A Caller comes up out of the wet by stages, looking for {T}.
+caller.comes	The Caller is only walking. It has been walking for some time.
+caller.dazed	A Caller stands with its head on one side, to hear the end of the bell.
+caller.dazed	A Caller stays where it is, and drips, and thinks about that.
+caller.dead	The Caller lies down in the wet, and is only wet.
+caller.dead	The Caller goes all at once, like a dropped coat.
+curate.waits	The Curate waits. It has folded its hands, or what it has.
+curate.waits	The Curate looks everyone over for signs of a decline.
+curate.waits	The Curate clears its throat, to show that it is not hurrying anybody.
+curate.waits	The Curate asks whether anybody is feeling any worse.
+curate.kept	The Curate looks at the sun, and then at all of you, standing up. It has other calls to make.
+curate.kept	Nobody has got any worse. The Curate puts it down as a wasted afternoon, and goes.
+curate.attends.hit	The Curate has noticed that {T} [are|is] not at {Ts} best. It attends.
+curate.attends.hit	The Curate bends over {T} with every sign of concern, and a beak.
+curate.attends.hit	The Curate offers {T} comfort. It offers it quite hard.
+curate.attends.miss	The Curate bends to {T}, and {T} [lean|leans] out of the way of it.
+curate.attends.miss	The Curate pecks the ground beside {T}, as though that was the plan.
+curate.comes	The Curate hops nearer to {T}, looking at something else.
+curate.comes	The Curate has seen how {T} [are|is] standing, and comes over.
+curate.dazed	The Curate waits with its eyes shut until the noise is over.
+curate.dazed	The Curate is still looking for somewhere to sit.
+curate.dead	The Curate goes over backward with great dignity, and stays there.
+wrecker.cuts.hit	A Wrecker cuts {T}, and mentions that it is not personal.
+wrecker.cuts.hit	A Wrecker goes in low at {T}, like a man reaching under a bed.
+wrecker.cuts.hit	A Wrecker gets {T} across the arm. He has done this before, for less.
+wrecker.cuts.hit	A Wrecker swings at {T} as if {T} [were|was] cargo.
+wrecker.cuts.miss	A Wrecker swings at {T}, and hits the afternoon.
+wrecker.cuts.miss	A Wrecker misses {T}, and looks to see who saw.
+wrecker.cuts.miss	A Wrecker’s foot goes in the wet sand, and his cutlass goes over {Ts} head.
+wrecker.comes	A Wrecker comes round the side, whistling, so as not to look as if he is coming round the side.
+wrecker.comes	A Wrecker walks at {T}, pricing {Ts} boots.
+wrecker.comes	A Wrecker closes in, keeping a friend between himself and the work.
+wrecker.runs	A Wrecker does the sum again, and leaves.
+wrecker.runs	A Wrecker remembers a boat, an aunt and an appointment, in that order.
+wrecker.runs	A Wrecker goes backward for three steps, and then forward for as many as he has.
+wrecker.dazed	A Wrecker has lost his place, and is looking for it on the ground.
+wrecker.dazed	A Wrecker stands quite still, thinking about home.
+wrecker.dead	The Wrecker sits down, surprised, and then lies down, less so.
+wrecker.dead	The Wrecker goes over like a stack of somebody else’s plates.
+linkman.throws.hit	The Linkman flicks burning pitch at {T}, as you might feed a duck.
+linkman.throws.hit	The Linkman touches the link to {T} in passing, and begs pardon.
+linkman.throws.hit	A spark the size of a plum gets {T} in the collar.
+linkman.throws.miss	The Linkman throws fire at {T}. The wind, which was not asked, throws it back.
+linkman.throws.miss	Burning pitch lands by {T}, and writes a short word in the sand.
+linkman.lights	The Linkman looks at the oil, and at who is standing in it, and puts the link down on the edge.
+linkman.lights	The Linkman drops a light in the oil round {T}, the way you shut a door on a draft.
+linkman.comes	The Linkman walks about with the light, looking for the best place to see this from.
+linkman.comes	The Linkman keeps back, and keeps lit.
+linkman.runs	The Linkman finds that the light is wanted elsewhere.
+linkman.runs	The Linkman goes. You can see him going for a long time, because of the light.
+linkman.home	Without a light the Linkman is only a man on a beach. He goes home.
+linkman.home	The Linkman looks at the wet end of the link. He was paid to hold it lit. He goes.
+linkman.dazed	The Linkman holds the light very still, and looks at it, and not at you.
+linkman.dead	The Linkman goes down. The link goes out a moment after, out of manners.
+lanternmouth.bites.hit	The Lanternmouth has found {T}. It was the light. It is always the light.
+lanternmouth.bites.hit	A mouth arrives round {T}, from several sides.
+lanternmouth.bites.hit	The little lamp swings in close to {T}, and behind it comes all the rest.
+lanternmouth.bites.miss	The mouth shuts beside {T}, with a noise like a church door.
+lanternmouth.bites.miss	The Lanternmouth bites the place where {T} [were|was]. It is a good place. It keeps it.
+lanternmouth.comes	The Lanternmouth comes toward the light, as anybody would.
+lanternmouth.comes	Something large turns its little lamp toward {T}.
+lanternmouth.drifts	There is no light. The Lanternmouth turns round twice, and listens to itself.
+lanternmouth.drifts	It is dark. The Lanternmouth looks at its own lamp, and is not fooled.
+lanternmouth.gone	Nothing is lit. The Lanternmouth goes back down to where it is always dark, and better run.
+lanternmouth.dazed	The Lanternmouth hangs where it is, with its lamp going slowly round.
+lanternmouth.dead	The little lamp goes out first. The rest takes longer to believe it.
+# what is said, and what comes of it
+say.bandage	The Bailiff takes the bandage, holds it up to the light, and writes out a receipt.
+say.swell	{U} [hand|hands] over everything that was being saved for later. The Bailiff weighs it, and is fair about the weight.
+say.charge	The Bailiff has to look it up. It lets go while it looks, and marks something paid.
+say.nocharge	The Bailiff reads out the charge. It takes some time, and {U} [are|is] in most of it.
+say.paidup	The Bailiff counts, shuts the book, and raises its hat. It goes off sideways, with everything in order.
+say.answered	“Here,” {U} [say|says]. The Caller looks for a while, and nods, and goes back the way it came. Nobody had ever answered.
+say.itsme	“That is me,” {U} [say|says]. The Caller turns round, and believes it.
+say.notyou	The Caller looks at {U}, politely, and goes on looking for somebody else.
+say.moved	“They have moved,” {U} [say|says]. The Caller stops, to work out where one would move to.
+say.notmoved	The Caller has walked the whole floor of the sea. It is not going to be told about moving.
+say.well	“We are all very well,” {U} [say|says]. The Curate looks at its watch, or where one would be.
+say.notwell	The Curate looks round the company, and raises what would be an eyebrow.
+say.seat	“Do take a seat,” {U} [say|says]. The Curate looks for one. This may keep it for some time.
+say.noseat	The Curate would rather stand. It is thinking of the rest of you.
+say.price	{U} [name|names] a figure. {F} looks at his friends, and at the figure, and goes home with the figure.
+say.noprice	“For that?” says {F}. He does not say no. He says more.
+say.mother	There is a pause. The Wrecker says that she thinks he is in rope. He needs a moment.
+say.nomother	“She holds the ladder,” says the Wrecker.
+say.standing	The Linkman looks down. Then he holds the link a long way up, and keeps it there.
+say.still	“Could you hold that still,” {U} [say|says]. The Linkman is a professional. He holds it still.
+say.nostill	“It is fire,” says the Linkman.
+# the fights
+low.intro	None of this is in the game. The Practice Shore is where things are tried first, on people who do not mind.
+low.intro	A Bailiff has come up the Low Landing to collect something. It has brought three Callers and a Curate, which is more than you bring for anything small. There is brine on the right, and a barrel of lamp oil by your elbow.
+light.intro	Somebody has hung a light on the rocks, where there is no harbor. That is how wreckers fish. There are three of them, and a man to hold the link, and something has come up behind them to see what is shining.
+light.intro	Your boots are an inch from their oil. Mrs Tallow has the only other lamp on the beach, and has just noticed that.
+won.killed	It is quiet. You go round and pick up what is yours, and then a little that is not.
+won.mixed	It is quiet. Some of them went home and some of them did not, and you did not have to choose which.
+won.talked	Nobody was killed. It is the slower way to win a fight, and the harder one to boast about.
+lost	The brine closes over, and it is quite peaceful. Then somebody blows a whistle, because this is the Practice Shore, and everybody gets up, the foes last.

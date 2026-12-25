@@ -9,7 +9,7 @@ local W, LEFT, WIDE = 480, 20, 440
 function B.fresh()
   return { at = '0A01', leaf = 1, name = '', mark = '', eyes = 4, ink = '', flags = {}, hist = {}, trail = {}, secs = 0, times = {}, roll = 0, plus = 0, need = 0 }
 end
-B.set = { lessons = true, codes = true, live = true, size = 'small', quotes = 'auto' }
+B.set = { lessons = true, codes = true, live = false, size = 'medium', quotes = 'auto' }
 
 local function words(t) local o = {}; for k, v in pairs(t) do o[#o + 1] = k .. ':' .. tostring(v) end table.sort(o); return table.concat(o, ',') end
 local function clean(s) return (tostring(s or ''):gsub('[%c]', ' ')) end
