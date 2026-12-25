@@ -31,3 +31,11 @@ Josh's X4 Pro, 24 December 2026, Given Lab 0.0.1 and The Given Name 0.1.0. Times
 | --- | --- |
 | The shading on the figures is a little too intense | Drawn again with more light on cloth and softer shadows, 5 to 21 percent less ink and few solid blacks. Settings are in the art archive, `art/figures.py` |
 | The rings for walking are not very clear | Thick rings with white round them, moved up when a head is in the way. People to choose from have the ring at their feet |
+
+## The fights, while Stage 2 was being played (25 December 2026)
+
+| What Josh saw | What changed in 0.3.1 |
+| --- | --- |
+| His side faced left and some of the enemies right, so they had their backs to each other | Everybody turns to the nearest of the other side, and turns again when somebody walks past. Every figure is drawn facing both ways, with the light always from the left |
+| The board was flat and the figures were not | The board is a slab seen from a corner. A column goes up to the right and a row down to the right, so his side starts along the near left edge. Squares are 86 across and 60 deep. The rules did not change |
+

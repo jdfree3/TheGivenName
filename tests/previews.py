@@ -29,16 +29,21 @@ def save(app, ims, cols):
 def lab():
     h = PC(str(ROOT / 'apps/lab/build'), native=('hex', 'base64', 'zlib'), start=103000)
     A, T = h.api, h.api.T
-    o = [h.shot()]
-    def see(): A.day(); A.H.refresh(True); h.run(1500); h.trouble(); o.append(h.shot())
-    T.begin(2); A.K.clock(); see()
-    A.K.go('GA02'); see()
-    T.learn('walking'); T.learn('party'); T.learn('odds')
+    o = []
+    def see(day=True):
+        if day: A.day()
+        A.H.refresh(True); h.run(1500); h.trouble(); o.append(h.shot())
+    A.open('home'); see(False)
+    A.yard('1'); see(False)
+    A.intro('low'); A.H.refresh(True); h.run(1500); press(h, -1); o.append(h.shot())
+    A.G.sure = True; A.G.end_turn(); see(False)
+    A.G.S = None
+    T.begin(2); A.K.clock()
+    for l in ('walking', 'party', 'odds'): T.learn(l)
     T.S.hour = 10; A.L.to('chart', h.L.table(on='wreck')); see()
-    A.L.to('who', h.L.table(n='tallow')); see()
+    A.L.read(); A.K.go('GA02'); see()
     T.S.at = 'wreck'; A.K.go('WR03'); A.L.to('roll', h.L.table(c=A.K.page().choices[1], n=1, got=14)); see()
     T.S.hour = 18; T.S.water = 9; T.S.at = 'gate'; A.L.read(); A.K.go('CA01'); see()
-    A.L.read(); A.K.S.flags.sig_nance = 1; T.S.at = 'village'; T.S.hour = 11; A.K.go('VI03'); A.L.to('recap'); see()
     save('lab', o, 4)
 
 

@@ -30,7 +30,7 @@ The version number of a build matches its stage, so 0.3.2 is the third build of 
 | 8 Acts Three and Four | Game | 50,000 words and eight endings | Finish the game | You reach an ending. Do not tell me which one you wanted |
 | 9 The whole book | Game | Balance, the deepest setting, the lock screen, the second telling. 10,000 words, for 210,000 in all | Your second playthrough, start to finish | Version 1.0 |
 
-**Where things stand (24 December 2026):** Stages 0 and 1 passed on the reader the day they were built. The times are in [device results](device-results.md). Stage 2, the fights, is being played on the reader as Given Lab 0.2.1. Stage 3 is out as Given Lab 0.3.0, which holds the fights as well as the whole day. It is tested on the PC only. The numbers in its fights will change when the Stage 2 results are in.
+**Where things stand (24 December 2026):** Stages 0 and 1 passed on the reader the day they were built. The times are in [device results](device-results.md). Stage 2, the fights, is being played on the reader as Given Lab 0.2.1. Stage 3 is out as Given Lab 0.3.1, which holds the fights as well as the whole day. It is tested on the PC only. The numbers in its fights will change when the Stage 2 results are in.
 
 Nothing after Stage 4 is written in full until Stage 4 is good. The sealed folder opens after your first or second playthrough, whenever you say.
 

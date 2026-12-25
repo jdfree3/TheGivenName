@@ -171,17 +171,17 @@ def ready_marks():
     return env['presets']()
 
 
-def fight_art(pk, figs, flips=()):
-    """board figures (f05, f04r for one that faces left) and the ground tiles (g<kind><shape>)"""
-    for k in sorted(set(figs) | set(flips)):
-        a, m = pic('sp%02da' % k), pic('sp%02dm' % k)
-        if k in figs:
-            pk.figure('f%02d' % k, a, m)
-        if k in flips:
-            pk.figure('f%02dr' % k, a[:, ::-1], m[:, ::-1])
+def fight_art(pk, both, one):
+    """the slab, the ground tiles (g<kind><shape>), and the figures: f05 faces left, f05r faces right"""
+    pk.picture('slab', pic('isboard'))
+    for k in sorted(set(both) | set(one)):
+        old = not (shop() / 'img' / ('is_l%02da.png' % k)).exists()
+        pk.figure('f%02d' % k, pic('sp%02da' % k if old else 'is_l%02da' % k), pic('sp%02dm' % k if old else 'is_l%02dm' % k))
+        if k in both:
+            pk.figure('f%02dr' % k, pic('is_r%02da' % k), pic('is_r%02dm' % k))
     for kind in range(4):
         for shape in range(16):
-            a, m = pic('gr%d%02da' % (kind, shape)), pic('gr%d%02dm' % (kind, shape))
+            a, m = pic('is%d%02da' % (kind, shape)), pic('is%d%02dm' % (kind, shape))
             pk.figure('g%d%02d' % (kind, shape), a, m)
 
 

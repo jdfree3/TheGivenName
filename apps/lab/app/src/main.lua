@@ -49,7 +49,7 @@ local YARD = {
   ['4'] = { n = 4, p = { 'It goes over, and comes open. It turns out to have been full of lamp oil since before you were born.' },
     l = 'Look at the ground. This hatching is oil. It is slippery, and it burns. Water and salt have tricks of their own.', b = { { 'Tam looks at the wall', '5' } } },
   ['5'] = { n = 5, p = { 'A Curate has come over the wall. They come for whoever is doing worst, which at present is the barrel.' }, labels = true,
-    l = 'The word over a foe is what it means to do next. It is never a lie. You have one action left. Keep it, and see.', b = { { 'End your turn', '6' } } },
+    l = 'The word by a foe is what it means to do next. It is never a lie. The bar under the word is its life. You have one action left. Keep it, and see.', b = { { 'End your turn', '6' } } },
   ['6'] = { n = 5, nums = { 'The Curate steps nearer and folds its hands, or what it has.', 'The barrel leaks.', 'Tam finishes his biscuit.' },
     l = 'Their whole turn comes as one picture. Read it by the numbers.', b = { { 'Your turn', '7' } } },
   ['7'] = { n = 6, p = { '\u{201C}You could hit it,\u{201D} says Tam. \u{201C}Think of something else first.\u{201D}' }, l = 'There is always another way past a foe. Fighting is only the loud one.', labels = true,
@@ -91,8 +91,7 @@ function Y.draw(gg)
   for _i, r in ipairs(q.rings or {}) do G.ring(gg, { c = r[1], r = r[2] }, false, Y.S) end
   if q.big then
     G.ring(gg, { c = q.big[1], r = q.big[2] }, true, Y.S)
-    local x, y = G.centre(q.big[1], q.big[2])
-    U.hit(x - 39, y + 13, 78, 66, function() yard_go('2') end)
+    G.touch(Y.S, { { c = q.big[1], r = q.big[2], ring = true, fn = function() yard_go('2') end } })
   end
   G.brackets(gg, Y.S.units[1])
   if q.aim then G.oval(gg, Y.S.units[2]) end

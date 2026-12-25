@@ -51,7 +51,7 @@ def play(h, rnd, steps, costs=None):
             r = rnd.random()
             if r < .5: x, y = 90 + 155 * rnd.choice((0, 0, 0, 1, 2)), 589
             elif r < .72:
-                q = rnd.choice([q for q in l if q[3] == 78 and q[2] < 454]); x, y = q[1] + 39, q[2] + 33
+                q = rnd.choice([q for q in l if q[3] in (38, 40) and q[2] < 454]); x, y = q[1] + q[3] // 2, q[2] + q[4] // 2
             elif r < .82: x, y = 250, 649
             elif r < .86: x, y = 80, 649
             elif r < .95: x, y = 400, 649
@@ -130,10 +130,49 @@ def slow(n):
             assert not blind + stale
 
 
+def touching():
+    """on every board: a tap on a ring walks to that square, a tap on a body finds that body or somebody in front of it,
+    a square is where it says it is, and the two sides look at each other"""
+    rings = found = 0
+    for f in ('low', 'light'):
+        for k in range(40):
+            rnd = random.Random(k); h = PC(BUILD, native=ALL, start=100000 + k); A = h.api; G, F = A.G, A.F
+            A.intro(f); A.H.refresh(True); h.run(1500); press(h, -1)
+            S = G.S
+            free = [(c, r) for c in range(6) for r in range(5)]; rnd.shuffle(free)
+            for u in S.units.values(): u.c, u.r = free.pop()
+            S.gver = S.gver + 1; G.changed(); A.H.refresh(True); h.run(1500); h.trouble()
+            for c in range(6):
+                for r in range(5):
+                    x, y = G.centre(c, r)
+                    for dx, dy in ((0, 0), (30, 0), (-30, 0), (0, 20), (0, -20)): assert G.square_at(x + dx, y + dy) == (c, r)
+            up = [u for u in S.units.values() if u.side != 0 and F.up(u)]
+            for u in up:
+                foes = [(F.dist(u, o), o) for o in up if o.side != u.side]; d = min(q[0] for q in foes)
+                ways = {(o.c + o.r > u.c + u.r) - (o.c + o.r < u.c + u.r) for q, o in foes if q == d}
+                look = 1 if G.looks_right(S, u) else -1
+                assert look in ways or 0 in ways, (f, k, u.kind)
+            me = S.units[G.sel]
+            hits = [r for r in A.U.hits.values() if r[2] < 454]
+            assert all(r[1] + r[3] > 0 and r[1] < 480 for r in hits)
+            ring = [r for r in hits if r[3] == 40]
+            if ring:
+                r = rnd.choice(ring); x, y = int(r[1] + 20), int(r[2] + 14)
+                was = (me.c, me.r); h.tap(x, y); h.trouble(); rings += 1
+                assert (me.c, me.r) != was, (f, k, 'the ring did not walk')
+                a, b = G.centre(me.c, me.r); assert abs(a - x) < 2 and abs(b + 46 - y) < 14
+            foe = rnd.choice([u for u in S.units.values() if u.side == 2 and F.up(u)])
+            a, b = G.centre(foe.c, foe.r)
+            if S.units[G.sel].acts > 0 or True:
+                h.tap(int(a), int(b + 46 - 30)); h.trouble(); found += G.tgt == foe.id
+    print('touching: %d rings walked to, %d of 80 foes found with a tap on the chest' % (rings, found))
+    assert found > 55
+
+
 if __name__ == '__main__':
     q = sys.argv[1:] == ['quick']
     t = time.time()
-    words(); yard(); fights(6 if q else 30)
+    words(); yard(); touching(); fights(6 if q else 30)
     for s in range(1 if q else 4): wild(300 if q else 1000, s, native=ALL if s else ())
     wild(200, 9, fail_images=True); wild(200, 10, refuse=['seek'])
     slow(100 if q else 200)

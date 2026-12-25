@@ -19,7 +19,7 @@ K.barrel = { side = 0, fig = 16, name = 'A barrel', push = true, oilcask = true 
 K.hull = { side = 0, fig = 21, name = 'An empty barrel', push = true }
 
 ------------------------------------------------------------------ crabs who collect: they take hold first
-K.bailiff = { side = 2, fig = 5, name = 'the Bailiff', family = 'bailiffs', life = 42, guard = 15, atk = 9, move = 3, heavy = true,
+K.bailiff = { side = 2, fig = 5, low = true, name = 'the Bailiff', family = 'bailiffs', life = 42, guard = 15, atk = 9, move = 3, heavy = true,
   plan = function(S, f)
     if f.holds then local t = S.units[f.holds]; if up(t) and dist(f, t) == 1 then return { what = 'squeeze', t = t.id, n = H(S, 'squeeze') } end end
     local l = F.heroes(S)
@@ -58,7 +58,7 @@ local function wanted(S, f)
   f.want = w and w.id
   return w
 end
-K.caller = { side = 2, fig = 4, flip = true, name = 'a Caller', family = 'callers', life = 20, guard = 13, atk = 8, move = 3, swims = true, drowned = true,
+K.caller = { side = 2, fig = 4, name = 'a Caller', family = 'callers', life = 20, guard = 13, atk = 8, move = 3, swims = true, drowned = true,
   start = function(S, f)                       -- no two for the same person while there are people to go round
     local l, taken = F.heroes(S), {}
     for _i, o in ipairs(S.units) do if o.want then taken[o.want] = true end end
@@ -187,7 +187,7 @@ function F.lit(S, u)
   for _i, d in ipairs({ { 0, 0 }, { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }) do if F.ground(S, u.c + d[1], u.r + d[2]) == 'fire' and F.on(u.c + d[1], u.r + d[2]) then return true end end
   return false
 end
-K.lanternmouth = { side = 2, fig = 14, name = 'the Lanternmouth', family = 'below', life = 48, guard = 14, atk = 10, move = 3, heavy = true,
+K.lanternmouth = { side = 2, fig = 14, low = true, name = 'the Lanternmouth', family = 'below', life = 48, guard = 14, atk = 10, move = 3, heavy = true,
   plan = function(S, f)
     local t = find(S.units, function(u) return u.id ~= f.id and F.lit(S, u) and dist(f, u) + (u.side == 2 and 2.5 or 0) + u.hp / 100 end)
     if not t then return { what = 'drifts', n = (f.dark or 0) + 1 } end

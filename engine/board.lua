@@ -2,11 +2,37 @@
 -- The picture is built again only when something on the board has changed; choosing costs nothing.
 local H, P, R, U, F, W = require('host'), require('pics'), require('raster'), require('ui'), require('fight'), require('words')
 local G = { S = nil }
-local CW, CH, OX, OY, BY, BH = 78, 66, 6, 68, 46, 408
+-- The board is seen from a corner. HW, HH: half a square across and down. OX, OY: the middle of square 0, 0, which is
+-- the corner at the left. A column goes up to the right, a row down to the right: your side is the near left edge.
+local HW, HH, OX, OY, BY, BH = 43, 30, 46, 240, 46, 408
 local floor = math.floor
 G.BOTTOM = BY + BH
-local function centre(c, r) return OX + CW * c + CW // 2, OY + CH * r + CH // 2 end
+local function centre(c, r) return OX + HW * (c + r), OY + HH * (r - c) end
 G.centre = centre
+local function square_at(x, y)                 -- the square under a finger, or nil. y is counted from the top of the board
+  local a, b = (x - OX) / HW, (y - OY) / HH
+  local c, r = floor((a - b) / 2 + 0.5), floor((a + b) / 2 + 0.5)
+  if F.on(c, r) then return c, r end
+end
+G.square_at = square_at
+-- who stands in the square just in front: their head comes up into this one
+local function hidden(S, c, r)
+  local u = F.on(c - 1, r + 1) and F.at(S, c - 1, r + 1)
+  return u and u.side ~= 0 and not u.under and not F.kind(u).low and u or nil
+end
+-- everybody turns to the nearest of the other side. With nobody to one side or the other, yours look right and theirs left
+local function looks_right(S, u)
+  local best, dx = 99, 0
+  for _i, o in ipairs(S.units) do
+    if o.side ~= 0 and o.side ~= u.side and F.up(o) then
+      local d, x = F.dist(u, o), (o.c + o.r) - (u.c + u.r)
+      if d < best or (d == best and (x > 0) == (u.side == 1)) then best, dx = d, x end
+    end
+  end
+  if dx == 0 then return u.side == 1 end
+  return dx > 0
+end
+G.looks_right = looks_right
 
 -- what foes mean to do and where a hero can walk are worked out once for each state of the board
 local ver, memo = 0, {}
@@ -39,45 +65,20 @@ local function ground_of(S)
   for i = 1, F.W * F.H do local g = S.ground[i]; o[i] = g and TILE[g.k] or '.' end
   return table.concat(o) .. (S.lesson and 'y' or '')
 end
--- the ground alone. When some squares have changed, only those and their neighbors are painted again
+-- the slab, and the ground that lies on it
 local function lay_ground(S, key)
-  local old = ground and ground_key and #ground_key == #key and ground_key or nil
-  local cv = old and R.from(ground) or R.blank(480, BH)
-  local todo = {}
-  for i = 1, F.W * F.H do
-    if not old then todo[i] = true
-    elseif old:sub(i, i) ~= key:sub(i, i) then
-      local c, r = (i - 1) % F.W, (i - 1) // F.W
-      R.rect(cv, OX + CW * c - 6, OY + CH * r - 6, CW + 12, CH + 12, true)
-      for y = math.max(0, r - 1), math.min(F.H - 1, r + 1) do for x = math.max(0, c - 1), math.min(F.W - 1, c + 1) do todo[F.key(x, y)] = true end end
-    end
-  end
+  local cv = R.from((figure('slab')))
   local function is(c, r, n) return F.on(c, r) and key:sub(F.key(c, r), F.key(c, r)) == n end
   for _i, l in ipairs(LAYERS) do
     local n = tostring(TILE[l])
     for r = 0, F.H - 1 do
       for c = 0, F.W - 1 do
-        if todo[F.key(c, r)] and is(c, r, n) then
+        if is(c, r, n) then
           local b = (is(c, r - 1, n) and 1 or 0) + (is(c + 1, r, n) and 2 or 0) + (is(c, r + 1, n) and 4 or 0) + (is(c - 1, r, n) and 8 or 0)
           local d, e = P.bytes(string.format('g%s%02d', n, b))
-          R.stamp(cv, d, e, OX + CW * c - 6, OY + CH * r - 6)
+          local x, y = centre(c, r)
+          R.stamp(cv, d, e, x - HW - 1, y - HH - 1)
         end
-      end
-    end
-  end
-  for c = 0, F.W do
-    for r = 0, F.H do
-      local x, y = OX + CW * c, OY + CH * r
-      R.rect(cv, x - 3, y, 7, 1); R.rect(cv, x, y - 3, 1, 7)
-    end
-  end
-  for _i, u in ipairs(S.units) do
-    if u.kind == 'rock' and not u.gone then
-      local near = todo[F.key(u.c, u.r)] or (u.r > 0 and todo[F.key(u.c, u.r - 1)])
-      if near then
-        local x, y = centre(u.c, u.r)
-        local b, e = figure(u.c > 2 and 'f17r' or 'f17')
-        R.stamp(cv, b, e, x - 45, y - 71)
       end
     end
   end
@@ -85,19 +86,58 @@ local function lay_ground(S, key)
 end
 -- words, bars and numbers are drawn by the host on top, so a blow that moves nobody costs no new picture
 local WHITE = { fill = true, color = 0 }
-local function box(gg, x, y, s, taken)         -- a word over a head, clear of the other words
-  local f = kit.font('small')
-  local w = kit.width(f, s) + 8
-  x = math.max(1, math.min(479 - w, x - w // 2)); y = math.max(BY + 1, y)
-  local y0 = y
-  for _k, d in ipairs({ 0, -23, 23, 46, -46, 69 }) do
-    local free = y0 + d >= BY + 1
-    for _i, q in ipairs(taken) do if x < q[1] + q[3] and x + w > q[1] and y0 + d < q[2] + 23 and y0 + d + 23 > q[2] then free = false end end
-    if free then y = y0 + d; break end
+-- what each foe means to do, in a box near its head, with its life along the bottom. The boxes keep off each other, and
+-- off everybody's head and body as well as they can; one that had to go to the side is joined to its owner by a line.
+-- Worked out once for each state of the board
+local SPOTS = { { 0, 0, 0 }, { 28, 0, 3 }, { -28, 0, 3 }, { 0, -14, 3 }, { 48, 4, 6 }, { -48, 4, 6 }, { 62, 22, 8 }, { -62, 22, 8 }, { 66, 40, 11 }, { -66, 40, 11 },
+  { 40, -26, 9 }, { -40, -26, 9 }, { 78, 0, 13 }, { -78, 0, 13 }, { 0, -40, 13 }, { 100, 14, 18 }, { -100, 14, 18 } }
+local function bodies(S)
+  local people = {}
+  for _i, u in ipairs(S.units) do
+    if F.up(u) and u.side ~= 0 then local x, y = centre(u.c, u.r); people[#people + 1] = { x - 17, y + BY - (F.kind(u).low and 40 or 58), x + 17, y + BY + 8 } end
   end
-  taken[#taken + 1] = { x, y, w }
-  gg:rect(x, y, w, 22, WHITE); gg:rect(x, y, w, 22, { line_width = 2 })
-  gg:text(x + 4, y + 1, s, { font = f })
+  return people
+end
+local function labels(S)
+  if memo.labels then return memo.labels end
+  local out, people, f = {}, bodies(S), kit.font('small')
+  local foes = F.foes(S)
+  table.sort(foes, function(a, b) local p, q = a.r - a.c, b.r - b.c; if p ~= q then return p < q end return a.c < b.c end)
+  for _i, t in ipairs(foes) do
+    local word = W.label(intent(S, t))
+    local w = kit.width(f, word) + 8
+    local cx, cy = centre(t.c, t.r)
+    local head = cy + BY - (F.kind(t).low and 40 or 58)
+    local best, cost
+    for _k, d in ipairs(SPOTS) do
+      if not cost or d[3] < cost then
+        local x, y = cx - w // 2 + d[1], head - 30 + d[2]
+        local c = d[3] + math.max(0, 1 - x) + math.max(0, x + w - 479) + math.max(0, BY + 1 - y)
+        x, y = math.max(1, math.min(479 - w, x)), math.max(BY + 1, y)
+        for _j, q in ipairs(out) do if x < q.x + q.w + 2 and x + w + 2 > q.x and y < q.y + 30 and y + 30 > q.y then c = c + 60 end end
+        for _j, q in ipairs(people) do
+          local across, down = math.min(x + w, q[3]) - math.max(x, q[1]), math.min(y + 28, q[4]) - math.max(y, q[2])
+          if across > 0 and down > 0 then c = c + across * down / 60 + (y < q[2] + 20 and 9 or 0) end
+        end
+        if not cost or c < cost then best, cost = { x = x, y = y, w = w, word = word, cx = cx, head = head, off = d[1] ~= 0, life = t.hp / t.max }, c end
+      end
+    end
+    out[#out + 1] = best
+  end
+  memo.labels = out
+  return out
+end
+local function draw_labels(gg, S)
+  local f = kit.font('small')
+  local list = labels(S)
+  for _i, q in ipairs(list) do
+    if q.off then gg:line(q.cx, q.head + 6, math.max(q.x + 6, math.min(q.x + q.w - 6, q.cx)), q.y + 14, { line_width = 3 }) end
+  end
+  for _i, q in ipairs(list) do
+    gg:rect(q.x, q.y, q.w, 28, WHITE); gg:rect(q.x, q.y, q.w, 28, { line_width = 2 })
+    gg:rect(q.x, q.y + 21, math.max(3, floor(q.w * q.life + 0.5)), 7, { fill = true })
+    gg:text(q.x + 4, q.y + 1, q.word, { font = f })
+  end
 end
 local function disc(gg, x, y, n)               -- a number for the plate
   x = math.max(15, math.min(464, x)); y = math.max(BY + 15, math.min(BY + BH - 15, y))
@@ -109,17 +149,23 @@ local function build(S)
   local key = ground_of(S)
   if ground_key ~= key then ground = lay_ground(S, key); ground_key = key end
   local cv, order = R.from(ground), {}
-  for _i, u in ipairs(S.units) do if not u.gone and u.kind ~= 'rock' then order[#order + 1] = u end end
+  for _i, u in ipairs(S.units) do if not u.gone then order[#order + 1] = u end end
   for i = 1, F.W * F.H do
     local g = S.ground[i]
     if g and g.k == 'fire' then order[#order + 1] = { c = (i - 1) % F.W, r = (i - 1) // F.W, fire = true, id = 0 } end
   end
-  table.sort(order, function(a, b) if a.r ~= b.r then return a.r < b.r end if a.fire ~= b.fire then return a.fire and true or false end return a.c < b.c end)
+  table.sort(order, function(a, b)              -- from the far corner to the near one
+    local p, q = a.r - a.c, b.r - b.c
+    if p ~= q then return p < q end
+    if a.fire ~= b.fire then return a.fire and true or false end
+    return a.c < b.c
+  end)
   for _i, u in ipairs(order) do
     local x, y = centre(u.c, u.r)
-    local name = u.fire and 'f22' or u.under and 'f19' or string.format('f%02d%s', F.kind(u).fig, F.kind(u).flip and 'r' or '')
+    local right = not u.fire and not u.under and (u.side == 0 and u.kind == 'rock' and u.c > 2 or u.side ~= 0 and looks_right(S, u))
+    local name = u.fire and 'f22' or u.under and 'f19' or string.format('f%02d%s', F.kind(u).fig, right and 'r' or '')
     local b, e = figure(name)
-    R.stamp(cv, b, e, x - 45, y - 71)
+    R.stamp(cv, b, e, x - 45, y - (u.fire and 82 or 75))
   end
   return R.bmp(cv)
 end
@@ -136,19 +182,14 @@ function G.picture(gg, S, o)
   o = o or {}
   if P.show(gg, 'plate', 'B' .. stamp_of(S), 0, BY, function() return build(S) end) then
     for _i, u in ipairs(S.units) do
-      if u.side ~= 0 and F.up(u) then
+      if F.up(u) and u.side == 1 then            -- a foe's life is under its word
         local x, y = centre(u.c, u.r)
-        gg:rect(x - 24, y + BY + 27, 48, 10, WHITE); gg:rect(x - 22, y + BY + 29, 44, 6, { line_width = 1 })
-        gg:rect(x - 22, y + BY + 29, math.max(1, floor(44 * u.hp / u.max + 0.5)), 6, { fill = true })
+        y = y + BY + (hidden(S, u.c, u.r) and (F.kind(u).low and -46 or -70) or 14)   -- at the feet, or over the head if somebody is in front
+        gg:rect(x - 20, y - 2, 40, 10, WHITE); gg:rect(x - 18, y, 36, 6, { line_width = 1 })
+        gg:rect(x - 18, y, math.max(1, floor(36 * u.hp / u.max + 0.5)), 6, { fill = true })
       end
     end
-    if o.labels then
-      local taken = {}
-      for _i, f in ipairs(F.foes(S)) do
-        local x, y = centre(f.c, f.r)
-        box(gg, x, y + BY - (F.kind(f).low and 64 or 88), W.label(intent(S, f)), taken)
-      end
-    end
+    if o.labels then draw_labels(gg, S) end
     for _i, d in ipairs(o.discs or {}) do disc(gg, d[1], d[2] + BY, d[3]) end
     return true
   end
@@ -156,9 +197,9 @@ function G.picture(gg, S, o)
   for _i, u in ipairs(S.units) do
     if not u.gone then
       local x, y = centre(u.c, u.r)
-      gg:rect(x - 30, y + BY - 26, 60, 52, { line_width = u.side == 1 and 3 or 1 })
-      gg:text(x - 26, y + BY - 20, W.cap(F.kind(u).name:gsub('^the ', ''):gsub('^an? ', '')):sub(1, 5), { font = kit.font('small') })
-      if u.side > 0 then gg:text(x - 26, y + BY, tostring(floor(u.hp)), { font = kit.font('small') }) end
+      gg:rect(x - 34, y + BY - 18, 68, 36, { line_width = u.side == 1 and 3 or 1 })
+      gg:text(x - 30, y + BY - 18, W.cap(F.kind(u).name:gsub('^the ', ''):gsub('^an? ', '')):sub(1, 5), { font = kit.font('small') })
+      if u.side > 0 then gg:text(x - 30, y + BY - 2, tostring(floor(u.hp)), { font = kit.font('small') }) end
     end
   end
   return false
@@ -166,32 +207,57 @@ end
 function G.free() spr, nspr = {}, 0; ground, ground_key = nil, nil; changed() end
 
 ------------------------------------------------------------------ marks drawn on top, by the host
--- a thick ring with white round it, in the middle of its square, or higher up when somebody's head is there
+-- a thick ring lying on the square, with white round it. It lies further back when somebody's head is in the way
 local INK = { fill = true }
-local function ring(gg, q, big, S)
+local function flat(gg, x, y, dx, r, how) gg:circle(x - dx, y, r, how); gg:circle(x + dx, y, r, how); gg:rect(x - dx, y - r, 2 * dx + 1, 2 * r + 1, how) end
+local function ring_at(S, q)
   local x, y = centre(q.c, q.r)
-  local below = S and F.at(S, q.c, q.r + 1)
-  y = y + BY + ((below and below.kind ~= 'hull' and not below.under) and -14 or 2)
-  local r = big and 14 or 11
-  gg:circle(x, y, r + 3, WHITE); gg:circle(x, y, r, INK); gg:circle(x, y, r - 5, WHITE)
-  if q.harm and q.harm > 0 then gg:circle(x, y, 3, INK) end
+  return x, y + BY - (S and hidden(S, q.c, q.r) and 12 or 0)
+end
+local function ring(gg, q, big, S)
+  local x, y = ring_at(S, q)
+  local r, dx = big and 11 or 8, big and 12 or 9
+  flat(gg, x, y, dx, r + 3, WHITE); flat(gg, x, y, dx, r, INK); flat(gg, x, y, dx, r - 4, WHITE)
+  if q.harm and q.harm > 0 then gg:circle(x, y, 2, INK) end
 end
 G.ring = ring
-local function brackets(gg, u)
+local function brackets(gg, u)                 -- the four corners of the square
   local x, y = centre(u.c, u.r)
-  local a, b, c, d = x - 36, y + BY - 30, x + 36, y + BY + 32
-  for _i, q in ipairs({ { a, b, 1, 1 }, { c, b, -1, 1 }, { a, d, 1, -1 }, { c, d, -1, -1 } }) do
-    gg:polyline({ q[1] + 14 * q[3], q[2], q[1], q[2], q[1], q[2] + 14 * q[4] }, { line_width = 3 })
+  y = y + BY
+  local w, h, k = HW - 4, HH - 3, 0.42
+  for _i, q in ipairs({ { -1, 0 }, { 1, 0 }, { 0, 1 } }) do   -- not the far one: they are standing in front of it
+    local cx, cy = x + q[1] * w, y + q[2] * h
+    local ax, ay, bx, by
+    if q[2] == 0 then ax, ay, bx, by = cx - q[1] * w * k, y - h * k, cx - q[1] * w * k, y + h * k
+    else ax, ay, bx, by = x - w * k, cy - q[2] * h * k, x + w * k, cy - q[2] * h * k end
+    gg:polyline({ floor(ax + 0.5), floor(ay + 0.5), floor(cx + 0.5), floor(cy + 0.5), floor(bx + 0.5), floor(by + 0.5) }, { line_width = 4 })
   end
 end
 G.brackets = brackets
 local function oval(gg, u, w)
   local x, y = centre(u.c, u.r)
   local p = {}
-  for i = 0, 24 do local a = i / 24 * 2 * math.pi; p[#p + 1] = floor(x + 38 * math.cos(a) + 0.5); p[#p + 1] = floor(y + BY + 18 + 15 * math.sin(a) + 0.5) end
+  for i = 0, 24 do local a = (i / 24 * 1.5 - 0.25) * math.pi; p[#p + 1] = floor(x + 34 * math.cos(a) + 0.5); p[#p + 1] = floor(y + BY + 23 * math.sin(a) + 0.5) end
   gg:polyline(p, { line_width = w or 3 })
 end
 G.oval = oval
+
+-- where a finger counts, last one first: a ring, then a body, nearest the eye first, then whatever square is under it.
+-- list: { c, r, fn, ring = true, body = true }
+local function touch(S, list)
+  local sq = {}
+  for _i, q in ipairs(list) do sq[F.key(q.c, q.r)] = q end
+  U.hit(0, BY, 480, BH, function(x, y)
+    local c, r = square_at(x, y - BY)
+    local q = c and sq[F.key(c, r)]
+    if not q then return false end
+    return q.fn()
+  end)
+  table.sort(list, function(a, b) return (a.r - a.c) * 8 + a.c < (b.r - b.c) * 8 + b.c end)
+  for _i, q in ipairs(list) do if q.body then local x, y = centre(q.c, q.r); U.hit(x - 19, y + BY - (q.low and 40 or 64), 38, (q.low and 40 or 64) + 18, q.fn) end end
+  for _i, q in ipairs(list) do if q.ring then local x, y = ring_at(S, q); U.hit(x - 20, y - 14, 40, 28, q.fn) end end
+end
+G.touch = touch
 
 ------------------------------------------------------------------ a fight in play
 -- mode: act, more, pick (a friend or a square), speak, foes (their turn), over
@@ -350,7 +416,7 @@ local function end_turn()
   local ev = F.their_turn(S)
   changed()
   G.events = {}
-  local n = 0
+  local n, people = 0, bodies(S)
   for _i, e in ipairs(ev) do
     local text = W.event(S, e)
     if text ~= '' then
@@ -359,11 +425,15 @@ local function end_turn()
       if e.f then
         local at = S.units[e.f].gone and e.from or e.to
         local cx, cy = centre(at.c, at.r)
-        for _k, d in ipairs({ { -28, -40 }, { 28, -40 }, { -28, -6 }, { 28, -6 }, { 0, -66 }, { 0, 26 } }) do
-          x, y = math.max(15, math.min(464, cx + d[1])), math.max(15, math.min(BH - 15, cy + d[2]))
-          local free = true
-          for i = 1, n - 1 do local q = G.events[i]; if q.x and math.abs(q.x - x) < 32 and math.abs(q.y - y) < 32 then free = false end end
-          if free then break end
+        local cost
+        for k, d in ipairs({ { -32, -48 }, { 32, -48 }, { -32, -20 }, { 32, -20 }, { 0, -74 }, { -30, 14 }, { 30, 14 }, { 0, 24 } }) do
+          local xx, yy = math.max(15, math.min(464, cx + d[1])), math.max(15, math.min(BH - 15, cy + d[2]))
+          local v = k
+          for i = 1, n - 1 do local q = G.events[i]; if q.x and math.abs(q.x - xx) < 32 and math.abs(q.y - yy) < 32 then v = v + 50 end end
+          for _j, q in ipairs(people) do   -- a face matters more than a coat
+            if xx + 13 > q[1] and xx - 13 < q[3] and yy + BY + 13 > q[2] and yy + BY - 13 < q[4] then v = v + (yy + BY - 13 < q[2] + 20 and 14 or 5) end
+          end
+          if not cost or v < cost then x, y, cost = xx, yy, v end
         end
       end
       G.events[n] = { n = n, text = text, x = x, y = y, from = e.from, to = e.to, f = e.f }
@@ -403,20 +473,21 @@ local function draw_act(gg)
     end
   end
   brackets(gg, u)
-  for _i, q in ipairs(walk) do local x, y = centre(q.c, q.r); U.hit(x - CW // 2, y + BY - CH // 2, CW, CH, function() tick(); F.take_log(S); F.move(S, u, q); finish_action({}) end) end
+  local spots = {}
+  for _i, q in ipairs(walk) do spots[#spots + 1] = { c = q.c, r = q.r, ring = true, fn = function() tick(); F.take_log(S); F.move(S, u, q); finish_action({}) end } end
   for _i, o in ipairs(S.units) do
     if not o.gone then
-      local x, y = centre(o.c, o.r)
-      U.hit(x - CW // 2, y + BY - CH // 2, CW, CH, function()
+      spots[#spots + 1] = { c = o.c, r = o.r, body = true, low = o.under or o.side == 0 or F.kind(o).low, fn = function()
         tick(); G.sure = false
         if o.side == 1 then
           if o.under then G.say = W.cap(W.name(o)) .. (o.kind == 'you' and ' have ' or ' has ') .. o.under .. (o.under == 1 and ' round left.' or ' rounds left.') .. ' Reach them with a bandage, or steady them.' return end
           if o.id == G.sel then return false end
           G.sel = o.id; G.say = S.round <= 2 and F.kind(o).about or nil; aim()
         else G.tgt = o.id; G.say = describe(o) end
-      end)
+      end }
     end
   end
+  touch(S, spots)
   local b, k = U.band('who', TOP, 38), F.kind(u)
   b:rect(0, TOP, 480, 3); b:write(26, 16, TOP + 30, k.title)
   b:draw(gg)
@@ -538,12 +609,12 @@ local function draw_speak(gg)
   draw_list(gg, 'To ' .. W.name(t), rows, function() G.mode = 'more' end)
 end
 local function draw_pick(gg)
-  local p = G.pick
-  for _i, q in ipairs(p.list) do
+  local p, spots = G.pick, {}
+  for i, q in ipairs(p.list) do
     if q.id then oval(gg, q, 5) else ring(gg, q, true, G.S) end -- people get theirs at their feet
-    local x, y = centre(q.c, q.r)
-    U.hit(x - CW // 2, y + BY - CH // 2, CW, CH, function() tick(); return p.go(q) end)
+    spots[i] = { c = q.c, r = q.r, body = q.id and true, ring = not q.id, low = q.under, fn = function() tick(); return p.go(q) end }
   end
+  touch(G.S, spots)
   brackets(gg, sel())
   local b = panel(gg)
   U.buttons(b, { { 'Back', function() G.mode = 'act' end } }, U.FOOT)

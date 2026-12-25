@@ -207,7 +207,7 @@ One roll does everything: **a d20, plus an attribute, plus a knack, plus help, a
 
 ## Combat
 
-Four of you fight on a board six squares by five. Your side acts, in any order you like, then theirs. A fight lasts four to six rounds and about six minutes.
+Four of you fight on a board six squares by five. It is seen from a corner, with your side along the near left edge, and everybody turns to face whoever is nearest. (The picture below was drawn before that, and is flat.) Your side acts, in any order you like, then theirs. A fight lasts four to six rounds and about six minutes.
 
 ### Your turn
 

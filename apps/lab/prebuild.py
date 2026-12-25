@@ -11,7 +11,7 @@ packer.engine(build)
 for p in ('maker.lua', 'ink.lua'):                   # no drawing on masks in this stage
     (build / 'src' / p).unlink()
 pk = packer.Pack(build)
-packer.fight_art(pk, figs=(1, 2, 3, 6, 5, 12, 13, 14, 16, 17, 19, 20, 21, 22), flips=(1, 4, 17))
+packer.fight_art(pk, both=(1, 2, 3, 4, 5, 6, 12, 13, 14, 17, 20), one=(16, 19, 21, 22))
 packer.words(build, HERE / 'words.txt')
 # the day: its pages, its places, its people, and what they carry
 scenes.SHOW = True
