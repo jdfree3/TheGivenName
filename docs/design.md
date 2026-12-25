@@ -1,0 +1,423 @@
+# The Given Name: design
+
+> Safe to read before playing.
+
+
+A fantasy CRPG for the Xteink X4 Pro. The sea has been gone for eleven years. It did not dry up. It went to look for someone.
+
+![Title page: a ship aground on a white plain under a huge moon, and travelers walking toward it](images/title-page-a-ship-aground.png)
+
+## The pitch
+
+For four hundred and ten years the town of Tolcarrow gave the sea one person a year, by name, and the sea kept its side: tides, herring, rain. Eleven years ago a name was read out that nobody in town could put a face to. By noon the next day the water had gone past the horizon.
+
+You were ten, and under the table when that name was written down. You are twenty one now. A man who drowned forty years ago walks in off the dry sea floor with a message, and you go out to find where the sea went and who it is looking for.
+
+It is a party CRPG, played as an illustrated book. You make a character, gather up to eight companions, travel down the empty sea bed from the Shelf to the Drop, fight on a small tactical board, argue with everybody, and decide what the coast owes and who should pay it.
+
+This page and [World](world.md) are safe to read before playing. Everything in the `sealed` folder gives something away.
+
+The screens are in [the mockups](https://claude.ai/artifact/MrcYhErgGz1Ruwq8GBZWNs). The opening scene, the mask and the first lesson there can be played.
+
+### What it takes from the games you named
+
+| Source | What we take | What it becomes here |
+|---|---|---|
+| Final Fantasy | Limit Breaks, summons, job changes, a cast you remember by silhouette | Breakers, the Great Names, a second trade at level 5, eight companions with one line each you could quote |
+| Divinity | Surfaces that combine, tags in talk, origin stories, freedom to act in any order | Brine, oil, fire, fog and salt on the board; lines that open for your people, trade or Salt |
+| Baldur’s Gate | Companions who approve, argue, fall in love and leave; camp; the d20 on screen | Regard, camp scenes, a check page that shows the odds before you commit |
+| Neverwinter Nights | Classes that branch, henchmen, and an engine that outlives its first story | Two callings per trade; stories kept as data files, so a second story needs no new engine |
+| Text RPGs | Second person prose, EXAMINE, ASK ABOUT, typed words that matter | You can type a word to anyone, and names you type have power |
+
+## Pillars
+
+1. **Names have power, and you have to remember them.** Some things in this world answer to a name and to nothing else. You hear the name once, in a scene, and you type it later. The game does not put it in a list for you except on the two gentler depths.
+
+2. **The sea is coming back.** The chart you travel on starts dry and floods. Where you go first decides what is still there to go to.
+
+3. **Small answers count.** People ask you minor things, about eggs and coats and whose turn it is. The game keeps every answer and uses them when it matters.
+
+4. **The dead walk home, less something.** Death is not a reload. On the deepest setting a companion who dies comes back on the third evening, and you choose what they lost.
+
+5. **Honest odds.** Every roll shows its chance before you commit. Foes show what they mean to do. Failure gets as much writing as success.
+
+6. **Made for paper.** Black and white because it was cut in wood, still because it is a page, slow in the way a book is slow. Nothing here is a color game with the color taken out.
+
+## How a session plays
+
+A session is 20 to 40 minutes and can stop on any page. The game saves after every choice.
+
+![the play loop](images/the-play-loop.png)
+
+The chart opens in stages, so there are usually three or four places worth going and never a dozen. Acts One and Two can be done in any order inside the act. The tide table is a real clock on the two deeper settings, a slow one on the Ebb, and does nothing on Slack Water.
+
+## Learning to play
+
+There is no tutorial mode. Each rule is taught once, at the first moment you need it, by somebody in the scene with a reason to say it. A short note headed **How it is done** gives the plain instruction beside the story.
+
+### The yard
+
+Fighting gets a lesson of its own, about five minutes long, in the yard behind the Reeve’s office. Hedra Cobb teaches it with a barrel that has a better record than most of the town. It can be played in the mockups.
+
+![Three screens from the yard: walking to a ring, pushing the barrel, and a Curate with its intent shown above it](images/three-screens-from-the-yard.png)
+
+1. Walk. Two actions a turn, three squares to a walk.
+
+2. Strike, with the odds shown first.
+
+3. Push, which needs no roll.
+
+4. Read the ground. The barrel was full of lamp oil.
+
+5. Read what a foe means to do, then read its turn as one numbered picture.
+
+6. Find another way past. Hitting the Curate works. So does telling it that the barrel is feeling much better.
+
+### Every lesson
+
+| Lesson | Where | Who teaches it |
+|---|---|---|
+| Turning a page | The Giving | Nobody. It is the first page |
+| Saying a name | The Giving | Your mother, asking for yours |
+| Odds, and the die | The Giving | You, keeping very still |
+| Holding a mask | Your outdoors | A man on the harbor steps |
+| Drawing a mark | Your outdoors | The Reeve |
+| Fighting | The yard | Hedra |
+| Reading a place | Tolcarrow | A town plan with numbers on it |
+| Asking about a word | Tolcarrow | The first person who will not answer straight |
+| Water and walking | The road down | Hedra, counting out drams |
+| Making camp | The first night | Whoever is there |
+| Craft | The first working you learn | The person you learn it from |
+| The Swell | The first time it fills | The page |
+| Calling something | The first name you type that is heard | Something under the salt |
+| Going under | The first time it happens | Whoever reaches you |
+
+### Rules for a lesson
+
+1. **Two sentences, or three short ones.** The story line comes first and the instruction second.
+
+2. **One at a time.** If two are due, the second waits for the next page.
+
+3. **Do it before you are told and you are never told.**
+
+4. **A lesson costs nothing.** No water, no harm and no hours pass while one is being taught.
+
+5. **Everything is kept.** The journal has a page called How it is done, with what you have learned and what you have not, and you can ask it about a word.
+
+6. **It can be turned off.** There is a switch on the depth page, and the yard has a way out on its first screen. Lessons start switched off in a second telling.
+
+## Your character
+
+You are a foundling in every telling. The Reeve of Tolcarrow took you in off the landing, whatever you turned out to be. You pick a people, play the opening scene as a child, type the name she gave you, and then say what you got good at in the eleven years since.
+
+### Peoples
+
+| People | Gift | Price | Opens |
+|---|---|---|---|
+| Coastfolk | Once a fight, throw a failed roll again. 1 more in any attribute | None, and nobody finds you interesting | Tolcarrow, the Fleet, Newbottom |
+| Selk | Cross brine freely and heal 2 a round standing in it | Your skin is an item. It can be stolen, and one villain collects them | The Haul Out, old songs |
+| Figurehead | Oak: blades do 2 less. Never surprised at camp | Fire does 4 more. Bandages do nothing, carpentry does | Shipyards, wrecks, what a ship remembers |
+| Drowned | Cannot be poisoned or drowned. The sea’s own hesitate, once, to strike you | Lamp craft hurts you. Towns charge you double or shut the door | The Company, and the dead generally |
+| Benthe | Read any script. See in full dark | In daylight, 1 less on every roll to notice or aim | Ull and its records |
+| Hermit | Wear anything as armor: a bell, a stove, a bishop’s hat. Each changes your skills | Small. Cannot use two handed weapons. People step on you | Wrack, thieves, bargains |
+
+### Your outdoors
+
+Everybody on the dry sea wears a mask against the glare. The coast calls it your **outdoors**. Yours is the second thing you make, straight after the opening scene.
+
+![Three screens: drawing a mark on the mask with a finger, telling the Reeve what it is, and the mark seen on the mask tilted up and down](images/three-screens-drawing-a-mark.png)
+
+- **You cut the eyes.** There are four shapes. They change the picture and nothing else.
+
+- **The Reeve puts on the mark.** She says hold still, and your finger is hers. You draw whatever she draws. There are six she already knows, each with a line of her own, for anyone who would rather not.
+
+- **You say what it is.** The game cannot tell a heron from a teapot, so she asks, and you type a word. Strangers call you by it: here comes the one with the heron.
+
+- **The cord takes one found thing.** It is a gear slot across the brow. What hangs there gives a small gift, or is only a keepsake.
+
+- **It keeps off the glare.** In daylight without one, you need 1 more on every roll to notice or aim.
+
+- **You may show your face.** Once in each act, in any talk, you can take it off for somebody. It is worth 4 on the roll, and they will remember that you did it. The picture turns away. The page never says what they saw.
+
+### Drawing the mark
+
+The drawing is kept as the path your finger took, about 1 KB, and not as a picture. Each tilt of the mask carries a small map, and the path is bent through it, so one drawing sits properly on every portrait.
+
+- **Three pens, Undo and Wipe.** Nothing else. Bold marks survive at portrait size and fine ones do not.
+
+- **It lives as long as the mask does.** Salt creeps over it at 4 and hides it at 8. The walk home washes part of it off.
+
+- **You will be asked to mark somebody else.** Good Intent asks first, one night at camp. She cannot see what you have drawn, so you have to tell her. She wears it to the end.
+
+![Two screens: drawing on Good Intent, and the mark on her afterward](images/two-screens-drawing-on-good.png)
+
+### Trades
+
+Eight trades, and one companion of each. Every trade splits into two callings at level 3. At level 5 you may take up a second trade and learn from both, slower.
+
+| Trade | In a fight | Leans on | Callings |
+|---|---|---|---|
+| Breakwater | Holds a square, takes blows meant for others | Brawn, Nerve | Seawall, Battering Ram |
+| Harpooner | Reaches, drags, pins | Brawn, Grace | Lineman, Widowmaker |
+| Wrecker | Hides, trips, sets fires, lies | Grace, Wits | Lamplighter, Cutpurse |
+| Lampwright | Burns, reveals, blesses | Nerve, Wits | Keeper, Arsonist |
+| Bellringer | Shoves, steadies, commands the dead | Voice, Nerve | Sexton, Town Crier |
+| Tidecaller | Floods, heals, drags the ground about | Wits, Nerve | Spring Tide, Neap |
+| Bonesetter | Mends, breaks, borrows strength from animals | Brawn, Wits | Surgeon, Butcher |
+| Pilot | Moves friends, spoils plans, spends others’ actions well | Wits, Voice | Navigator, Press Gang |
+
+### Numbers
+
+- **Attributes:** Brawn, Grace, Wits, Nerve and Voice, each from 1 to 8. Everyone starts at 2 in each, with 5 points to place. One more point at levels 3, 6 and 9.
+
+- **Knacks:** Haul, Menace, Sneak, Tinker, Notice, Lore, Endure, Handle, Persuade, Deceive. Ranks 0 to 4.
+
+- **Life:** 10, plus 2 for each point of Brawn, plus 2 for each level. Breakwaters have 4 more.
+
+- **Guard:** 9, plus Grace, plus armor.
+
+- **Levels:** 1 to 10, earned by finishing things and not by counting kills. Talking your way past a fight pays the same as winning it.
+
+### Salt
+
+Salt runs from 0 to 10 and replaces alignment. It is how much of the sea is in you. It rises when you use deep craft, when you go under in a fight, and when you give up a name. It does not fall easily.
+
+High Salt makes your craft stronger, lets you hear what the dead are really saying, and crusts over your outdoors, first at 4 and again at 8. It also closes doors: lamps gutter near you, children are called indoors, and one companion will not share a fire with anyone past 6. Some endings need it high. Some need it low.
+
+## Checks
+
+One roll does everything: **a d20, plus an attribute, plus a knack, plus help, against a number.** The page shows the number you need and the chance in twenty before you commit. The die is drawn large, because rolling it is the best moment on the page.
+
+| Difficulty | Number | With 4 to add | With 8 to add | With 12 to add |
+|---|---|---|---|---|
+| Easy | 8 | 17 in 20 | 20 in 20 | 20 in 20 |
+| Fair | 12 | 13 in 20 | 17 in 20 | 20 in 20 |
+| Hard | 16 | 9 in 20 | 13 in 20 | 17 in 20 |
+| Cruel | 20 | 5 in 20 | 9 in 20 | 13 in 20 |
+
+- **Help** is 1 for a companion with the right trade beside you, 1 for the right tool, and up to 2 for the regard of the person you are talking to.
+
+- **Pennies.** You carry up to three. Spend one to throw again. You earn one by doing something true to your people or trade that costs you.
+
+- **Failure moves the story.** No failed check says that nothing happens. It costs time, water, regard or blood, or it opens a worse door.
+
+- **Some lines need no roll.** Being drowned, being a Lampwright or having Salt 6 is enough. Those lines are marked with the reason.
+
+- **You can ask.** Any conversation takes a typed word. Common words get a real answer from everyone. Rare ones get an answer from the one person who knows.
+
+## Combat
+
+Four of you fight on a board six squares by five. Your side acts, in any order you like, then theirs. A fight lasts four to six rounds and about six minutes.
+
+### Your turn
+
+1. Each hero has **2 actions**. Move up to 3 squares, strike, use a skill, use an item, push something, or help. The strongest skills take both.
+
+2. Tap a hero, tap a skill, tap a target. The panel says what will happen and the chance, and the last tap does it.
+
+3. Over each foe a label shows its **intent**: who it will go for and how hard. Hiding, shoving, taunting and killing all change it.
+
+4. To hit: d20, plus the attribute, plus half your level, against the foe’s Guard. Beat it by 5 for half as much again. A 20 doubles it. Weapons do fixed harm, so there is no second roll.
+
+### Their turn: the exchange
+
+This is the signature screen. The enemy turn is not played out move by move, which on this screen would mean eight slow redraws. It arrives as **one plate**, drawn once, with numbers on it and captions beneath, like an engraving in an old account of a battle.
+
+1. The Bailiff takes Good Intent by the shield arm, and will not say what for. 8 harm. Held.
+
+2. One Caller walks past Hedra as if she were a chair. It has come for Merrin. 5 harm.
+
+3. The other stands in the brine and says a name. It is not one of yours.
+
+Each kind of foe has 12 to 20 captions, chosen by what happened and to whom, so the plates read as an account and not as a log.
+
+![The battle screen on your turn, and the same board as a numbered plate on theirs](images/the-battle-screen-on-your.png)
+
+### The ground
+
+| Ground | Alone | With something else |
+|---|---|---|
+| Brine | Slows. Heals selk and the drowned | Rung with a bell, everyone standing in it is stunned. Fire turns it to fog |
+| Lamp oil | Slippery | Any flame sets the whole pool alight for 2 rounds |
+| Fire | 4 harm to enter or stay | Salt puts it out |
+| Fog | Nobody can aim past 1 square | A bell clears it. A lamp makes it glow, which hides you and blinds them |
+| Salt | The drowned will not cross it | Brine washes it away |
+
+Barrels, masts, ice, ladders and the edges of things can be pushed, dropped or cut.
+
+### Breakers
+
+Each hero has a **Swell** of 6. It fills when they are hurt, when a friend goes under, and when they do what their trade is for. When it is full they can spend it on a Breaker, once a fight, with a full plate of its own. Hedra’s is called Thar. Good Intent’s is called No. Captain Tull’s costs him his hat.
+
+### Going under
+
+At 0 life a hero goes under. You have 3 rounds to reach them. After that, what happens depends on the depth you chose. Everyone who goes under gains 1 Salt.
+
+### Foes and bosses
+
+There are 28 kinds of foe in seven families, described in World, and 9 bosses. Every boss breaks a rule. One cannot be harmed until it is named. One plays your side of the board. One is a queue. At least one route through every boss fight has no killing in it.
+
+## Craft and names
+
+Magic here is called craft, and it is a trade like any other. There are four schools with eight workings each. A working costs **Breath**, which is 3 plus your Nerve and comes back when you sleep. The deepest two workings in each school also cost 1 Salt.
+
+| School | Held by | What it does | A working |
+|---|---|---|---|
+| Lamp | The Keepers | Light, fire, truth, warding | **Leave a Light On.** A friend who goes under this fight stands up again with 1 life |
+| Bell | Sextons and pilots | Force, fear, command over the dead | **Toll.** Everyone standing in the same brine loses an action |
+| Brine | Tidecallers and Ull | Water, healing, wearing things away | **Borrow.** Heal 8. Someone else on the board loses 4. You do not choose who |
+| Bone | Bonesetters and the Haul Out | Mending, strength, shapes | **Set It Wrong.** Mend a friend fully. They limp until you sleep |
+
+### The Great Names
+
+Six old things live on the sea floor, and each can be called once between sleeps. There is no button for them. You open **Speak a name**, the reader’s own keyboard comes up, and you type it. Case and small slips are forgiven on the gentler depths. On the Flood and Drowned they are not.
+
+Each name is said aloud once, somewhere, by someone with a reason to say it. The same box works everywhere, in talk as well as in fights, and it knows far more than six words. Typing the wrong name at the right moment is one of the best jokes in the game and one of its worst mistakes.
+
+The names are in the sealed folder.
+
+## Gear and water
+
+### Weapons
+
+| Weapon | Harm | Reach | What it is for |
+|---|---|---|---|
+| Cutlass | 5 | 1 | Strike again for 1 action if the first blow lands |
+| Boarding axe | 6 | 1 | Lowers Guard by 2 for the fight |
+| Harpoon | 7 | 3 | Drags the target a square toward you |
+| Gaff | 4 | 2 | Trips. The target loses its next move |
+| Flensing knife | 3 | 1 | Three times over from behind |
+| Lamp staff | 4 | 2 | Lights oil, and shows what is hiding |
+| Fog bell | 5 | 1 | Counts as Bell craft. Shoves a square |
+| Lead and shield | 4 | 1 | 2 more Guard, for you or a neighbor |
+| Whale gun | 9 | 5 | Two actions to load. Everyone hears it |
+
+Weapons come in iron, whalebone, coral and drop glass. Whalebone is light and gives 1 more to hit. Coral wounds keep hurting. Drop glass ignores armor and breaks on a 1.
+
+### Armor
+
+| Armor | Guard | Catch |
+|---|---|---|
+| Oilcloth | 2 | None. Burns |
+| Whalebone stays | 3 | Selk will remark on it |
+| Coral | 4 | 1 less to Sneak |
+| Diver’s brass | 6 | Move 2. You cannot hear names |
+
+### Named things
+
+There are 30 named items. None is a plain weapon with bigger numbers. Each has a maker, a rule and a person who wants it back.
+
+- **Fair Warning,** a harpoon. Made by Tobit Cobb for his wife, who had asked for a chair. If the thing you hit is heavier than you are, you go to it.
+
+- **The Second Best Bell.** Rings a moment before you strike it. You always act first. Nobody will tell you where the best one is.
+
+- **Constable,** a boarding axe. Cannot be used on anyone who has surrendered. Knows when you are lying about that.
+
+- **A Dead Man’s Boots.** Silent on every ground. They would like to go home, and if you stop steering they do.
+
+- **The Reeve’s Pen.** Whatever is written with it is legally true in Tolcarrow, and nowhere else.
+
+### Water is money
+
+Nobody wants coin on a dry sea. The currency is the **dram**, a mouthful of clean water, and you can drink your savings. Walking costs drams, sleeping costs drams, and so does everything on every stall. That puts rest, travel and shopping in one purse, so every purchase is a question about how far you can walk.
+
+In Act Three it starts to rain. Water becomes worthless in a week, and salt, which has been underfoot all game, is suddenly worth having. Anyone who hoarded drams is ruined, some shopkeepers included, and there is a quest in that.
+
+## The party
+
+There are eight companions, one for each trade. Four fight at a time, you included. The rest stay at camp and have a life there.
+
+- **Regard** runs from minus 5 to 5 for each companion, and also between each pair of them. You are never shown the number. You see it in what they call you, where they sit and whether they save you the crust.
+
+- **Camp** has the best writing in the game. Every night offers two or three scenes out of a pool of about 90, chosen by who is there, what happened that day and who is not speaking to whom.
+
+- **Arguments.** Companions disagree with choices when you make them, out loud, and can change the choice. Two of them cannot both stay to the end unless you do something about it.
+
+- **Personal quests.** Each has three steps and an ending you can get wrong.
+
+- **Romance.** Four companions, all adults, can fall in love with you, slowly and not on a schedule. Scenes close the tent flap. One of them will turn you down for a good reason and it is still worth pursuing.
+
+- **Leaving.** At minus 4 a companion goes, and says why. They turn up again. One turns up across the board from you.
+
+### The walk home
+
+Nobody stays dead near the sea, and nobody comes back whole. On the Drowned depth, a companion who dies in a fight is gone. On the third evening they walk into camp, wet through.
+
+They have left something behind, and you choose which of three things it was: the matter their quest is about, the craft of their trade, or you. They are Drowned from then on, with that people’s gifts and prices. Their outdoors is cracked, and the mark has washed off it. Their quest changes or closes. The other companions know, and mind.
+
+The same thing can happen to you.
+
+## Difficulty and length
+
+A full playthrough is planned at about **14 hours**. A player who rushes on the gentlest setting and takes only what the story requires should still need about 10.
+
+![planned content per act, at 220 words a minute and 6 minutes a fight](images/planned-content-per-act-at.png)
+
+The rushed figure assumes 82,000 words, 36 fights at 3.5 minutes each and 1.9 hours of everything else. To hold it above 10 hours, each act asks for a number of places seen and not for one road walked. Reading speed and fight length are estimates. The first test build records its own page turns and fight times, and the plan is corrected from those.
+
+One playthrough sees a little under half of the 210,000 words written, so a second telling with another people, trade and side is mostly new.
+
+### Four depths
+
+| Depth | For | What changes |
+|---|---|---|
+| Slack Water | The story | One failed roll a scene may be thrown again. The fallen get up after a fight. The tide waits. The journal keeps names for you |
+| The Ebb | The game as meant | Foes press hard. The fallen come back with a wound. The tide comes in slowly. Names are kept for you once you have used them |
+| The Flood | People who like the board | Foes combine ground and gang up. Water is scarce. The tide is a real clock. Names are not written down |
+| Drowned | A second telling | The Flood, with one save, and the walk home |
+
+You can move between the first three at any camp. Separate switches cover larger text, no fights at all (they become checks), and content warnings.
+
+### Reasons to play again
+
+There are eight endings, six peoples that change how scenes run, eight trades, two sides to most big quests, and a chart that floods in the order you let it. Finishing once opens **The Sea Remembers**: a new telling where three people half recognize you.
+
+## Screens and look
+
+The look is **wood engraving**: white lines cut out of black, in the line of early twentieth century wordless novels and illustrated sea stories. Rim Runner is a cockpit and Marginalia is a manuscript. This is a printed book about the sea.
+
+![Four screens: a place, a conversation, a check and camp](images/four-screens-a-place-a.png)
+
+### Rules for the page
+
+1. **The picture sits at the top, the page below it is white.** Outdoor scenes end in white salt that runs off the bottom of the plate and becomes the page. Black lives only in the picture, so ghosting stays there.
+
+2. **Pictures stay while text turns.** A scene changes its plate two or three times. Between those, only the words are redrawn.
+
+3. **A place is one numbered plate** with a legend under it. The numbers are the menu.
+
+4. **Body text is the reader’s own serif,** which draws at once. Titles, cut initials and numerals are pictures in one display face, Almendra Bold.
+
+5. **Every choice is a full width row** at least 48 px tall, with the reason or the chance in brackets.
+
+6. **One heavy button a screen,** always on the right or alone. Side buttons turn pages. Back never loses anything.
+
+7. **Shading runs at an angle,** as in Rim Runner, except where cloth, hair or ribs curve.
+
+8. The version number sits at the bottom right of the title page.
+
+### Masks, not faces
+
+No picture in the game shows a living face. A pale mask with one bold mark reads at any size in pure black and white, which a realistic face does not.
+
+![Merrin's mask four ways: level, tilted up, tilted down and turned away](images/merrin-s-mask-four-ways.png)
+
+1. **Bone is the base.** Each mask is smooth and pale, with one painted mark and one found object. You should know a companion by outline alone in the camp list.
+
+2. **Tilt does the acting.** Level is for talk. Tilted up, it catches the light. Tilted down, it falls into its own shadow. Turned away, it is off.
+
+3. **Materials belong to peoples.** Coastfolk wear bone, selk add shell, and benthe look through smoked glass. Figureheads have the only carved wooden faces.
+
+4. **The page says the rest.** A scene names the tilt and the words carry the feeling. No expressions are drawn.
+
+5. **Shapes come from tools and wreckage.** No mask copies one that a real people holds sacred.
+
+6. **When a mask comes off, the picture looks away.** There are no exceptions.
+
+### Screen list
+
+Title, depth, people, opening, mask, trade, yard, chart, place, talk, check, battle, exchange, speak a name, character, gear, shop, camp, marking somebody else, journal, how it is done, walk home, act card, ending, settings, lock screen. Twenty one of these are mocked up on the Screens page of [the canvas](https://claude.ai/artifact/MrcYhErgGz1Ruwq8GBZWNs), with the late game on a page of its own, and the cast and their masks on a third.
+
+### The lock screen
+
+It is optional. It shows the time, the tide table, and one line about what your companions are doing while you are away. The reader holds one lock screen app at a time, so choosing it replaces Word of the Day.

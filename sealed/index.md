@@ -1,0 +1,19 @@
+# What is in here
+
+* `01.md` the story: what happened, acts, quests, endings, and what each community hides
+* `02.md` the companions and their quests
+* `03.md` the script: house style, the opening, samples, one ending
+* `04.md` the first build plan, with plot in it. `docs/build-process.md` replaces its milestones. Its table of lessons from earlier apps, scene file format and content counts still stand
+* `terms.txt` words that must not appear outside this folder, read by `tools/check_seal.py`
+* `decisions.md` plot decisions made without Josh, with reasons
+* pictures used by these files are in `workshop/images` once the archive is open
+* `workshop.zip` sources for the art and the mockups. `python3 tools/workshop.py open` unpacks it to `workshop/`, which git ignores, and `pack` puts it back
+
+## Workshop
+
+* `art/` C ray marcher (`eng.h`) that prints true one bit wood engravings. `cast.c` masks, `plates.c` places, `spr.c` board figures, `title.c`, `board.py` and `yard.py` battle boards, `map.py`, `initials.py`, `sheet.py` for contact sheets. Build with `gcc -O3 -march=native -ffast-math -fopenmp cast.c -o cast -lm`, run as `K=0 ./cast out.pgm 3`
+* `canvas/` `mk.py` and `ink.py` write every mockup into `canvas/project`. `prev.py NAME` draws one, `play.py` runs one with real clicks
+* `img/` finished pictures. `out/d/*.json` are the maps that bend a drawing onto a tilted mask (`GRID=file ./cast x`)
+* `canvas/ids.txt` picture names and their ids on the live canvas
+
+Name every new file in this folder with a number or a scene code. GitHub lists changed file names on every commit page, and Josh reads those.

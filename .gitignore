@@ -1,0 +1,4 @@
+sealed/workshop/
+__pycache__/
+build/
+.DS_Store

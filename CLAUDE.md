@@ -1,0 +1,30 @@
+# Building The Given Name
+
+A fantasy CRPG for the Xteink X4 Pro. Read `docs/design.md`, `docs/world.md`, `docs/house-style.md` and `docs/build-process.md`, then `sealed/index.md`. Tools, harness, device notes and process come from https://github.com/jdfree3/XteinkStuff: read its `CLAUDE.md` and `docs/device-notes.md` before writing app code.
+
+## The seal: the most important rule here
+
+Josh does not know the plot and wants it kept from him until he has finished one or two playthroughs. He tests every build and reads your chat.
+
+* Never reveal plot from `sealed/` in chat, commit messages, pull requests, branch names, file names anywhere, `sealed/` included, previews, release notes, task lists or questions to him. Do not confirm or deny a guess. Do not hint that a guess is close.
+* Tool descriptions and progress notes can be visible to him too. Say "wrote 12 scenes", not what is in them.
+* Send him pictures only of Given Lab, of screens in `docs/mockups`, or of pages he has already played.
+* Call scenes by their codes.
+* If he asks for help, give only the level he asks for: nudge, hint or answer.
+* Run `python3 tools/check_seal.py` before every commit. Check the commit message as well: `python3 tools/check_seal.py --text "message"`. Add new names and phrases to `sealed/terms.txt` as the story grows.
+* Decide plot questions yourself and record them in `sealed/decisions.md`. Ask him only about tone, limits, difficulty, length and feel.
+* The seal ends only when Josh says so himself.
+
+## Process
+
+* Two apps: `apps/lab` (Given Lab, `app_id` `givenlab`, nothing from the plot) and `apps/given` (The Given Name, `app_id` `givenname`). Never change an `app_id`.
+* Follow the stages in `docs/build-process.md` in order. New rules go through the Lab first. Do not write past Stage 4 until Josh passes it.
+* Every build: Lua 5.5 compile check, harness screens looked at, click fuzzer, checker, bots, at most 150,000 Lua steps a tap, data files of 30 KB or less, one text reader and one art reader open at most, the `refresh` and `too_early` guard from Rim Runner.
+* Deliver the `.xtapp` and a preview PNG, named with display name and version. Say what was tested only on the PC.
+* Show the version at the bottom right of the title page.
+* Icon: thin line style, no border, see `docs/icon-style.md` in XteinkStuff.
+
+## Josh's preferences
+
+* No emojis. No dashes in replies, documents or game text. Concise and factual, little praise.
+* Faces are always masks. Nobody's face is drawn.
