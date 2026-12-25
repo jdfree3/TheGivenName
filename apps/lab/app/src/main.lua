@@ -37,24 +37,24 @@ end
 
 ------------------------------------------------------------------ the yard, a lesson in eight pages
 local Y = { at = '1' }
-F.KIND.watcher = { side = 0, fig = 1, flip = true, name = 'Tam' }
+F.KIND.watcher = { side = 0, fig = 1, person = true, name = 'Tam' }
 local YARD = {
   ['1'] = { n = 1, p = { 'Everyone here learned to fight on that barrel. It has a better record than most of them. \u{201C}Show me how you walk,\u{201D} says Tam.' },
     l = 'You get two actions a turn. A walk of up to three squares is one. Tap the big ring by the barrel.', rings = { { 1, 3 }, { 0, 2 }, { 1, 2 }, { 2, 3 }, { 1, 4 }, { 0, 4 } }, big = { 2, 2 },
     b = { { 'I know all this', 'home' }, { 'Walk there', '2' } } },
   ['2'] = { n = 2, p = { 'The barrel lets you come.' }, l = 'Tap a foe, and then a blow. You always see the odds before you commit to it.', aim = true,
     b = { { 'Strike the barrel', '3', '5 harm, 16 in 20' } } },
-  ['3'] = { n = 3, p = { '12 and 5 is 17, and it needed 10. That was your two actions. The barrel spends its own turn being a barrel. \u{201C}Now move it,\u{201D} says Tam.' },
+  ['3'] = { n = 3, die = 12, p = { '12 and 5 is 17, and it needed 10. That was your two actions. The barrel spends its own turn being a barrel. \u{201C}Now move it,\u{201D} says Tam.' },
     l = 'Some things are better pushed than hit. A push takes one action and no roll.', aim = true, b = { { 'Push the barrel', '4', 'One square, no roll' } } },
   ['4'] = { n = 4, p = { 'It goes over, and comes open. It turns out to have been full of lamp oil since before you were born.' },
     l = 'Look at the ground. This hatching is oil. It is slippery, and it burns. Water and salt have tricks of their own.', b = { { 'Tam looks at the wall', '5' } } },
   ['5'] = { n = 5, p = { 'A Curate has come over the wall. They come for whoever is doing worst, which at present is the barrel.' }, labels = true,
-    l = 'The word by a foe is what it means to do next. It is never a lie. The bar under the word is its life. You have one action left. Keep it, and see.', b = { { 'End your turn', '6' } } },
+    l = 'White underfoot is yours, black is theirs, gray is nobody\u{2019}s. The word by a foe is what it means to do next. It is never a lie. The bar is its life.', b = { { 'End your turn', '6', 'Keep your last action, and see' } } },
   ['6'] = { n = 5, nums = { 'The Curate steps nearer and folds its hands, or what it has.', 'The barrel leaks.', 'Tam finishes his biscuit.' },
     l = 'Their whole turn comes as one picture. Read it by the numbers.', b = { { 'Your turn', '7' } } },
   ['7'] = { n = 6, p = { '\u{201C}You could hit it,\u{201D} says Tam. \u{201C}Think of something else first.\u{201D}' }, l = 'There is always another way past a foe. Fighting is only the loud one.', labels = true,
     o = { { 'Hit it. (12 in 20)', '8a' }, { 'Say that the barrel is feeling much better.', '8b' }, { 'Light the oil.', '8c' } } },
-  ['8a'] = { n = 6, p = { 'You hit it. It is deeply offended, and also hit. It leaves by the gate, like a person.', '\u{201C}You will do,\u{201D} says Tam, which is not true yet, and is kind.' } },
+  ['8a'] = { n = 6, die = 14, p = { 'You hit it. It is deeply offended, and also hit. It leaves by the gate, like a person.', '\u{201C}You will do,\u{201D} says Tam, which is not true yet, and is kind.' } },
   ['8b'] = { n = 6, p = { 'The Curate looks at the barrel. Then it unfolds its hands and goes, like somebody got out of bed for nothing.', '\u{201C}Well,\u{201D} says Tam. He writes that one down.' } },
   ['8c'] = { n = 6, p = { 'The yard is very bright for two rounds. Somebody comes to a window and looks at Tam. Tam looks at you.', 'The Curate has gone. So have your eyebrows, under there.' } },
 }
@@ -103,7 +103,7 @@ function Y.draw(gg)
   for _i, s in ipairs({ { U.size, U.pitch() }, { U.size, U.pitch() - (U.size == 'medium' and 3 or 0) }, { 'small', 26 } }) do
     size, pitch = s[1], s[2]
     local h = 8
-    for _k, p in ipairs(q.p or {}) do h = h + #U.wrap(p, 448, size) * pitch + 6 end
+    for k, p in ipairs(q.p or {}) do h = h + math.max(q.die and k == 1 and 66 or 0, #U.wrap(p, 448, size, q.die and k == 1 and 74 or nil, q.die and math.ceil(66 / pitch) or nil) * pitch) + 6 end
     for _k, p in ipairs(q.nums or {}) do h = h + #U.wrap(p, 416, size) * pitch + 4 end
     if q.l then h = h + 26 + #U.wrap(q.l, 431, size) * pitch end
     if top + h <= floor_y then break end
@@ -113,7 +113,15 @@ function Y.draw(gg)
   local late, y = {}, top + 8
   local function para(x, w, s) for _k, t in ipairs(U.wrap(s, w, size)) do local yy = y; late[#late + 1] = function() gg:text(x, yy + (pitch - kit.line_h(size)) // 2, t, { font = kit.font(size) }) end; y = y + pitch end end
   for i, p in ipairs(q.nums or {}) do b:write(26, 18, y + pitch // 2 + 9, tostring(i)); para(48, 416, p); y = y + 4 end
-  for _i, p in ipairs(q.p or {}) do para(16, 448, p); y = y + 6 end
+  for i, p in ipairs(q.p or {}) do
+    if q.die and i == 1 then                   -- a throw: the die stands beside the first lines
+      local n, y1 = math.ceil(66 / pitch), y
+      b:die(16, y + 2, q.die)
+      for k, t in ipairs(U.wrap(p, 448, size, 74, n)) do local yy = y; late[#late + 1] = function() gg:text(k <= n and 90 or 16, yy + (pitch - kit.line_h(size)) // 2, t, { font = kit.font(size) }) end; y = y + pitch end
+      y = math.max(y, y1 + 66)
+    else para(16, 448, p) end
+    y = y + 6
+  end
   if q.l then
     local h = 26 + #U.wrap(q.l, 431, size) * pitch
     b:rect(16, y, 5, h); b:write(26, 33, y + 20, 'How it is done')
@@ -275,13 +283,14 @@ end
 
 ------------------------------------------------------------------ under the heading of a fight
 local HELP = {
-  'Each of you has two actions a turn. A walk is one. So is a blow, a push, or a word.',
-  'Tap a foe to hear what it means to do. The dashes run to whoever it means to do it to.',
-  'A button that says \u{201C}Walk, 12\u{201D} walks you up first, and then you need 12 numbers in 20.',
+  'White underfoot is yours, black is theirs, gray is nobody\u{2019}s. The dice are the same.',
+  'You each have two actions a turn. A walk is one, and so is a blow, a push or a word.',
+  'Tap a foe to hear what it means to do. The dashes run to its target.',
+  '\u{201C}Walk, 12\u{201D} on a button: you walk up first, and then have 12 chances in 20.',
   'Squares are counted along the lines, never across a corner.',
   'Brine is slow going. Oil is slippery, and burns. Fire is 4 harm. Nobody can aim through fog.',
   'At 0 you go under. The others have 3 rounds to reach you.',
-  'More has the talking in it. Everything out here can be talked to except one, and that one minds the light.',
+  'More has the talking in it. You can talk to all of them but one, and that one minds the light.',
 }
 local giving_up = false
 local function draw_who(gg)                    -- what each of the four can do
@@ -303,10 +312,10 @@ local function draw_who(gg)                    -- what each of the four can do
 end
 local function draw_help(gg)
   U.head(gg, 'How it is done', '', nil)
-  local y, size, pitch = 56, 'small', 26
+  local y, size, pitch, gap = 56, 'small', 26, 10
   local n = 0
   for _i, s in ipairs(HELP) do n = n + #U.wrap(s, 448, U.size) end
-  if U.size == 'medium' and n * 28 + #HELP * 10 <= 586 then size, pitch = 'medium', 28 end
+  if U.size == 'medium' and n * 28 + #HELP * 6 <= 590 then size, pitch, gap = 'medium', 28, 6 end
   local b = U.band('page', 640, 160)
   foot(b, { { giving_up and 'Sure?' or 'Give up', function()
     if not giving_up then giving_up = true return end
@@ -318,7 +327,7 @@ local function draw_help(gg)
   b:draw(gg)
   for _i, s in ipairs(HELP) do
     for _k, l in ipairs(U.wrap(s, 448, size)) do gg:text(16, y + (pitch - kit.line_h(size)) // 2, l, { font = kit.font(size) }); y = y + pitch end
-    y = y + 10
+    y = y + gap
   end
 end
 
@@ -392,7 +401,7 @@ end
 local DRAW = { home = draw_home, intro = draw_intro, over = draw_over, help = draw_help, who = draw_who, results = draw_results, begin = draw_begin, day = function(gg) if L.screen == 'read' and B.page().kind == 'end' then draw_end(gg) else L.draw(gg) end end, yard = function(gg) Y.draw(gg) end,
   fight = function(gg) G.draw(gg, function() giving_up = false; screen = 'help' end) end }
 function open(name)
-  if name == 'home' and G.S and not G.S.over then
+  if name == 'home' and G.S and (dayfight or not G.S.over) then   -- one from the day counts even if it was put down at the end
     if dayfight then dkept = G.save() or dkept else kept = G.save() or kept end
     G.S = nil
   end
@@ -420,7 +429,7 @@ H.start({
   code = function() return screen == 'day' and (L.screen == 'read' and B.S.at or L.screen) or screen end,
   save = function()
     if screen == 'fight' or screen == 'help' or screen == 'who' then
-      local t = G.S and not G.S.over and G.save() or nil
+      local t = G.S and (dayfight or not G.S.over) and G.save() or nil
       if dayfight then dkept = t else kept = t end
     end
     local o = { 'v=2', 'size=' .. SET.size, 'depth=' .. SET.depth }

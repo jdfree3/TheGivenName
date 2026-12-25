@@ -251,6 +251,14 @@ def puts_down():
             if A.L.screen == 'recap': press(h, -1)
         assert A.screen() == 'fight' and re.sub('time=[0-9]+', '', A.G.save()) == re.sub('time=[0-9]+', '', was)
         h.key('back'); press(h, 1); press(h, 1); assert A.screen() == 'day' and A.K.S.at == 'BU22', (A.screen(), A.K.S.at)
+    # the app is closed on the last page of a fight, before the button: it still counts
+    h = PC(BUILD, native=ALL); begin(h); show(h, 'BU03'); press(h, 2); A = h.api
+    for u in A.G.S.units.values():
+        if u.side == 2: A.F.leave(A.G.S, u, 'dead')
+    A.G.S.over = 'won'; A.G.mode = 'last'; A.G.changed(); A.H.refresh(True); h.run(1500); h.trouble(); h.shot()
+    h.tap(240, 300); h.G.on_leave()
+    h = PC(BUILD, native=ALL, store=h.store, start=h.now); A = h.api
+    press(h, 1); press(h, -1); h.run(1500); assert A.screen() == 'day' and A.K.S.at == 'BU20', (A.screen(), A.K.S.at)
     # the sluice opens while you are at the wreck
     h = PC(BUILD, native=ALL); begin(h); show(h, 'WR09'); h.api.T.S.hour = 17; press(h, -1); assert h.api.K.S.at == 'RO08'
     press(h, -1); assert h.api.T.S.at == 'gate' and h.api.K.S.at == 'GA05'

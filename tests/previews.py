@@ -35,7 +35,8 @@ def lab():
         A.H.refresh(True); h.run(1500); h.trouble(); o.append(h.shot())
     A.open('home'); see(False)
     A.yard('1'); see(False)
-    A.intro('low'); A.H.refresh(True); h.run(1500); press(h, -1); o.append(h.shot())
+    A.intro('low'); A.H.refresh(True); h.run(1500); press(h, -1)
+    h.tap(90, 589); h.trouble(); o.append(h.shot())           # a throw, with its die
     A.G.sure = True; A.G.end_turn(); see(False)
     A.G.S = None
     T.begin(2); A.K.clock()

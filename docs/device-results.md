@@ -38,4 +38,5 @@ Josh's X4 Pro, 24 December 2026, Given Lab 0.0.1 and The Given Name 0.1.0. Times
 | --- | --- |
 | His side faced left and some of the enemies right, so they had their backs to each other | Everybody turns to the nearest of the other side, and turns again when somebody walks past. Every figure is drawn facing both ways, with the light always from the left |
 | The board was flat and the figures were not | The board is a slab seen from a corner. A column goes up to the right and a row down to the right, so his side starts along the near left edge. Squares are 86 across and 60 deep. The rules did not change |
-
+| He wants a die on the page for every check, small enough not to hide the board | From 0.3.2 your throw is a white die beside the words under the board, and each of theirs a black one beside its line. The last blow of a fight has a page of its own, so its die is seen too |
+| Friend, neutral and foe should be told apart at a glance | Everybody stands on a base: white is yours, black is theirs, gray is somebody who is nobody's, and things have none |

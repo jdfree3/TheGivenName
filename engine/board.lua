@@ -160,6 +160,19 @@ local function build(S)
     if a.fire ~= b.fire then return a.fire and true or false end
     return a.c < b.c
   end)
+  -- what they stand on says whose they are: white is yours, black is theirs, gray is somebody who is nobody's
+  for _i, u in ipairs(order) do
+    if not u.fire and not u.under then
+      local k = F.kind(u)
+      local base = u.side == 1 and 'basew' or u.side == 2 and 'baseb' or k.person and 'baseg'
+      if base then
+        if k.low then base = base .. 'big' end
+        local x, y = centre(u.c, u.r)
+        local b, e = figure(base)
+        R.stamp(cv, b, e, x - (k.low and 41 or 29), y - (k.low and 25 or 19))
+      end
+    end
+  end
   for _i, u in ipairs(order) do
     local x, y = centre(u.c, u.r)
     local right = not u.fire and not u.under and (u.side == 0 and u.kind == 'rock' and u.c > 2 or u.side ~= 0 and looks_right(S, u))
@@ -184,7 +197,7 @@ function G.picture(gg, S, o)
     for _i, u in ipairs(S.units) do
       if F.up(u) and u.side == 1 then            -- a foe's life is under its word
         local x, y = centre(u.c, u.r)
-        y = y + BY + (hidden(S, u.c, u.r) and (F.kind(u).low and -46 or -70) or 14)   -- at the feet, or over the head if somebody is in front
+        y = y + BY + (hidden(S, u.c, u.r) and (F.kind(u).low and -46 or -70) or 17)   -- at the feet, or over the head if somebody is in front
         gg:rect(x - 20, y - 2, 40, 10, WHITE); gg:rect(x - 18, y, 36, 6, { line_width = 1 })
         gg:rect(x - 18, y, math.max(1, floor(36 * u.hp / u.max + 0.5)), 6, { fill = true })
       end
@@ -313,22 +326,24 @@ end
 function G.elapsed() return (G.time or 0) end
 local function tick() local t = H.now(); G.time = (G.time or 0) + math.max(0, math.min(60, (t - (G.since or t)) / 1000)); G.since = t; G.taps = (G.taps or 0) + 1 end
 
-local function finish_action(lines)
+-- r: the throw it came to, if there was one. It is shown as a die beside the words
+local function finish_action(lines, r)
   local S = G.S
   changed()
   for _i, l in ipairs(W.notes(S, F.take_log(S))) do lines[#lines + 1] = l end
   if S.again then lines[#lines + 1] = 'That roll may be thrown again, once a fight.' end
   G.say = nil
   if #lines > 0 then                           -- three small lines is all the room there is
-    local function long() return #U.wrap(table.concat(lines, ' '), 448, 'small') > 3 end
-    if S.roll and long() then lines[1] = W.short_roll(S.roll) end
+    local function long() return #U.wrap(table.concat(lines, ' '), r and 374 or 448, 'small') > 3 end
+    if r and long() then lines[1] = W.short_roll(S.roll) end
     while long() and #lines > 1 do table.remove(lines, #lines) end
     G.say = table.concat(lines, ' ')
   end
+  G.die = r and { d = r.d, say = G.say } or nil
   G.sure = false
   G.mode = 'act'
   if S.over then
-    G.mode = 'over'
+    G.mode = 'last'                             -- the board as it ended, and what ended it
     if G.ended then G.ended() end
     return
   end
@@ -344,7 +359,7 @@ local function did(name, t)                    -- a skill, at t
   if not F.act(S, u, name, t) then return false end
   local lines = {}
   if S.roll then lines[1] = W.roll(S.roll) end
-  finish_action(lines)
+  finish_action(lines, S.roll)
 end
 local function press(name)                     -- a skill button
   tick()
@@ -436,7 +451,7 @@ local function end_turn()
           if not cost or v < cost then x, y, cost = xx, yy, v end
         end
       end
-      G.events[n] = { n = n, text = text, x = x, y = y, from = e.from, to = e.to, f = e.f }
+      G.events[n] = { n = n, text = text, x = x, y = y, from = e.from, to = e.to, f = e.f, d = e.d }
     end
   end
   G.mode, G.leaf, G.say = 'foes', 1, nil
@@ -496,7 +511,7 @@ local function draw_act(gg)
   local names = {}
   for i, n in ipairs(k.does) do names[i] = { F.SKILL[n].name, function() return press(n) end, false, 1, under_button(n) } end
   if S.again and S.again.u == u.id then
-    names[1] = { 'Roll again', function() tick(); F.take_log(S); F.again(S); finish_action({ W.roll(S.roll) }) end, true, 1, 'Once a fight' }
+    names[1] = { 'Roll again', function() tick(); F.take_log(S); F.again(S); finish_action({ W.roll(S.roll) }, S.roll) end, true, 1, 'Once a fight' }
   elseif t and t.side == 0 and F.kind(t).push then
     local ok, why = F.can_push(S, u, t)
     names[1] = { 'Push', function() tick(); F.take_log(S); if F.push(S, u, t) then G.tgt = nil; finish_action({}) else G.say = why .. '.' end end, true, 1, ok and 'No roll' or why }
@@ -524,7 +539,11 @@ local function draw_act(gg)
   end
   b:draw(gg)
   U.right(gg, 420, TOP + 9, 'Life ' .. floor(u.hp) .. ' of ' .. u.max .. (u.breath and ', Breath ' .. u.breath or '') .. (u.held and ', held' or ''), SM)
-  fit(gg, 16, TOP + 40, 448, 66, G.say or (t and describe(t)) or '')
+  if G.die and G.say and G.die.say == G.say then
+    local d = U.band('die', TOP + 40, 64, 14, 72)
+    d:die(15, TOP + 41, G.die.d); d:draw(gg)
+    fit(gg, 90, TOP + 40, 374, 66, G.say)
+  else fit(gg, 16, TOP + 40, 448, 66, G.say or (t and describe(t)) or '') end
   U.subs(gg, subs)
   for i, o in ipairs(others) do
     local x = 14 + (i - 1) * 156
@@ -602,7 +621,7 @@ local function draw_speak(gg)
       local lines = {}
       if S.roll then lines[1] = W.roll(S.roll) end
       lines[#lines + 1] = key and W.pick(S, 'say.' .. key, { U = u, F = t }) or nil
-      finish_action(lines)
+      finish_action(lines, S.roll)
     end }
   end
   oval(gg, t); brackets(gg, u)
@@ -631,8 +650,8 @@ local function foes_layout()
     local leaf, y = {}, TOP + 9
     local leaves = { leaf }
     for _k, e in ipairs(G.events) do
-      local l = U.wrap(e.text, 426, z[1])
-      local h = #l * z[2] + 5
+      local l = U.wrap(e.text, e.d and 368 or 426, z[1])
+      local h = math.max(e.d and 50 or 0, #l * z[2]) + 5
       if y + h > FOOT + 2 and #leaf > 0 then leaf = {}; leaves[#leaves + 1] = leaf; y = TOP + 9 end
       leaf[#leaf + 1] = { e = e, l = l, y = y }; y = y + h
     end
@@ -656,7 +675,10 @@ local function draw_foes(gg)
     end
   end
   local b = panel(gg)
-  for _i, q in ipairs(leaf or {}) do b:write(26, 14, q.y + l.pitch // 2 + 9, tostring(q.e.n)) end
+  for _i, q in ipairs(leaf or {}) do
+    b:write(26, 14, q.y + l.pitch // 2 + 9, tostring(q.e.n))
+    if q.e.d then b:die(418, q.y + 1, q.e.d, true) end
+  end
   local more = G.leaf < #l.leaves
   U.buttons(b, { { more and 'Go on' or S.over and 'So that is that' or 'Your turn', function()
     tick()
@@ -670,6 +692,14 @@ local function draw_foes(gg)
   for _i, q in ipairs(leaf or {}) do for i, t in ipairs(q.l) do gg:text(40, q.y + (i - 1) * l.pitch + (l.pitch - kit.line_h(l.font)) // 2, t, { font = kit.font(l.font) }) end end
 end
 
+-- the fight is decided by something of yours: the board as it is now, the die, and a button
+local function draw_last(gg)
+  local b = panel(gg)
+  if G.die then b:die(16, TOP + 18, G.die.d) end
+  U.buttons(b, { { 'So that is that', function() tick(); G.mode = 'over' end, true } }, U.FOOT)
+  b:draw(gg)
+  fit(gg, G.die and 92 or 16, TOP + 18, G.die and 372 or 448, 200, G.say or '')
+end
 -- the whole page. menu: what the heading does
 function G.draw(gg, menu)
   local S = G.S
@@ -677,8 +707,8 @@ function G.draw(gg, menu)
   U.head(gg, G.def.title, 'Round ' .. (foes and S.round - 1 or S.round) .. (foes and ', their turn' or ', your turn'), menu)
   local discs = {}
   if foes then for _i, e in ipairs(G.events) do if e.x then discs[#discs + 1] = { e.x, e.y, e.n } end end end
-  G.picture(gg, S, { labels = not foes, discs = discs })
-  if foes then draw_foes(gg) elseif G.mode == 'more' then draw_more(gg) elseif G.mode == 'speak' then draw_speak(gg) elseif G.mode == 'pick' then draw_pick(gg) else draw_act(gg) end
+  G.picture(gg, S, { labels = not foes and G.mode ~= 'last', discs = discs })
+  if foes then draw_foes(gg) elseif G.mode == 'more' then draw_more(gg) elseif G.mode == 'speak' then draw_speak(gg) elseif G.mode == 'pick' then draw_pick(gg) elseif G.mode == 'last' then draw_last(gg) else draw_act(gg) end
 end
 function G.back()
   if G.mode == 'speak' then G.mode = 'more' elseif G.mode == 'more' or G.mode == 'pick' then G.mode = 'act' else return false end

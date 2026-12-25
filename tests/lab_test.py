@@ -40,6 +40,9 @@ def yard():
     print('the yard: ten pages, two sizes')
 
 
+DICE = {'yours': 0, 'theirs': 0}
+
+
 def play(h, rnd, steps, costs=None):
     """somebody who mostly presses sensible things"""
     A, G = h.api, h.api.G
@@ -59,7 +62,13 @@ def play(h, rnd, steps, costs=None):
         else:
             q = rnd.choice(l); x, y = q[1] + q[3] / 2, q[2] + q[4] / 2
         was = G.place()
+        rnd_before = G.S and tuple(G.S.rnd.values())
         c = h.cost(lambda: h.tap(int(x), int(y)))
+        if G.S and A.screen() == 'fight' and tuple(G.S.rnd.values()) != rnd_before:      # a die was thrown: is it on the page?
+            if G.mode == 'foes':
+                ds = [e.d for e in G.events.values() if e.d]; DICE['theirs'] += len(ds); assert all(1 <= d <= 20 for d in ds)
+            else:
+                assert G.die and G.die.say == G.say and G.die.d == G.S.roll.d and 1 <= G.die.d <= 20, (G.mode, G.say); DICE['yours'] += 1
         if costs is not None: costs.append((c, m, 'moved' if G.place().split('.')[2:-1] != was.split('.')[2:-1] else 'still'))
 
 
@@ -130,6 +139,20 @@ def slow(n):
             assert not blind + stale
 
 
+def bases():
+    """white under your side, black under theirs: the ink just beside everybody's feet"""
+    h = PC(BUILD, native=ALL); A = h.api; seen = {1: [], 2: []}
+    A.intro('low'); A.H.refresh(True); h.run(1500); press(h, -1); G, S = A.G, A.G.S
+    free = [(0, 0), (1, 1), (2, 2), (3, 3), (4, 4), (0, 4), (4, 0), (2, 0), (0, 2), (5, 2), (2, 4), (5, 0)]
+    for i, u in enumerate(S.units.values()): u.c, u.r = free[i]
+    S.ground = h.L.table(); S.gver = S.gver + 1; G.changed(); G.mode = 'last'; A.H.refresh(True); h.run(1500); im = h.shot().convert('L')
+    for u in S.units.values():
+        if u.side != 0 and A.F.up(u):
+            x, y = G.centre(u.c, u.r); seen[u.side].append(im.getpixel((int(x - 19), int(y + 46 + 2))) < 128)
+    assert not any(seen[1]) and all(seen[2]), seen
+    print('bases: %d white, %d black' % (len(seen[1]), len(seen[2])))
+
+
 def touching():
     """on every board: a tap on a ring walks to that square, a tap on a body finds that body or somebody in front of it,
     a square is where it says it is, and the two sides look at each other"""
@@ -172,7 +195,7 @@ def touching():
 if __name__ == '__main__':
     q = sys.argv[1:] == ['quick']
     t = time.time()
-    words(); yard(); touching(); fights(6 if q else 30)
+    words(); yard(); touching(); bases(); fights(6 if q else 30); print('dice shown: %(yours)d of yours, %(theirs)d of theirs' % DICE)
     for s in range(1 if q else 4): wild(300 if q else 1000, s, native=ALL if s else ())
     wild(200, 9, fail_images=True); wild(200, 10, refuse=['seek'])
     slow(100 if q else 200)

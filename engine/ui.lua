@@ -81,6 +81,17 @@ function B:frame(x, y, w, h, side, cap) op(self, 'f', x, y, w, h, side, cap) end
 -- align: nil from x, 'c' centred in w, 'r' ending at x
 function B:write(size, x, base, s, align, w) op(self, 't', size, x, base, U.q(s), align or '', w or 0) end
 function B:disc(x, y, d, white) op(self, 'd', x, y, d, white and 1 or 0) end
+-- a small die with a number on it: white and 62 across for one of yours, black and 48 across for one of theirs
+function B:die(x, y, n, theirs) op(self, 'n', x, y, n, theirs and 1 or 0) end
+local function throw(cv, x, y, n, theirs)
+  local b, e = P.bytes(theirs and 'smallb' or 'smallw')
+  if not b then return end
+  R.stamp(cv, b, e, x, y)
+  local d, z, s = theirs and 48 or 62, theirs and 26 or 32, tostring(n)
+  local tx, ty = x + d // 2 - (R.width(z, s) or 0) // 2, y + d // 2 + (theirs and 8 or 11)
+  for _i, q in ipairs({ { -2, 0 }, { 2, 0 }, { 0, -2 }, { 0, 2 }, { -3, 1 }, { 3, 1 } }) do R.write(cv, z, tx + q[1], ty + q[2], s, not theirs) end
+  R.write(cv, z, tx, ty, s, theirs)
+end
 
 local function placed(o)
   local w = R.width(o[2], o[5])
@@ -113,6 +124,7 @@ function B:draw(gg)
       if k == 'r' then R.rect(cv, o[2] - x0, o[3] - y0, o[4], o[5])
       elseif k == 'f' then R.frame(cv, o[2] - x0, o[3] - y0, o[4], o[5], o[6], o[7])
       elseif k == 'd' then R.disc(cv, o[2] - x0, o[3] - y0, o[4], o[5] == 1)
+      elseif k == 'n' then throw(cv, o[2] - x0, o[3] - y0, o[4], o[5] == 1)
       else local x = placed(o); if x then R.write(cv, o[2], x - x0, o[4] - y0, o[5]) end end
     end
     local b = R.bmp(cv)
@@ -131,6 +143,10 @@ function B:draw(gg)
     if k == 'r' then gg:rect(o[2], o[3], o[4], o[5], { fill = true })
     elseif k == 'f' then gg:rect(o[2], o[3], o[4], o[5], { line_width = o[7] > 3 and 4 or 1 })
     elseif k == 'd' then gg:circle(o[2], o[3], o[4] // 2, { fill = true, color = o[5] == 1 and 0 or 1 })
+    elseif k == 'n' then
+      local d = o[5] == 1 and 24 or 31
+      gg:circle(o[2] + d, o[3] + d, d, { line_width = o[5] == 1 and 5 or 2 })
+      gg:text(o[2] + d - 6 * #tostring(o[4]), o[3] + d - 11, tostring(o[4]), { font = kit.font('small') })
     else plain_text(gg, o) end
   end
   return false

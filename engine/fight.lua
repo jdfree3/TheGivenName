@@ -557,6 +557,7 @@ function F.blow(S, f, t, n, sort)              -- a foe strikes. Harm done, who 
   local w = F.stands_for(S, t)
   local d = F.d20(S)
   local a = F.kind(f).atk + F.DEPTH[S.depth].atk
+  S.thrown = d                                 -- shown beside what came of it
   if d == 1 or (d < 20 and d + a < F.guard(S, w)) then return 0, w, w ~= t end
   if w ~= t then F.swell(S, w, 1) end
   return hurt(S, w, d == 20 and floor(n * 1.5) or n, f, sort), w, w ~= t
@@ -587,7 +588,9 @@ function F.their_turn(S)
       end
       if up(f) then
         local d = F.kind(f)['do_' .. it.what]
+        S.thrown = nil
         if d then d(S, f, it, e) end
+        e.d, S.thrown = S.thrown, nil
       end
       e.to = { c = f.c, r = f.r }
       e.more = F.take_log(S)
