@@ -63,3 +63,10 @@ Both on the Ebb, with medium letters. **Stage 2 passes:** a fight is fun, and ta
 | Should fog be in front of the people in it? | Yes. Wisps of it are drawn over whoever stands there, up to the chest, and the head stays clear |
 | Somebody's head came through the tent in the camp picture | The sheet hangs higher. The other pictures of the Practice Shore were looked at for the same fault |
 | He wants to read more about each ability in a fight, with the terms explained, as in Marginalia | Hold a skill, a foe, a friend or a square, or tap the question mark by a name. Every term is explained on the same page, and there is a list of them all |
+
+## What Josh asked for in 0.3.4 (25 December 2026)
+
+| What | What changed |
+| --- | --- |
+| Turn the board a little, so it can be a touch bigger | It is turned to about 20 degrees from 45. A column is 61 across and 17 up, a row is 22 across and 47 down. A square covers about a quarter more of the page than before, and the figures are 7 percent bigger |
+| Rings nearer to circles | Rings to walk to are 30 by 26, from 34 by 16. The bases underfoot and the arc round a foe are rounder too. Nobody stands straight in front of anybody now, so there is room |

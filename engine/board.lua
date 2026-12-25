@@ -2,22 +2,26 @@
 -- The picture is built again only when something on the board has changed; choosing costs nothing.
 local H, P, R, U, F, W, Rd = require('host'), require('pics'), require('raster'), require('ui'), require('fight'), require('words'), require('read')
 local G = { S = nil }
--- The board is seen from a corner. HW, HH: half a square across and down. OX, OY: the middle of square 0, 0, which is
--- the corner at the left. A column goes up to the right, a row down to the right: your side is the near left edge.
-local HW, HH, OX, OY, BY, BH = 43, 30, 46, 240, 46, 408
+-- The board is seen from a corner. CX, CY: what a column adds, across and down. RX, RY: what a row adds. OX, OY: the
+-- middle of square 0, 0, the corner at the left. Columns go off to the right and a little up, rows come down toward you and
+-- a little right: your side is the left edge. sealed/workshop/art/iso.py has the same six numbers.
+local CX, CY, RX, RY, OX, OY = 61, -17, 22, 47, 43, 174
+local BY, BH = 46, 408
 local floor = math.floor
 G.BOTTOM = BY + BH
-local function centre(c, r) return OX + HW * (c + r), OY + HH * (r - c) end
+local function centre(c, r) return OX + CX * c + RX * r, OY + CY * c + RY * r end
+local function depth(q) return CY * q.c + RY * q.r end      -- how near the eye
 G.centre = centre
 local function square_at(x, y)                 -- the square under a finger, or nil. y is counted from the top of the board
-  local a, b = (x - OX) / HW, (y - OY) / HH
-  local c, r = floor((a - b) / 2 + 0.5), floor((a + b) / 2 + 0.5)
+  local d = CX * RY - RX * CY
+  x, y = x - OX, y - OY
+  local c, r = floor((x * RY - y * RX) / d + 0.5), floor((y * CX - x * CY) / d + 0.5)
   if F.on(c, r) then return c, r end
 end
 G.square_at = square_at
--- who stands in the square just in front: their head comes up into this one
+-- who stands in the square just in front: their head comes up into the right of this one
 local function hidden(S, c, r)
-  local u = F.on(c - 1, r + 1) and F.at(S, c - 1, r + 1)
+  local u = F.on(c, r + 1) and F.at(S, c, r + 1)
   return u and u.side ~= 0 and not u.under and not F.kind(u).low and u or nil
 end
 -- everybody turns to the nearest of the other side. With nobody to one side or the other, yours look right and theirs left
@@ -25,7 +29,7 @@ local function looks_right(S, u)
   local best, dx = 99, 0
   for _i, o in ipairs(S.units) do
     if o.side ~= 0 and o.side ~= u.side and F.up(o) then
-      local d, x = F.dist(u, o), (o.c + o.r) - (u.c + u.r)
+      local d, x = F.dist(u, o), CX * (o.c - u.c) + RX * (o.r - u.r)
       if d < best or (d == best and (x > 0) == (u.side == 1)) then best, dx = d, x end
     end
   end
@@ -77,7 +81,7 @@ local function lay_ground(S, key)
           local b = (is(c, r - 1, n) and 1 or 0) + (is(c + 1, r, n) and 2 or 0) + (is(c, r + 1, n) and 4 or 0) + (is(c - 1, r, n) and 8 or 0)
           local d, e = P.bytes(string.format('g%s%02d', n, b))
           local x, y = centre(c, r)
-          R.stamp(cv, d, e, x - HW - 1, y - HH - 1)
+          R.stamp(cv, d, e, x - (CX + RX + 2) // 2, y - (RY - CY + 2) // 2)
         end
       end
     end
@@ -102,7 +106,7 @@ local function labels(S)
   if memo.labels then return memo.labels end
   local out, people, f = {}, bodies(S), kit.font('small')
   local foes = F.foes(S)
-  table.sort(foes, function(a, b) local p, q = a.r - a.c, b.r - b.c; if p ~= q then return p < q end return a.c < b.c end)
+  table.sort(foes, function(a, b) return depth(a) < depth(b) end)
   for _i, t in ipairs(foes) do
     local word = W.label(intent(S, t))
     local w = kit.width(f, word) + 8
@@ -155,9 +159,8 @@ local function build(S)
     if g and (g.k == 'fire' or g.k == 'fog' and F.at(S, (i - 1) % F.W, (i - 1) // F.W)) then order[#order + 1] = { c = (i - 1) % F.W, r = (i - 1) // F.W, fire = g.k == 'fire', fog = g.k == 'fog', id = 0 } end
   end
   table.sort(order, function(a, b)              -- from the far corner to the near one
-    local p, q = a.r - a.c, b.r - b.c
+    local p, q = depth(a), depth(b)
     if p ~= q then return p < q end
-    if a.c ~= b.c then return a.c < b.c end
     return (a.fire and 0 or a.fog and 2 or 1) < (b.fire and 0 or b.fog and 2 or 1)   -- they stand in front of a fire, and behind fog
   end)
   -- what they stand on says whose they are: white is yours, black is theirs, gray is somebody who is nobody's
@@ -169,7 +172,7 @@ local function build(S)
         if k.low then base = base .. 'big' end
         local x, y = centre(u.c, u.r)
         local b, e = figure(base)
-        R.stamp(cv, b, e, x - (k.low and 41 or 29), y - (k.low and 25 or 19))
+        R.stamp(cv, b, e, x - (k.low and 42 or 29), y - (k.low and 33 or 24))
       end
     end
   end
@@ -197,7 +200,7 @@ function G.picture(gg, S, o)
     for _i, u in ipairs(S.units) do
       if F.up(u) and u.side == 1 then            -- a foe's life is under its word
         local x, y = centre(u.c, u.r)
-        y = y + BY + (hidden(S, u.c, u.r) and (F.kind(u).low and -46 or -70) or 17)   -- at the feet, or over the head if somebody is in front
+        x, y = x - (hidden(S, u.c, u.r) and 14 or 0), y + BY + 18   -- at the feet, and to the left if somebody is in front
         gg:rect(x - 20, y - 2, 40, 10, WHITE); gg:rect(x - 18, y, 36, 6, { line_width = 1 })
         gg:rect(x - 18, y, math.max(1, floor(36 * u.hp / u.max + 0.5)), 6, { fill = true })
       end
@@ -220,16 +223,17 @@ end
 function G.free() spr, nspr = {}, 0; ground, ground_key = nil, nil; Rd.drop(); changed() end
 
 ------------------------------------------------------------------ marks drawn on top, by the host
--- a thick ring lying on the square, with white round it. It lies further back when somebody's head is in the way
+-- a thick ring lying on the square, with white round it. It moves over a little when somebody's head is in the way
 local INK = { fill = true }
 local function flat(gg, x, y, dx, r, how) gg:circle(x - dx, y, r, how); gg:circle(x + dx, y, r, how); gg:rect(x - dx, y - r, 2 * dx + 1, 2 * r + 1, how) end
 local function ring_at(S, q)
   local x, y = centre(q.c, q.r)
-  return x, y + BY - (S and hidden(S, q.c, q.r) and 12 or 0)
+  if S and hidden(S, q.c, q.r) then return x - 6, y + BY - 4 end
+  return x, y + BY
 end
 local function ring(gg, q, big, S)
   local x, y = ring_at(S, q)
-  local r, dx = big and 11 or 8, big and 12 or 9
+  local r, dx = big and 17 or 13, 2
   flat(gg, x, y, dx, r + 3, WHITE); flat(gg, x, y, dx, r, INK); flat(gg, x, y, dx, r - 4, WHITE)
   if q.harm and q.harm > 0 then gg:circle(x, y, 2, INK) end
 end
@@ -237,20 +241,21 @@ G.ring = ring
 local function brackets(gg, u)                 -- the four corners of the square
   local x, y = centre(u.c, u.r)
   y = y + BY
-  local w, h, k = HW - 4, HH - 3, 0.42
-  for _i, q in ipairs({ { -1, 0 }, { 1, 0 }, { 0, 1 } }) do   -- not the far one: they are standing in front of it
-    local cx, cy = x + q[1] * w, y + q[2] * h
-    local ax, ay, bx, by
-    if q[2] == 0 then ax, ay, bx, by = cx - q[1] * w * k, y - h * k, cx - q[1] * w * k, y + h * k
-    else ax, ay, bx, by = x - w * k, cy - q[2] * h * k, x + w * k, cy - q[2] * h * k end
-    gg:polyline({ floor(ax + 0.5), floor(ay + 0.5), floor(cx + 0.5), floor(cy + 0.5), floor(bx + 0.5), floor(by + 0.5) }, { line_width = 4 })
+  local e, k = 0.455, 0.25
+  for _i, q in ipairs({ { -1, -1 }, { 1, 1 }, { -1, 1 } }) do   -- not the far one: they are standing in front of it
+    local p = {}
+    for _j, m in ipairs({ { e - k, e }, { e, e }, { e, e - k } }) do
+      local a, b = q[1] * m[1], q[2] * m[2]
+      p[#p + 1] = floor(x + CX * a + RX * b + 0.5); p[#p + 1] = floor(y + CY * a + RY * b + 0.5)
+    end
+    gg:polyline(p, { line_width = 4 })
   end
 end
 G.brackets = brackets
 local function oval(gg, u, w)
   local x, y = centre(u.c, u.r)
   local p = {}
-  for i = 0, 24 do local a = (i / 24 * 1.5 - 0.25) * math.pi; p[#p + 1] = floor(x + 34 * math.cos(a) + 0.5); p[#p + 1] = floor(y + BY + 23 * math.sin(a) + 0.5) end
+  for i = 0, 24 do local a = (i / 24 * 1.5 - 0.25) * math.pi; p[#p + 1] = floor(x + 34 * math.cos(a) + 0.5); p[#p + 1] = floor(y + BY + 28 * math.sin(a) + 0.5) end
   gg:polyline(p, { line_width = w or 3 })
 end
 G.oval = oval
@@ -266,9 +271,9 @@ local function touch(S, list)
     if not q then return false end
     return q.fn()
   end)
-  table.sort(list, function(a, b) return (a.r - a.c) * 8 + a.c < (b.r - b.c) * 8 + b.c end)
+  table.sort(list, function(a, b) return depth(a) < depth(b) end)
   for _i, q in ipairs(list) do if q.body then local x, y = centre(q.c, q.r); U.hit(x - 19, y + BY - (q.low and 40 or 64), 38, (q.low and 40 or 64) + 18, q.fn) end end
-  for _i, q in ipairs(list) do if q.ring then local x, y = ring_at(S, q); U.hit(x - 20, y - 14, 40, 28, q.fn) end end
+  for _i, q in ipairs(list) do if q.ring then local x, y = ring_at(S, q); U.hit(x - 20, y - 18, 40, 36, q.fn) end end
 end
 G.touch = touch
 
@@ -477,7 +482,7 @@ local function hold_board(S)
       if not o.gone then
         local cx, cy = centre(o.c, o.r)
         local tall = (o.under or o.side == 0 or F.kind(o).low) and 40 or 64
-        if x >= cx - 19 and x < cx + 19 and y - BY >= cy - tall and y - BY < cy + 18 and (not near or o.r - o.c > near) then best, near = o, o.r - o.c end
+        if x >= cx - 19 and x < cx + 19 and y - BY >= cy - tall and y - BY < cy + 18 and (not near or depth(o) > near) then best, near = o, depth(o) end
       end
     end
     local c, r = square_at(x, y - BY)

@@ -245,7 +245,7 @@ def touching():
             up = [u for u in S.units.values() if u.side != 0 and F.up(u)]
             for u in up:
                 foes = [(F.dist(u, o), o) for o in up if o.side != u.side]; d = min(q[0] for q in foes)
-                ways = {(o.c + o.r > u.c + u.r) - (o.c + o.r < u.c + u.r) for q, o in foes if q == d}
+                ways = {(G.centre(o.c, o.r)[0] > G.centre(u.c, u.r)[0]) - (G.centre(o.c, o.r)[0] < G.centre(u.c, u.r)[0]) for q, o in foes if q == d}
                 look = 1 if G.looks_right(S, u) else -1
                 assert look in ways or 0 in ways, (f, k, u.kind)
             me = S.units[G.sel]
@@ -253,10 +253,10 @@ def touching():
             assert all(r[1] + r[3] > 0 and r[1] < 480 for r in hits)
             ring = [r for r in hits if r[3] == 40]
             if ring:
-                r = rnd.choice(ring); x, y = int(r[1] + 20), int(r[2] + 14)
+                r = rnd.choice(ring); x, y = int(r[1] + 20), int(r[2] + 18)
                 was = (me.c, me.r); h.tap(x, y); h.trouble(); rings += 1
                 assert (me.c, me.r) != was, (f, k, 'the ring did not walk')
-                a, b = G.centre(me.c, me.r); assert abs(a - x) < 2 and abs(b + 46 - y) < 14
+                a, b = G.centre(me.c, me.r); assert abs(a - x) < 8 and abs(b + 46 - y) < 6
             foe = rnd.choice([u for u in S.units.values() if u.side == 2 and F.up(u)])
             a, b = G.centre(foe.c, foe.r)
             if S.units[G.sel].acts > 0 or True:
