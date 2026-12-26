@@ -60,7 +60,7 @@ end
 -- the bank of answers: who, words, what it changes, text. Read from the card when somebody asks
 local function answer(who, typed)
   local best, rank, shrug, common = nil, 9, {}, {}
-  local strict = T.S.depth == 3
+  local strict = F.DEPTH[T.S.depth].strict
   P.each('asks.txt', function(l)
     local w, words, sets, text = l:match('^([^\t]*)\t([^\t]*)\t([^\t]*)\t(.*)$')
     if w == who or w == 'all' then
@@ -90,7 +90,7 @@ end
 local function say_name(id)
   ask('Say what?', function(s)
     for _i, q in ipairs(T.D.says[id]) do
-      if q[1] == '*' or T.hears(s, q[1], T.S.depth == 3) then
+      if q[1] == '*' or T.hears(s, q[1], F.DEPTH[T.S.depth].strict) then
         L.heard('said ' .. T.plain(s))
         T.S.told = T.S.told or {}; T.S.said = short(s, 16); T.S.told[id] = T.S.said      -- {said} on the page
         if not T.D.first then B.S.mark = s end
@@ -604,12 +604,12 @@ local function draw_journal(gg)
   for _i, f in ipairs(late) do f() end
 end
 local function draw_names(gg)
-  U.head(gg, 'Names', T.S.depth == 3 and 'Not kept' or 'Kept for you', nil)
+  U.head(gg, 'Names', F.DEPTH[T.S.depth].strict and 'Not kept' or 'Kept for you', nil)
   local o = {}
   for id in pairs(T.S.heard) do o[#o + 1] = id end
   table.sort(o)
   local y = U.y + 12
-  if T.S.depth == 3 then U.para(gg, U.l, y, U.w, T.D.names_not)
+  if F.DEPTH[T.S.depth].strict then U.para(gg, U.l, y, U.w, T.D.names_not)
   elseif #o == 0 then U.para(gg, U.l, y, U.w, T.D.names_none)
   else for _i, id in ipairs(o) do y = U.para(gg, U.l, y, U.w, T.D.names[id]) + 10 end end
   local b = U.sheet(700)
@@ -691,7 +691,7 @@ local function draw_depth(gg)
   local late = rows(b, U.y + 6, 60, list)
   U.buttons(b, { { 'Back', go_back } }, FOOT)
   b:draw(gg); late(gg)
-  U.para(gg, U.l, U.y + 206, U.w, T.D.depths[T.S.depth])
+  U.para(gg, U.l, U.y + 206, U.w, (T.D.depths[T.S.depth] or T.D.depths[3]))
 end
 -- the page that makes a second sitting possible: what o'clock, where, what for, what last, what next
 local function draw_recap(gg)

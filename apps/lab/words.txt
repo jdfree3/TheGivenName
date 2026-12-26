@@ -139,3 +139,79 @@ won.killed	It is quiet. You go round and pick up what is yours, and then a littl
 won.mixed	It is quiet. Some of them went home and some of them did not, and you did not have to choose which.
 won.talked	Nobody was killed. It is the slower way to win a fight, and the harder one to boast about.
 lost	The brine closes over, and it is quite peaceful. Then somebody blows a whistle, because this is the Practice Shore, and everybody gets up, the foes last.
+# saying a name aloud: {U} says it. {n} is not known here
+aloud.harriet	“Cold Harriet,” {U} [say|says], and it is suddenly very quiet. The brine goes white from the edge in, and everybody standing in it is standing in it for good, or for two turns.
+aloud.harriet_not	It is very cold for a moment. Nobody of theirs is standing in brine, so she goes. Say it again when somebody is.
+aloud.nineteen	“Nineteen Men,” {U} [say|says]. Nobody sees them come. There are a great many boots, all at once, and then there are none. 19 harm, shared.
+aloud.thrift	“Mother Thrift,” {U} [say|says]. Somebody pats down every pocket on your side, tutting, and there is more in them than there was. 3 Breath each, and a bandage.
+aloud.again	{U} [say|says] it again. It has been already, and it does not come twice in one fight.
+aloud.nobody	{U} [say|says] it, loudly and clearly. Everybody waits a moment, out of politeness. Nobody comes.
+aloud.nobody	{U} [say|says] it. One of the gulls looks round, and then looks as if it had not.
+aloud.nobody	{U} [say|says] it. It is a perfectly good name. It belongs to nobody who is listening.
+aloud.self	{U} [say|says] {Ts} own name, to see. It is still {Ts}.
+aloud.friend	“What?” says {T}, not looking round, with both hands full.
+aloud.foe	{T} [look|looks] round at the name. It has been said before, by better people, and nothing comes of it.
+truth.clock	“It is a clock,” {U} [say|says]. The sheet slides off by itself, as if it had only been waiting to be asked. Now it can be broken. It can also be stopped.
+# The Thing Under the Sheet, and what it was
+say.sheet1	{U} [ask|asks] what it is. It tuts. A second later it tuts again, and a second after that.
+say.sheet2	{U} [ask|asks] again, and [look|looks] harder. It has a face, high up, where the sheet lies flat. It has two hands as well, and they are both on its face.
+say.sheet3	It is tall and narrow, and it does not breathe. Something inside it swings from side to side, all the time, at the same speed.
+say.sheet4	It strikes once more each time than it did the time before. It seems to be working up to twelve.
+say.sheet5	“It is a clock,” says somebody behind {U}, tired of waiting. “Say it to the clock. It will not listen to me.”
+say.corner	Under the corner of the sheet there is a small wooden door, with a brass key in it, and a sound of wheels. The Thing holds quite still until {U} [let|lets] go.
+say.nocorner	{U} [get|gets] hold of a corner. The Thing leans the other way, like somebody in a towel.
+say.pendulum	{U} [open|opens] the little door, and [put|puts] one hand on the pendulum. It ticks once more, from habit. Then it is only furniture.
+say.nopendulum	{U} [get|gets] the little door open. It shuts it again, on the tick.
+say.slow	{U} [tell|tells] it that it is slow. It stops, horrified, and starts the whole day over from one.
+say.noslow	{U} [tell|tells] it that it is slow. It knows exactly what time it is. That is the one thing it does know.
+sheeted.strikes.hit	Something in there goes round, and catches, and strikes. It strikes {T}.
+sheeted.strikes.hit	The sheet swings, with something a good deal heavier than a sheet inside it, and {T} [are|is] in the way.
+sheeted.strikes.miss	It strikes. {T} [have|has] just stepped to one side to look at it.
+sheeted.strikes.miss	It swings at {T}, and gets tangled, and has to stop and find its edge.
+sheeted.comes	The Thing Under the Sheet walks toward {T} on four small feet, without bending anywhere.
+sheeted.comes	It comes on, a step to the second. You could set your watch by it.
+sheeted.waits	It stands there. It is not doing nothing. You can hear it not doing nothing.
+sheeted.dazed	It has stopped with one corner of the sheet in the air.
+sheeted.dazed	It misses a beat, and stands there until it has found the place again.
+clock.strikes.hit	The Clock strikes, and what it strikes is {T}.
+clock.strikes.hit	Both hands come round, one after the other, and {T} [are|is] there for each.
+clock.strikes.miss	The Clock strikes at {T}, and is early.
+clock.strikes.miss	The Clock swings at {T}. It would have been right a minute ago.
+clock.comes	The Clock walks toward {T}, ticking, on four small brass feet.
+clock.comes	The Clock comes on. It does not hurry. It has never had to.
+clock.waits	The Clock tells the time, to nobody.
+clock.dazed	The Clock has stopped. It starts again, looking round to see who noticed.
+clock.dazed	The Clock stands with its hands out, one up and one down, getting used to the light.
+clock.dead	The Clock goes over on its face. A small wheel rolls out from under it, falls over, and is the last thing to stop.
+sheeted.dead	The Thing falls over, all at once, with the sheet round it. Nobody will ever know.
+# The Understudies. {F} the one who plays, {T} whoever it happens to
+understudy.copies.hit	{F} does it again, bigger, to {T}. It was only meant to look as if it hurt.
+understudy.copies.hit	{F} says “Have at you,” which nobody has said today, and has at {T}.
+understudy.copies.hit	{F} does what was done a minute ago, facing the other way so that the back row can see. {T} [are|is] what it lands on.
+understudy.copies.miss	{F} does it beautifully, a foot to the left of {T}.
+understudy.copies.miss	{F} swings at {T}. The paper bit comes off the end.
+understudy.copies.miss	{F} has every part of it right except where {T} [are|is] standing.
+understudy.comes	{F} crosses toward {T}, saying “crosses” under its breath.
+understudy.comes	{F} walks at {T} the way it thinks people walk.
+understudy.mends	{F} looks after one of the others, very tenderly, with nothing in its hands. It seems to help.
+understudy.mends	{F} does the kind thing it has just seen done. It has not stopped to ask what it was for.
+understudy.mutters	{F} is saying your side’s last words over to itself, and trying them with a hand on its heart.
+understudy.mutters	{F} has lost its place, and is moving its lips to find it.
+understudy.dies	{F} does the going under, too. It takes its time about it, and gets up on one elbow to see how it went.
+understudy.waits	{F} stands quite still and watches. It has been given nothing to do yet.
+understudy.waits	{F} has nothing to copy, and is being a tree.
+understudy.rests	{F} has sat down. The one it was being has gone off, and nobody has told it what comes next.
+understudy.dazed	{F} looks into the wings for somebody to tell it the line.
+understudy.dazed	{F} has dried. It smiles. You can tell from the shoulders.
+understudy.dead	{T} [die|dies] twice, because the first one did not feel right.
+understudy.dead	{T} [fall|falls] down in three separate movements. There is paper everywhere.
+say.applaud	{U} [put|puts] everything down, and [clap|claps]. {F} bows, and bows lower, and goes off backward, bumping into things.
+say.prompt	{U} [give|gives] it the next line, and it is from another play. {F} opens its mouth, and shuts it.
+say.noprompt	{U} [give|gives] it the wrong line. {F} says it so well that you begin to wonder.
+# what is said before each fight in the drill hall
+hall.slip	This is where the boats used to come down. Two of the other side are standing in the wet at the bottom of it. Somebody has cut a name in the boards, deep, and gone over it again every winter: COLD HARRIET. “Say it aloud when they are in the water,” says Tam. “Mind that you are not.”
+hall.low	You know this one. What you may not have seen is the stone, by the steps. It has no names on it, only a number, and under that, MEN. “Nineteen,” says Mrs Tallow. “Nineteen Men. They came up here together, and they still will, if they are called. Say it aloud, and stand well back.”
+hall.light	You know this one as well. Mrs Tallow is counting the oil. “My aunt always said Mother Thrift over an empty jug,” she says. “Aloud, mind, or she takes it that you are managing.” She looks into the jug, and turns it so that you can see. It is not quite empty.
+hall.sheet	Two Wreckers have carried something up the beach, and stood it on the sand with a sheet over it. It is taller than either of them. They were paid extra not to ask. Nothing you do will hurt it until one of you says aloud what it is, and it does not like to be kept waiting.
+hall.under	Four people in paper ruffs have been watching from the dunes, and writing things down. Now they come down and stand across from you, one each, and stand the way you stand. Whatever one of you does last, the one who is you will do next. Now and then one of them stops, and listens for clapping.
+hall.stair	The tide has turned, and there is one stair off this beach. The water will take a row of squares every round, from the right, and Callers are coming in with it. Two Wreckers have got to the stair first, and are charging. You do not have to beat anybody. Get everybody to the stair, one at a time, and go up.

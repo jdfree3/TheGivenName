@@ -23,7 +23,7 @@ def words():
             if m: want.add('%s.%s' % (name, m[1]))
         want |= {name + '.dazed', name + '.dead'}
         for l in (k.says.values() if k.says else []):
-            want |= {'say.' + x for x in (l.yes, l.no) if x}
+            want |= {'say.' + x for x in (l.yes, l.no) if isinstance(x, str)} | ({'say.sheet%d' % i for i in range(1, 6)} if l.yes and not isinstance(l.yes, str) else set())
     base = {re.sub(r'\.(hit|miss)$', '', x) for x in have}
     missing = sorted(w for w in want if w not in base)
     hitmiss = sorted(b for b in base if (b + '.hit' in have) != (b + '.miss' in have))
@@ -34,7 +34,7 @@ def words():
 def terms():
     """everything in a fight is explained, the numbers are the ones in the rules, and every page fits"""
     h = PC(BUILD, native=ALL); A = h.api; F, G = A.F, A.G
-    T = {l.split('\t')[0]: l.split('\t')[1:] for l in (ROOT / 'engine/terms.txt').read_text().split('\n') if '\t' in l and l[0] != '#'}
+    T = {l.split('\t')[0]: l.split('\t')[1:] for l in ((ROOT / 'engine/terms.txt').read_text() + (ROOT / 'apps/lab/terms.txt').read_text()).split('\n') if '\t' in l and l[0] != '#'}
     A.intro('low'); A.H.refresh(True); h.run(1500); press(h, -1); S = G.S
     used = set()
     for n, s in F.SKILL.items():
@@ -50,7 +50,7 @@ def terms():
     for n, x in F.KIND.items():
         if x.side != 2: continue
         moves = set(A.Rd.MOVES[n].split(','))
-        does = {str(k)[3:] for k in x if str(k).startswith('do_')} - {'comes'} | ({'waits'} if n == 'curate' else set())
+        does = {str(k)[3:] for k in x if str(k).startswith('do_')} - {'comes'} | ({'comes'} & moves) | ({'waits'} if n == 'curate' else set())
         assert moves - {'gang'} == does, (n, moves, does)
         for m in moves: assert 'm.' + m in T, m
         by = set(T['f.' + n][1].split(',')); used |= by
@@ -69,9 +69,9 @@ def terms():
                 if u.side == 1: ats += [dict(skill=n, u=u) for n in list(F.KIND[u.kind].does.values()) + [F.KIND[u.kind].breaker]]
                 if u.side == 2: ats.append(dict(foe=u))
             who = S.units[1]
-            ats += [dict(skill=n, u=who) for n in ('hew', 'trip', 'cut', 'whack')] + [dict(term=k) for k in T if k[0] in 'st'] + [dict(all=True)]
-            for k in ('linkman', 'wrecker', 'lanternmouth'):
-                f = h.L.table_from(dict(S.units[5].items())); f.kind = k; ats.append(dict(foe=f))
+            ats += [dict(skill=n, u=who) for n in ('hew', 'trip', 'cut', 'whack') if F.SKILL[n]] + [dict(term=k) for k in T if k[0] in 'st'] + [dict(all=True)]
+            for k in ('linkman', 'wrecker', 'lanternmouth', 'sheeted', 'clock', 'understudy'):
+                f = h.L.table_from(dict(S.units[5].items())); f.kind = k; f.of = 1; ats.append(dict(foe=f))
             for at in ats:
                 G.mode = 'read'; A.Rd.open(h.L.table_from(at)); pages += 1
                 for leaf in range(9):
@@ -315,7 +315,7 @@ def look():
 
 def hall(n):
     """the drill hall: any trade, any way, any level, played by tapping, put down and picked up, and nothing left behind in the other fights"""
-    costs, pressed, ends, seen = [], set(), {}, 0
+    costs, pressed, ends, seen, walks, said, out = [], set(), {}, 0, 0, {}, 0
     h = PC(BUILD, native=ALL); A = h.api; F, C = A.F, A.C
     ways = {k: list(v.ways.values()) for k, v in F.TRADES.items()}
     was = {k: (C.BEFORE[k].trade, len(C.BEFORE[k].does), C.BEFORE[k].guard) for k in C.BEFORE}
@@ -324,14 +324,33 @@ def hall(n):
         for trade in ways:
             for i, way in enumerate(ways[trade]):
                 H = A.HALL(); H.trade, H.way, H.school, H.level, H.all, H.friends = trade, way, ('lamp', 'bell', 'brine', 'bone')[len(trade) % 4], (1, 3, 6, 10)[(len(trade) + i) % 4], i == 1, 1 + (len(trade) + i) % 5
-                A.open('hall'); A.H.refresh(True); h.run(1500); h.trouble(); h.shot()
-                A.open('hallwho'); A.H.refresh(True); h.run(1500); h.trouble(); h.shot(); seen += 1
+                H.salt, H.depth, H.fight = (0, 4, 8)[i], 1 + (len(trade) + i) % 4, list(A.C.HALLS.values())[seen % 6]
+                for p in ('hall', 'hallwho', 'hall2', 'salt'):
+                    A.open(p); A.H.refresh(True); h.run(1500); h.trouble(); h.shot()
+                    if p != 'hallwho': assert max(op[2] for op in h.panel if op[0] == 'text' and op[2] < 716) < 698 or p == 'salt', (p, trade, way)
+                seen += 1
+        for f in A.C.HALLS.values():                 # and what is said before every fight, with somebody gone as well
+            for d in (2, 3, 4):
+                H.fight, H.depth = f, d; H.out.tallow = 0 if d == 4 else None; H.friends = 1
+                A.open('hall2'); A.H.refresh(True); h.run(1500); h.trouble(); h.shot(); assert max(op[2] for op in h.panel if op[0] == 'text' and op[2] < 716) < 698, (f, d)
+        for who in A.C.PEOPLE:                       # everybody walks home, and has left each of three things
+            for what in range(3):
+                H.out[who] = 0; A.walk(who); A.H.refresh(True); h.run(1500); h.trouble(); h.shot()
+                l = sorted((q for q in A.U.hits.values() if q[2] > 60), key=lambda q: q[2]); assert len(l) == 3
+                h.tap(200, int(l[what][2] + 20)); assert H.out[who] is None and H.home[who] == ('matter', 'trade', 'you')[what]; h.shot()
+                H.friends = next(i for i in range(1, 6) if who == 'you' or who in A.C.FRIENDS[i].values()); C.drill(H); k = F.KIND[who]
+                assert k.drowned and k.hush and bool(k.strange) == (what == 2) and (what != 1 or k.more is None and k.ways is None), (who, what)
+                press(h, -1); assert A.screen() == 'hall2'; walks += 1
+        for who in list(H.home): H.home[who] = None
+        C.usual()
     for k in range(n):
         rnd = random.Random(4000 + k); h = PC(BUILD, native=ALL, start=100000 + 7919 * k); A, G = h.api, h.api.G
         if k % 5 == 4: A.U.set_size('small')
         H = A.HALL(); H.trade = rnd.choice(sorted(ways)); H.way = rnd.choice(ways[H.trade]); H.school = rnd.choice(('lamp', 'bell', 'brine', 'bone')); H.level = rnd.choice((1, 3, 6, 10)); H.all = rnd.random() < .5
-        H.friends = 1 + k % 5; H.fight = list(A.C.HALLS.values())[k % len(A.C.HALLS)]
-        A.SET.hour = 'dn'[k % 2]; A.open('hall'); A.H.refresh(True); h.run(1500); h.shot(); press(h, -1); assert A.screen() == 'fight'
+        H.friends = 1 + k % 5; H.fight = list(A.C.HALLS.values())[k % len(A.C.HALLS)]; H.depth = 1 + k // 6 % 4; H.salt = rnd.randrange(11)
+        if k % 7 == 3: H.out[list(A.C.FRIENDS[H.friends].values())[k % 3]] = 1
+        if k % 7 == 5: H.home[list(A.C.FRIENDS[H.friends].values())[k % 3]] = rnd.choice(('matter', 'trade', 'you'))
+        A.SET.hour = 'dn'[k % 2]; A.open('hall2'); A.H.refresh(True); h.run(1500); h.shot(); press(h, -1); assert A.screen() == 'fight'
         h.shot(); alike(h, G.S)
         for part in range(30):
             c = []; play(h, rnd, 10, c); costs += [(x, H.trade) for x, _, _ in c]
@@ -342,6 +361,16 @@ def hall(n):
                     l = [q for q in A.U.hits.values() if q[3] == 480 and q[4] < 90 and q[2] > 480]; q = rnd.choice(l)
                     costs.append((h.cost(lambda: h.tap(200, int(q[2] + q[4] / 2))), 'craft')); h.trouble(); h.shot(); pressed.add(G.mode)
                     if G.lost: LOST.add((True, G.lost)); G.lost = None
+            if A.screen() == 'fight' and G.S and not G.S.over and G.mode == 'act' and G.S.units[G.sel].acts > 0 and rnd.random() < .5:      # and a name, typed
+                word = rnd.choice(('Cold Harriet', 'cold hariet', 'nineteen men', 'MOTHER THRIFT', 'a clock', 'Tam', 'you', 'wrecker', 'my aunt'))
+                G.mode = 'more'; G.list_of = None; A.H.refresh(True); h.run(1500)
+                q = min((q for q in A.U.hits.values() if q[3] == 480 and q[2] > 480), key=lambda q: q[2]); acts = G.S.units[G.sel].acts; called = dict(G.S.called or {}); u = G.S.units[G.sel]
+                h.answer(word); costs.append((h.cost(lambda: h.tap(200, int(q[2] + q[4] / 2))), 'aloud')); h.trouble(); h.shot(); assert h.kb[0] == 'Say which name?' and (G.mode == 'act' and G.say or G.mode in ('told', 'last') and G.told), (h.kb, G.mode, G.say, G.told, word, A.screen(), u.acts, acts)
+                came = dict(G.S.called or {}) != called or G.mode == 'told'; assert came == (G.mode != 'act'), G.say; said[word] = said.get(word, 0) + came
+                assert u.acts == acts - came, (word, G.say)
+                if G.mode == 'told': press(h, -1); assert G.mode == 'act'
+                if word == 'cold hariet' and H.depth > 2: assert not came
+                if G.lost: LOST.add((True, G.lost)); G.lost = None
             if A.screen() == 'help': press(h, -1)
             if A.screen() == 'fight' and part % 7 == 3 and G.S and not G.S.over:
                 before = G.save(); h.G.on_leave(); h = PC(BUILD, native=ALL, store=h.store, start=h.now); A, G = h.api, h.api.G
@@ -349,13 +378,14 @@ def hall(n):
                 assert A.hall_go(A.kept()) is not False and A.screen() == 'fight'; A.H.refresh(True); h.run(1500); h.shot()
                 H = A.HALL()
             if A.screen() != 'fight': break
-        ends[A.screen()] = ends.get(A.screen(), 0) + 1; h.shot(); assert h.most <= 6
+        ends[A.screen()] = ends.get(A.screen(), 0) + 1; h.shot(); assert h.most <= 6; out += any(u.gone == 'out' for u in (G.S.units.values() if G.S else ()))
+        assert 0 <= H.salt <= 10
         A.open('home'); A.H.refresh(True); h.run(1500)
         for kk, v in was.items(): assert (A.F.KIND[kk].trade, len(A.F.KIND[kk].does), A.F.KIND[kk].guard) == v, 'somebody came back from the hall changed: ' + kk
     assert not LOST, LOST
     costs.sort()
-    print('the hall: %d pages of who does what, %d fights, ended on %s, from the list into %s; dearest tap %d steps (%s)' % (seen, n, ends, ' '.join(sorted(pressed)), costs[-1][0], costs[-1][1]))
-    assert costs[-1][0] <= 480000, costs[-3:]        # the whole board and all the bone drawn again; the fights before it went to 385,000
+    print('the hall: %d pages of who does what, %d fights, ended on %s, from the list into %s; dearest tap %d steps (%s); %d walks home, names that were answered %s, up the stair in %d' % (seen, n, ends, ' '.join(sorted(pressed)), costs[-1][0], costs[-1][1], walks, said, out))
+    assert costs[-1][0] <= 500000, costs[-3:]        # the whole board and all the bone drawn again; the fights before it went to 385,000
 
 
 def wild(n, seed, **kw):

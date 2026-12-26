@@ -21,7 +21,7 @@ end
 -- keep: go on with the telling that is open. me: what the player is, for D.make
 function T.begin(depth, keep, me)
   local D = T.D
-  local S = { v = 1, depth = depth, water = D.water[depth], hour = D.hour, day = 1, pennies = 1, at = D.at, seen = {}, walks = 0, sat = 1,
+  local S = { v = 1, depth = depth, water = D.water[depth] or D.water[3], hour = D.hour, day = 1, pennies = 1, at = D.at, seen = {}, walks = 0, sat = 1,
     next = {}, hp = {}, wound = {}, breath = {}, kit = {}, bag = {}, own = {}, log = {}, learned = {}, heard = {}, free = '', secs = 0 }
   S.me = me
   if D.first then S.with, S.level = {}, 1; for i, n in ipairs(D.first) do S.with[i] = n end end
@@ -140,7 +140,7 @@ end
 function T.cap(s) return s:sub(1, 1):upper() .. s:sub(2) end
 T.WORD = WORD
 function T.number(n) return WORD[n] or (n == 0 and 'no') or tostring(n) end
-function T.tide() return T.D.tide[T.S.depth] or nil end  -- the hour the water comes in, or nil
+function T.tide() return T.D.tide[math.min(3, T.S.depth)] or nil end  -- the hour the water comes in, or nil
 function T.flooded(h)
   local t = T.tide()
   return T.S.day == 1 and t ~= nil and t ~= false and (h or T.S.hour) >= t
@@ -292,35 +292,8 @@ function T.how_hard(need) for _i, h in ipairs(HARD) do if need < h[1] then retur
 B.hook.odds = function(c) return '(' .. T.cap(c.attr) .. ', ' .. T.how_hard(c.need) .. '. ' .. T.odds(c) .. ' in 20)' end
 
 ------------------------------------------------------------------ words that are typed: asking, and saying a name
-local function plain(s)
-  s = ' ' .. s:lower():gsub('[^%w ]', ' ') .. ' '
-  for _i, w in ipairs({ 'the', 'a', 'an', 'about', 'your', 'my' }) do s = s:gsub(' ' .. w .. ' ', ' ') end
-  return (s:gsub('^ +', ''):gsub(' +$', ''):gsub(' +', ' '))
-end
-T.plain = plain
-local function near(a, b)                      -- one letter wrong, missing, extra or changed about
-  if a == b then return true end
-  local la, lb = #a, #b
-  if min(la, lb) < 4 or math.abs(la - lb) > 1 then return false end
-  local i = 1
-  while i <= min(la, lb) and a:byte(i) == b:byte(i) do i = i + 1 end
-  if la == lb then return a:sub(i + 1) == b:sub(i + 1) or (a:sub(i, i) == b:sub(i + 1, i + 1) and a:sub(i + 1, i + 1) == b:sub(i, i) and a:sub(i + 2) == b:sub(i + 2)) end
-  if la > lb then return a:sub(i + 1) == b:sub(i) end
-  return a:sub(i) == b:sub(i + 1)
-end
--- does what was typed hold one of these words? strict: no slips forgiven
-function T.hears(typed, words, strict)
-  typed = plain(typed)
-  if typed == '' then return false end
-  for w in words:gmatch('[^,]+') do
-    if typed == w or (' ' .. typed .. ' '):find(' ' .. w .. ' ', 1, true) then return true end
-    if not strict then
-      if near(typed, w) then return true end
-      for one in typed:gmatch('%S+') do if near(one, w) then return true end end
-    end
-  end
-  return false
-end
+local Al = require('aloud')
+T.plain, T.hears = Al.plain, Al.hears
 
 ------------------------------------------------------------------ fights on the way
 function T.fighters()

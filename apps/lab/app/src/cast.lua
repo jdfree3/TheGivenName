@@ -32,7 +32,8 @@ C.fights = {
 }
 
 ------------------------------------------------------------------ the drill hall: any trade, any level, with whoever is about
-local P = require('people')
+local P, Late = require('people'), require('late')
+C.LATE = Late
 C.PEOPLE = {
   you = { fig = 20, name = 'you', title = 'You' },
   tam = { fig = 1, name = 'Tam', title = 'Tam', trade = 'harpoon', gift = true, way = 'lineman', second = 'pilot', school = 'bone' },
@@ -47,13 +48,13 @@ C.FRIENDS = { { 'tam', 'tallow', 'copy' }, { 'loosely', 'spill', 'tuck' }, { 'pu
 C.TRADES = { 'lead', 'harpoon', 'wreck', 'lamp', 'bell', 'tide', 'bone', 'pilot' }
 C.LEVELS = { 1, 3, 6, 10 }
 C.SCHOOLS = { 'lamp', 'bell', 'brine', 'bone' }
--- everybody as the hall has them. o: trade, way, school, level, all, friends
+-- everybody as the hall has them. o: trade, way, school, level, all, friends, salt, and home: what each one who has walked home left behind
 function C.drill(o)
   local function one(kind, p, me)
     local q = {}
     for k, v in pairs(p) do q[k] = v end
-    q.level, q.all = o.level, o.all
-    if me then q.trade, q.way, q.school, q.second = o.trade, o.way, o.school, o.trade == 'bell' and 'harpoon' or 'bell' end
+    q.level, q.all, q.gone = o.level, o.all, (o.home or {})[kind]
+    if me then q.salt = o.salt; q.trade, q.way, q.school, q.second = o.trade, o.way, o.school, o.trade == 'bell' and 'harpoon' or 'bell' end
     return P.make(kind, q)
   end
   one('you', C.PEOPLE.you, true)
@@ -67,21 +68,28 @@ C.BEFORE = { you = K.you, tam = K.tam, tallow = K.tallow, copy = K.copy }
 function C.hall_fight(id, o)
   local d, n, at = C.fights[id] or C.halls[id], { 'you' }, 0
   for _i, f in ipairs(C.FRIENDS[o.friends]) do n[#n + 1] = f end
-  local q = {}
+  local q, l = {}, {}
   for k, v in pairs(d) do q[k] = v end
-  q.units, q.rank = {}, o.level - 3
-  for i, u in ipairs(d.units) do
-    if u[1] == 'you' or C.BEFORE[u[1]] or C.PEOPLE[u[1]] then at = at + 1; q.units[i] = { n[at], u[2], u[3] } else q.units[i] = u end
+  q.units, q.rank = l, o.level - 3
+  for _i, u in ipairs(d.units) do
+    if C.PEOPLE[u[1]] then
+      at = at + 1
+      if not (o.out or {})[n[at]] then l[#l + 1] = { n[at], u[2], u[3] } end      -- whoever is still out there is not here
+    else l[#l + 1] = u end
   end
   q.id = 'h_' .. id
   return q
 end
-C.HALLS = { 'slip', 'low', 'light' }
+C.HALLS = { 'slip', 'low', 'light', 'sheet', 'under', 'stair' }
+C.SHORT = { slip = 'The Slipway', low = 'Low Landing', light = 'False Light', sheet = 'Under the Sheet', under = 'Understudies', stair = 'The Last Stair' }
+C.BACK = { 'you', 'tam', 'tallow', 'copy', 'loosely', 'spill', 'tuck', 'purl' }
+C.HEARD = { slip = 'harriet', low = 'nineteen', light = 'thrift' }      -- the name that is said in the page before each
 function C.title(id) id = id:gsub('^h_', ''); return (C.fights[id] or C.halls[id] or C.fights.low).title end
 C.halls = {
   slip = { id = 'slip', title = 'The Slipway',
-    units = { { 'you', 0, 2 }, { 'tam', 0, 1 }, { 'tallow', 0, 4 }, { 'copy', 1, 3 }, { 'wrecker', 3, 0 }, { 'caller', 3, 3 }, { 'bailiff', 4, 1 }, { 'curate', 5, 3 },
+    units = { { 'you', 0, 2 }, { 'tam', 0, 1 }, { 'tallow', 0, 4 }, { 'copy', 1, 3 }, { 'caller', 3, 4 }, { 'wrecker', 4, 4 }, { 'wrecker', 3, 0 }, { 'curate', 5, 2 },
       { 'rock', 2, 1 }, { 'barrel', 3, 2 }, { 'rock', 5, 4 } },
     ground = { brine = { 3, 4, 4, 4, 4, 3, 2, 4 }, oil = { 3, 1 } }, bag = { bandage = 2, pitch = 1, oil = 1, salt = 1 } },
 }
+for k, v in pairs(Late.places) do C.halls[k] = v end
 return C

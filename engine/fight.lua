@@ -10,7 +10,8 @@ local DIR = { { 0, -1 }, { 1, 0 }, { 0, 1 }, { -1, 0 } }
 F.DEPTH = {
   { name = 'Slack Water', atk = -2, life = 0.8, harm = 0.8, waits = 2 },
   { name = 'The Ebb', atk = 0, life = 1, harm = 1, waits = 3 },
-  { name = 'The Flood', atk = 2, life = 1.2, harm = 1.2, waits = 4, gang = true },
+  { name = 'The Flood', atk = 2, life = 1.2, harm = 1.2, waits = 4, gang = true, strict = true },       -- strict: no slip in a name is forgiven, and none are kept
+  { name = 'Drowned', atk = 2, life = 1.2, harm = 1.2, waits = 4, gang = true, strict = true, walk = true },      -- walk: whoever is taken walks home
 }
 
 ------------------------------------------------------------------ chance: small numbers only, kept in the state
@@ -38,7 +39,7 @@ local at = F.at
 function F.ground(S, c, r) local g = S.ground[key(c, r)]; return g and g.k or nil end
 local ground = F.ground
 function F.lay(S, c, r, k, t)
-  if not on(c, r) then return end
+  if not on(c, r) or S.out and S.out.c == c and S.out.r == r then return end      -- nothing lies on a stair
   S.ground[key(c, r)] = k and { k = k, t = t } or nil
   S.gver = (S.gver or 0) + 1
 end
@@ -91,11 +92,14 @@ F.spent = spent
 function F.swell(S, u, n) if u and u.side == 1 and not spent(u) then u.swell = min(6, (u.swell or 0) + n) end end
 local function check_over(S)
   if S.over then return end
-  local h, f = false, false
+  local h, f, out = false, false, false
   for _i, u in ipairs(S.units) do
-    if up(u) then if u.side == 1 then h = true elseif u.side == 2 then f = true end end
+    if up(u) then if u.side == 1 then h = true elseif u.side == 2 then f = true end elseif u.gone == 'out' then out = true end
   end
-  if not h then S.over = 'lost' elseif not f and not S.lesson then S.over = 'won' end
+  if not h and out then                        -- everybody who could is up the stair. Whoever is under is left
+    S.over = 'won'
+    for _i, u in ipairs(S.units) do if u.side == 1 and not u.gone then u.gone = 'taken'; S.left = (S.left or 0) + 1 end end
+  elseif not h then S.over = 'lost' elseif not f and not S.lesson and not (S.more and #S.more > 0) then S.over = 'won' end
 end
 F.check_over = check_over
 function F.leave(S, u, how)                    -- how: dead, left
@@ -114,6 +118,7 @@ function F.hurt(S, t, n, from, sort)
   if sort == 'fire' and k.oak then n = n + 4 end
   if sort == 'fire' and k.burns then n = n + 1 end
   if t.side == 1 and S.shield and S.shield == S.round then note(S, 'spared', t); return 0 end
+  if k.wrapped then note(S, 'wrapped', t); return 0 end      -- nothing hurts it until somebody says what it is
   if t.ward then                               -- a ward takes the first of it
     local w = min(n, t.ward)
     t.ward = t.ward > w and t.ward - w or nil
@@ -581,6 +586,7 @@ function F.can(S, u, name, t)
   if s.on == 'foe' and (t.side ~= 2 or not up(t)) then return false, 'Not a foe' end
   if s.on == 'friend' and (t.side ~= 1 or t.gone or (t.under and not s.under)) then return false, 'Not a friend' end
   if s.on == 'other' and (t.side ~= 1 or t.id == u.id or not up(t)) then return false, 'Not a friend' end
+  if (s.on == 'friend' or s.on == 'other') and u.kind == 'you' and t.id ~= u.id and F.kind(t).strange then return false, 'A stranger' end      -- they came back, and do not know you
   if s.on == 'square' and s.where and not s.where(S, t, u) then return false, 'Not there' end
   if s.on == 'any' and (t.id == u.id or t.gone or t.under or not t.side or (t.side == 0 and not F.kind(t).push)) then return false, 'Not that' end
   if s.fits and not s.fits(t, u, S) then return false, s.unfit or 'No need' end
@@ -610,7 +616,7 @@ function F.act(S, u, name, t)
   if s.on == 'foe' then u.hid = nil; if s.harm and not s.craft then u.aimed = nil end end
   if s.after and (not s.attr or n > 0 or not s.harm and S.roll.hit) then s.after(S, u, t, n) end
   if s.tried then s.tried(S, u, t) end
-  u.done = name
+  u.done, u.last = name, name
   check_over(S)
   return true
 end
@@ -641,7 +647,7 @@ function F.use(S, u, item, t)
   if not F.can_use(S, u, item, t) then return false end
   S.bag[item] = S.bag[item] - 1
   u.acts = u.acts - 1
-  S.roll = nil; S.again = nil
+  S.roll = nil; S.again = nil; u.last = item
   note(S, 'used_' .. item, u, t.id and t or nil, F.ITEM[item].act(S, u, t))
   check_over(S)
   return true
@@ -669,7 +675,7 @@ end
 function F.speak(S, u, t, line)
   local l = line.l
   if u.acts < (l.cost or 1) then return false end
-  u.hid = nil
+  u.hid, u.last = nil, 'talk'
   u.acts = u.acts - (l.cost or 1)
   S.again = nil
   local ok = true
@@ -684,7 +690,8 @@ function F.speak(S, u, t, line)
   if f then f(S, u, t) end
   S.talked = (S.talked or 0) + (ok and 1 or 0)
   check_over(S)
-  return true, ok, ok and l.yes or l.no
+  local say = ok and l.yes or not ok and l.no or nil
+  return true, ok, type(say) == 'function' and say(S, u, t) or say
 end
 
 ------------------------------------------------------------------ what a foe means to do: shown over its head, and then done
@@ -752,7 +759,7 @@ function F.stands_for(S, t)
   for _i, h in ipairs(F.heroes(S)) do if h.stand == S.round and h.id ~= t.id and dist(h, t) <= (F.has(h, 'seawall') and 2 or 1) then return h end end
   return t
 end
-F.BLOW = { grip = true, grasp = true, attends = true, cuts = true, throws = true, bites = true, turns = true }   -- what somebody else can take for you
+F.BLOW = { copies = true, strikes = true, grip = true, grasp = true, attends = true, cuts = true, throws = true, bites = true, turns = true }   -- what somebody else can take for you
 function F.lands_on(S, it)                     -- who an intent will really hurt
   local t = it.t and S.units[it.t]
   return t and F.BLOW[it.what] and F.stands_for(S, t) or t
@@ -840,16 +847,70 @@ function F.their_turn(S)
     local l = F.take_log(S)
     if #l > 0 then add({ what = 'ground', more = l, n = 0 }) end
   end
+  if not S.over then
+    F.rise(S)
+    local l = F.take_log(S)
+    if #l > 0 then add({ what = 'ground', more = l, n = 0 }) end
+  end
   check_over(S)
   S.round = S.round + 1
   F.your_turn(S)
   return out
 end
+-- the water comes up a row at a time, S.rise being the next to go, and S.more come in with it: { round, kind, c, r }
+function F.rise(S)
+  local c = S.rise
+  if c and c >= 0 then
+    for r = 0, F.H - 1 do F.wet(S, c, r) end
+    S.rise = c - 1
+    note(S, 'rises', nil, nil, F.H)
+  end
+  local n = 0
+  for i = #(S.more or {}), 1, -1 do
+    local q = S.more[i]
+    if q[1] <= S.round then
+      local best, bd                           -- as near as there is room to where they were to be
+      for a = 0, F.W - 1 do for b = 0, F.H - 1 do
+        local d = abs(a - q[3]) * 3 + abs(b - q[4])
+        if not at(S, a, b) and (not bd or d < bd) and not (S.out and S.out.c == a and S.out.r == b) then best, bd = { a, b }, d end
+      end end
+      if best and bd <= 7 then
+        table.remove(S.more, i)
+        local k = F.KIND[q[2]]
+        local life = F.life_of(S, k)
+        local u = { id = #S.units + 1, kind = q[2], side = 2, c = best[1], r = best[2], hp = life, max = life, acts = 0 }
+        S.units[u.id] = u
+        if k.start then k.start(S, u) end
+        n = n + 1
+      end
+    end
+  end
+  if n > 0 then note(S, 'more', nil, nil, n) end
+end
+function F.life_of(S, k, life) return floor((life or k.life or 1) * F.DEPTH[S.depth].life * (S.soft or 1) * (1 + .13 * (S.rank or 0)) + 0.5) end
+-- up the stair, and out of it. It takes a whole turn, and there is room for one
+function F.can_climb(S, u)
+  if not S.out then return false, 'No stair' end
+  if not up(u) then return false, 'Gone under' end
+  if u.c ~= S.out.c or u.r ~= S.out.r then return false, 'Too far' end
+  if u.held then return false, 'Held' end
+  if u.acts < 2 then return false, 'Two actions' end
+  return true
+end
+function F.climb(S, u)
+  if not F.can_climb(S, u) then return false end
+  u.acts = 0; S.again, S.roll = nil, nil
+  note(S, 'climbed', u)
+  freed(S, u)
+  u.gone = 'out'
+  check_over(S)
+  return true
+end
 function F.your_turn(S)
   S.was0 = S.was
   S.was = {}
   for i, u in ipairs(S.units) do if u.side == 1 then S.was[i] = u.hp end end
-  for _i, u in ipairs(S.units) do if u.side == 1 then u.acts = up(u) and 2 or 0; u.done = nil end end
+  for _i, u in ipairs(S.units) do if u.side == 1 then u.acts = up(u) and 2 or 0; u.done, u.last = nil, nil end end
   S.log = {}; S.roll = nil; S.again = nil
 end
 
@@ -861,16 +922,19 @@ function F.new(def, depth, seed, party)
   local S = { v = 1, id = def.id, depth = depth or 2, round = 1, units = {}, ground = {}, log = {}, gver = 1,
     rnd = { seed % 30000 + 1, seed // 7 % 30000 + 1, seed // 49 % 30000 + 1 }, bag = {}, gift = {}, lesson = def.lesson }
   for k, v in pairs(def.bag or {}) do S.bag[k] = v end
-  local d = F.DEPTH[S.depth]
   S.rank = def.rank and def.rank ~= 0 and def.rank or nil             -- how far above level 3 this is meant to be: more life, more harm, and better throws for foes
   S.soft, S.ease, S.all_for = def.soft, def.ease, def.all_for         -- soft: how much of their life and harm foes have here. ease: less on their rolls
+  S.out = def.out and { c = def.out[1], r = def.out[2] } or nil        -- the foot of a stair
+  S.rise = def.rise
+  if def.more then S.more = {}; for j, q in ipairs(def.more) do S.more[j] = { q[1], q[2], q[3], q[4] } end end
+  if def.called then S.called = {}; for k in pairs(def.called) do S.called[k] = true end end      -- names that have been said since the last sleep
   local i = 0
   for _i, q in ipairs(def.units) do
     local k = F.KIND[q[1]]
     if k and not (party and k.side == 1 and not party[q[1]]) then     -- somebody who is not with you is not there
     i = i + 1
     local life = q.life or k.life or 1
-    if k.side == 2 then life = floor(life * d.life * (S.soft or 1) * (1 + .13 * (S.rank or 0)) + 0.5) end
+    if k.side == 2 then life = F.life_of(S, k, life) end
     S.units[i] = { id = i, kind = q[1], side = k.side or 0, c = q[2], r = q[3], hp = life, max = life, acts = 0, breath = k.breath, swell = k.side == 1 and 0 or nil }
     if k.gift or (k.side == 1 and S.depth == 1) then S.gift[i] = true end
     local p = party and party[q[1]]

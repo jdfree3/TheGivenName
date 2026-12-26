@@ -26,6 +26,7 @@ function P.learned(trade, school, level, all)
   for i, at in ipairs({ 7, 8 }) do if level >= at then l[#l + 1] = s[6 + i] end end
   return l
 end
+-- o.gone: what was left behind by somebody who has walked home, 'matter', 'trade' or 'you'. They are Drowned from then on
 -- o: name, title, fig, trade, level, way, school, second, all, salt, armor, attrs, oak, drowned, gift, rest of a KIND
 function P.make(kind, o)
   local t = F.TRADES[o.trade]
@@ -33,13 +34,15 @@ function P.make(kind, o)
   local k = { side = 1, trade = t.name, level = lv }
   for n, v in pairs(o) do if k[n] == nil and n ~= 'attrs' then k[n] = v end end
   k.of = o.trade
+  if o.gone then k.drowned, k.hush, k.swims = true, true, true; k.strange = o.gone == 'you' or nil end
+  local bare = o.gone == 'trade'               -- they still have the hands for it, and none of the rest
   for n, v in pairs(a) do k[n] = v end
   for i, at in ipairs(RISE) do if lv >= at then local n = LEAN[o.trade][(i - 1) % 2 + 1]; k[n] = math.min(8, k[n] + 1) end end
   k.life = 10 + 2 * k.brawn + 2 * lv + (o.trade == 'lead' and 4 or 0)
   k.guard = 9 + k.grace + (o.armor or 2) + (o.trade == 'lead' and 2 or 0)
   k.move = o.move or 3
   k.does, k.more, k.breaker, k.ways = { t.blow, t.two[1], t.two[2] }, {}, t.breaker, nil
-  local w = lv >= 3 and F.WAYS[o.way or t.ways[1]]
+  local w = lv >= 3 and not bare and F.WAYS[o.way or t.ways[1]]
   if w then
     k.ways = { [o.way or t.ways[1]] = true }
     k.way, k.always = w.name, w.always
@@ -47,9 +50,9 @@ function P.make(kind, o)
     if lv >= 6 then k.more[2] = w.two[2] end
   end
   local s = F.TRADES[o.second or '']
-  if s and lv >= 5 and s ~= t then k.more[#k.more + 1] = s.blow end
+  if s and lv >= 5 and s ~= t and not bare then k.more[#k.more + 1] = s.blow end
   local craft = t.school
-  for _i, n in ipairs(P.learned(o.trade, o.school, lv, o.all)) do k.more[#k.more + 1] = n; craft = true end
+  for _i, n in ipairs(bare and {} or P.learned(o.trade, o.school, lv, o.all)) do k.more[#k.more + 1] = n; craft = true end
   if #k.more == 0 then k.more = nil end
   if craft or (w and F.SKILL[w.two[1]].craft) then k.breath = 3 + k.nerve + (lv >= 5 and 2 or 0) + (lv >= 8 and 2 or 0) else k.breath = nil end
   k.lamp = o.trade == 'lamp' or nil

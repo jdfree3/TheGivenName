@@ -16,6 +16,9 @@ Shared by both apps. `apps/*/prebuild.py` copies these modules into the build, s
 | `gear.lua` | What a thing in the hand, on the back or on the cord does in a fight |
 | `fight.lua` | The rules of a fight. No drawing and no words, so bots can play it. A fight is a plain table that can be saved as it stands |
 | `foes.lua` | What each kind of foe means to do, does, and can be told |
+| `trades.lua` | All eight trades, the sixteen callings and the four schools: every working, and what belongs to whom |
+| `people.lua` | Puts a fighter together from a trade, a level, a calling, a school, Salt, and what was left behind on the walk home |
+| `aloud.lua` | Names said aloud: what was typed, whether slips are forgiven, and what answers. Each app fills in its own names |
 | `teach.lua` | The yard where fighting is learned, and the pages behind the heading of a fight. The words of the yard come from the app |
 | `words.lua` | What happened, as sentences. The foes' own lines come from a `words.txt` |
 | `board.lua` | The board, your turn, and theirs as a numbered plate |
@@ -96,6 +99,14 @@ host on top, so a blow costs almost nothing.
 `python3 tests/fights.py 200 novice` plays bots straight on the rules: `novice` presses the first button, `plain` thinks one
 step ahead, `good` uses everything, `talker` never strikes, `random` is random. Add `low`, `light`, `butts`, `hole`, `rent`, `1`, `2` or `3` to narrow it.
 
+A fight can also have `out` (the foot of a stair, where a hero can leave by a whole turn), `rise` (the next column to go under water, one a round), `more`
+(who comes in later: round, kind, column, row) and `called` (names already used since the last sleep). A kind with `wrapped` cannot be hurt until
+`truth` is said aloud, and then `named` is run. A kind with `boss` is refused by the Passing bell. `apps/lab/app/src/late.lua` has one of each, and
+`apps/lab/terms.txt` explains them: an app's own terms are added to the shared ones.
+
+`python3 tests/halls.py 30 novice` plays bots through the Lab's drill hall, every trade and calling at four levels. Add trades, places (`sheet`, `under`, `stair`)
+or `depth3` to narrow it. The verb in `[have|has]` goes with whoever was named last before it.
+
 ## Tests
 
 `python3 tests/given_test.py`, `python3 tests/lab_test.py` and `python3 tests/day_test.py` run on `tests/pc.py`, a pretend reader with the
@@ -111,6 +122,7 @@ bots through its fights with whoever would be there by then. Both print codes an
 
 ```
 git clone https://github.com/jdfree3/XteinkStuff ../xteinkstuff
-python3 ../xteinkstuff/tools/build_app.py apps/lab
+python3 ../xteinkstuff/tools/build_app.py apps/lab              # for the tests: the day and the hall
+LEAN=1 python3 ../xteinkstuff/tools/build_app.py apps/lab       # for the reader: without the day
 python3 ../xteinkstuff/tools/build_app.py apps/given
 ```

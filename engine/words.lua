@@ -18,12 +18,17 @@ local function cap(s)                          -- the first letter, past an open
   return q .. r:sub(1, 1):upper() .. r:sub(2)
 end
 W.cap = cap
-function W.name(u) return u and F.kind(u).name or 'nobody' end
+function W.name(u) return u and (u.name or F.kind(u).name) or 'nobody' end
 local function you(u) return u and u.kind == 'you' end
 -- {T} and so on, and [a|b]: a for you, b for anybody else
 local function fill(s, S, v)
-  local who = v.T or v.U or v.A
-  s = s:gsub('%[([^|%]]*)|([^%]]*)%]', function(a, b) return you(who) and a or b end)
+  local who, at = v.T or v.U or v.A, 1
+  s = s:gsub('()%[([^|%]]*)|([^%]]*)%]', function(p, a, b)      -- the verb goes with whoever was named last before it
+    local x
+    for k in s:sub(at, p):gmatch('{(%u)s?}') do x = v[k] or x end
+    who, at = x or who, p
+    return you(who) and a or b
+  end)
   s = s:gsub('{(%a+)}', function(k)
     if k == 'Ts' then return you(v.T) and 'your' or W.name(v.T) .. '\u{2019}s' end
     if k == 'n' then return tostring(v.n or 0) end
@@ -81,6 +86,10 @@ local PLAIN = {
   bled = 'The barb is still in. {n} harm to {A}.',
   worn = 'It goes on wearing away: {n} harm to {A}.',
   knits = '{A} [knit|knits] a little more. {n} life back.',
+  patched = '{A} [have|has] {n} life back.',
+  wrapped = 'It goes into {A}, and nothing comes of it.',
+  rises = 'The water comes up another row.',
+  climbed = '{A} [go|goes] up the stair, and [do|does] not look round.',
   salted = 'It leaves some of itself behind. {A} [have|has] 1 more Salt.',
   hides = '{A} [are|is] not there any more. Nobody saw anybody go.',
   fooled = '{A} [have|has] been told something, and now [look|looks] at a friend in a new way.',
@@ -148,7 +157,7 @@ local PLAIN = {
   bond = 'It is the same bone now. What {A} [take|takes], {B} [take|takes].',
   b_lights = '{A} [put|puts] every light out at once. When you can see again there is nobody of yours to be seen.',
   b_high = '{A} [call|calls] it in. It comes up to the knee, everywhere, and takes them back with it.',
-  b_bones = '{A} [know|knows] the name of every bone in {B}, and [say|says] them. {n} harm.',
+  b_bones = '{A} [know|knows] the name of every bone there is, and [say|says] them all to {B}. {n} harm.',
   b_hands = '“All hands,” {A} [say|says], not loudly. Everybody has another action, and is 3 better at everything.',
   b_no = '{A} [say|says] no. It is not loud. Until your next turn nothing hurts anybody.',
   b_line = '{A} [throw|throws], and [let|lets] out all the line there is, and then [take|takes] it in. {n} harm.',
@@ -160,6 +169,7 @@ function W.note(S, l)
   local a, b = l.a and S.units[l.a], l.b and S.units[l.b]
   if l.what == 'dead' then return W.pick(S, a.kind .. '.dead', { T = a }) or fill('{A} [are|is] dead.', S, { A = a }) end
   if l.what == 'tolled' and (l.n or 0) == 0 then return 'Nobody was standing in brine. It is a good bell, though.' end
+  if l.what == 'more' then return l.n == 1 and 'Somebody has come in with it.' or 'Some more have come in with it.' end
   if l.what == 'dragged' then return fill(l.n == 1 and '{A} [come|comes] a square nearer.' or '{A} [come|comes] {n} squares nearer.', S, { A = a, n = l.n }) end
   if l.what == 'burned' and (l.n or 0) == 0 then return nil end
   local t = PLAIN[l.what]
@@ -217,7 +227,7 @@ function W.label(it)
   return s
 end
 local MEANS = {
-  turns = 'It believes something about {T}, and means to do something about it, for {n}.', spoiled = 'It has lost hold of what it was going to do.', flees = 'It is going to get away from all of you.', lured = 'It has seen a light, and is going to look.',
+  turns = 'It has heard something about {T}, and will act on it: {n} harm.', spoiled = 'It has lost hold of what it was going to do.', flees = 'It is going to get away from all of you.', lured = 'It has seen a light, and is going to look.',
   grip = 'It means to take hold of {T}, for {n}.', squeeze = 'It has {T}, and will squeeze for {n}.', grasp = 'It has come for {T}: {n} harm.',
   calls = 'It means to call {T} nearer, for {n}.', attends = 'It means to attend to {T}, for {n}.', cuts = 'He means to cut {T}, for {n}.',
   throws = 'He means to throw fire at {T}, for {n}.', lights = 'He means to light the oil {T} [are|is] standing in.', bites = 'It has seen {T}, and bites for {n}.',
@@ -225,9 +235,10 @@ local MEANS = {
 }
 function W.means(S, f, it)
   local t = it.t and S.units[it.t]
+  local own = F.kind(f).means and not MEANS[it.what] and F.kind(f).means(S, f, it, fill)      -- some have more to say for themselves
+  if own then return own end
   if it.what == 'waits' then return it.n and 'It is waiting for somebody to be poorly. That is ' .. it.n .. ' of ' .. F.DEPTH[S.depth].waits .. '.' or 'It waits.' end
   if it.what == 'comes' then return t and fill('Coming for {T}, and not there yet.', S, { T = t }) or 'Keeping its distance.' end
-  if not MEANS[it.what] and F.kind(f).means then return F.kind(f).means(S, f, it, fill) end
   local s, other = fill(MEANS[it.what] or '', S, { T = t, n = it.n }), F.lands_on(S, it)
   if other and other ~= t then s = s .. fill(' {A} [are|is] in the way, and will take it.', S, { A = other }):gsub('^ (%l)', function(c) return ' ' .. c:upper() end) end
   return s

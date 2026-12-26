@@ -13,6 +13,8 @@ import packer, scenes
 build, SEALED = Path(sys.argv[1]), ROOT / 'sealed/data'
 (build / 'data').mkdir(exist_ok=True)
 packer.engine(build)
+for p in ('trades.lua', 'people.lua'):                 # the late rules, still in the Lab. Everything here is held in memory, and there is not much of it
+    (build / 'src' / p).unlink()
 for src, name in (('1', 'cast'), ('2', 'day'), ('3', 'yard')):
     (build / 'src' / (name + '.lua')).write_text((SEALED / (src + '.lua')).read_text())
 cast, day = (SEALED / '1.lua').read_text(), (SEALED / '2.lua').read_text()

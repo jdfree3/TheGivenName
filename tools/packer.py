@@ -264,10 +264,11 @@ def words(build, path):
     return len(out)
 
 
-def terms(build):
+def terms(build, more=None):
     """what everything in a fight is called: key, name, the terms explained beneath it, text"""
     out, keys, wants = [], set(), []
-    for n, l in enumerate((ROOT / 'engine/terms.txt').read_text().split('\n'), 1):
+    src = (ROOT / 'engine/terms.txt').read_text() + (Path(more).read_text() if more else '')      # more: what only this app has
+    for n, l in enumerate(src.split('\n'), 1):
         if not l or l.startswith('#'):
             continue
         c = l.split('\t')

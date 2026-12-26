@@ -26,6 +26,9 @@ Josh does not know the plot and wants it kept from him until he has finished one
 * Every new skill, foe or term in a fight needs its entry in `engine/terms.txt`; `tests/lab_test.py` holds the numbers there against the rules.
 * With medium letters a page fits on one leaf: about 65 words under a plate, 90 beside a mask, 105 on a page by itself. A page that is a little over is set closer by itself. `tests/shelf_test.py` fails when one still runs over.
 * The game wears the bone look, by day and after dark, which Josh chose on 25 December 2026. Every new screen uses `U.sheet`, `U.l`, `U.w`, `U.r`, `U.y` and `U.low`, so that it works on bone and on the plain page, and puts its sheet down before any picture or circle that lies on it. Pages before the first morning say in `D.sky` whether they are day or dark. Every page is to be read at an hour that is true: `D.way` says it for the road and the night. Two buttons side by side take labels of about 200 px, three take 120. A new face goes in `sealed/data/pics.txt`, then `python3 look.py cast` in the workshop. `props.py` there cuts out what goes on the player's mask.
+* The rules of the later acts are in the Lab's drill hall and in `docs/late-rules.md`: eight trades, callings, schools, Salt, names said aloud, three bosses, the walk home. `python3 tests/halls.py 30 novice` weighs them. The Lab's own names and bosses are in `apps/lab/app/src/late.lua`; the game's go in `sealed/data`, never in `engine/`.
+* Everything in an app is held in memory at once, and the reader has about 1 MB. Build the Lab without `LEAN=1` for the tests, and with it for Josh. Before a build goes out, compare its code and its fights with the table under Room in `docs/late-rules.md`.
+* Do not run two of the long tests at once: together they run out of memory here.
 * Show the version at the bottom right of the title page.
 * Icon: thin line style, no border, see `docs/icon-style.md` in XteinkStuff.
 

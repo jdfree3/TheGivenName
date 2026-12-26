@@ -164,3 +164,5 @@ s.splint	Splint	guard,limps,bleeds,held,breath	You, or a friend beside you, do n
 s.bear	Wear the bear	deep,harm,breath	10 more Life than there was room for, and for 3 rounds 5 more harm with everything that lands. Once a fight.
 s.bond	Same bone	deep,breath	You and one foe up to 4 squares away have the same bones for the rest of the fight. Whatever hurts you does as much harm to it.
 m.turns	At its own		It has been told something, and means to take it up with a friend.
+s.aloud	A name aloud	action	You type a name, and say it. If something answers to it, it comes, once a fight. That is an action. A name that nobody answers to costs nothing. On the Flood and below it, it has to be spelled right, and nothing is kept for you.
+s.climb	The stair	action,under	There is room for one. Going up takes a whole turn, from the foot of it. When everybody who can has gone up, the fight is over, and anybody still under is left behind.

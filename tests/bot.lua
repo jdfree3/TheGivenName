@@ -2,6 +2,7 @@
 local F = ...
 local dist, up = F.dist, F.up
 local B = {}
+-- B.aloud: names, if the app has any. Set by whoever loads this
 local function rnd(S2, n) S2.x = (S2.x * 171 + 7) % 30269; return S2.x % n + 1 end
 -- everything a hero could do now: { act = function, score }
 local function options(S, u)
@@ -26,6 +27,11 @@ local function options(S, u)
   end
   for _, i in ipairs({ 'oil', 'salt' }) do for c = 0, 5 do for r = 0, 4 do local q = { c = c, r = r }; if F.can_use(S, u, i, q) then add(i, F.use, S, u, i, q) end end end end
   if F.kind(u).lamp then add('cover', F.cover, S, u) end
+  if F.can_climb(S, u) then add('climb', F.climb, S, u) end
+  if B.aloud then
+    for _, q in ipairs(B.aloud.NAMES) do if not (S.called or {})[q[1]] then add('aloud', B.aloud.say, S, u, q[2]) end end
+    for _, f in ipairs(F.foes(S)) do if F.kind(f).wrapped and (f.asked or 0) >= 3 then add('truth', B.aloud.say, S, u, F.kind(f).truth:match('^[^,]+')) end end
+  end
   return o
 end
 B.options = options
@@ -37,16 +43,18 @@ local function value(S, talker)
   local v = 0
   for _, u in ipairs(S.units) do
     if u.side == 1 then
-      if u.gone then v = v - 60 elseif u.under then v = v - 45 else
+      if u.gone == 'out' then v = v + u.hp + 60 elseif u.gone then v = v - 60 elseif u.under then v = v - 45 else
         v = v + u.hp + 8 + (u.swell or 0) * 0.8 + (u.breath or 0) * 0.7 + (u.light and 5 or 0) - (u.held and 9 or 0)
         if u.hp * 2 < u.max then v = v - 6 end
         v = v + (u.ward or 0) * .4 + (u.splint or 0) + (u.knit or 0) * 2.2 - (u.limp and 5 or 0) - (u.bleed or 0) * 3 + (u.hid and 1 or 0) + (u.aimed and 4 or 0) + (u.bond and 6 or 0) + math.min(2, u.acts) * 1.1
         if u.ox == S.round and u.acts > 0 then v = v + 2 * math.min(2, u.acts) end
         if F.ground(S, u.c, u.r) == 'fire' then v = v - 6 end
         if F.ground(S, u.c, u.r) == 'oil' then v = v - 1 end
+        if S.out then v = v - 4.5 * dist(u, S.out) - (F.ground(S, u.c, u.r) == 'brine' and 3 or 0) end
       end
     elseif u.side == 2 and up(u) then
       v = v - u.hp * 0.9 - 16
+      if F.kind(u).wrapped then v = v - 45 + 9 * math.min(3, u.asked or 0) end
       if u.stun then v = v + 5 end
       if u.wait then v = v + u.wait * 3 end
       if u.paid then v = v + 14 end
@@ -73,6 +81,21 @@ local function novice(S, S2)
       if S.over or not up(u) or u.acts < 1 then break end
       local d = F.kind(u).does[1]
       local done
+      if S.out then                            -- they have been told to get to the stair
+        if F.can_climb(S, u) then done = F.climb(S, u)
+        elseif u.c == S.out.c and u.r == S.out.r then break
+        else
+          local q, bd
+          for _, w in ipairs(F.reach(S, u)) do local x = dist(w, S.out) + w.harm; if not bd or x < bd then q, bd = w, x end end
+          if q and bd < dist(u, S.out) then done = F.move(S, u, q) end
+        end
+      end
+      for _, t in ipairs(S.units) do           -- and to ask what the thing is. They guess it after four answers
+        if not done and t.side == 2 and up(t) and F.kind(t).wrapped then
+          if (t.asked or 0) >= 4 then done = B.aloud.say(S, u, F.kind(t).truth:match('^[^,]+'))
+          elseif (S.asks or 0) ~= S.round then for _, l in ipairs(F.lines(S, u, t)) do if l.n == 1 and not done then done = F.speak(S, u, t, l); S.asks = S.round end end end
+        end
+      end
       for _, t in ipairs(S.units) do
         if t.side == 1 and not t.gone and not done and t.hp * 5 < t.max * 2 then
           if F.kind(u).does[3] == 'steady' and F.can(S, u, 'steady', t) then done = F.act(S, u, 'steady', t); B.taps = B.taps + 2
@@ -85,7 +108,7 @@ local function novice(S, S2)
       end
       if not done then
         local best
-        for _, t in ipairs(F.foes(S)) do if F.can(S, u, d, t) and (not best or t.hp < best.hp) then best = t end end
+        for _, t in ipairs(F.foes(S)) do if F.can(S, u, d, t) and not F.kind(t).wrapped and (not best or t.hp < best.hp) then best = t end end
         if best then F.act(S, u, d, best); done = true; B.taps = B.taps + 1.5
         else
           local f = F.nearest(S, u, F.foes(S))

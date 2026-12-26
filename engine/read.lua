@@ -32,7 +32,7 @@ local function odds_line(S, u, s, t)
   if t and t.side == 2 and F.up(t) then l = l .. ' Against ' .. W.name(t) .. ', Guard ' .. F.guard(S, t) .. ', that is ' .. F.odds(S, u, t, s.attr, s) .. ' in 20.' end
   return l
 end
-local MOVES = { bailiff = 'grip,squeeze', caller = 'grasp,calls', curate = 'attends,waits', wrecker = 'cuts,gang,runs', linkman = 'throws,lights,runs,home', lanternmouth = 'bites,drifts' }
+local MOVES = { bailiff = 'grip,squeeze', caller = 'grasp,calls', curate = 'attends,waits', wrecker = 'cuts,gang,runs', linkman = 'throws,lights,runs,home', lanternmouth = 'bites,drifts' }      -- an app adds its own
 Rd.MOVES = MOVES
 local function number(S, k)
   if k == 'waits' then return F.DEPTH[S.depth].waits end

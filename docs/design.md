@@ -272,7 +272,7 @@ Magic here is called craft, and it is a trade like any other. There are four sch
 
 ### The Great Names
 
-Six old things live on the sea floor, and each can be called once between sleeps. There is no button for them. You open **Speak a name**, the reader’s own keyboard comes up, and you type it. Case and small slips are forgiven on the gentler depths. On the Flood and Drowned they are not.
+Six old things live on the sea floor, and each can be called once between sleeps. There is no button for them. You open **Speak a name**, the reader’s own keyboard comes up, and you type it. Capitals never matter, and small slips are forgiven on the gentler depths. On the Flood and Drowned they are not.
 
 Each name is said aloud once, somewhere, by someone with a reason to say it. The same box works everywhere, in talk as well as in fights, and it knows far more than six words. Typing the wrong name at the right moment is one of the best jokes in the game and one of its worst mistakes.
 

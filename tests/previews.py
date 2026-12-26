@@ -33,16 +33,22 @@ def lab():
     def see(day=True):
         if day: A.day()
         A.H.refresh(True); h.run(1500); h.trouble(); o.append(h.shot())
+    H = A.HALL(); G = A.G
+    def fight(where, hour, friends=1, **kw):
+        H.fight, H.friends, H.depth = where, friends, 2
+        for k, v in kw.items(): H[k] = v
+        A.hour(hour); A.hall_go(); return G.S
+    def say(word):
+        G.mode = 'more'; G.list_of = None; A.H.refresh(True); h.run(1500)
+        q = min((q for q in A.U.hits.values() if q[3] == 480 and q[2] > 480), key=lambda q: q[2]); h.answer(word); h.tap(200, int(q[2] + q[4] / 2))
     A.open('home'); see(False)
-    A.hour('n'); A.open('look'); see(False)
-    q = [q for q in A.U.hits.values() if q[4] == 60]; h.tap(200, q[0][2] + 30)
-    S = A.G.S; A.G.tgt = 6; A.G.say = None; A.G.changed(); see(False)          # the dotted line and its arrow
-    o[-1] = (h.tap(90, 610), h.shot())[1]; A.G.plan = None              # a walk, shown before it is taken
-    A.G.sel = 2; S.units[2].hp, S.units[2].swell = 13, 4; A.G.tgt = 6; A.G.say = A.F.KIND.tam.about; A.F.flame(S, 3, 1, S.units[3]); A.G.changed(); see(False)
-    A.hour('d'); A.G.sel = 3; S.units[3].hp, S.units[3].swell = 12, 6; A.G.say = None; A.G.changed(); see(False)
-    h.hold(90, 610); o.append(h.shot()); A.G.S = None                 # what a skill does
-    for hour, at in (('n', '1'), ('d', '5')):
-        A.hour(hour); A.open('talk'); A.SAY.at = at; see(False)
+    H.trade, H.way, H.level = 'tide', 'spring', 6
+    A.open('hall'); see(False); H.fight = 'stair'; A.open('hall2'); see(False); H.salt = 8; A.open('salt'); see(False); H.salt = 0
+    fight('slip', 'd', 2); G.mode = 'craft'; see(False); G.mode = 'act'; say('Cold Harriet'); see(False)
+    S = fight('sheet', 'n', 3); G.tgt = 5; G.say = None; G.changed(); see(False); say('a clock'); see(False)
+    S = fight('under', 'd', 4); S.units[1].last = 'douse'; G.tgt = next(u.id for u in S.units.values() if u.of == 1); G.say = None; G.changed(); see(False)
+    S = fight('stair', 'n', 1); G.sure = True; G.end_turn(); see(False); G.mode = 'act'; G.say = None; u = S.units[1]; S.units[5].gone = 'left'; u.c, u.r = 1, 0; G.changed(); see(False)
+    A.G.S = None; A.open('home'); A.walk('tuck'); see(False)
     save('lab', o, 4)
 
 

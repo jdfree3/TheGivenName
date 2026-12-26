@@ -1,6 +1,7 @@
 -- The fight on the page: the board as one picture, your turn beneath it, and theirs as a numbered plate.
 -- The picture is built again only when something on the board has changed; choosing costs nothing.
 local H, P, R, U, F, W, Rd, Lk = require('host'), require('pics'), require('raster'), require('ui'), require('fight'), require('words'), require('read'), require('look')
+local Al = require('aloud')
 local G = { S = nil }
 -- The board is seen from a corner. CX, CY: what a column adds, across and down. RX, RY: what a row adds. OX, OY: the
 -- middle of square 0, 0, the corner at the left. Columns go off to the right and a little up, rows come down toward you and
@@ -60,14 +61,15 @@ local function figure(name)
   if not s then local b, e = P.bytes(name); s = { b, e }; spr[name] = s; nspr = nspr + 1 end
   return s[1], s[2]
 end
-local TILE = { salt = 3, fog = 2, brine = 0, oil = 1, fire = 1 }
+local TILE = { salt = 3, fog = 2, brine = 0, oil = 1, fire = 1 }      -- 4: the foot of a stair
 local LAYERS = { 'salt', 'fog', 'brine', 'oil' }
 local ground, ground_key
 -- what lies on each square, one character a square. Fire is drawn on the oil it burns, so it changes nothing here
 local function ground_of(S)
   local o = {}
   for i = 1, F.W * F.H do local g = S.ground[i]; o[i] = g and TILE[g.k] or '.' end
-  return table.concat(o) .. (S.lesson and 'y' or '') .. (U.look or '')
+  if S.out then o[F.key(S.out.c, S.out.r)] = 4 end
+  return table.concat(o) .. (S.lesson and 'y' or '') .. (U.look or '') .. (S.rise and S.rise >= 0 and '|' .. S.rise or '')
 end
 -- the slab, and the ground that lies on it
 local function lay_ground(S, key)
@@ -85,6 +87,15 @@ local function lay_ground(S, key)
         end
       end
     end
+  end
+  local next_ = tonumber(key:match('|(%d)$') or '')      -- where the water will be at the end of this round: three waves on each square
+  for r = 0, next_ and F.H - 1 or -1 do
+    if is(next_, r, '.') then local d, e = P.bytes('gnext'); local x, y = centre(next_, r); R.stamp(cv, d, e, x - (CX + RX + 2) // 2, y - (RY - CY + 2) // 2) end
+  end
+  local at = key:find('4', 1, true)
+  if at and at <= F.W * F.H then
+    local x, y = centre((at - 1) % F.W, (at - 1) // F.W)
+    for i = 0, 1 do local d, e = P.bytes('stair' .. i); R.stamp(cv, d, e, x - 88 + 96 * i, y - 157) end      -- in two pieces: it is wider than a stamp may be
   end
   return R.bmp(cv)
 end
@@ -154,7 +165,7 @@ local function disc(gg, x, y, n)               -- a number for the plate
 end
 -- no two in a fight stand alike. Those who come in numbers are drawn three ways, and take them in turn
 local THREE = { '', 'b', 'c' }
-local WAYS = { [4] = THREE, [6] = THREE, [12] = THREE, [19] = { '', 'b', 'c', 'd' } }       -- 19: a hand, where somebody has gone under
+local WAYS = { [4] = THREE, [6] = THREE, [12] = THREE, [19] = { '', 'b', 'c', 'd' }, [29] = { '', 'b', 'c', 'd' } }       -- 19: a hand, where somebody has gone under
 local function shape(S, u, right)
   local fig, n = u.under and 19 or F.kind(u).fig, 1
   if not WAYS[fig] then return string.format('f%02d%s', fig, right and 'r' or '') end
@@ -228,9 +239,9 @@ function G.picture(gg, S, o)
   for _i, u in ipairs(S.units) do
     if not u.gone then
       local x, y = centre(u.c, u.r)
-      gg:rect(x - 34, y + BY - 18, 68, 36, { line_width = u.side == 1 and 3 or 1 })
-      gg:text(x - 30, y + BY - 18, W.cap(F.kind(u).name:gsub('^the ', ''):gsub('^an? ', '')):sub(1, 5), { font = kit.font('small') })
-      if u.side > 0 then gg:text(x - 30, y + BY - 2, tostring(floor(u.hp)), { font = kit.font('small') }) end
+      gg:rect(x - 28, y + BY - 18, 56, 36, WHITE); gg:rect(x - 28, y + BY - 18, 56, 36, { line_width = u.side == 1 and 3 or 1 })
+      gg:text(x - 23, y + BY - 17, W.cap(F.kind(u).name:gsub('^the ', ''):gsub('^an? ', '')):sub(1, 4), { font = kit.font('small') })
+      if u.side > 0 then gg:text(x - 23, y + BY - 3, tostring(floor(u.hp)), { font = kit.font('small') }) end
     end
   end
   return false
@@ -398,7 +409,7 @@ local function finish_action(lines, r)
   changed()
   for _i, l in ipairs(W.notes(S, F.take_log(S))) do lines[#lines + 1] = l end
   if S.again then lines[#lines + 1] = 'That roll may be thrown again, once a fight.' end
-  G.say = nil
+  G.say, G.told = nil, nil
   if #lines > 0 then                           -- three small lines is all the room there is
     local w = S.look and (r and 358 or 431) or r and 374 or 448      -- the bone is a little narrower than the page
     local function long() return #U.wrap(table.concat(lines, ' '), w, 'small') > 3 end
@@ -516,7 +527,7 @@ local function describe(t)                     -- what is known of the one you a
     if t.kind == 'barrel' then return 'A barrel of lamp oil. Stand beside it and push, and it goes over.' end
     return W.cap(k.name) .. '. It is in the way.'
   end
-  return W.cap(k.name) .. ', ' .. floor(t.hp) .. ' of ' .. t.max .. '. ' .. W.means(S, t, intent(S, t))
+  return W.cap(W.name(t)) .. ', ' .. floor(t.hp) .. ' of ' .. t.max .. '. ' .. W.means(S, t, intent(S, t)) .. (k.wrapped and ' Nothing hurts it yet.' or '')
 end
 local function end_turn()
   tick()
@@ -630,12 +641,16 @@ local function other_buttons(S, u, t)
   local k = F.kind(u)
   local br = F.SKILL[k.breaker]
   local full, used = F.swell_full(u), F.spent(u)
+  local climb = S.out and u.c == S.out.c and u.r == S.out.r and F.up(u)
   return {
     { full and br.name or 'Swell ' .. (used and 'spent' or (u.swell or 0) .. ' of 6'), function()
       if full then return press(k.breaker) end
       tick(); G.say = used and 'That was the last for this fight.' or 'It fills when you are hurt, when a friend goes under, and by your trade. At 6: ' .. br.gives .. '.'
     end, full, 1.3 },
-    { t and F.can_speak(S, u, t) and 'Talk, more' or F.kind(u).more and 'Craft' or 'More', function() tick(); G.mode = 'more' end, false, 1.15 },
+    climb and { 'Go up', function()
+      tick()
+      if F.can_climb(S, u) then F.take_log(S); F.climb(S, u); G.tgt = nil; finish_action({}) else local _ok, why = F.can_climb(S, u); G.say = why == 'Held' and 'You are held, and cannot go up.' or 'Going up the stair takes both actions. Stand here, and go up next turn.' end
+    end, F.can_climb(S, u), 1.15 } or { t and F.can_speak(S, u, t) and 'Talk, more' or F.kind(u).more and 'Craft' or 'More', function() tick(); G.mode, G.list_of = 'more', nil end, false, 1.15 },
     { 'Done', end_turn, S.over ~= nil or first_ready(S) == nil or first_ready(S).acts < 1 } }, full
 end
 -- your turn in the bone look: the bone is stored with its background in three strips, and only the marks are cut here
@@ -791,7 +806,7 @@ local function draw_list(gg, title, rows, back)
   local x0, x1, last = look and 30 or 20, look and 450 or 460, look and Lk.IN[3] or 800 - 58
   b:write(26, look and 28 or 16, TOP + (look and 44 or 30), title)
   local y, h = TOP + (look and 54 or 42), 0
-  for i, r in ipairs(rows) do r.l = U.wrap(r[1], r[2] and (look and 280 or 310) or x1 - x0, SM); r.h = math.max(44, #r.l * 24 + 10); h = h + r.h end
+  for i, r in ipairs(rows) do r.l = U.wrap(r[1], r[2] and x1 - x0 - math.max(130, kit.width(kit.font(SM), U.q(r[2])) + 14) or x1 - x0, SM); r.h = math.max(44, #r.l * 24 + 10); h = h + r.h end
   local leaves, at = 1, y                      -- more than there is room for goes on another leaf
   for _i, r in ipairs(rows) do if at + r.h > last then leaves, at = leaves + 1, y end r.leaf = leaves; at = at + r.h end
   if G.list_leaf > leaves then G.list_leaf = 1 end
@@ -815,6 +830,16 @@ local function draw_list(gg, title, rows, back)
     end
   end
 end
+-- the reader's own keyboard. The fight waits as it is
+function G.type(title, fn)
+  local ok, e = pcall(function()
+    ctx.input:text({ title = title, text = '' }, function(_c, s)
+      s = tostring(s or ''):gsub('[%c|{}=]', ' '):gsub('^ +', ''):gsub(' +$', ''):sub(1, 60)
+      if s ~= '' then fn(s); H.dirty = true; H.refresh(true) end
+    end)
+  end)
+  if not ok then H.err = 'keyboard ' .. tostring(e) end
+end
 local function draw_more(gg)
   local S, u, t = G.S, sel(), tgt()
   local rows = {}
@@ -823,6 +848,24 @@ local function draw_more(gg)
     local l = {}
     for r = 0, F.H - 1 do for c = 0, F.W - 1 do local q = { c = c, r = r }; if F.can_use(S, u, item, q) then l[#l + 1] = q end end end
     G.mode, G.pick = 'pick', { list = l, ask = ask, go = function(q) F.take_log(S); F.use(S, u, item, q); finish_action({}) end }
+  end
+  if #Al.NAMES > 0 or G.names then
+    local ok, why = Al.can(S, u)
+    local function say(s)                      -- what was typed, or a name that has been kept for you
+      if not G.S or G.S ~= S or not Al.can(S, sel()) then return end
+      tick(); F.take_log(S)
+      local key, x, name = Al.say(S, sel(), s)
+      local line = key and W.pick(S, key, { U = sel(), T = key:match('^aloud%.[sf]') and x or nil, F = x }) or 'Nobody answers.'
+      if name and key ~= 'aloud.again' and G.heard then G.heard(name) end
+      local came = key and (name and key ~= 'aloud.again' or key:sub(1, 6) == 'truth.')
+      finish_action({ line })
+      G.told = line
+      if came then G.say = nil; if G.mode == 'act' then G.mode = 'told' end end      -- it has the page to itself for a moment
+    end
+    add('Say a name aloud', ok and 'You type it' or why, ok and function() tick(); G.type('Say which name?', say) end or nil, 's.aloud')
+    for _i, q in ipairs(Al.NAMES) do
+      if G.names and G.names(q[1], S) and not (S.called and S.called[q[1]]) then add('Say: ' .. q[2], ok and 'Kept for you' or why, ok and function() say(q[2]) end or nil, 's.aloud') end
+    end
   end
   local k = F.kind(u)
   if k.more and #k.more > 0 then
@@ -955,15 +998,17 @@ local function draw_foes(gg)
   for _i, q in ipairs(leaf or {}) do for i, t in ipairs(q.l) do gg:text(U.look and 52 or 40, q.y + (i - 1) * l.pitch + (l.pitch - kit.line_h(l.font)) // 2, t, { font = kit.font(l.font) }) end end
 end
 
--- the fight is decided by something of yours: the board as it is now, the die, and a button
+-- the fight is decided by something of yours: the board as it is now, the die, and a button. Or somebody has been called, and has come
 local function draw_last(gg)
+  local told = G.mode == 'told' or not G.say and G.told
   local b = panel(gg)
   local x, w = U.look and 28 or 16, U.look and 424 or 448
-  if G.die then b:die(x, TOP + (U.look and 28 or 18), G.die.d) end
-  local out = { { 'So that is that', function() tick(); G.mode = 'over' end, true } }
+  if G.die and not told then b:die(x, TOP + (U.look and 28 or 18), G.die.d) end
+  local out = { { G.mode == 'told' and 'Go on' or 'So that is that', function() tick(); G.mode = G.mode == 'told' and 'act' or 'over' end, true } }
   if U.look then Lk.foot(b, out) else U.buttons(b, out, U.FOOT) end
   b:draw(gg)
-  fit(gg, G.die and x + 76 or x, TOP + (U.look and 28 or 18), G.die and w - 76 or w, 200, G.say or '')
+  local side = G.die and not told and 76 or 0
+  fit(gg, x + side, TOP + (U.look and 28 or 18), w - side, 200, told and G.told or G.say or '')
 end
 -- the whole page. menu: what the heading does
 function G.draw(gg, menu)
@@ -975,11 +1020,11 @@ function G.draw(gg, menu)
   local discs = {}
   if foes then for _i, e in ipairs(G.events) do if e.x then discs[#discs + 1] = { e.x, e.y, e.n } end end end
   local words = G.picture(gg, S, { discs = discs }) and not foes and G.mode ~= 'last'
-  if foes then draw_foes(gg) elseif G.mode == 'more' then draw_more(gg) elseif G.mode == 'craft' then draw_craft(gg) elseif G.mode == 'speak' then draw_speak(gg) elseif G.mode == 'pick' then draw_pick(gg) elseif G.mode == 'last' then draw_last(gg) else draw_act(gg) end
+  if foes then draw_foes(gg) elseif G.mode == 'more' then draw_more(gg) elseif G.mode == 'craft' then draw_craft(gg) elseif G.mode == 'speak' then draw_speak(gg) elseif G.mode == 'pick' then draw_pick(gg) elseif G.mode == 'last' or G.mode == 'told' then draw_last(gg) else draw_act(gg) end
   if words then draw_labels(gg, S) end         -- last, so that no ring lies across a word
 end
 function G.back()
-  if G.mode == 'read' then read_on() elseif G.mode == 'speak' or G.mode == 'craft' then G.mode = 'more' elseif G.mode == 'more' or G.mode == 'pick' then G.mode = 'act' else return false end
+  if G.mode == 'read' then read_on() elseif G.mode == 'speak' or G.mode == 'craft' then G.mode = 'more' elseif G.mode == 'more' or G.mode == 'pick' or G.mode == 'told' then G.mode = 'act' else return false end
   return true
 end
 function G.place()

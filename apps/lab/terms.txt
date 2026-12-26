@@ -1,0 +1,8 @@
+f.sheeted	The Thing Under the Sheet	theirs,heavy,wrapped	Two Wreckers were paid to bring it up the beach. They were told not to look. Nothing will hurt it until somebody says aloud what it is.
+f.clock	The Clock	theirs,heavy	It has somewhere to be, and is very nearly on time. It can be broken. It can also be stopped.
+f.understudy	An Understudy	theirs	Each of them is being one of you, in paper and glue. Whatever you do last in your turn, the one who is you does in theirs. Only the one it is playing can applaud it off.
+m.strikes	Strikes		Harm to somebody beside it, and 2 more each time it has walked or struck, up to 17. It is counting.
+m.copies	Copies		It does what its hero did last, to whoever is nearest. It hits a little harder than you did, for the back row.
+m.mends	Mends		If the last thing you did was to help somebody, it helps one of its own: 6 life.
+m.mutters	Mutters		If the last thing you did was to speak, it says that over to itself and does nothing.
+t.wrapped	Covered up		All harm to it comes to nothing. It can still be dazed, pinned, spoken to and got away from.

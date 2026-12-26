@@ -58,7 +58,7 @@ function U.reset() memo, nmemo = {}, 0 end
 -- lines of s; the first `n1` lines are `less` narrower (they stand beside a cut initial)
 function U.wrap(s, w, fname, less, n1)
   fname = fname or U.size
-  local key = fname .. w .. '|' .. (less or 0) .. '|' .. s
+  local key = fname .. w .. '|' .. (less or 0) .. '|' .. (less and n1 or 0) .. '|' .. s
   if memo[key] then return memo[key] end
   local f, out, line = kit.font(fname), {}, ''
   for word in U.q(s):gmatch('[^ ]+') do
