@@ -1,0 +1,12 @@
+# what tests/shelf_test.py needs to know. First word: what it is for
+place TO=town HO=hollow FS=sow AN=anchors RB=ribs 1Z=ribs NI=anchors CA=anchors
+join jory merrin
+full know_hollow sow_done met_s
+give cork whistle rope axe gaff knife stays brass egg ring_pask
+heard constance
+said Marigold
+hub TO02
+market RB10
+dry RD40
+fight 1C15 1C20
+fights hollow/1/jory rafters/2/jory/merrin rock/1/jory/merrin steps/1/jory

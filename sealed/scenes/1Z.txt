@@ -1,0 +1,25 @@
+# Stage 4. The last pages of the build
+.scene 1Z The Ribs | Very early
+.plate rafters
+
+.page 01
+.set sleep 1
+You do not sleep. When the gaps between the ribs begin to go gray you get up, and climb. There is a ladder up the inside of the seventh rib, for whoever does the lanterns. It comes out at the top, on the outside, and there is a plank to sit on.
+
+Merrin is there already, with her knees drawn up. So is Jory. You are a little surprised at how glad you are to see the backs of their heads.
+
+?sq_kin Somebody has left a mug on the plank, with some water in it. Or it may be that nobody left it.
+.turn 02 Sit down
+
+.plate blank
+.page 02 T
+There is a line along the edge of the world. It is very thin, and a little darker than the sky. It was not there yesterday.
+
+Nobody remarks on it.
+
+By breakfast people have begun to stand on the wall.
+.turn 03
+
+.plate none
+.page 03 kind=stop
+.turn 03

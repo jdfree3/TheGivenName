@@ -1,0 +1,41 @@
+# Stage 4. The yard
+.scene 1B The yard | Eight in the morning
+.face hedra Hedra Cobb
+
+.page 01
+.set begin 1
+In the yard behind the office there is a barrel. In front of it is Hedra Cobb, who is sixty one, and was forty years on the whalers. She has a harpoon in one hand and a biscuit in the other.
+
+“The Reeve asks me every year if you can look after yourself,” says Hedra. “This is the first year that she has come to the window.”
+
+There is somebody up there, behind the glass, standing well back.
+* Show her that you can. (Five minutes) | fight:yard
+* “I know all this.” | 03
+
+.page 02
+“That will do,” says Hedra, and she says it loudly, for the window. Behind the glass somebody lets the curtain fall.
+
+“It is worse when they hit you back,” says Hedra, more quietly, for you. “But you do get used to being hit. That is the thing nobody will tell you. It is the waiting beforehand that you never get used to.”
+
+She finishes the biscuit, and gives you half of the one after it. From Hedra that is a certificate.
+.set re_hedra +1
+.turn 04 Eat it
+
+.page 03
+“Everybody knows all this,” says Hedra, “until there is something in front of them.”
+
+She throws you the end of the harpoon line, and you catch it, and she pulls. You keep your feet. She looks up at the window, and nods, and the curtain falls.
+
+“You can ask me, if you forget,” she says. “I would rather be asked than carry you home.”
+.lesson In a fight, tap the heading to read how it is done. Hold a finger on anything at all to read about it.
+.turn 04 Coil the line
+
+.page 04
+Then the harbor bell begins.
+
+It is rung for fire, and for fog, and for anything that comes up the harbor floor on its own feet. There is no smoke. You can see quite clearly to the end of the yard.
+
+Hedra puts the rest of her biscuit in her pocket, and buttons the pocket.
+
+“Bring that,” she says. She means whatever you have in your hand.
+.turn 1C01 Go down to the quay

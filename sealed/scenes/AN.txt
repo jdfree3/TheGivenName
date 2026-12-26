@@ -1,0 +1,74 @@
+# Stage 4. The place between
+.scene AN The Anchors
+.plate anchors
+
+.page 01
+Every ship that ever sheltered here, and had to leave in a hurry, left something behind. They stand up out of the salt as far as you can see, leaning, like a churchyard for very large people.
+.turn 09
+
+.page 09
+Merrin has stopped at the first one. She rubs the rust with her thumb until there are some letters.
+
+“Perseverance,” says Merrin. “She used to blink at me. Two long and one short.” She looks along the row. “I have done most of these,” she says. “I never knew what they were sitting on.”
+.set hour 18
+.turn 02
+
+.page 02
+There is a chain to each of them, and every link is the size of a sheep. They lie across one another in heaps. You climb over, and climb under, and it takes the whole of the afternoon to go a mile and a half.
+
+When the light goes you are about in the middle. There will be no more walking today. It is not a bad place to stop. There is a good, big anchor that will keep off the wind, and nobody is buried here, says Hedra. She says it a second time, as though you had asked.
+.set note_anchors 1
+.lesson You can stop for the night anywhere that has Camp at the foot of the page. Talk to people, mend them, and then sleep.
+.turn 03 Look for a flat place
+
+.page 03 kind=hub
+The anchors lean all one way, and the wind makes a low note in the rings.
+* Look for water. | 04 | if !an_water | check wits notice 10 05 | set an_water 1
+* Drag a chain round. | 06 | if !an_chain | check brawn haul 11 07 | set an_chain 1
+* Climb the biggest. | 08 | if !an_climb | set an_climb 1
+
+.page 04
+It is Jory who puts his head on one side, and you who see where. Every one of the big iron rings has a pool in the bottom of it, where the night has run down. Nobody can have been through here for weeks.
+
+There is a fish in one of them. It is as long as a fingernail, and it is going round and round.
+
+Nobody speaks. Nobody has seen a fish since the week that they all died. Merrin finds a cup, and moves it over to the biggest ring, and then all of you fill your jars from the others.
+.set water +14 saw_fish 1 note_fish 1
+.turn 03
+
+.page 05
+You look in all of the places where you would be, if you were water. There is a cupful at the bottom of a ring, and a spider has put in a claim.
+
+It is only when you are on your way back that you see that your boots are wet. You have been standing in it. It is coming up, very slowly, between the ridges, all along the foot of the row. You taste it, and it is salt.
+
+You do not mention this to the others until you have eaten. Then you find that all of them have wet boots.
+.set water +4 saw_damp 1
+.turn 03
+
+.page 06
+You get your back under one link, and Hedra gets hers under the next. It goes across the salt with a noise like the end of the world being put away in a drawer. When you have finished there is a wall on three sides, waist high, that will still be here in a thousand years.
+
+“You could charge for this,” says Hedra, patting it.
+
+It is the first night in a while when nobody has to sleep on the outside.
+.set life +4
+.turn 03
+
+.page 07
+You get your back under one link. You count to three.
+
+The link does not know that it has been counted at. Something in your back does. You spend the rest of the evening bent over at the waist, like somebody who is looking for a penny, and people are very good about it, and hand you things low down.
+
+You do find a penny.
+.set life_you -2 pennies +1
+.turn 03
+
+.page 08
+From the top, sitting astride the ring, you can see a long way in the last of the light.
+
+?lamp_kept Behind you there is a star that is too low, and it is going round. Merrin has climbed up next to you. She looks at it for so long that you think that something is the matter. “So that is what it looks like,” says Merrin.
+?!lamp_kept Behind you is a small black tooth, against the sky, and that is Farther Sow. Merrin has climbed up next to you. She looks for as long as she can still see it. “I never knew it was so little,” she says.
+
+In front there are some yellow specks, low down, in two curved rows. Those are the Ribs. They look as if they were breathing.
+.set re_merrin +1
+.turn 03 Climb down

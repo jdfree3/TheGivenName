@@ -82,7 +82,7 @@ end
 local function ask_about(who, page)
   ask('Ask about what?', function(s)
     local text, known = answer(who, s)
-    L.screen, X = 'answer', { who = who, face = page.face, name = page.who, said = s, text = text, known = known }
+    L.screen, X = 'answer', { who = who, face = page.face, name = page.who or T.D.who and T.D.who[who] or '', said = s, text = text, known = known }
   end)
 end
 local function say_name(id)
@@ -90,7 +90,8 @@ local function say_name(id)
     for _i, q in ipairs(T.D.says[id]) do
       if q[1] == '*' or T.hears(s, q[1], T.S.depth == 3) then
         L.heard('said ' .. T.plain(s))
-        B.S.mark = s
+        T.S.told = T.S.told or {}; T.S.told[id], T.S.said = s, s      -- {said} on the page
+        if not T.D.first then B.S.mark = s end
         B.go(q[2]); read()
         return
       end
@@ -642,10 +643,10 @@ end
 ------------------------------------------------------------------ an answer to something you asked
 local function draw_answer(gg)
   U.head(gg, X.name, 'Asked: ' .. (#X.said > 16 and X.said:sub(1, 15) .. '\u{2026}' or X.said), nil)
-  P.pic(gg, 'face', X.face, 14, TOP + 10)
+  if X.face then P.pic(gg, 'face', X.face, 14, TOP + 10) end
   local y, pitch = TOP + 20, U.pitch()
-  local by = math.ceil((TOP + 224 - y) / pitch)
-  for i, l in ipairs(U.wrap(X.text, 440, nil, 190, by)) do U.line(gg, i <= by and 210 or 20, y, l); y = y + pitch end
+  local by = X.face and math.ceil((TOP + 224 - y) / pitch) or 0
+  for i, l in ipairs(U.wrap(X.text, 440, nil, by > 0 and 190 or nil, by)) do U.line(gg, i <= by and 210 or 20, y, l); y = y + pitch end
   local b = U.band('page', 700, 100)
   U.buttons(b, { { 'Enough', read }, { 'Ask again', function()
     ask('Ask about what?', function(s) X.said, X.text = s, '' ; X.text, X.known = answer(X.who, s) end)

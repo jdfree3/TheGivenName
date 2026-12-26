@@ -149,6 +149,7 @@ function T.can_walk(to)
   if to == S.at then return false, 'You are here' end
   local h = T.leg(S.at, to)
   if T.under(to) then return false, 'Under water' end
+  if h > 12 then return false, 'Too far in a day' end
   if T.under(to, S.hour + h) then return false, 'Under by then' end
   if (S.day == 1 or T.D.cycle) and S.hour + h > T.D.dark then return false, 'Too dark to walk' end
   if not T.D.cycle and S.day > 1 and not T.D.places[to].morning then return false, 'No time now' end
@@ -160,7 +161,7 @@ function T.walk(to)
   local h, w = T.leg(S.at, to)
   S.next = {}
   if S.water < w then                          -- it is never the end, but it is never pleasant
-    T.heal_all(-(w - S.water))
+    T.heal_all(D.parched and -D.parched * -((S.water - w) // #D.party) or -(w - S.water))   -- D.parched: life for each hour without
     S.water = 0
     S.next[1] = D.dry
   else S.water = S.water - w end
@@ -257,6 +258,7 @@ B.hook.time = function(at, t)
 end
 B.hook.word = function(k)
   if not T.S then return nil end
+  if k == 'said' then return T.S.said or '' end
   if k == 'water' then return T.number(T.S.water) elseif k == 'clock' then return T.clock() end
 end
 
@@ -269,7 +271,7 @@ function T.sum(c)
   if c.knack ~= '' and c.knack ~= 'none' then add(T.cap(c.knack), T.D.knacks[c.knack] or 0) end
   for w in (c.help or ''):gmatch('[^%.]+') do
     if T.D.goods[w] then add(T.D.goods[w].name, T.owns(w) and 1 or 0)
-    elseif F.KIND[w] then add(T.name(w), 1)
+    elseif F.KIND[w] then add(T.name(w), T.with(w) and 1 or 0)
     else add(T.D.helps[w] or 'Something said earlier', B.value(w) ~= 0 and 1 or 0) end
   end
   if T.S.wound.you then add('A wound', -1) end

@@ -1,17 +1,84 @@
 -- The Given Name. The pages come from data files; nothing here knows what is in them.
 local H, P, R, U, B, K, M = require('host'), require('pics'), require('raster'), require('ui'), require('book'), require('ink'), require('maker')
+local F, W, G, T, L, D, Te, Q = require('fight'), require('words'), require('board'), require('trip'), require('land'), require('day'), require('teach'), require('parish')
 local VERSION = '@VERSION@'
-local W = 480
-local screen, back_to = 'title', nil           -- title, sure, read, check, menu, settings, report
+local WIDE = 480
+local screen, back_to = 'title', nil           -- title, sure, read, check, menu, settings, report, yard, fight, help, who
+local fresh_start = true                       -- the first look since the app was opened
+local dkept                                    -- text of a fight that was put down
+local resume_day
 local note
 
 local function to(s) screen = s; note = nil end
 local function begin()
-  B.S = B.fresh(); B.forget(); M.leave(); B.clock(); to('read')
+  if G.S then G.S = nil; G.free() end
+  dkept, T.S = nil, nil
+  B.S = B.fresh(); B.forget(); M.leave(); B.clock(); fresh_start = false; L.read(); to('read')
 end
 local function resume()
   B.clock(); to('read')
+  if T.S then resume_day() end
 end
+
+------------------------------------------------------------------ from the first morning on there are days, and fights
+function resume_day()                          -- into it, by way of the page that says where you were
+  L.drop()
+  if fresh_start and B.page().kind ~= 'stop' then T.S.sat = T.S.sat + 1; fresh_start = false; L.to('recap') return end
+  fresh_start = false
+  if L.screen ~= 'recap' and T.S.fighting then L.resume() end
+end
+function L.resume()
+  T.dress()
+  if T.S.fighting and dkept and D.fights[T.S.fighting] and G.resume(D.fights[T.S.fighting], dkept) then L.read(); screen = 'fight' return end
+  T.S.fighting = nil
+  L.read()
+end
+function L.leave() M.leave(); L.read(); to('title') end
+function L.fight(id)
+  if id == 'yard' then Te.go('1'); screen = 'yard' return end
+  T.dress()
+  T.S.fighting, dkept = id, nil
+  G.begin(D.fights[id], T.S.depth, H.now(), T.fighters())
+  for k, v in pairs(T.S.bag) do G.S.bag[k] = v end
+  screen = 'fight'
+end
+-- one line a fight, numbers only, for the Report page
+local function log_fight(S)
+  local dead, away = 0, 0
+  for _i, e in ipairs(S.ended or {}) do if S.units[e[1]].side == 2 then if e[2] == 'dead' then dead = dead + 1 else away = away + 1 end end end
+  local rounds = G.mode == 'foes' and S.round - 1 or S.round
+  local secs = math.floor(G.elapsed())
+  local n = 0
+  for id in pairs(D.fights) do if id < S.id then n = n + 1 end end
+  local l = T.S.fl or {}
+  T.S.fl = l
+  l[#l + 1] = 'F' .. n + 1 .. ' ' .. S.over .. ' ' .. rounds .. 'r ' .. secs // 60 .. 'm' .. secs % 60 .. 's ' .. G.taps .. 't ' .. dead .. 'k ' .. away .. 'l ' .. (S.fell or 0) .. 'u ' .. (S.talked or 0) .. 's'
+  if #l > 8 then table.remove(l, 1) end
+end
+G.ended = function() log_fight(G.S) end
+local function after_fight(gave_up)
+  local S, f = G.S, D.fights[T.S.fighting]
+  local won, dead = S.over == 'won', 0
+  for _i, e in ipairs(S.ended or {}) do if S.units[e[1]].side == 2 and e[2] == 'dead' then dead = dead + 1 end end
+  if gave_up then S.over = 'gave up'; log_fight(S) end
+  T.after(S)
+  T.S.fighting, dkept = nil, nil
+  G.S = nil; G.free()
+  B.go(not won and f.lost or dead == 0 and f.talked or f.won)
+  screen = 'read'; L.read()
+end
+Te.yard(require('yard'), function(k) B.go(k == 'done' and '1B02' or '1B03'); screen = 'read'; L.read() end)
+local set_more = B.hook.set
+B.hook.set = function(k, v, more)
+  if k == 'begin' then                         -- the first morning: everything that was said to the Reeve becomes somebody
+    T.begin(Q.depth(), true, Q.me())
+    if D.born then D.born() end                -- what was already in their pockets
+    L.read()
+    return true
+  end
+  return set_more(k, v, more)
+end
+function L.face(gg, n, x, y) if n == 'you' then M.face(gg, 'mask', 'level', x, y) return true end end
 
 ------------------------------------------------------------------ typing
 local function ask(title, text, max, fn)
@@ -57,7 +124,7 @@ local function draw_check(gg)
   local f = U.band('low', 414, 386)
   local late
   if got then
-    f:write(38, 0, 446, got .. ' and ' .. ck.plus .. ' is ' .. (got + ck.plus), 'c', W)
+    f:write(38, 0, 446, got .. ' and ' .. ck.plus .. ' is ' .. (got + ck.plus), 'c', WIDE)
     f:rect(20, 468, 440, 3)
     U.buttons(f, { { 'Turn the page', function()
       local win = got + ck.plus >= ck.need
@@ -71,7 +138,7 @@ local function draw_check(gg)
   end
   f:draw(gg)
   if late then late() end
-  if got then U.mid(gg, 0, 482, W, got + ck.plus >= ck.need and 'That will do.' or 'That will not do.', 'small') end
+  if got then U.mid(gg, 0, 482, WIDE, got + ck.plus >= ck.need and 'That will do.' or 'That will not do.', 'small') end
   B.foot(gg)
 end
 
@@ -81,24 +148,24 @@ local function pick(c, n)
   B.choose(c, n)
 end
 local ACTS = {
-  menu = function() to('menu') end,
+  menu = function() if T.S then L.aside('menu') else to('menu') end end,
   pick = pick, field = ask_name, word = ask_word,
   go = function(where) B.go(where) end,
 }
 local function draw_card(gg, p)
   P.pic(gg, 'plate', p.tag.art, 0, 180)
   local l = U.wrap(p.tag.line, 380)
-  for i, s in ipairs(l) do U.mid(gg, 0, 372 + (i - 1) * U.pitch(), W, s) end
+  for i, s in ipairs(l) do U.mid(gg, 0, 372 + (i - 1) * U.pitch(), WIDE, s) end
   local b = U.band('page', 700, 100)
   U.buttons(b, { { p.turn.label, function() B.go(p.turn.go) end, true } }, U.FOOT)
   b:draw(gg)
-  U.hit(0, 0, W, 60, ACTS.menu)
+  U.hit(0, 0, WIDE, 60, ACTS.menu)
   B.foot(gg)
 end
 local function row(b, gg, y, h, label, sub, fn, last)
   b:write(32, 28, y + h // 2 + 11, label)
   if not last then b:rect(28, y + h - 1, 424, 1) end
-  U.hit(0, y, W, h, fn)
+  U.hit(0, y, WIDE, h, fn)
   return function() if sub then U.right(gg, 452, y + h // 2 - 12, sub, 'small') end end
 end
 local function rows(gg, slot, y0, h, list)
@@ -106,25 +173,40 @@ local function rows(gg, slot, y0, h, list)
   for i, r in ipairs(list) do late[i] = row(b, gg, y0 + (i - 1) * h, h, r[1], r[2], r[3], i == #list) end
   return b, function() for _i, f in ipairs(late) do f() end end
 end
+local ASKS = { { 'Would you show it to somebody?', 'z_show', { 'Yes', 'Nearly', 'No' } }, { 'How long did it feel?', 'z_long', { 'Short', 'Right', 'Long' } },
+  { 'The fights were', 'z_fights', { 'Too few', 'Right', 'Too many' } }, { 'Were you ever lost?', 'z_lost', { 'No', 'Once', 'Often' } } }
 local function draw_stop(gg)
   U.head(gg, 'The end of this build', '', ACTS.menu)
-  M.face(gg, 'mask', 'level', 150, 70)
-  local y = U.para(gg, 28, 296, 424, 'That is as far as version ' .. VERSION .. ' goes. The next pages come once the fights have been tried in Given Lab.')
-  local b, late = rows(gg, 'page', math.max(y + 20, 440), 60, {
-    { 'Draw another', 'Same name', function() B.go('0B01') end },
-    { 'Read it again', 'From the tin', begin },
-    { 'Report', 'Numbers, for a photo', function() back_to = 'read'; to('report') end },
-    { 'Title page', nil, function() to('title') end },
-  })
-  b:draw(gg); late()
+  local S, f = T.S, B.S.flags
+  local m = math.floor(B.S.secs / 60)
+  local y = U.para(gg, 20, 56, 440, 'That is as far as version ' .. VERSION .. ' goes. It took ' .. m .. ' minutes' .. (S and S.sat > 1 and ', in ' .. S.sat .. ' sittings' or '') .. '. Your place is kept, and the next build goes on from here.') + 8
+  local b, late = U.band('page', y, 800 - y), {}
+  b:rect(20, y, 440, 3)
+  for i, q in ipairs(ASKS) do
+    local yy = y + 10 + (i - 1) * 96
+    late[i] = function() U.line(gg, 20, yy, q[1]) end
+    for k, a in ipairs(q[3]) do U.pick(b, 20 + (k - 1) * 149, yy + 34, 142, 46, a, f[q[2]] == k, function() if f[q[2]] == k then return false end f[q[2]] = k end) end
+  end
+  U.buttons(b, { { 'Title page', function() L.leave() end }, { 'Report', function() back_to = 'read'; to('report') end, true, 1.4 } }, U.FOOT)
+  b:draw(gg)
+  for _i, q in ipairs(late) do q() end
   B.foot(gg)
 end
-local function draw_read(gg)
-  local p = B.page()
+local function special(gg, p)                  -- pages that are drawn by code
   if p.kind == 'card' then draw_card(gg, p)
   elseif p.kind == 'stop' then draw_stop(gg)
   elseif M.draws(p.kind) then M.draw(gg, p, ACTS)
-  else B.draw(gg, ACTS) end
+  elseif Q.draws(p.kind) then Q.draw(gg, p, ACTS)
+  else return false end
+  return true
+end
+L.kind = special
+local function draw_read(gg)
+  if T.S then return L.draw(gg) end
+  if not special(gg, B.page()) then B.draw(gg, ACTS) end
+end
+local function draw_help(gg)
+  Te.help(gg, function() return after_fight(true) end, function() dkept = G.save() or dkept; G.S = nil; G.free(); L.leave() end, function() screen = 'fight' end, function() screen = 'who' end)
 end
 
 ------------------------------------------------------------------ title, menu, settings
@@ -199,11 +281,23 @@ local function draw_report(gg)
     for i = 1, math.min(5, #slow) do o[i] = slow[i][1] .. ' ' .. slow[i][2] .. 's' end
     line('Longest pages ' .. (#o > 0 and table.concat(o, ', ') or 'none'))
     line('Save ' .. (B.save_size or 0) .. ' bytes, ink ' .. K.points(K.decode(s.ink)) .. ' points')
+    if T.S then
+      local S = T.S
+      line('Depth ' .. S.depth .. ', ' .. Q.me().people:sub(1, 1) .. Q.me().trade:sub(1, 2) .. ', sittings ' .. S.sat .. ', day ' .. S.day .. ' hour ' .. S.hour .. ', water ' .. S.water .. ', walks ' .. S.walks .. ', throws ' .. (S.wins or 0) .. ' of ' .. (S.rolls or 0) .. ', bought ' .. (S.bought or 0) .. ', asked ' .. (S.asked or 0) .. ', under ' .. (S.went or 0))
+      local q = {}
+      for k, v in pairs(S.spent or {}) do q[#q + 1] = k .. ' ' .. (v + 30) // 60 end
+      table.sort(q)
+      line('Minutes ' .. (#q > 0 and table.concat(q, ', ') or 'none'))
+      line('Fights ' .. (S.fl and table.concat(S.fl, '; ') or 'none'))
+      local a = {}
+      for i, w in ipairs(ASKS) do a[i] = w[3][s.flags[w[2]] or 0] or '?' end
+      line('You: show ' .. a[1] .. ', length ' .. a[2] .. ', fights ' .. a[3] .. ', lost ' .. a[4])
+    end
   end
   y = y + 6
   line('Turns in ms: wait, draw, then free')
   local t = H.turns
-  for i = math.max(1, #t - 9), #t do
+  for i = math.max(1, #t - (T.S and 5 or 9)), #t do
     gg:text(16, y, t[i].code, { font = f })
     for k, v in ipairs({ t[i].wait, t[i].draw, t[i].free }) do gg:text(110 + (k - 1) * 90, y, tostring(math.floor(v)), { font = f }) end
     y = y + 23
@@ -222,13 +316,19 @@ local function draw_report(gg)
 end
 
 ------------------------------------------------------------------ wiring
-local DRAW = { title = draw_title, sure = draw_sure, read = draw_read, check = draw_check, menu = draw_menu, settings = draw_settings, report = draw_report }
+local DRAW = { title = draw_title, sure = draw_sure, read = draw_read, check = draw_check, menu = draw_menu, settings = draw_settings, report = draw_report,
+  yard = function(gg) Te.Y.draw(gg) end, help = draw_help, who = function(gg) Te.who(gg, T.D.party, function() screen = 'help' end, function() screen = 'fight' end) end,
+  fight = function(gg) G.draw(gg, function() Te.sure = false; screen = 'help' end) end }
 H.start({
-  draw = function(gg) U.begin(gg); DRAW[screen](gg); U.finish() end,
-  tap = U.tap,
+  draw = function(gg)
+    if screen == 'fight' and G.mode == 'over' then after_fight() end
+    U.begin(gg); DRAW[screen](gg); U.finish()
+  end,
+  tap = U.tap, hold = U.hold,
   pointer = function(ev) if screen == 'read' and B.S and B.page().kind == 'draw' then return M.pointer(ev) end return false end,
   swipe = function(d)
     if screen ~= 'read' then return false end
+    if T.S then return L.swipe(d) end
     local p = B.page()
     if p.kind ~= '' then return false end
     return B.turn(d)
@@ -236,6 +336,11 @@ H.start({
   back = function()
     if screen == 'title' then return false end
     if screen == 'check' then if roll and roll.got then return true end roll = nil; to('read')
+    elseif screen == 'read' and T.S then L.press_back()
+    elseif screen == 'fight' then if not G.back() then Te.sure = false; screen = 'help' end
+    elseif screen == 'help' then screen = 'fight'
+    elseif screen == 'who' then screen = 'help'
+    elseif screen == 'yard' then B.go('1B03'); screen = 'read'; L.read()
     elseif screen == 'read' then if B.page().kind ~= '' or not B.turn(-1) then to('menu') end
     elseif screen == 'menu' then resume()
     elseif screen == 'sure' then to('title')
@@ -244,10 +349,14 @@ H.start({
   end,
   place = function()
     local s = B.S
-    return screen .. (s and s.at .. '/' .. s.leaf or '') .. (roll and roll.got and 'got' or '')
+    return screen .. (screen == 'fight' and G.place() or '') .. (screen == 'yard' and Te.Y.at or '') .. (screen == 'read' and T.S and L.place() or s and s.at .. '/' .. s.leaf or '') .. (roll and roll.got and 'got' or '')
   end,
-  code = function() return screen == 'read' and B.S and B.S.at or screen end,
-  save = function() if B.S then B.save() end end,
+  code = function() return screen == 'read' and (T.S and L.screen ~= 'read' and L.screen or B.S and B.S.at) or screen end,
+  save = function()
+    if (screen == 'fight' or screen == 'help' or screen == 'who') and G.S then dkept = G.save() end
+    kit.write('fight.txt', dkept or 'none')
+    if B.S then B.save() end
+  end,
 })
 
 function on_load()
@@ -256,9 +365,13 @@ function on_load()
     U.set_size(B.set.size); K.live = B.set.live
     local can = U.find_quotes()
     U.straight = B.set.quotes == 'plain' or (B.set.quotes == 'auto' and not can)
+    W.load('words.txt')
+    local t = kit.read('fight.txt')
+    if t and t:sub(1, 1) == '{' and F.unpack(t) then dkept = t end
     B.load()
+    if B.S and B.S.trip then T.wake() end
     if B.S and not pcall(B.page) then            -- a page that this version no longer has
-      B.S.at, B.S.leaf = '0A01', 1; B.forget()
+      B.S.at, B.S.leaf = T.S and T.D.places[T.S.at].hub or '0A01', 1; B.forget()
     end
   end)
   if not ok then H.err = tostring(e) end
@@ -268,5 +381,5 @@ function on_input(_c, ev) return H.on_input(ev) end
 function on_leave() H.leave() end
 
 if rawget(_G, '__TEST') then
-  __TEST.api = { H = H, P = P, R = R, U = U, B = B, K = K, M = M, to = to, screen = function() return screen end, begin = begin, step = nil }
+  __TEST.api = { H = H, P = P, R = R, U = U, B = B, K = K, M = M, F = F, G = G, T = T, L = L, D = D, Te = Te, Q = Q, to = to, set_screen = function(x) screen = x end, screen = function() return screen end, begin = begin, step = nil }
 end

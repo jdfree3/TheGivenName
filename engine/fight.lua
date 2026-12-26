@@ -266,6 +266,7 @@ function F.way(S, u, q)
 end
 -- nobody can aim past one square into fog or out of it
 function F.sees(S, a, b, _n)
+  if a.kind and F.kind(a).deep then return true end          -- used to the dark, and to worse
   if dist(a, b) <= 1 then return true end
   return ground(S, a.c, a.r) ~= 'fog' and ground(S, b.c, b.r) ~= 'fog'
 end
@@ -633,6 +634,7 @@ function F.blow(S, f, t, n, sort)              -- a foe strikes. Harm done, who 
   local d = F.d20(S)
   local a = F.atk(S, f)
   S.thrown = d                                 -- shown beside what came of it
+  if F.kind(w).hush and not F.kind(f).person and not w.hushed then w.hushed = true return 0, w, w ~= t end   -- the sea's own think twice, once
   if d == 1 or (d < 20 and d + a < F.guard(S, w)) then return 0, w, w ~= t end
   if w ~= t then F.swell(S, w, 1) end
   return hurt(S, w, d == 20 and floor(n * 1.5) or n, f, sort), w, w ~= t
@@ -677,7 +679,7 @@ function F.their_turn(S)
   if not S.over then
     for _i, u in ipairs(S.units) do if up(u) and ground(S, u.c, u.r) == 'fire' then burn_unit(S, u) end end
     for _i, u in ipairs(S.units) do
-      if up(u) and F.kind(u).drowned and ground(S, u.c, u.r) == 'brine' then u.hp = min(u.max, u.hp + 2) end
+      if up(u) and (F.kind(u).drowned or F.kind(u).mends) and ground(S, u.c, u.r) == 'brine' then u.hp = min(u.max, u.hp + 2) end
       if u.side == 1 and u.under and not u.gone then
         u.under = u.under - 1
         if u.under <= 0 then u.gone = 'taken'; note(S, 'taken', u) end
@@ -717,7 +719,7 @@ function F.new(def, depth, seed, party)
     rnd = { seed % 30000 + 1, seed // 7 % 30000 + 1, seed // 49 % 30000 + 1 }, bag = {}, gift = {}, lesson = def.lesson }
   for k, v in pairs(def.bag or {}) do S.bag[k] = v end
   local d = F.DEPTH[S.depth]
-  S.soft, S.ease = def.soft, def.ease         -- soft: how much of their life and harm foes have here. ease: less on their rolls
+  S.soft, S.ease, S.all_for = def.soft, def.ease, def.all_for         -- soft: how much of their life and harm foes have here. ease: less on their rolls
   local i = 0
   for _i, q in ipairs(def.units) do
     local k = F.KIND[q[1]]

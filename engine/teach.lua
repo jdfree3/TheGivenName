@@ -116,7 +116,7 @@ function Te.who(gg, party, back, on)
     local k = F.KIND[n]
     b:write(26, 16, y + 24, k.title .. ', ' .. k.trade)
     local br = F.SKILL[k.breaker]
-    local t = k.about .. ' With a full Swell, ' .. br.name .. ': ' .. br.gives .. '.'
+    local t = k.about .. ' With a full Swell, ' .. br.name .. ': ' .. br.gives .. '.' .. (k.gives and ' ' .. k.gives or '')
     local y1 = y + 32
     late[#late + 1] = function() local q = y1; for _k, l in ipairs(U.wrap(t, 448, 'small')) do gg:text(16, q + 1, l, { font = kit.font('small') }); q = q + 24 end end
     y = y1 + #U.wrap(t, 448, 'small') * 24 + 12

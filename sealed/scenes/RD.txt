@@ -1,0 +1,270 @@
+# Stage 4. The road down, and what is on it
+.scene RD The harbor floor
+.plate floor
+
+.page 01
+The steps go down past the place where the weed used to begin. At the bottom Hedra stops everybody, and holds out her hand for the jar.
+
+“One dram each, every hour,” says Hedra. “You have it when I say so. If you wait until you want it, that is too late.” She pours it into the lid, and hands it round.
+.turn 09
+
+.plate none
+.page 09
+
+“I do not think I need one,” says Jory.
+
+“Do you want one?” says Hedra.
+
+Jory thinks about it. “Yes,” he says. He sounds very surprised.
+.lesson Water is what you walk on, and what you pay with. The chart shows what a road will cost before you take it.
+.set note_road 1
+.turn 02
+
+.page 02
+The second buoy lies on its side with a door cut in it, and there are hens on the step. As far as you know, this is where the world stops.
+
+There is nobody at home. There is a tin with a slot in it, and a card that says EGGS, and under that, in smaller letters, WE ARE WATCHING. The hens are watching.
+
+All along the shady side the iron has sweated in the night, and somebody has hung a gutter there to catch it.
+* Put a dram in the tin, and take an egg. | 03 | set water -1 own_egg 1
+* Talk to the hens. | 04 | check nerve handle 11 05
+* Look in the gutter. | 06
+* Walk on. | 07
+
+.page 03
+It is brown, and still warm. You put it inside your hat, and put the hat back on, and walk rather upright from then on.
+
+“You will forget that you have done that,” says Hedra.
+.turn 07
+
+.page 04
+You get down, so that you are the same height as a hen, and you tell them who you are and where you are going. They hear you out. The biggest comes down off the step, looks into your eyeholes, first the one and then the other, and goes back in and moves over.
+
+There are two eggs. Hedra puts a dram in the tin for each of them. “She has never moved over for me,” says Hedra. She is put out about it for half a mile.
+.set own_egg 1 bag_bandage +1 water -1 hens 1
+.item A clean roll of bandage | It was in the nest. Nobody knows why hens do anything.
+.turn 07
+
+.page 05
+You get down, so that you are the same height as a hen. That turns out to be a mistake. There are eleven of them, and they have discussed this.
+
+When it is over Jory picks the straw off you. “They are frightened of me, I think,” says Jory. He is wrong about that. They are sitting in a row along the buoy, with their feathers up, and they have never felt better in their lives.
+.set life_you -1
+.turn 07
+
+.page 06
+There is a good inch in it, and a feather. You fill the jar, and leave them some.
+
+Then you see that there is a row of small scratches down the side of the gutter, one for every morning. For years they are all at the same height. The last twenty or so have been creeping up. It is not much. It is about the thickness of a coin.
+
+“Damp nights,” says Hedra. She looks at it for a good while, for somebody who has just explained it.
+.set water +6 saw_damp 1
+.turn 07
+
+.page 07
+Past the buoy the floor goes on. It is white, and ribbed, and it does not care which way you go. When you look back, Tolcarrow is a gray line with some chimneys on it, and you could cover it with your thumb.
+
+You do that. Then you take the thumb away, to be sure.
+
+“Everybody does that,” says Hedra.
+.turn ON Walk on
+
+.page 08
+At the top of the steps a big man is waiting, with a paper bag. He holds it out to Jory. It seems to be all that he can do.
+
+In it is a mask, a plain one, with a mend. Somebody has painted a ring round the left eye. It is still wet.
+.turn 19
+
+.plate none
+.page 19
+
+“She said that you would need one,” says the big man. “It is my spare. She did the ring. It is so that she can tell which of us it is.”
+
+“Bram?” says Jory.
+
+“Number nine,” says Bram Pask. “When you are back. You need not knock.”
+.set jory_mask 1
+.turn 01 Give them a minute
+
+.plate pillar
+.page 10
+There is a pillar of salt out on the flat to your left, about a hundred yards away. It is the height of a person. A good many of them are.
+
+“Now that,” says Hedra, “only moves when nobody is looking at it. So keep your eye on it, all of you, and do not blink together.”
+
+You keep your eye on it.
+.turn 11 Turn the page
+
+.page 11
+It is thirty yards away.
+
+“Who looked down?” says Hedra.
+
+Nobody did. You were all looking, and it was over there, and now it is here. It has its hand out in front of it, with the palm up. The wind has taken the face, but you can see by the shoulders that it is looking past you. It is looking where the water went.
+* Walk backward, and stare it out. | 12 | check nerve endure 12 13
+* Shut your eyes, on purpose. | 14
+* “Who was it?” | 15
+
+.page 12
+You go backward for a quarter of a mile, with one hand in the back of Jory’s collar, and he steers. You do not blink. By the end of it your eyes have dried open, and you can see the pillar when you look at the sky.
+
+It does not move. But when you are nearly out of sight it is standing a little lower than it was, as people do when they have been got the better of, and do not mind.
+.set stared 1
+.turn ON Turn round at last
+
+.page 13
+You are doing very well, going backward, until you meet a rock.
+
+When you have got up again it is standing right over you. It does not do anything. It has only stopped, with its hand held out, a foot from your chin. There is a little dust in the palm, and somebody’s wedding ring.
+
+Hedra takes you under the arms and walks you backward, quite quickly. “They do not mean any harm,” she says. “But you can get so that you are sorry for them. And then you stop, too.”
+.set life_you -2
+.turn ON Come away
+
+.page 14
+You shut your eyes. You count to four. Someone very dry is standing in front of you.
+
+When you look, it has its hand out, and now you see that the hand is a cup. It has been a cup for years. The whole palm is worn smooth.
+
+You tip a dram into it. It goes straight in, and the salt turns dark up as far as the throat. For as long as that lasts, it has a mouth.
+
+“Is it back?” says the pillar.
+.set water -1
+* “Not yet.” | 16 | set pillar_wait 1
+* “Yes.” | 17 | set pillar_yes 1
+
+.page 15
+“Some did not come away from the quays,” says Hedra. “That first week. They thought that it would be back by evening, and they would not like to miss it. People brought them out sandwiches.” She keeps her eye on it while she tells you. “After a bit it was easier to think of them as pillars.”
+
+You had an uncle who stood out there, you remember now. He was not really an uncle. He was a man who always had string.
+.turn 18
+
+.page 16
+It thinks this over. You see the dark go down again out of its throat as it dries, and there is just time for it to nod.
+
+It turns itself round, with a noise like a drawer full of sugar, until it has its back to you. Then it goes on looking. It has been told to wait, and it knows how that is done.
+
+Behind it the salt is all worn down flat, in a ring, where it has turned round before.
+.turn ON Leave it there
+
+.page 17
+“Oh, good,” says the pillar.
+
+You hear it breathe out. It goes on breathing out for a long time, and it gets shorter, and then there is only some salt on the ground, and a hat, and the wind tidying up.
+
+“That was not true,” says Hedra, some way down the road.
+
+You say that you know.
+
+“No,” says Hedra. “I was only saying.” She walks next to you for the rest of the way.
+.set re_hedra +1
+.turn ON Walk on
+
+.page 18
+It is no nearer than it was. Perhaps it likes to be talked about.
+
+You take off your hat to it, all three of you. Then you walk on, one looking forward and two looking back, and changing about, until it is the size of a tooth.
+.turn ON Walk on
+
+.plate floor
+.page 20
+A family is coming the other way, with a wardrobe on a sledge. There is a father to pull and a mother to push. There are three children, in order of size, and the smallest is riding in the wardrobe, with the door open.
+
+They have come up from Newbottom, says the father. They felt like a change.
+.turn 24
+
+.plate none
+.page 24
+
+“The well went salt,” says the one in the wardrobe.
+
+“It did not,” says her mother, and shuts the door.
+
+It is a hundred feet deep, that well, and it is in the middle of a dry sea. You all look at the wardrobe, and nobody says anything.
+* Help them over the ridge. | 21 | check brawn haul 11 22
+* “How salt was it?” | 23
+* Wish them luck. | ON
+
+.page 21
+You take the rope, and Hedra puts her shoulder under the back. It goes up the ridge like a hearse on a good day. From inside there is singing.
+
+At the top the father looks round for something to give you. They have three barrels, all full. It strikes you that people who only felt like a change would not have brought all their water.
+
+“Go on,” he says, and fills your jar. “It is only heavy.”
+.set water +10 saw_well 1
+.turn ON Wave to the wardrobe
+
+.page 22
+You take the rope, and you pull, and it is the rope that comes.
+
+The wardrobe goes back down the ridge by itself, gently, turning round as it goes, with the door swinging. At the bottom it stops. There is a silence. Then the smallest child looks out.
+
+“Again,” she says.
+
+So you do it all again, only with everybody, and it takes most of an hour. They fill your jar for you at the top. They would have done that in any case, says the mother. She would just as soon that they had not gone twice.
+.set hour +1 water +7 saw_well 1
+.turn ON Wave to the wardrobe
+
+.page 23
+“You could not taste it,” says the mother, “at first.” She has let go of the handle. She looks back along the way that they have come. “Then you could. Then the cat would not.”
+
+“They held a meeting,” says the father. “It was decided that it was the cat.”
+
+She gives you a cupful out of the good barrel, all the same, for asking. Most people have not asked. They have only said that it looked like a nice wardrobe.
+.set water +5 saw_well 1
+.turn ON Let them get on
+
+.page 30
+It gets dark from the ground up out here. The salt goes blue, then gray, and the sky stays white for a long time after it.
+
+Somebody is sitting at the side of the road, pouring water out of a shoe. It does not seem to come to an end.
+.turn 34
+
+.plate none
+.page 34
+“Excuse me,” says the Caller. It is only one, and it is tired. It looks at you, and only at you. “I am sorry to ask you twice.”
+* “Sit there a minute. I will sit too.” | 31
+* “What will you do, when you find them?” | 32
+* Point out to where the sea went. | 33
+
+.page 31
+You sit down. It is a cold thing to sit beside, like an open window. Hedra stands off a little way, with the harpoon, looking at the sky, so as not to seem to be listening.
+
+“You are not the one,” says the Caller, after a time. It sounds puzzled. “I do not know why we keep thinking that you are.”
+
+When the shoe is empty it puts it on, and laces it, and goes off across the salt. It has left you the water. It is quite sweet.
+.set water +4 sat_caller 1
+.turn ON Get up
+
+.page 32
+“Take them home,” says the Caller. It seems to think that this was a strange thing to ask. “They went off by themselves in the dark. It was very late. They had a good coat on, at least.”
+
+“Home to whom?” you say.
+
+It stops pouring.
+
+“There will be somebody,” says the Caller. “There is always somebody. They will be frantic.” It looks along the road, one way and then the other. Then it gets up, and goes on, rather faster than before, with the shoes in its hand.
+.set caller_home 1
+.turn ON Watch it go
+
+.page 33
+“We came from there,” says the Caller. It looks to where you are pointing, to be polite. “But thank you. We might have missed a bit.”
+
+It puts on its shoes, first one and then the other, and gets up. It goes away in a perfectly straight line, over the ridges and through the pools, and it does not go round anything. You can hear it asking, for quite a while after you can no longer see it. There is nobody out there. It is asking the rocks.
+.turn ON Walk on
+
+.plate floor
+.page 40
+The jar gives out a mile short. Hedra turns it upside down, and holds it there, and you all watch the lid.
+
+After that nobody talks. Jory offers you his cuffs, and you get as far as thinking about it. They are salt.
+
+You do get there. It is only that you have all got older on the way, and there is less of you.
+.turn ON Get there
+
+.page 41
+“Wait,” says Jory. He goes round behind a rock, and gets down on his knees. You hear it then as well. It goes tk. You could boil an egg before it goes tk again.
+
+Somebody put a tin under the drip, years ago, and never came back, and it has filled, and filled. “I have got good at that,” says Jory. He is a little ashamed of it.
+.set water +9 drip 1
+.turn ON Fill the jar

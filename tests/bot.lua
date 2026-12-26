@@ -146,8 +146,9 @@ local function play_turn(S, style, S2)
     best.fn(table.unpack(best.a))
   end
 end
-function B.play(def, depth, seed, style)
-  local S = F.new(def, depth, seed)
+function B.play(def, depth, seed, style, party, dress)
+  if dress then dress() end
+  local S = F.new(def, depth, seed, party)
   local S2 = { x = seed % 30000 + 3 }
   B.taps, B.used, B.events = 0, {}, 0
   while not S.over and S.round < 25 do

@@ -166,7 +166,7 @@ def check(scenes, pics=None, start=('0A01',), known=()):
             if re.search('["\']', plain) and k in 'plic=?':
                 bad.append((p['code'], 'straight quote'))
             for v in re.findall(r'\{(\w*)\}', t):
-                if v not in ('name', 'mark', 'roll', 'plus', 'need', 'total', 'water', 'clock'):
+                if v not in ('name', 'mark', 'roll', 'plus', 'need', 'total', 'water', 'clock', 'said'):
                     bad.append((p['code'], 'unknown {}'))
             if k == '?':
                 asked |= set(re.findall(r'[a-z_]\w*', t.split('\t')[0]))
@@ -187,9 +187,19 @@ def check(scenes, pics=None, start=('0A01',), known=()):
         s, p = pages[c]
         todo += [full(s, e) for e in [x['go'] for x in p['choices']] + [x['fail'] for x in p['choices'] if x.get('fail')] + ([p['turn']] if p['turn'] else [])]
     bad += [(c, 'cannot be reached') for c in sorted(set(pages) - seen)]
-    lost = {a for a in asked - given - set(known) if not re.match(r'(water|hour|day|depth|late|flooded|poorly|wounded|dry)$|(bag|own|heard|at|been)_', a)}
+    lost = {a for a in asked - given - set(known) if not re.match(r'(water|hour|day|depth|late|flooded|poorly|wounded|dry)$|(bag|own|heard|at|been|with|a|k|p|t)_', a)}
     bad += [('flag', 'asked for and never given: %d %s' % (len(lost), ' '.join(sorted(lost)) if SHOW else ''))] if lost else []
     return bad
+
+
+def starts():
+    """the pages that the game's own tables send people to: places, roads, camp, the ends of fights"""
+    out = ['0A01', '1B02', '1B03']
+    for n in ('1', '2'):
+        p = ROOT / 'sealed/data' / (n + '.lua')
+        if p.exists():
+            out += re.findall(r"'([0-9A-Z][0-9A-Z]\d\d)'", p.read_text())
+    return out
 
 
 def count(scenes):
@@ -234,7 +244,7 @@ if __name__ == '__main__':
         for c in sys.argv[2:]:
             print(c, ' '.join(sc[c]['pages']))
     else:
-        b = check(sc)
+        b = check(sc, start=starts())
         for c, why in b:
             print(c, why)
         print('%d scenes, %d pages, %d words, %d problems' % (len(sc), sum(len(s['pages']) for s in sc.values()), count(sc), len(b)))

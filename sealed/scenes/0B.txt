@@ -39,5 +39,10 @@
 .tag note Nobody out here shows a face. Watch how the mask is held. Up catches the light, and down hides from it.
 .turn 05 Go out
 
-.page 05 kind=stop
-.turn 05
+.page 05
+At the bottom of the steps is the end of everything you know. Past it the harbor floor goes out, white, and ribbed like the roof of a mouth, and does not seem to stop.
+
+People go down there every day for bone and salt. You have been as far as the second buoy. It lies on its side, and somebody keeps hens in it.
+
+“{name},” your mother calls, from the top. She has the parish book under her arm, and holds it up for you to see. “Before you go getting ideas.”
+.turn 1A01 Go back up

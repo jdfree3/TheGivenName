@@ -1,0 +1,399 @@
+"""The Given Name from the first morning on, on the pretend reader: every page and screen in both sizes, every word that can
+be asked about, whole tellings by bots that tap, fights put down, a wild finger and a slow panel. Prints codes and numbers only.
+
+    python3 tests/shelf_test.py [quick]
+"""
+import collections, itertools, random, re, sys, time
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pc import *
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'tools'))
+import scenes
+BUILD = str(ROOT / 'apps/given/build')
+ALL = ('hex', 'base64', 'zlib')
+SC = scenes.load()
+PAGES = {p['code']: p for s in SC.values() for p in s['pages'].values()}
+CODES = [c for c in PAGES if c[:2] not in ('0A', '0B', '1A')]
+KIND = {c: p['kind'] for c, p in PAGES.items()}
+WORDS = {c: sum(len(t.split()) for k, t in p['lines'] if k in 'pil?') + sum(len(t.split('\t')[0].split()) for k, t in p['lines'] if k == 'c') for c, p in PAGES.items()}
+KNOW = {l.split()[0]: l.split()[1:] for l in (ROOT / 'sealed/data/test.txt').read_text().split('\n') if l and l[0] != '#'}
+PLACE = dict(x.split('=') for x in KNOW['place'])
+JOIN, SAID = KNOW['join'], KNOW['said'][0]
+PEOPLE, TRADES, KNACKS = ('coast', 'selk', 'oak', 'drowned', 'benthe', 'hermit'), ('bell', 'harpoon', 'lamp', 'lead'), ('haul', 'menace', 'sneak', 'tinker', 'notice', 'lore', 'endure', 'handle', 'persuade', 'deceive')
+
+
+ENDS = {m[1]: re.findall(r"(?:won|talked|lost) = '(\w+)'", m[2]) for m in re.finditer(r'C\.fights\.(\w+) = \{(.*?\n.*?\n)', (ROOT / 'sealed/data/1.lua').read_text())}
+def pictured():
+    """pages that may be the first to show their picture: some way to them comes from a page with another one"""
+    come = collections.defaultdict(set)
+    for c, p in PAGES.items():
+        for g in [q['go'] for q in p['choices']] + [q['fail'] for q in p['choices'] if q.get('fail')] + [p['turn'] or '']:
+            if re.fullmatch(r'\w\w', g): g = c[:2] + g
+            if g in PAGES: come[g].add(p['plate'])
+            if g.startswith('fight:') and g != 'fight:yard':
+                for e in ENDS[g[6:]]: come[e].add(p['plate'])
+    return {c for c, p in PAGES.items() if p['plate'] and (not come[c] or come[c] - {p['plate']})}
+NEW = pictured()
+
+
+def born(h, depth=2, people='coast', trade='bell', knacks=('persuade', 'notice'), button=True):
+    """a telling that stands on the first morning, without reading the pages before it"""
+    A = h.api
+    A.begin(); B = A.B
+    B.S.name, B.S.mark = 'Wyn', 'heron'
+    for k in ('p_' + people, 't_' + trade) + tuple('k_' + k for k in knacks): B.S.flags[k] = 1
+    B.S.flags.deep = depth
+    if button: B.S.flags.button = 1
+    B.go('1B01'); A.H.refresh(True); h.run(1500); h.trouble()
+
+
+def show(h, code, leaf=1):
+    A = h.api
+    A.T.S.at = PLACE.get(code[:2], A.T.S.at)
+    A.B.S.at, A.B.S.leaf = code, leaf
+    A.B.shown = None if code in NEW else PAGES[code]['plate']
+    A.B.forget(); A.L.read(); A.set_screen('read'); A.H.refresh(True); h.run(1500); h.trouble()
+
+
+def flags_of():
+    """for each flag a page asks about, both ways round; three at a time in turn"""
+    asked = set()
+    for p in PAGES.values():
+        for k, t in p['lines']:
+            if k == '?': asked |= set(re.findall(r'!?([a-z_]\w*)', t.split('\t')[0]))
+        for c in p['choices']: asked |= set(re.findall(r'!?([a-z_]\w*)', c['if']))
+    return sorted(a for a in asked if not re.match(r'(water|hour|day|depth|late|poorly|wounded|dry)$|(bag|own|heard|at|been|with)_', a))
+
+
+def every_page():
+    dear, fl = [], flags_of()
+    for size in ('medium', 'small'):
+        h = PC(BUILD, native=ALL)
+        h.api.U.set_size(size); h.api.B.set.size = size
+        more, hubs, crowd = set(), set(), set()
+        for n in range(8):
+            rnd = random.Random(n)
+            born(h, 1 + n % 3, PEOPLE[n % 6], TRADES[n % 4])
+            T, B = h.api.T, h.api.B
+            if n % 2: T.join(JOIN[0])
+            if n > 2: T.join(JOIN[0]); T.join(JOIN[1])
+            for k in fl: B.S.flags[k] = rnd.randint(0, 1) if n not in (0, 7) else int(n == 7)
+            for k in PEOPLE: B.S.flags['p_' + k] = int(k == PEOPLE[n % 6])
+            for k in TRADES: B.S.flags['t_' + k] = int(k == TRADES[n % 4])
+            if n % 3 == 1:
+                for g in KNOW['give'][-2:]: T.give(g)
+                T.S.water = 30
+            T.S.hour, T.S.day, T.S.said = (8, 19, 12, 18, 10, 20, 18, 21)[n], 1 + n % 4, SAID
+            for c in CODES:
+                cost = h.cost(lambda: show(h, c))
+                i = 1
+                L_ = lambda: len(list(B.laid.leaves.values()))
+                if KIND[c] == 'camp': assert len(list(B.page().choices.values())) <= 4, c
+                while B.laid and KIND[c] == '' and i < L_():
+                    i += 1; show(h, c, i); h.shot(); more.add(c)
+                if KIND[c] == '' and L_() > 2: crowd.add(c)
+                if KIND[c] == 'hub' and L_() > 1: hubs.add(c)
+                try: h.shot()
+                except AssertionError as e: raise AssertionError('%s: %s' % (c, e))
+                dear.append((cost, c, size))
+        print('pages %d, %s: run to a second leaf %d: %s. To a third: %s. Places that do not fit: %s' % (len(CODES), size, len(more), ' '.join(sorted(more)) if size == 'medium' else '', ' '.join(sorted(crowd)) or 'none', ' '.join(sorted(hubs)) or 'none'))
+        assert not hubs and not crowd
+    dear.sort(reverse=True)
+    print('dearest pages:', ', '.join('%s %s %d' % (c, s, n) for n, c, s in dear[:4]))
+
+
+def parish():
+    """the pages where you say what you are: every people with every trade, points moved about, both sizes"""
+    n = 0
+    for size in ('medium', 'small'):
+        h = PC(BUILD, native=ALL); A = h.api; A.U.set_size(size); A.B.set.size = size
+        for p, t in itertools.product(range(6), range(4)):
+            A.begin(); B = A.B
+            def at(c): B.S.at = c; B.forget(); A.to('read'); A.H.refresh(True); h.run(1500); h.trouble(); h.shot()
+            at('1A02'); press(h, 2 + p); h.shot(); press(h, -1); assert B.S.at == '1A03'; h.shot()
+            assert A.Q.people() == PEOPLE[p], (A.Q.people(), p)
+            at('1A04'); press(h, 2 + t); h.shot(); press(h, -1); assert B.S.at == '1A05'; h.shot()
+            assert A.Q.trade() == TRADES[t]
+            at('1A06'); left = A.Q.left(); assert left == (1 if p == 0 else 0), left
+            press(h, -1); assert B.S.at == ('1A06' if left else '1A07')
+            at('1A06')
+            for i in (2, 4, 6, 2, 2, 8): press(h, i); h.shot()      # take some away, put some back
+            for i in (3, 3, 3, 3, 3, 3, 3, 5, 7, 9, 11, 11): press(h, i); h.shot()
+            assert A.Q.left() == 0; press(h, -2); assert A.Q.left() == left; press(h, 3); press(h, -1); assert B.S.at == '1A07'
+            press(h, -1); assert B.S.at == '1A07'
+            for i in (2 + p, 8 + t): press(h, i); h.shot()
+            press(h, -1); assert B.S.at == '1A08', B.S.at
+            at('1A09'); press(h, 2 + n % 3); h.shot(); press(h, -1); assert B.S.at == '1B01' and A.T.S.depth == 1 + n % 3; h.shot()
+            k = A.F.KIND.you
+            assert 9 <= k.life <= 40 and 11 <= k.guard <= 20 and sum(k[a] for a in ('brawn', 'grace', 'wits', 'nerve', 'voice')) == (16 if p == 0 else 15), (k.life, k.guard)
+            assert sum(v for v in A.T.D.knacks.values()) == 6
+            n += 1
+    print('peoples and trades: %d ways through the book' % n)
+
+
+def every_screen():
+    dear = []
+    for size in ('medium', 'small'):
+        for full in (False, True):
+            h = PC(BUILD, native=ALL)
+            A = h.api; A.U.set_size(size); A.B.set.size = size
+            born(h, 2, 'hermit' if full else 'coast', 'lamp'); T, L = A.T, A.L
+            tab = h.L.table
+            T.S.seen.town = True
+            if full:
+                T.join(JOIN[0]); T.join(JOIN[1])
+                for k in KNOW['full']: A.B.S.flags[k] = 1
+                for g in KNOW['give']: T.give(g)
+                for l in (ROOT / 'sealed/data/journal.txt').read_text().split('\n'):
+                    if l: T.note(l.split('\t')[0])
+                T.S.hour, T.S.water, T.S.pennies, T.S.day = 18, 3, 3, 3
+                for n in T.D.party.values(): T.S.wound[n] = True; T.S.hp[n] = 3
+                T.S.heard[KNOW['heard'][0]] = True
+                for k in T.D.lessons: T.learn(k)
+            show(h, KNOW['hub'][0])
+            def see(name, **x):
+                def go(): L.to(name, tab(**x)); A.set_screen('read'); A.H.refresh(True); h.run(1500); h.trouble()
+                dear.append((h.cost(go), name, size)); h.shot()
+            for at in T.D.order.values():
+                T.S.at = at
+                for on in (None,) + tuple(T.D.order.values()): see('chart', on=on)
+            for n in list(T.D.party.values()):
+                see('who', n=n)
+                for s in ('arm', 'worn', 'cord'): see('swap', n=n, slot=s)
+            for g in T.D.goods:
+                see('thing', id=g); see('thing', id=g, buy=True); see('thing', id=g, sell=True)
+                if T.D.goods[g].slot: see('hand', id=g)
+            for l in T.D.lessons: see('lesson', id=l)
+            see('lesson', said='nothing of the kind')
+            for s in T.D.shops: see('shop', id=s); see('shop', id=s, selling=True)
+            for d in (1, 2, 3): T.S.depth = d; see('depth'); see('names')
+            for s in ('party', 'mend', 'journal', 'lessons', 'menu', 'recap'): see(s)
+            for i in range(2, 8): see('journal', leaf=i)
+            for c in CODES:
+                if KIND[c] != 'stop': T.S.at = PLACE.get(c[:2], 'town'); A.B.S.at = c; A.B.forget(); see('recap')
+            for c in CODES:
+                A.B.S.at = c; A.B.forget()
+                for i, q in enumerate(list(A.B.page().choices.values()), 1):
+                    if q.check: see('roll', c=q, n=i); see('roll', c=q, n=i, got=2); see('roll', c=q, n=i, got=20)
+            A.to('report'); A.H.refresh(True); h.run(1500); h.trouble(); h.shot()
+    dear.sort(reverse=True)
+    seen = {}
+    for n, c, s in dear: seen.setdefault(c, n)
+    print('screens, dearest of each:', ', '.join('%s %d' % x for x in seen.items()))
+
+
+def asking():
+    h = PC(BUILD, native=ALL); born(h); T = h.api.T; T.join(JOIN[0]); T.join(JOIN[1])
+    rows = [l.split('\t') for l in (ROOT / 'sealed/data/asks.txt').read_text().split('\n') if l and l[0] != '#']
+    who_at = {}
+    for c, p in PAGES.items():
+        for q in p['choices']:
+            if q['go'].startswith('ask:'): who_at[q['go'][4:]] = c
+    n = 0
+    lat = lambda t: t.encode().decode('latin-1')
+    def ask(who, word):
+        show(h, who_at[who])
+        for f in flags_of(): h.api.B.S.flags[f] = None
+        for want in (1, None):                          # the choice may need a flag to be there at all
+            for q in PAGES[who_at[who]]['choices']:
+                if q['go'] == 'ask:' + who:
+                    for f in q['if'].split('&'):
+                        if f: h.api.B.S.flags[f.lstrip('!')] = None if f[0] == '!' else 1
+        for f, v in extra.items(): h.api.B.S.flags[f] = v
+        show(h, who_at[who])
+        i = next(i for i, r in enumerate(h.api.B.page().choices.values(), 1) if r['go'].startswith('ask:'))
+        h.answer(word); press(h, i + 1)
+        return h.api.L.about()
+    for w, words, sets, text in rows:
+        if words == '?' or w == 'all': continue
+        extra, cond = {}, ''
+        if words[0] == '[': cond, words = words[1:].split(']', 1); extra[cond.lstrip('!')] = None if cond[0] == '!' else 1
+        for word in words.split(',')[:3]:
+            got = ask(w, word.title())
+            want = [lat(t) for a, b, c, t in rows if any(' %s ' % x in ' %s ' % word for x in b.split(']')[-1].split(',')) and a in (w, 'all')]
+            assert got.text in want and (not cond or got.text == lat(text)), (w, words[:12])
+            h.shot(); n += 1
+    extra = {}
+    for w in {r[0] for r in rows} - {'all'}: assert ask(w, 'zebra').known is False; h.shot()
+    print('asked %d words of %d people, all answered' % (n, len({r[0] for r in rows}) - 1))
+
+
+def decide(h, rnd):
+    G = h.api.G; S = G.S
+    r = rnd.random()
+    for u in S.units.values():
+        if u.side == 1:
+            u.hp = max(1, u.hp - rnd.randint(0, 10))
+            if r > .75 or rnd.random() < .12: u.under, u.hp = 3, 0
+        elif u.side == 2 and r <= .75: h.api.F.leave(S, u, 'dead' if r < .38 else 'left')
+    S.over = 'lost' if r > .75 else 'won'
+    G.mode = 'over'
+    h.api.H.refresh(True); h.run(1500); h.trouble()
+
+
+first = lambda v: v[0] if isinstance(v, tuple) else v
+tried = collections.Counter()
+
+
+def telling(k, seen, real=False, first_time=False):
+    """from the first morning to the last page. first_time: reads everything once and goes on, as a person would"""
+    done, rnd = set(), random.Random(k)
+    h = PC(BUILD, native=ALL, start=100000 + 7919 * k)
+    born(h, 2 if first_time else 1 + k % 3, PEOPLE[k % 6], TRADES[k // 2 % 4], rnd.sample(KNACKS, 2))
+    A = h.api; T, B, L = A.T, A.B, A.L
+    words = taps = fights = dry = 0
+    log, low, scared = [], 99, 0
+    for step in range(900):
+        if A.screen() == 'fight':
+            fights += 1
+            if real:
+                from lab_test import play
+                for _ in range(80):
+                    play(h, rnd, 10)
+                    if A.screen() == 'help': press(h, -1)
+                    if A.screen() != 'fight': break
+                else: decide(h, rnd)
+            else: decide(h, rnd)
+            assert A.screen() == 'read', A.screen()
+            continue
+        if A.screen() == 'yard': press(h, -1); taps += 1; continue
+        code, at = B.S.at, L.screen
+        if at == 'read':
+            if not log or log[-1] != code: words += sum(len(i[2].split()) for i in B.page()['items'].values() if i[1] in 'pi') + sum(len(c.text.split()) for c in B.page().choices.values()); log.append(code); dry += code == KNOW['dry'][0]
+            seen[code] += 1
+            if KIND[code] == 'stop': break
+        S = T.S
+        low = min(low, S.water)
+        scared = max(scared, sum(S.hp[n] * 2 < T.max(n) for n in T.D.party.values()))
+        assert S.water >= 0 and all(1 <= S.hp[n] <= T.max(n) for n in T.D.party.values()) and S.hour <= 23, (code, S.water, S.hour)
+        hits = [r for r in A.U.hits.values() if r[2] > 46]
+        assert hits, 'nothing to tap at %s %s' % (code, at)
+        h.answer(rnd.choice(['name', 'sea', 'cheese', 'mother', SAID, '']))
+        rows = [r for r in hits if r[1] == 0 and r[3] == 480]
+        foot = [r for r in hits if r[2] >= 650 and r[3] < 480]
+        r = None
+        if at == 'read' and rows:
+            ch = B.page().choices
+            goes = [ch[i + 1].go for i in range(len(rows))]
+            fresh = [i for i in range(len(rows)) if (code, goes[i]) not in done]
+            kind = KIND[code]
+            stay = [i for i in fresh if goes[i] != 'chart']
+            if kind == 'camp' and T.can_sleep() and (not fresh or not first_time and rnd.random() < .25): r = foot[0]
+            elif kind == 'camp' and not T.can_sleep() and not fresh: r = foot[-1] if not S.waited else foot[0]
+            elif kind == 'camp' and not fresh: r = foot[0]
+            elif kind == 'hub' and not stay:
+                can = [p for p in T.D.order.values() if first(T.can_walk(p)) and B.test(T.D.places[p].when)]
+                r = foot[-1] if can else foot[1] if len(foot) > 2 else rows[-1]      # camp, or the bed at the end of the list
+            elif kind == 'hub' and not first_time and rnd.random() < .15: r = rnd.choice(foot)
+            else:
+                pool = (stay or fresh) if fresh and rnd.random() < .9 else list(range(len(rows)))
+                if goes and code == KNOW['market'][0] and first_time: pool = pool
+                i = min(pool, key=lambda i: (tried[code, goes[i]], rnd.random())) if rnd.random() < .6 and not first_time else rnd.choice(pool)
+                tried[code, goes[i]] += 1; done.add((code, goes[i])); r = rows[i]
+        elif at == 'chart':
+            ok = [p for p in T.D.order.values() if first(T.can_walk(p)) and B.test(T.D.places[p].when)]
+            new = [p for p in ok if not S.seen[p]]
+            if L.about().on and first(T.can_walk(L.about().on)): r = foot[-1]
+            elif ok:
+                p = T.D.places[rnd.choice(new or ok)]
+                h.tap(int(p.x), int(p.y) + 46); taps += 1; continue
+            else: h.key('back', 1500); h.trouble(); taps += 1; done -= {x for x in done if x[1] == 'chart'}; continue
+        elif at in ('read', 'roll'): r = foot[-1] if foot and rnd.random() < .8 else rnd.choice(foot or hits)
+        elif rnd.random() < .45: r = rnd.choice(hits)
+        else: h.key('back', 1500); h.trouble(); taps += 1
+        if r: h.tap(int(r[1] + r[3] / 2), int(r[2] + r[4] / 2)); taps += 1
+        if A.screen() == 'title': press(h, 1)
+        if step % 41 == 40:                       # put it down, open it again
+            before = B.save_text(); h.G.on_leave()
+            h = PC(BUILD, native=ALL, store=h.store, start=h.now)
+            A = h.api; T, B, L = A.T, A.B, A.L
+            if before != B.save_text(): raise AssertionError('a save came back different at ' + B.S.at)
+            press(h, 1); h.trouble()
+            if L.screen == 'recap': h.shot(); press(h, -1)
+        if step % 9 == 0: h.shot()
+    else:
+        print('telling %d did not end: %s %s day %d hour %d' % (k, B.S.at, ' '.join(log[-12:]), T.S.day, T.S.hour))
+        return None
+    return dict(words=words, taps=taps, fights=fights, walks=T.S.walks, water=T.S.water, low=low, pages=len(log), day=T.S.day, dry=dry, parts=dict(collections.Counter(c[:2] for c in log)))
+
+
+def tellings(n, real=0, person=0):
+    seen, out = collections.Counter(), []
+    for k in range(n): out.append(telling(k, seen, real=k < real))
+    per = [telling(1000 + k, seen, first_time=True) for k in range(person)]
+    bad = [o for o in out + per if o is None]
+    mid = lambda l, key: sorted(o[key] for o in l)[len(l) // 2]
+    keys = ('words', 'pages', 'taps', 'fights', 'walks', 'day', 'low', 'water')
+    print('tellings %d, unfinished %d' % (n + person, len(bad)))
+    for name, l in (('bots', [o for o in out if o]), ('read like a person', [o for o in per if o])):
+        if l: print('%s, the middle one: ' % name + ', '.join('%s %d' % (q, mid(l, q)) for q in keys) + '. Ran dry %d of %d' % (sum(o['dry'] > 0 for o in l), len(l)))
+    missed = sorted(set(CODES) - set(seen))
+    print('pages never reached: %s' % (' '.join(missed) or 'none'))
+    assert not bad
+    return missed
+
+
+def puts_down():
+    for close in (False, True):
+        h = PC(BUILD, native=ALL); born(h); h.api.T.join(JOIN[0]); show(h, KNOW['fight'][0]); press(h, -1); A = h.api
+        assert A.screen() == 'fight', A.screen()
+        press(h, -1); h.run(1500)
+        was = A.G.save()
+        if close:
+            h.G.on_leave(); h = PC(BUILD, native=ALL, store=h.store, start=h.now); A = h.api
+            press(h, 1); assert A.L.screen == 'recap', A.L.screen; press(h, -1)
+        else:
+            A.set_screen('help'); A.H.refresh(True); h.run(1500); press(h, 2); assert A.screen() == 'title', A.screen(); press(h, 1)
+            if A.L.screen == 'recap': press(h, -1)
+        assert A.screen() == 'fight' and re.sub('time=[0-9]+', '', A.G.save()) == re.sub('time=[0-9]+', '', was), A.screen()
+        A.set_screen('help'); A.H.refresh(True); h.run(1500); press(h, 1); press(h, 1); assert A.screen() == 'read' and A.B.S.at == KNOW['fight'][1], (A.screen(), A.B.S.at)
+    # a save that was made by 0.1.0, on what was then its last page
+    h = PC(BUILD, native=ALL); A = h.api; A.begin(); B = A.B; B.S.name, B.S.mark, B.S.ink = 'Kit', 'spoon', ''; B.S.at = '0B05'; B.save()
+    h = PC(BUILD, native=ALL, store=h.store); press(h, 1); assert h.api.B.S.at == '0B05'; h.shot(); press(h, -1); assert h.api.B.S.at == '1A01'
+    print('fights put down and picked up, and an old save goes on')
+
+
+def wild(n, seed):
+    rnd = random.Random(seed); h = PC(BUILD, native=ALL); born(h, 1 + seed % 3, PEOPLE[seed % 6], TRADES[seed % 4])
+    been = set()
+    for i in range(n):
+        l = list(h.api.U.hits.values())
+        x, y = rnd.randint(0, 479), rnd.randint(0, 799)
+        if l and rnd.random() < .85: r = rnd.choice(l); x, y = min(479, max(0, int(r[1] + rnd.random() * r[3]))), min(799, int(r[2] + rnd.random() * r[4]))
+        h.answer(rnd.choice(['', SAID, '===', 'tab\tand|{pipe}', 'x' * 80, 'é']))
+        k = rnd.random()
+        if k < .92: h.tap(x, y, rnd.choice((50, 300, 600, 1500)))
+        elif k < .97: h.key('back')
+        else: h.swipe(rnd.choice((1, -1)))
+        h.trouble(); been.add(h.api.screen() + ':' + (h.api.L.screen if h.api.screen() == 'read' else ''))
+        if i % 20 == 0: h.shot()
+        if h.api.screen() in ('title', 'report', 'settings') and rnd.random() < .7: h.api.to('title'); h.api.H.refresh(True); h.run(1500); press(h, 1)
+    print('wild finger: %d moves, %d screens, %d commands at most, %d pictures at most, save %s bytes, page %s' % (n, len(been), h.most_ops, h.most, h.api.B.save_size, h.api.B.S.at))
+    assert h.most <= 6
+
+
+def slow(n):
+    for busy, lose in ((200, True), (450, False), (900, True)):
+        rnd = random.Random(busy); h = PC(BUILD, busy=busy, lose=lose, native=ALL); born(h); h.run(4000); blind = stale = acted = 0
+        for i in range(n):
+            l = list(h.api.U.hits.values()); r = rnd.choice(l)
+            x, y = max(0, min(479, int(r[1] + r[3] / 2))), int(r[2] + r[4] / 2)
+            h.answer('tea'); h.ev('down', x, y); h.run(60)
+            seen, was, ig = h.seen, h.where(), h.api.H.ignored
+            h.ev('up', x, y, 'tap')
+            if h.api.H.ignored == ig: acted += 1; blind += seen != was
+            h.run(rnd.choice((80, 250, 600, 1200)))
+            if i % 10 == 9: h.run(5000); stale += h.seen != h.where()
+        print('panel busy %d ms, loses requests %s: acted on %d, too early %d, unseen %d, stale %d' % (busy, lose, acted, h.api.H.ignored, blind, stale))
+        assert not blind + stale
+
+
+if __name__ == '__main__':
+    q = 'quick' in sys.argv
+    t = time.time()
+    parish(); every_page(); every_screen(); asking(); puts_down()
+    tellings(24 if q else 150, 1 if q else 4, 8 if q else 30)
+    for s in range(1 if q else 4): wild(300 if q else 1000, s)
+    slow(80 if q else 200)
+    print('all passed in %d s' % (time.time() - t))

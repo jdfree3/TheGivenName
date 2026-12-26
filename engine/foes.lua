@@ -60,6 +60,7 @@ local function wanted(S, f)
 end
 K.caller = { side = 2, fig = 4, name = 'a Caller', family = 'callers', life = 20, guard = 13, atk = 8, move = 3, swims = true, drowned = true,
   start = function(S, f)                       -- no two for the same person while there are people to go round
+    if S.all_for then for _i, u in ipairs(S.units) do if u.kind == S.all_for then f.want = u.id return end end end
     local l, taken = F.heroes(S), {}
     for _i, o in ipairs(S.units) do if o.want then taken[o.want] = true end end
     local free = {}

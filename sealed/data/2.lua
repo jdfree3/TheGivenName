@@ -1,0 +1,185 @@
+-- Act One, as far as it goes: its places, what is sold there, and what is said of them. The pages are in ../scenes,
+-- what people know in asks.txt, the journal in journal.txt. prebuild.py copies this in as day.lua.
+local F, T, B, C = require('gear'), require('trip'), require('book'), require('cast')
+local D = {}
+D.party = { 'you', 'hedra' }
+D.first = { 'you', 'hedra' }                   -- others join as they are met
+D.faces = { hedra = 'fhedra', jory = 'fjory', merrin = 'fmerrin' }     -- yours is drawn by hand: L.face
+D.hour, D.dusk, D.dark, D.at = 10, 18, 21, 'town'
+D.cycle, D.bare, D.parched = true, true, 2
+D.water = { 20, 14, 8 }
+D.tide = { false, false, false }
+D.knacks = {}
+D.helps = {}
+D.KNACKS = {
+  { 'haul', 'Haul', 'Getting heavy things to move.' }, { 'menace', 'Menace', 'Being looked at, and looked at again.' }, { 'sneak', 'Sneak', 'Not having been there.' },
+  { 'tinker', 'Tinker', 'What is wrong with it.' }, { 'notice', 'Notice', 'What is wrong with this room.' }, { 'lore', 'Lore', 'What it says at the front of the book.' },
+  { 'endure', 'Endure', 'Still being there.' }, { 'handle', 'Handle', 'Animals, and those who have been.' }, { 'persuade', 'Persuade', 'Yes, but.' }, { 'deceive', 'Deceive', 'A cold, probably.' },
+}
+-- the people as they are now: from what was said to the Reeve, and the level
+function D.make(S)
+  local me = S.me
+  C.make(me, S.level or 1)
+  D.kit.you = { arm = C.TRADE[me.trade].arm, worn = 'coat1' }
+  D.knacks = {}
+  for _i, k in ipairs(C.TRADE[me.trade].knows) do D.knacks[k] = 1 end
+  for _i, k in ipairs(me.knacks or {}) do D.knacks[k] = (D.knacks[k] or 0) + 2 end
+end
+
+function D.born() if B.value('button') ~= 0 then T.give('hornbutton') end end
+
+------------------------------------------------------------------ the chart
+D.chart, D.chart_wet, D.chart_title = 'chart', 'chart', 'The Shelf'
+D.chart_text = 'Tap a place to see how far it is, and what it costs to walk there.'
+D.order = { 'town', 'hollow', 'sow', 'anchors', 'ribs' }
+D.places = {
+  town = { name = 'Tolcarrow', pic = 'town', x = 66, y = 196, side = 'right', roof = true, first = 'TO01', hub = 'TO02', text = 'Nine hundred people and a tin. You could go home.', here = 'You are in Tolcarrow, where you have always been.' },
+  hollow = { name = 'The Hollow', pic = 'hollow', x = 134, y = 284, side = 'right', when = 'know_hollow', first = 'HO01', hub = 'HO20', text = 'Where everything washed to that ever went off the end of the quay.', here = 'You are at the Hollow. You can hear it.' },
+  sow = { name = 'Farther Sow', pic = 'lantern', x = 216, y = 164, side = 'right', first = 'FS01', hub = 'FS40', text = 'A lighthouse on a rock. Hedra says that there is somebody still up there.', here = 'You are at Farther Sow.' },
+  anchors = { name = 'The Anchors', pic = 'anchors', x = 288, y = 226, side = 'right', when = 'sow_done', first = 'AN01', hub = 'AN03', text = 'Three hundred of them, and a chain to each. It is slow going.', here = 'You are in among the anchors.' },
+  ribs = { name = 'The Ribs', pic = 'ribs', x = 352, y = 118, side = 'right', roof = true, first = 'RB01', hub = 'RB10', text = 'A market town with a gate, a toll, and a book with everybody in it.', here = 'You are at the Ribs.' },
+}
+D.legs = { ['town hollow'] = 2, ['town sow'] = 4, ['hollow sow'] = 3, ['sow anchors'] = 4, ['anchors ribs'] = 4, ['hollow anchors'] = 7, ['town anchors'] = 8, ['sow ribs'] = 14, ['hollow ribs'] = 16, ['town ribs'] = 18 }
+D.dry = 'RD40'
+-- what is met on the way. Each only once
+local function once(k) if B.value(k) == 0 then B.S.flags[k] = 1; return true end return false end
+function D.road(S, from, to)
+  if B.value('jory_mask') == 0 then B.S.flags.rd_first = 1; return 'RD08' end
+  if once('rd_first') then return 'RD01' end
+  if S.hour >= 17 and once('rd_dusk') then return 'RD30' end
+  if S.water < 2 * #D.party and once('rd_drip') then return 'RD41' end
+  if once('rd_pillar') then return 'RD10' end
+  if B.value('sow_done') ~= 0 and once('rd_wardrobe') then return 'RD20' end
+  if S.hour >= 15 and once('rd_dusk') then S.hour = math.max(S.hour, 18); return 'RD30' end
+  return nil
+end
+function D.camp(S) return T.with('merrin') and 'CA02' or 'CA01' end
+function D.night(S)
+  if B.value('night_a') == 0 then return T.with('merrin') and 'NI05' or 'NI01' end
+  if T.with('merrin') and B.value('night_lit') + B.value('night_dark') + B.value('night_half') == 0 then return 'NI05' end
+  return 'NI12'
+end
+
+------------------------------------------------------------------ things
+local G = {}
+D.goods = G
+G.bell = { name = 'The fog bell', low = 'the fog bell', kind = 'Bell', slot = 'arm', price = 8, pic = 'lbell', skill = 'bell', about = 'Bell: 5 harm and a shove.', short = '5 harm, and a shove', facts = { '5 harm', 'Reach 1', 'Voice' },
+  text = { 'It hung on a nail by the harbor lamp for so long that people had stopped seeing it.', 'A blow with it shoves a foe one square.' } }
+G.bell2 = { name = 'A handbell', low = 'the handbell', kind = 'Bell', slot = 'arm', price = 8, pic = 'lbell', skill = 'bell', about = 'Bell: 5 harm and a shove.', short = '5 harm, and a shove', facts = { '5 harm', 'Reach 1', 'Voice' },
+  text = { 'Tolcarrow gave it to you when you were twelve. There was a meeting first, and a vote.', 'A blow with it shoves a foe one square.' } }
+G.harpoon = { name = 'Hedra’s harpoon', low = 'the harpoon', kind = 'Harpoon', slot = 'arm', price = 12, pic = 'lharpoon', skill = 'throw', about = 'Throw: 7 harm from 3 squares, and they come one nearer.', short = '7 harm, and drags', facts = { '7 harm', 'Reach 3', 'Brawn' },
+  text = { 'She had six of them. One is in the hall, over the door, and one is in the Reeve’s umbrella stand. She does not say where the fourth is.', 'Whoever it hits is dragged one square nearer.' } }
+G.harpoon2 = { name = 'A harpoon', low = 'the harpoon', kind = 'Harpoon', slot = 'arm', price = 10, pic = 'lharpoon', skill = 'throw', about = 'Throw: 7 harm from 3 squares, and they come one nearer.', short = '7 harm, and drags', facts = { '7 harm', 'Reach 3', 'Brawn' },
+  text = { 'Hedra had it made for you when you were fifteen. She said that it had been lying about.', 'Whoever it hits is dragged one square nearer.' } }
+G.staff = { name = 'A lamp staff', low = 'the lamp staff', kind = 'Lamp', slot = 'arm', price = 8, pic = 'lstaff', skill = 'lamp', about = 'Lamp: 5 harm from 2 squares, and it lights oil.', short = '5 harm, and lights oil', facts = { '5 harm', 'Reach 2', 'Wits' },
+  text = { 'You made it yourself. The Reeve has asked you to keep it away from the curtains.', 'If a foe is standing in oil when it lands, the oil goes up.' } }
+G.staff2 = { name = 'The boathook lamp', low = 'the boathook lamp', kind = 'Lamp', slot = 'arm', price = 8, pic = 'lstaff', skill = 'lamp', about = 'Lamp: 5 harm from 2 squares, and it lights oil.', short = '5 harm, and lights oil', facts = { '5 harm', 'Reach 2', 'Wits' },
+  text = { 'A small brass lamp on the end of a boathook. Merrin keeps the glass so clean that you have to look for it.', 'If a foe is standing in oil when it lands, the oil goes up.' } }
+G.lead = { name = 'Lead and shield', low = 'the shield', kind = 'Shield', slot = 'arm', price = 8, pic = 'llead', skill = 'lead', guard = 2, about = 'Strike: 5 harm.', short = '5 harm, Guard 2', facts = { '5 harm', 'Reach 1', 'Guard 2' },
+  text = { 'The lead is off a sounding line. The shield is the lid of the old school desk, and it has your name on it, spelled wrong.' } }
+G.axe = { name = 'A boarding axe', low = 'the axe', kind = 'Axe', slot = 'arm', price = 8, pic = 'laxe', skill = 'hew', about = 'Hew: 6 harm, and they are 2 easier to hit from then on.', short = '6 harm, and opens them', facts = { '6 harm', 'Reach 1', 'Brawn' },
+  text = { 'For getting on to other people’s ships, and explaining yourself there.', 'Whoever it hits is 2 easier to hit for the rest of the fight, and it can be done twice.' } }
+G.gaff = { name = 'A gaff', low = 'the gaff', kind = 'Pole', slot = 'arm', price = 6, pic = 'lgaff', skill = 'trip', about = 'Trip: 4 harm from 2 squares, and they cannot walk.', short = '4 harm, and trips', facts = { '4 harm', 'Reach 2', 'Grace' },
+  text = { 'It is for fish, who have never been asked.', 'Whoever it hits cannot walk on their next turn.' } }
+G.knife = { name = 'A flensing knife', low = 'the knife', kind = 'Knife', slot = 'arm', price = 6, pic = 'lknife', skill = 'cut', about = 'Cut: 4 harm, and once a turn a hit gives the action back.', short = '4 harm, twice', facts = { '4 harm', 'Reach 1', 'Grace' },
+  text = { 'It has been sharpened so often that it is mostly handle.', 'Once a turn, when it hits, that blow costs no action.' } }
+local function oilcloth(whose) return { name = 'Oilcloth', low = 'the oilcloth', kind = 'A coat', slot = 'worn', price = 4, pic = 'loilcloth', guard = 2, burns = true, short = 'Guard 2. It burns', facts = { 'Guard 2', 'It burns' },
+  text = { whose, 'It keeps out the wind and most knives. Fire does 1 more harm to anybody inside it.' } } end
+G.coat1 = oilcloth('It was on the peg next to the empty one. The Reeve has sewn your name in it, twice.')
+G.coat2 = oilcloth('It has been to the ice and back eleven times. It is a good deal stiffer than Hedra is.')
+G.coat3 = oilcloth('It is the one that he went out in.')
+G.coat4 = oilcloth('It was on the back of the door at Farther Sow, under a man’s one.')
+G.stays = { name = 'Whalebone stays', low = 'the stays', kind = 'Armor', slot = 'worn', price = 10, pic = 'lstays', guard = 3, short = 'Guard 3', facts = { 'Guard 3', 'Does not burn' },
+  text = { 'You cannot slouch in them, or be stabbed in them to speak of.', 'Hedra will not have them near her. She does not say why.' } }
+G.brass = { name = 'Diver’s brass', low = 'the brass', kind = 'Armor', slot = 'worn', price = 16, pic = 'lbrass', guard = 6, move = 2, short = 'Guard 6. Two squares a walk', facts = { 'Guard 6', 'Two squares a walk' },
+  text = { 'Everything that is said to you in it sounds like good news from a long way off.', 'Whoever wears it walks two squares, and not three.' } }
+G.cork = { name = 'A net cork', low = 'the cork', kind = 'For the cord', slot = 'cord', price = 4, pic = 'lcork', light = true, short = 'Up again, the first time', facts = { 'Once a fight' },
+  text = { 'It is the last one in Tolcarrow. Mr Tidy used to have two gross of them.', 'The first time its owner goes under in a fight, they come straight up again with 1 life.' } }
+G.whistle = { name = 'A bosun’s whistle', low = 'the whistle', kind = 'For the cord', slot = 'cord', price = 6, pic = 'lwhistle', quick = true, short = 'One more action at the start', facts = { 'Once a fight' },
+  text = { 'You still jump, when you hear it, and you have never been in a navy.', 'Its owner has one more action in the first round of every fight.' } }
+G.rope = { name = 'A good rope', low = 'the rope', kind = 'A useful thing', price = 4, pic = 'lrope', facts = { 'Helps' },
+  text = { 'Sixty feet of it. Hedra has been over it, and has found nothing to say.', 'It is 1 more on the die when a rope would help.' } }
+G.hornbutton = { name = 'A horn button', low = 'the horn button', kind = 'For the cord', slot = 'cord', price = 0, pic = 'lbutton', short = 'It does nothing', facts = { 'It does nothing' },
+  text = { 'You pulled it off your mother’s good coat when you were ten, or a little before. You have never told her.', 'It does nothing. Keep it.' } }
+G.egg = { name = 'An egg', low = 'the egg', kind = 'In your hat', price = 2, facts = { 'Brown' }, text = { 'It is still warm. That may be you.', 'You keep on forgetting that it is there.' } }
+G.ring_pask = { name = 'Mrs Pask’s ring', low = 'the ring', kind = 'Not yours', price = 0, facts = { 'Thrown hard' }, text = { '“J. to T. I will be late.” It is done on the inside, with a nail.', 'She said that she did not want it back.' } }
+G.bandage = { name = 'A bandage', kind = 'For the bag', price = 3, bag = 'bandage', facts = { '9 life' }, text = { 'A sheet, once. It has somebody’s initials on it.', '9 life back, in a fight or out of one, and it closes a wound. No use to anybody made of oak.' } }
+G.pitch = { name = 'Nails and pitch', kind = 'For the bag', price = 3, bag = 'pitch', facts = { '12 life' }, text = { 'For boats, and for people who used to be the front of one.', '12 life back, for anybody made of oak.' } }
+G.oil = { name = 'A flask of oil', kind = 'For the bag', price = 3, bag = 'oil', facts = { 'Reach 3' }, text = { 'Throw it, and five squares are slippery. Put a light to it, and five squares are on fire.' } }
+G.salt = { name = 'A bag of salt', kind = 'For the bag', price = 2, bag = 'salt', facts = { 'Reach 3' }, text = { 'You are standing on forty miles of it. This is the clean kind.', 'The drowned will not cross it, and it puts out fire.' } }
+D.kit = { you = { arm = 'bell2', worn = 'coat1' }, hedra = { arm = 'harpoon', worn = 'coat2' }, jory = { arm = 'bell', worn = 'coat3' }, merrin = { arm = 'staff2', worn = 'coat4' } }
+D.bag = { bandage = 2, pitch = 0, oil = 0, salt = 0 }
+D.bagged = { bandage = { 'one bandage', '% bandages' }, pitch = { 'nails and pitch, enough for once', 'nails and pitch, enough for %' }, oil = { 'one flask of oil', '% flasks of oil' }, salt = { 'one bag of salt', '% bags of salt' } }
+D.who = { bailiff = 'The Bailiff' }             -- people who can be asked, and have no mask to show
+D.shops = {
+  tidy = { title = 'Tidy and Son', goods = { 'bandage', 'pitch', 'oil', 'salt', 'rope', 'cork', 'knife', 'gaff' },
+    says = '“Take your time,” says Mr Tidy, keeping an eye on the lane.', buys = '“I could give you half,” says Mr Tidy. He is sorry about it, but he could.', nothing = 'You have nothing loose to sell. What people have on is theirs until they take it off.' },
+  bole = { title = 'Mrs Bole’s stall', goods = { 'bandage', 'pitch', 'oil', 'salt', 'whistle', 'axe', 'stays', 'brass' },
+    says = 'It is eggs at the front, and other things at the back. “You buy it, it is yours,” says Mrs Bole.', buys = '“Half,” says Mrs Bole. She does not say half of what.', nothing = 'You have nothing loose to sell. What people have on is theirs until they take it off.' },
+}
+
+------------------------------------------------------------------ things that are said aloud
+D.says = { ott = { { '*', 'TO47' } } }
+D.names = { constance = 'The Constance. Hedra said it in her sleep, at camp. It is a ship.' }
+D.names_none = 'Some things out here answer to a name and to nothing else. When you hear one, it is kept on this page.'
+D.names_not = 'On the Flood nobody writes them down for you. You will have to remember, like everybody else.'
+D.fights = C.fights
+
+------------------------------------------------------------------ how it is done
+local L = {}
+D.lessons = L
+D.lesson_order = { 'water', 'place', 'walking', 'odds', 'penny', 'asking', 'shop', 'party', 'camp', 'names', 'fights' }
+L.water = { title = 'Water', words = 'water,dram,drams,money,drink,thirst', text = 'Water is what you walk on, and what you pay with. Every hour of walking costs each of you a dram, and so does a night’s sleep.', more = 'There is always more. Places tell you, and so do people, if you ask how they manage. If it runs out on the way you still arrive, but each of you is the worse for it.' }
+L.place = { title = 'Reading a place', words = 'place,picture,number,numbers,look', text = 'The numbers on a picture are the numbers in the list. Tap either.', more = 'Party and Chart are always at the foot, and so is Camp, where there is room to put one. The heading of any page opens the rest.' }
+L.walking = { title = 'Walking', words = 'walk,walking,chart,map,distance,hour,hours', text = 'Tap a place to see how far it is and what it costs. Nothing is spent until you walk.' }
+L.odds = { title = 'Odds, and the die', words = 'odds,die,dice,roll,throw,check,number,chance', text = 'What you are good at is added to the die, and so is anybody or anything that helps. The black squares are the numbers that will do.', more = 'A failure is never the end of anything. It takes longer, or it costs something, or another door opens.' }
+L.penny = { title = 'Pennies', words = 'penny,pennies,again,luck', text = 'A penny buys one more throw of the die, after a bad one. You can carry three.' }
+L.asking = { title = 'Asking about a word', words = 'ask,asking,word,words,type,question', text = 'Anybody who lets you can be asked about anything. Type one word, or a name. Small slips are forgiven, but not on the Flood.', more = 'What one person will not say, another one might.' }
+L.shop = { title = 'Buying and selling', words = 'shop,buy,sell,stall,price,gear', text = 'Tap a thing to see what it does. Things go in the bag. Hand them out from the Party page.' }
+L.party = { title = 'Who has what', words = 'party,gear,weapon,armor,wear,hand,bag,life,guard', text = 'Tap somebody to see what they are good at, and to change what they carry. What is in the hand decides the first blow in a fight.' }
+L.camp = { title = 'Making camp', words = 'camp,sleep,night,rest,mend,wound,wounds,bandage,heal', text = 'Talk to people, mend them, and sleep once it is getting dark. If it is not, you can wait.', more = 'Sleep gives 12 life back to each of you, and Breath, and closes wounds. Without a dram each it gives 4.' }
+L.names = { title = 'Saying a name', words = 'name,names,say,call,calling', text = 'Some things answer to a name, and to nothing else. You will hear it said once. When you may say something, type it.' }
+L.fights = { title = 'Fighting', words = 'fight,fighting,swell,action,actions,brine,oil,fire,foe', text = 'Life and Breath are carried from one fight to the next, and so is an empty bag. Whoever goes under comes out of it with a wound.', more = 'Under the heading of every fight is a page of how it is done. Hold a finger on anything at all to read about it.' }
+D.depths = { 'For the story. Water goes twice as far, and foes are gentler. One throw in every scene may be thrown again.', 'The game as meant. Everybody drinks, foes press hard, and whoever goes under is hurt by it.', 'For people who like the board. Less water, harder foes, and no names written down for you.' }
+
+------------------------------------------------------------------ coming back to it
+function D.aim(S)                              -- what for, in a line
+  if not S.seen.town then return 'It is the morning after you were written in the parish book.' end
+  if B.value('met_s') ~= 0 then return 'There is no Sorrel Hythe in the book at the Ribs. There is somebody here with no name at all.' end
+  if S.seen.ribs then return 'You are asking after Sorrel Hythe at the Ribs, where everybody is written down.' end
+  return 'You are on your way to the Ribs, to look in the toll book for Sorrel Hythe.'
+end
+function D.journal(S) return 'Kept by you, in pencil. ' .. D.aim(S) .. (S.seen.town and ' It is ' or '') .. (not S.seen.town and '' or S.day == 1 and 'forty' or tostring(41 - S.day)) .. (S.seen.town and ' days to the longest night.' or '') end
+local AT = { town = 'in Tolcarrow', hollow = 'at the Hollow', sow = 'at Farther Sow', anchors = 'at the Anchors', ribs = 'at the Ribs' }
+function D.recap(S)
+  local o, p = {}, B.page()
+  local with = {}
+  for i = 2, #D.party do with[#with + 1] = T.name(D.party[i]) end
+  local s = 'It is ' .. T.clock() .. ' on day ' .. T.number(S.day) .. ', and you are ' .. (p.kind == 'camp' and 'camped ' or '') .. AT[S.at] .. ' with ' .. (#with > 1 and table.concat(with, ', ', 1, #with - 1) .. ' and ' or '') .. with[#with] .. '.'
+  if p.who then s = s .. ' You were talking to ' .. p.who .. '.' end
+  o[1] = s
+  o[2] = T.cap(D.aim(S))
+  o[3] = 'You have ' .. T.number(S.water) .. (S.water == 1 and ' dram' or ' drams') .. ' of water.' .. (T.late() and S.at ~= 'town' and S.at ~= 'ribs' and ' It is dark enough to sleep, once you have camped.' or '')
+  return o
+end
+-- said on the chart when there is not enough left for two hours: one of your own thinks of the nearest that has not been found
+function D.thirst(S)
+  local n = #D.party
+  if S.depth == 3 or S.water >= 3 * n then return nil end
+  local left = '“' .. T.cap(S.water == 0 and 'nothing' or T.number(S.water)) .. ' left,” says '
+  local v = B.value
+  if S.at == 'town' then
+    if v('cist_share') == 0 then return left .. 'Hedra. “You have not drawn your share. Loveday will have it down in the book.”' end
+    if v('cist_pump') == 0 then return left .. 'Hedra. “That pump sounded wrong to me.”' end
+  elseif S.at == 'hollow' then
+    if v('rows_done') == 0 then return left .. 'Hedra. “People throw all sorts off a quay. Have a walk along the rows.”' end
+  elseif S.at == 'sow' then
+    if v('dew2') == 0 then return left .. 'Merrin. “There are still my jars, up there. I shall have to read you the dates.”' end
+  elseif S.at == 'anchors' then
+    if v('an_water') == 0 then return left .. 'Jory, with his head on one side. “I can hear some.”' end
+  end
+  if S.at ~= 'town' and S.at ~= 'ribs' then return left .. 'Hedra, and holds the jar up. “If we sleep here there will be some in the blankets by morning. There always is, lately.”' end
+  if #S.own > 0 then return left .. 'Hedra. “There is always somebody who will take a thing off your hands.”' end
+end
+T.D = D
+return D

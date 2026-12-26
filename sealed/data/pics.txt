@@ -1,0 +1,13 @@
+# what a picture is called in the pages, and what file it comes from
+fannick face_annick
+fhedra face_hedra
+fjory face_jory
+fmerrin face_merrin
+fmerrinup merrin_up
+fmerrindown merrin_down
+fmerrinaway merrin_away
+fstranger face_sorrel
+fpask pask
+ftidy tidy
+floveday loveday
+fgrice grice

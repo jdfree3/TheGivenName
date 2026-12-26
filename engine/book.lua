@@ -173,7 +173,7 @@ function B.page(at)
         p.choices[#p.choices + 1] = c
       end
     elseif k == '>' then local go, label = t:match('^([%w:]+)\t(.*)$'); p.turn = { go = go, label = label }
-    elseif k == '!' then p.sets = t end
+    elseif k == '!' then p.sets = p.sets and p.sets .. ',' .. t or t end
   end
   cache = p
   return p
@@ -198,6 +198,8 @@ function B.go(to, why)
   if to:match('^%d%d$') then to = s.at:sub(1, 2) .. to end
   log_time()
   if why then s.hist[#s.hist + 1] = s.at .. '.' .. why; if #s.hist > 30 then table.remove(s.hist, 1) end end
+  local ok, was = pcall(B.page)                -- what was on the paper until now
+  B.shown = ok and (was.gave or was.plate) or nil
   s.trail[#s.trail + 1] = s.at
   if #s.trail > 30 then table.remove(s.trail, 1) end
   s.at, s.leaf = to, 1
@@ -235,9 +237,10 @@ local function choice_rows(p)
   end
   return rows, h
 end
+-- a picture that was on the page before gives way, when there is not room for it and the words
 function B.layout(p)
   local key = p.code .. U.size .. (B.set.lessons and 1 or 0) .. (U.straight and 1 or 0) .. B.name()
-  if B.laid and B.laid.key == key then return B.laid end
+  if B.laid and B.laid.key == key and not (p.gave and not B.laid.gave) then return B.laid end
   local pitch = U.pitch()
   local top = p.plate ~= '' and U.TOP + 300 + 12 or U.TOP + 14
   local hub = p.kind == 'hub'
@@ -290,7 +293,11 @@ function B.layout(p)
     leaf.rows, leaf.rows_y, y = rows, cy, cy + ch
   end
   leaf.bottom = y
-  B.laid = { key = key, leaves = leaves }
+  B.laid = { key = key, leaves = leaves, gave = p.gave }
+  if #leaves > 1 and p.plate ~= '' and p.plate ~= 'blank' and p.plate == B.shown and not hub then
+    p.plate, p.gave = '', p.plate
+    return B.layout(p)
+  end
   return B.laid
 end
 

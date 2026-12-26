@@ -1,0 +1,301 @@
+# Stage 4. The quay by day
+.scene 1C The quay | Half past eight
+.plate day
+
+.page 01 A
+All of Tolcarrow is on the quay, and nobody is standing next to anybody.
+
+Somebody is walking in over the harbor floor, from the direction of nothing at all. Everybody who comes in from out there looks down, to see where to put their feet. This one is looking up, at the roofs. He seems to be counting them.
+.turn 02
+
+.page 02
+He stops at the foot of the harbor steps, because there is a town standing at the top.
+
+He is about nineteen, and he is wet. They do come home, now and then, and they come home wet. There has not been one in Tolcarrow for four years. It runs off his cuffs and makes a dark place on the salt, and half the town looks at the dark place, and not at him.
+
+“Good morning,” he says. “Is it still Thursday?”
+
+It is, as it happens. Somebody says so. He seems to be very much relieved.
+.turn 03
+
+.page 03
+He has no outdoors on. It is years since anybody here saw a stranger’s bare face at that hour of the morning, and all along the quay people look politely at his boots.
+
+An old man takes the pipe out of his own mask, and leans out over the edge.
+
+“That is Jory Pask,” says the old man. He says it as if he had found a glove. “He was lost off the point, with the lifeboat. I was in the next seat.” He counts on his fingers, and runs out of them. “That is forty years.”
+.turn 04
+
+.page 04
+“Is it?” says Jory Pask. He looks at the old man, and at the hand with the pipe in it, and then he looks along the whole front row, at all the gray hair. You can see him give up on something that he had been going to ask.
+
+“Only, I have a message,” he says. “I am not to stop until I have given it.” He puts his heels together, like a boy who has been sent to the door.
+
+“It is for Sorrel Hythe,” he says.
+.turn 05
+
+.page 05
+You would not think that so many people could stop making a noise who had not been making one.
+
+Your mother is on the bollard at the end. She was standing up a moment ago.
+
+“Say that again,” says the Reeve.
+
+“Sorrel Hythe,” says Jory, slowly, in case it was his mouth that was wrong. “I have to give it to them and nobody else. I was asked twice if I had got that.”
+
+“Asked by whom?” says a voice at the back, and then you hear somebody tread on its foot.
+* “There is nobody here of that name.” | 06 | set told_none 1
+* “What is the message?” | 07
+* Look at your mother. | 08 | set saw_reeve 1
+
+.page 06
+“There was,” says Jory. “They came from here. It was the last one that was read out.” He looks round at all of them, kindly, like a man helping with a coat. “You will have been there. Everybody goes.”
+
+All along the quay people find something to do with their hands. It was a very short name, and it was a very long time ago, and somebody in this crowd said at the time that it was new people, from the top lanes.
+.turn 09
+
+.page 07
+“I cannot tell you,” says Jory. “It is not that I won’t. It is like having somebody else’s toffee in your mouth.” He moves his jaw about, to show you, and stops, because children are watching.
+
+“I know what shape it is,” he says. “It is a sorry sort of shape.” He thinks. “No. It is more like a coming home sort of shape. But they are not very different, from the inside.”
+.turn 09
+
+.page 08
+The Reeve has both hands on her chain of office, as you would hold the rail of a stair. She does not ask who Sorrel Hythe might be. She does not ask anything. You have never known her to leave a silence lying about like that for anybody to pick up.
+
+Then she sees you looking. She lets go of the chain, and brushes some salt off her skirt that was not there.
+.turn 09
+
+.page 09
+“How many of you came in?” says Hedra Cobb. She is at the top of the steps, with the harpoon, and she is not looking at Jory. She is looking at the ground beside him.
+
+“Only me,” says Jory Pask.
+
+Behind him are his footprints, wet, all the way back to the edge of the world. He stopped walking some time ago. The footprints have not. They come up beside his, and past his, a left and then a right, and on to the bottom step.
+
+“Oh,” says Jory. “I thought that was an echo.”
+.turn 10
+
+.page 10
+There are three of them. It helps to look a little to one side. Then they are the shape of people who have been in the water for so long that the water has got the idea.
+
+The first goes by Hedra, who is nearest, as if she were a post. It goes round the old man, and your mother, and a child with a bun, and a man with a bucket. It comes along the quay to the rope shed, where you are, right at the back.
+
+It stops in front of you, and it bends down a little, as you do to a child.
+.turn 11
+
+.page 11
+“Excuse me,” says the Caller. It is a small, civil voice, and a good deal of water comes out with it. “We have been asking everywhere. Somebody is lost. Do you know the way?”
+
+The other two come up behind it, and wait, with their hands folded. Nobody on the quay breathes.
+* “Who is it that is lost?” | 12 | set asked_who 1
+* “No. I am sorry.” | 13
+* Take one step back. | 14
+
+.page 12
+“Sorrel Hythe,” says the Caller at once, and looks at you hard, to see if that will do it.
+
+You have the feeling that you have been handed something, and that everybody is waiting for you to turn it over and read the back.
+
+“Oh dear,” says the Caller, after a time. “You do not know, either.” It takes hold of your wrist, not roughly. “You had better come and help us look.”
+.turn 15
+
+.page 13
+“Oh,” says the Caller. It is so disappointed that the salt goes dark all round its feet. “We did think that it would be you who knew.”
+
+It does not say why. It turns to the other two, and they talk it over, in a sound like a drain. When they turn back they have come to a decision.
+
+“You had better come and help us look,” it says, and takes hold of your wrist, not roughly.
+.turn 15
+
+.page 14
+You take one step back. They take one step forward, all three, and all with the same foot.
+
+“That is right,” says the Caller, very pleased with you, as if you had been teaching it to dance. “You go on, and we shall come after. It will be quicker with four.” It takes hold of your wrist, not roughly, so as not to lose you.
+.turn 15
+
+.page 15
+Its hand is so cold that for a moment you think it is hot. You pull, and the hand does not mind that at all.
+
+“Now then,” says Hedra, and puts down her biscuit. You have not seen her do that since the winter the herring failed.
+
+.set join_jory 1
+There is a fog bell on a nail by the lamp. It has hung there so long that people have stopped seeing it. Jory Pask reaches up without looking, takes it down, and stands beside you.
+
+“They are not bad,” he says. “They just do not stop.”
+.lesson You can answer a Caller. Choose Talk in a fight, and see what there is to say. It works once on each of them.
+.turn fight:steps Get your arm back
+
+.page 18
+Where each of them was, there is a wet place on the stones, in the shape of somebody lying on their side. It is dry before you have got your breath. It always is, now.
+
+Hedra goes and finds her biscuit, and looks it over, and blows on it.
+
+Jory Pask has sat down on the top step with the bell in his lap, holding the clapper so that it will not make a noise. “I did not know they were behind me,” he says. “I would have shut the gate.” There has not been a gate for thirty years.
+.turn 21
+
+.page 19
+They let go of you. They seem to be glad to have been told something, whatever it was. They go down the steps in a line, minding the edge, and out across the salt, and their footprints dry up behind them as they go.
+
+At the bottom the last one stops and looks back at you. It is how people look back at a house when they are nearly sure that they have left something on.
+
+Jory Pask holds the bell quite still until they are gone. “I would have shut the gate,” he says. There has not been a gate for thirty years.
+.turn 21
+
+.page 20
+You are on your back on the quay. There is a boot on either side of you, and both of the boots are Hedra’s.
+
+“They have gone,” says Hedra. “They got you as far as the third step, and then they started asking you things, and you did not answer. So they put you down.” She thinks about it. “They were very careful how they put you down.”
+
+Your sleeve is wet to the shoulder. Jory Pask is wringing it out for you, in case the water is worth something.
+.set water +1
+.turn 21
+
+.page 21
+Nobody says well done.
+
+“It walked right by my Dot,” says a woman’s voice, not loudly. “She had her bun out in front of her, and it went right round her. It went to that one. The one with the {mark}.”
+
+“They did find that one on the landing,” says somebody else.
+
+You feel it go along the crowd, hand to hand, like a hot bottle. You have felt it do that once before. You were ten. Not ours, it goes. Not ours.
+.turn 22
+
+.page 22
+“They came to you because you were nearest,” says the Reeve. She has got up off the bollard. She says it in the voice for the end of meetings, and loudly enough for everybody.
+
+You were at the back, by the rope shed. There were some two hundred people nearer than you, and one of them was Hedra, and one of them was her.
+* “Hedra was nearest.” | 23 | set said_nearest 1
+* “Yes. I suppose I was.” | 24 | set let_her 1 re_reeve +1
+* Say nothing, and look at how far it is. | 25 | set looked_far 1
+
+.page 23
+“So I was,” says Hedra, and then she looks at your mother, and for some reason she stops there. She turns the biscuit over, and becomes very interested in the back of it.
+
+“We will not have this conversation on the quay,” says the Reeve.
+
+It had not been a conversation, up to then.
+.turn 26
+
+.page 24
+Her shoulders come down by about an inch. You have been watching those shoulders since you were in a fish basket, and that is a great deal.
+
+“There,” she says, to everybody, and to nobody. “You see.”
+
+Nobody sees. But she is the Reeve, so they go home, one at a time and not together, and they give you a good deal of room as they pass.
+.turn 26
+
+.page 25
+You look along the quay, at the whole length of it, and at all the people the thing had to walk round. You do not hurry.
+
+When you have finished you find that your mother has been looking at it as well. She has gone over every yard. Then she looks at you, and both of you know exactly how far it is.
+
+“Come indoors,” says the Reeve.
+.turn 26
+
+.plate office
+.page 26
+There are four of you in the office. Jory Pask asks if he may sit down, and then he sees the chair, which has a cushion, and says that he will stand.
+
+“They will be back tomorrow,” he says. “And the day after. They are not angry. I want you to know that.”
+.turn 38
+
+.plate none
+.page 38
+He looks for a way to put it.
+
+“Have you ever lost a child in a market?” says Jory. “You do not get angry. You only ask everybody. And then you start asking them again.”
+
+Hedra nods. She has done that, it seems, or has been asked. The Reeve does not say anything. She has moved the biscuit tin one inch to the left, and now she moves it back.
+.turn 27
+
+.page 27
+“How long have we got?” says Hedra.
+
+“It is coming back for the longest night,” says Jory. “I do not think I was meant to say that. I think that was on the outside of the envelope.”
+
+“It,” he says. That is a word that nobody in Tolcarrow says aloud, indoors. All four of you look at the window. There is nothing there. It has never looked so much like something.
+
+“Forty days,” says Hedra, who can count.
+* “Then somebody had better find Sorrel Hythe.” | 28 | set offered 1
+* “Why does it have to be me they ask?” | 29
+* “What if we find them, and give them the message?” | 30
+
+.page 28
+“There is nobody to find,” says the Reeve. It comes out so fast that it is lying on the table before anybody has seen her put it there.
+
+“They went out in the boat,” she says, more slowly. “Eleven years ago. We all saw it.”
+
+“People walk home,” says Jory Pask. He says it as gently as he can. He is standing in a small pool, by way of evidence.
+.turn 31
+
+.page 29
+“I expect that it is your mark,” says Jory, after some thought. “It is a very friendly mark.”
+
+It is the kindest thing that anybody has said to you all morning, and everybody in the room can hear that it is not the answer. Hedra looks at the Reeve. The Reeve looks at the sorrel on the sill, and turns the pot round, so that the other side can have some sun.
+.turn 31
+
+.page 30
+“Then I could stop,” says Jory. You had not thought until then about how far he must have walked. “And they could stop. They would have somebody to give it to. I think it would all just...” He makes a shape with his hands, of something being set down on a table.
+
+“There is nobody to give it to,” says the Reeve. “They went out in the boat. We all saw it.”
+
+“People walk home,” says Jory, as gently as he can.
+.turn 31
+
+.page 31
+“Everybody who goes anywhere on that floor goes through the Ribs,” says Hedra. “They pay the toll, and they get written down. Thirty thousand people. If your Sorrel walked, it will be in the book.” She looks at you. “I am going down there in any case. I have some business. I could do with a person who can be sensible, and I could do with one who can ring a bell.”
+
+“No,” says the Reeve of Tolcarrow.
+
+She has said no to people for thirty years. You have never before heard her say it to a room.
+.turn 32
+
+.page 32
+“Annick,” says Hedra. You had forgotten that your mother had a name. “There were three this morning. What are you going to do when there are thirty? Read to them?”
+
+For a while there is only the stove.
+
+* “I will go. I will be careful.” | 33 | set promised 1 re_reeve +1
+* “I am twenty one. It is in your own book.” | 34
+* “Is there something you want to tell me?” | 35 | set asked_her 1
+
+.page 33
+“You were careful with the bath,” says the Reeve. “You were careful with the donkey.”
+
+But she gets up. She goes to the cupboard, and feels about at the back of it, behind the cups.
+.turn 36
+
+.page 34
+She looks at the book, on the desk, under her own hand. The ink on your line has been dry for about eleven hours.
+
+“So it is,” she says. “I ought to have written smaller.”
+
+But she gets up. She goes to the cupboard, and feels about at the back of it, behind the cups.
+.turn 36
+
+.page 35
+Her hand goes to the drawer where she keeps the parish stamp, and stays there, flat, on the front of it. You can hear Jory drip.
+
+“Wear a scarf,” says the Reeve.
+
+It is not what she had been going to say. All four of you know that. She gets up, before anybody can be kind about it, and goes to the cupboard, and feels about at the back of it, behind the cups.
+.turn 36
+
+.page 36
+It is water. It is eight drams, in the jar with the lid that does not fit. It is her own. She has gone without to put it by, a spoon at a time, and you know, because you have watched her do it and thought that she was watering the sorrel.
+
+“Go to the Ribs,” says the Reeve. “Look in their book. When it is not there, come home.”
+
+She has said “when”. Hedra has heard it as well. She scratches the side of her mask, and lets it go by.
+.item Eight drams of water | It is what you drink out there, and it is what you pay with.
+.set water +8 note_message 1
+.turn 37 Take it
+
+.page 37
+“You can go when you like,” she says. “Say goodbye to people first. It is manners.”
+
+Then she takes your face by the chin, mask and all, and looks at the mark that she put on it last night, and rubs at one edge with her thumb. It did not need it.
+
+“That is in case anybody asks you whose you are,” says the Reeve.
+.turn ON Go out into the town
