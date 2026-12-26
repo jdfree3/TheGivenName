@@ -45,7 +45,7 @@ def lab():
     H.trade, H.way, H.level = 'tide', 'spring', 6
     A.open('hall'); see(False); H.fight = 'stair'; A.open('hall2'); see(False); H.salt = 8; A.open('salt'); see(False); H.salt = 0
     fight('slip', 'd', 2); G.mode = 'craft'; see(False); G.mode = 'act'; say('Cold Harriet'); see(False)
-    S = fight('sheet', 'n', 3); G.tgt = 5; G.say = None; G.changed(); see(False); say('a clock'); see(False)
+    S = fight('sheet', 'n', 3); G.tgt = 5; G.say = None; G.changed(); see(False); G.mode = 'speak'; S.units[1].c, S.units[1].r = 3, 2; G.changed(); see(False)      # not what it is: he is to find that out
     S = fight('under', 'd', 4); S.units[1].last = 'douse'; G.tgt = next(u.id for u in S.units.values() if u.of == 1); G.say = None; G.changed(); see(False)
     S = fight('stair', 'n', 1); G.sure = True; G.end_turn(); see(False); G.mode = 'act'; G.say = None; u = S.units[1]; S.units[5].gone = 'left'; u.c, u.r = 1, 0; G.changed(); see(False)
     A.G.S = None; A.open('home'); A.walk('tuck'); see(False)
