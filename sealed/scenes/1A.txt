@@ -14,13 +14,13 @@ Everybody is entered in the parish book at twenty one. She finds the page, and y
 .plate none
 .page 02 kind=people
 .tag head What are you?
-.tag a “Under What, I put Found,” says the Reeve. “I was going to come back to it.” She dips the pen. “They will ask you, out there.”
+.tag a “Where it says What, I put Found,” says the Reeve. “I was going to come back to it.” She dips the pen. “They will ask you, out there.”
 .turn 03 That is what I am
 
 .plate office
 .page 03
 ?p_coast “Coastfolk,” she writes. “Well. It is what I told everybody. It is nice to have been right.”
-?p_selk “Selk,” she writes. “I did wonder. You would never get out of the bath.” She takes a key off her ring, and slides it over the desk. “It is in the chest under my bed. It has had lavender in with it. I ought to have told you sooner.” It is your own skin, folded. You had thought that it was a winter coat, and that it was hers.
+?p_selk “Selk,” she writes. “I did wonder. You would never get out of the bath.” She takes a key off her ring, and slides it over the desk. “It is in the chest under my bed. It has had lavender in with it. I ought to have told you sooner.” It is your own skin, folded. You had always thought it was a winter coat, and hers.
 ?p_oak “Figurehead,” she writes. “You were in a fish basket, and the basket was the softer of the two. I had to have you sanded.”
 ?p_drowned “Drowned,” she writes, and the pen stops there for a while. “You were as cold as a tap when I picked you up,” she says. “And you looked at me. I thought, well, somebody has to.”
 ?p_benthe “Benthe,” she writes. “You corrected my spelling when you were four. I had an idea then.”
@@ -37,10 +37,10 @@ She blots the line, and moves her finger along to the next space. It says Trade.
 
 .plate office
 .page 05
-?t_bell “Bellringer,” she writes. “I remember the year that they gave you the bell,” she says, and puts a finger in one ear, to show you how well.
+?t_bell “Bellringer,” she writes. “I remember the year they gave you the bell,” she says, and puts a finger in one ear, to show you how well.
 ?t_harpoon “Harpooner,” she writes. “There has been nothing to harpoon for eleven years,” she says. “It does not seem to have put any of you off.”
-?t_lamp “Lampwright,” she writes. She looks at the curtains, which are not the ones that you grew up with. She does not say anything else about it.
-?t_lead “Breakwater,” she writes. “You always stood in front of the other children,” she says. “I used to think that you were shy.”
+?t_lamp “Lampwright,” she writes. She looks at the curtains, which are not the ones you grew up with, and she says no more about it.
+?t_lead “Breakwater,” she writes. “You always stood in front of the other children,” she says. “I used to think you were shy.”
 
 Then she turns the book round, so that it is the right way up for you. There are some smaller spaces under the big ones.
 .turn 06 Look at them
@@ -53,7 +53,7 @@ Then she turns the book round, so that it is the right way up for you. There are
 
 .page 07 kind=knack
 .tag head And what else?
-.tag a “Two things that nobody taught you,” she says. “Everybody has two.”
+.tag a “Two things nobody taught you,” she says. “Everybody has two.”
 .turn 08 Those two
 
 .plate office
@@ -63,7 +63,7 @@ She reads the line over from the beginning, with her lips moving. Then she signs
 
 .plate none
 .page 11
-She does not shut the book at once. She turns back through it, a good many pages, to one line, and looks at that as you would look at a stove, to be sure that it is out. It is somebody else’s line. You cannot see whose.
+She does not shut the book at once. She turns back through it, a good many pages, to one line, and looks at that as you would look at a stove, to be sure it is out. It is somebody else’s line. You cannot see whose.
 
 When she notices you watching she shuts the book, and puts her hand on it.
 

@@ -61,6 +61,7 @@ function L.feet(b, list, gg)
   if #list > 1 or not k[5] then return L.foot(b, list) end
   local w = R.width(26, k[1]) or 90
   local x = 12 + (456 - w - 16 - wide(k[5])) // 2
+  if x < 24 then L.long = k[5] end
   if k[3] then L.mark(b, 12, 742, 456, 46) end
   b:write(26, x, 774, k[1]); U.hit(12, 734, 456, 66, k[2])
   U.line(gg, x + w + 16, 753, k[5], SM)

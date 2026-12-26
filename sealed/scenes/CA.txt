@@ -45,27 +45,27 @@ You think about it. It is forty years, and you were only there for about half.
 
 You tell him that it stopped again the year after.
 
-“Oh, good,” says Jory. He thinks that over. “I do not mean good. I only mean that I should have liked to be there.” He puts his feet back. “Did it go for the whole year?”
+“Oh, good,” says Jory. He thinks that over. “I do not mean good. I only mean I should have liked to be there.” He puts his feet back. “Did it go for the whole year?”
 .turn camp Tell him about the year of the clock
 
 .page 12
-“No,” says Jory. “I had an idea that it might be that.”
+“No,” says Jory. “I had an idea it might be that.”
 
 He looks at his hands, on his knees, first the backs and then the palms.
 
-“You would think it would be the other way round,” he says. “You would think that it would be worse if there had been a lot.”
+“You would think it would be the other way round,” he says. “You would think it would be worse if there had been a lot.”
 .turn camp Put another stick on
 
 .page 13
 “You,” says Jory. He turns round, to look at you properly, as if you had been brought in on a tray.
 
-“That is true,” he says. “I missed all of that. You must have been very small.” He holds a hand out, over the ground, at different heights, until he has one that he thinks is right. “I should have been no use,” says Jory. “I would have been thirty eight. But I would have liked to see it.”
+“That is true,” he says. “I missed all of that. You must have been very small.” He holds a hand out, over the ground, at different heights, until he has one he thinks is right. “I should have been no use,” says Jory. “I would have been thirty eight. But I would have liked to see it.”
 .turn camp Show him how high
 
 .page 16
-Jory has got as far as two hundred. He says that they are in the same places, which was kind of somebody.
+Jory has got as far as two hundred. He says they are in the same places, which was kind of somebody.
 
-It is a good time to say it. There is not going to be a better one. You did tell Mrs Pask that you would think about it, or something very like that.
+It is a good time to say it. There is not going to be a better one. You did tell Mrs Pask you would see about it, or something very like that.
 * “Jory. It is about Thursdays.” | 17
 * Count stars with him. | 18
 
@@ -86,9 +86,9 @@ He does not say anything for a long time.
 
 At about three hundred and fifty he says, without turning round, “Did she say anything? When she had hold of your sleeve?”
 
-You say that she wanted to know if you had a scarf.
+You say she wanted to know if you had a scarf.
 
-“That is like her,” says Jory. He does not count any more after that. He lies there, and looks at all the ones that he has already done.
+“That is like her,” says Jory. He does not count any more after that. He lies there, and looks at all the ones he has already done.
 .set told_thurs 2
 .turn camp Lie there as well
 
@@ -134,7 +134,7 @@ She says it as you would tell somebody the price of a thing. She goes back to th
 
 It is hard to know what to say to that. She lets you try, for a bit.
 
-“It was forty years ago, near enough,” she says. “I was a very good shot. I had a rope on it, and the rope parted. I thought, well, that is the last I shall see of that.” She bends down, and bites through the thread. “You would think that it would have come out by now. They say they do. They say that they work their way out.”
+“It was forty years ago, near enough,” she says. “I was a very good shot. I had a rope on it, and the rope parted. I thought, well, that is the last I shall see of that.” She bends down, and bites through the thread. “You would think it would have come out by now. They say they do. They say they work their way out.”
 .set re_hedra +1 left_in 1
 .turn camp Do not ask her in whom
 
@@ -143,7 +143,7 @@ She is asleep, sitting up straight, with the harpoon across her knees and both e
 
 Her lips are moving. You bend down.
 
-“The Constance,” says Hedra, quite distinctly. It is a ship, by the way that she says it. It is not one that you have ever heard of. You had thought that you had heard about all of them.
+“The Constance,” says Hedra, quite distinctly. It is a ship, by the way she says it. It is not one you have ever heard of. You thought you had heard about all of them.
 
 Then she says “Left a bit,” and is quiet.
 .set heard_constance 1
@@ -178,12 +178,12 @@ You stay there. You do not say anything, and nor does she. Once, she looks round
 
 It must be half an hour. Then she lets out her breath, and leans back on the rock, so that her shoulder is against yours by about the width of a sleeve.
 
-“That was one of the things on it,” says Merrin.
+“That was on the list,” says Merrin.
 .turn camp Stay a bit longer
 
 .page 34
 ?lamp_kept “You cannot see it from down here,” says Merrin. “I have been to look.” She does not say how often.
 ?lamp_carried She has the little lamp on her knee, turned down as low as it will go. She has a hand round it, on the side where the wind is.
-?lamp_out “I keep thinking that I have left something on,” says Merrin. “And then I think, no.”
+?lamp_out “I keep thinking I have left something on,” says Merrin. “And then I think, no.”
 * Ask about a word. | ask:merrin
 * Say good night. | camp

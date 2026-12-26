@@ -34,7 +34,7 @@ All along the shady side the iron has sweated in the night, and somebody has hun
 .page 03
 It is brown, and still warm. You put it inside your hat, and put the hat back on, and walk rather upright from then on.
 
-“You will forget that you have done that,” says Hedra.
+“You will forget you have done that,” says Hedra.
 .turn 07
 
 .page 04
@@ -46,7 +46,7 @@ There are two eggs. Hedra puts a dram in the tin for each of them. “She has ne
 .turn 07
 
 .page 05
-You get down, so that you are the same height as a hen. That turns out to be a mistake. There are eleven of them, and they have discussed this.
+You get down, so that you are the same height as a hen. That turns out to be a mistake. There are nine of them, and they have discussed this.
 
 When it is over Jory picks the straw off you. “They are frightened of me, I think,” says Jory. He is wrong about that. They are sitting in a row along the buoy, with their feathers up, and they have never felt better in their lives.
 .set life_you -1
@@ -55,7 +55,7 @@ When it is over Jory picks the straw off you. “They are frightened of me, I th
 .page 06
 There is a good inch in it, and a feather. You fill the jar, and leave them some.
 
-Then you see that there is a row of small scratches down the side of the gutter, one for every morning. For years they are all at the same height. The last twenty or so have been creeping up. It is not much. It is about the thickness of a coin.
+Then you see the scratches. There is a row of them down the side of the gutter, one for every morning, and for years they are all at the same height. The last twenty or so have been creeping up. It is not much. It is about the thickness of a coin.
 
 “Damp nights,” says Hedra. She looks at it for a good while, for somebody who has just explained it.
 .set water +6 saw_damp 1
@@ -70,7 +70,7 @@ You do that. Then you take the thumb away, to be sure.
 .turn ON Walk on
 
 .page 08
-At the top of the steps a big man is waiting, with a paper bag. He holds it out to Jory. It seems to be all that he can do.
+At the top of the steps a big man is waiting, with a paper bag. He holds it out to Jory. It seems to be all he can do.
 
 In it is a mask, a plain one, with a mend. Somebody has painted a ring round the left eye. It is still wet.
 .turn 19
@@ -78,9 +78,9 @@ In it is a mask, a plain one, with a mend. Somebody has painted a ring round the
 .plate none
 .page 19
 
-“She said that you would need one,” says the big man. “It is my spare. She did the ring. It is so that she can tell which of us it is.”
+“My wife says you will need one,” says the big man. He hears what he has said, and looks into the bag. “Your wife. It is my spare. She did the ring, so that she can tell which of us it is.”
 
-“Bram?” says Jory.
+“Bram?” says Jory. He has to look up. “You were twelve.”
 
 “Number nine,” says Bram Pask. “When you are back. You need not knock.”
 .set jory_mask 1
@@ -134,7 +134,7 @@ You tip a dram into it. It goes straight in, and the salt turns dark up as far a
 * “Yes.” | 17 | set pillar_yes 1
 
 .page 15
-“Some did not come away from the quays,” says Hedra. “That first week. They thought that it would be back by evening, and they would not like to miss it. People brought them out sandwiches.” She keeps her eye on it while she tells you. “After a bit it was easier to think of them as pillars.”
+“Some did not come away from the quays,” says Hedra. “That first week. They thought it would be back by evening, and they would not like to miss it. People brought them out sandwiches.” She keeps her eye on it while she tells you. “After a bit it was easier to think of them as pillars.”
 
 You had an uncle who stood out there, you remember now. He was not really an uncle. He was a man who always had string.
 .turn 18
@@ -206,11 +206,11 @@ So you do it all again, only with everybody, and it takes most of an hour. They 
 .turn ON Wave to the wardrobe
 
 .page 23
-“You could not taste it,” says the mother, “at first.” She has let go of the handle. She looks back along the way that they have come. “Then you could. Then the cat would not.”
+“You could not taste it,” says the mother, “at first.” She has let go of the handle. She looks back along the way they have come. “Then you could. Then the cat would not.”
 
 “They held a meeting,” says the father. “It was decided that it was the cat.”
 
-She gives you a cupful out of the good barrel, all the same, for asking. Most people have not asked. They have only said that it looked like a nice wardrobe.
+She gives you a cupful out of the good barrel, all the same, for asking. Most people have not asked. They have only said it looked like a nice wardrobe.
 .set water +5 saw_well 1
 .turn ON Let them get on
 
@@ -237,7 +237,7 @@ When the shoe is empty it puts it on, and laces it, and goes off across the salt
 .turn ON Get up
 
 .page 32
-“Take them home,” says the Caller. It seems to think that this was a strange thing to ask. “They went off by themselves in the dark. It was very late. They had a good coat on, at least.”
+“Take them home,” says the Caller. It seems to think it a strange thing to ask. “They went off by themselves in the dark. It was very late. They had a good coat on, at least.”
 
 “Home to whom?” you say.
 

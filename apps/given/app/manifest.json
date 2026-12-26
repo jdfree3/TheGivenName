@@ -1,7 +1,7 @@
 {
   "app_id": "givenname",
   "display_name": "The Given Name",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "author": "Josh",
   "description": "A role playing game about names. Early build: the first pages, and a mask of your own to cut, draw on and name.",
   "entry": "index.lua",

@@ -14,9 +14,9 @@ D.tide = { false, false, false }
 D.knacks = {}
 D.helps = {}
 D.KNACKS = {
-  { 'haul', 'Haul', 'Getting heavy things to move.' }, { 'menace', 'Menace', 'Being looked at, and looked at again.' }, { 'sneak', 'Sneak', 'Not having been there.' },
+  { 'haul', 'Haul', 'Getting heavy things to move.' }, { 'menace', 'Menace', 'People finding that they have somewhere else to be.' }, { 'sneak', 'Sneak', 'Not having been there.' },
   { 'tinker', 'Tinker', 'What is wrong with it.' }, { 'notice', 'Notice', 'What is wrong with this room.' }, { 'lore', 'Lore', 'What it says at the front of the book.' },
-  { 'endure', 'Endure', 'Still being there.' }, { 'handle', 'Handle', 'Animals, and those who have been.' }, { 'persuade', 'Persuade', 'Yes, but.' }, { 'deceive', 'Deceive', 'A cold, probably.' },
+  { 'endure', 'Endure', 'Still being there.' }, { 'handle', 'Handle', 'Animals, and people who used to be one.' }, { 'persuade', 'Persuade', 'Yes, but.' }, { 'deceive', 'Deceive', 'It was like that when you got here.' },
 }
 -- the people as they are now: from what was said to the Reeve, and the level
 function D.make(S)
@@ -37,7 +37,7 @@ D.order = { 'town', 'hollow', 'sow', 'anchors', 'ribs' }
 D.places = {
   town = { name = 'Tolcarrow', pic = 'town', x = 66, y = 196, side = 'right', roof = true, first = 'TO01', hub = 'TO02', text = 'Nine hundred people and a tin. You could go home.', here = 'You are in Tolcarrow, where you have always been.' },
   hollow = { name = 'The Hollow', pic = 'hollow', x = 134, y = 284, side = 'right', when = 'know_hollow', first = 'HO01', hub = 'HO20', text = 'Where everything washed to that ever went off the end of the quay.', here = 'You are at the Hollow. You can hear it.' },
-  sow = { name = 'Farther Sow', pic = 'lantern', x = 216, y = 164, side = 'right', first = 'FS01', hub = 'FS40', text = 'A lighthouse on a rock. Hedra says that there is somebody still up there.', here = 'You are at Farther Sow.' },
+  sow = { name = 'Farther Sow', pic = 'lantern', x = 216, y = 164, side = 'right', first = 'FS01', hub = 'FS40', text = 'A lighthouse on a rock. Hedra says there is somebody still up there.', here = 'You are at Farther Sow.' },
   anchors = { name = 'The Anchors', pic = 'anchors', x = 288, y = 226, side = 'right', when = 'sow_done', first = 'AN01', hub = 'AN03', text = 'Three hundred of them, and a chain to each. It is slow going.', here = 'You are in among the anchors.' },
   ribs = { name = 'The Ribs', pic = 'ribs', x = 352, y = 118, side = 'right', roof = true, first = 'RB01', hub = 'RB10', text = 'A market town with a gate, a toll, and a book with everybody in it.', here = 'You are at the Ribs.' },
 }
@@ -66,13 +66,13 @@ end
 local G = {}
 D.goods = G
 G.bell = { name = 'The fog bell', low = 'the fog bell', kind = 'Bell', slot = 'arm', price = 8, pic = 'lbell', skill = 'bell', about = 'Bell: 5 harm and a shove.', short = '5 harm, and a shove', facts = { '5 harm', 'Reach 1', 'Voice' },
-  text = { 'It hung on a nail by the harbor lamp for so long that people had stopped seeing it.', 'A blow with it shoves a foe one square.' } }
+  text = { 'It hung on a nail by the harbor lamp so long that people had stopped seeing it.', 'A blow with it shoves a foe one square.' } }
 G.bell2 = { name = 'A handbell', low = 'the handbell', kind = 'Bell', slot = 'arm', price = 8, pic = 'lbell', skill = 'bell', about = 'Bell: 5 harm and a shove.', short = '5 harm, and a shove', facts = { '5 harm', 'Reach 1', 'Voice' },
   text = { 'Tolcarrow gave it to you when you were twelve. There was a meeting first, and a vote.', 'A blow with it shoves a foe one square.' } }
 G.harpoon = { name = 'Hedra’s harpoon', low = 'the harpoon', kind = 'Harpoon', slot = 'arm', price = 12, pic = 'lharpoon', skill = 'throw', about = 'Throw: 7 harm from 3 squares, and they come one nearer.', short = '7 harm, and drags', facts = { '7 harm', 'Reach 3', 'Brawn' },
-  text = { 'She had six of them. One is in the hall, over the door, and one is in the Reeve’s umbrella stand. She does not say where the fourth is.', 'Whoever it hits is dragged one square nearer.' } }
+  text = { 'She had four of them. One is in the hall, over the door, and one is in the Reeve’s umbrella stand. She does not say where the fourth is.', 'Whoever it hits is dragged one square nearer.' } }
 G.harpoon2 = { name = 'A harpoon', low = 'the harpoon', kind = 'Harpoon', slot = 'arm', price = 10, pic = 'lharpoon', skill = 'throw', about = 'Throw: 7 harm from 3 squares, and they come one nearer.', short = '7 harm, and drags', facts = { '7 harm', 'Reach 3', 'Brawn' },
-  text = { 'Hedra had it made for you when you were fifteen. She said that it had been lying about.', 'Whoever it hits is dragged one square nearer.' } }
+  text = { 'Hedra had it made for you when you were fifteen. She said it had been lying about.', 'Whoever it hits is dragged one square nearer.' } }
 G.staff = { name = 'A lamp staff', low = 'the lamp staff', kind = 'Lamp', slot = 'arm', price = 8, pic = 'lstaff', skill = 'lamp', about = 'Lamp: 5 harm from 2 squares, and it lights oil.', short = '5 harm, and lights oil', facts = { '5 harm', 'Reach 2', 'Wits' },
   text = { 'You made it yourself. The Reeve has asked you to keep it away from the curtains.', 'If a foe is standing in oil when it lands, the oil goes up.' } }
 G.staff2 = { name = 'The boathook lamp', low = 'the boathook lamp', kind = 'Lamp', slot = 'arm', price = 8, pic = 'lstaff', skill = 'lamp', about = 'Lamp: 5 harm from 2 squares, and it lights oil.', short = '5 harm, and lights oil', facts = { '5 harm', 'Reach 2', 'Wits' },
@@ -88,7 +88,7 @@ G.knife = { name = 'A flensing knife', low = 'the knife', kind = 'Knife', slot =
 local function oilcloth(whose) return { name = 'Oilcloth', low = 'the oilcloth', kind = 'A coat', slot = 'worn', price = 4, pic = 'loilcloth', guard = 2, burns = true, short = 'Guard 2. It burns', facts = { 'Guard 2', 'It burns' },
   text = { whose, 'It keeps out the wind and most knives. Fire does 1 more harm to anybody inside it.' } } end
 G.coat1 = oilcloth('It was on the peg next to the empty one. The Reeve has sewn your name in it, twice.')
-G.coat2 = oilcloth('It has been to the ice and back eleven times. It is a good deal stiffer than Hedra is.')
+G.coat2 = oilcloth('It has been to the ice and back nine times. It is a good deal stiffer than Hedra is.')
 G.coat3 = oilcloth('It is the one that he went out in.')
 G.coat4 = oilcloth('It was on the back of the door at Farther Sow, under a man’s one.')
 G.stays = { name = 'Whalebone stays', low = 'the stays', kind = 'Armor', slot = 'worn', price = 10, pic = 'lstays', guard = 3, short = 'Guard 3', facts = { 'Guard 3', 'Does not burn' },
@@ -98,13 +98,13 @@ G.brass = { name = 'Diver’s brass', low = 'the brass', kind = 'Armor', slot = 
 G.cork = { name = 'A net cork', low = 'the cork', kind = 'For the cord', slot = 'cord', price = 4, pic = 'lcork', light = true, short = 'Up again, the first time', facts = { 'Once a fight' },
   text = { 'It is the last one in Tolcarrow. Mr Tidy used to have two gross of them.', 'The first time its owner goes under in a fight, they come straight up again with 1 life.' } }
 G.whistle = { name = 'A bosun’s whistle', low = 'the whistle', kind = 'For the cord', slot = 'cord', price = 6, pic = 'lwhistle', quick = true, short = 'One more action at the start', facts = { 'Once a fight' },
-  text = { 'You still jump, when you hear it, and you have never been in a navy.', 'Its owner has one more action in the first round of every fight.' } }
+  text = { 'You jump when you hear it, and you have never been in a navy.', 'Its owner has one more action in the first round of every fight.' } }
 G.rope = { name = 'A good rope', low = 'the rope', kind = 'A useful thing', price = 4, pic = 'lrope', facts = { 'Helps' },
   text = { 'Sixty feet of it. Hedra has been over it, and has found nothing to say.', 'It is 1 more on the die when a rope would help.' } }
 G.hornbutton = { name = 'A horn button', low = 'the horn button', kind = 'For the cord', slot = 'cord', price = 0, pic = 'lbutton', short = 'It does nothing', facts = { 'It does nothing' },
   text = { 'You pulled it off your mother’s good coat when you were ten, or a little before. You have never told her.', 'It does nothing. Keep it.' } }
 G.egg = { name = 'An egg', low = 'the egg', kind = 'In your hat', price = 2, facts = { 'Brown' }, text = { 'It is still warm. That may be you.', 'You keep on forgetting that it is there.' } }
-G.ring_pask = { name = 'Mrs Pask’s ring', low = 'the ring', kind = 'Not yours', price = 0, facts = { 'Thrown hard' }, text = { '“J. to T. I will be late.” It is done on the inside, with a nail.', 'She said that she did not want it back.' } }
+G.ring_pask = { name = 'Mrs Pask’s ring', low = 'the ring', kind = 'Not yours', price = 0, facts = { 'Thrown hard' }, text = { '“J. to T. I will be late.” It is done on the inside, with a nail.', 'She said she did not want it back.' } }
 G.bandage = { name = 'A bandage', kind = 'For the bag', price = 3, bag = 'bandage', facts = { '9 life' }, text = { 'A sheet, once. It has somebody’s initials on it.', '9 life back, in a fight or out of one, and it closes a wound. No use to anybody made of oak.' } }
 G.pitch = { name = 'Nails and pitch', kind = 'For the bag', price = 3, bag = 'pitch', facts = { '12 life' }, text = { 'For boats, and for people who used to be the front of one.', '12 life back, for anybody made of oak.' } }
 G.oil = { name = 'A flask of oil', kind = 'For the bag', price = 3, bag = 'oil', facts = { 'Reach 3' }, text = { 'Throw it, and five squares are slippery. Put a light to it, and five squares are on fire.' } }

@@ -11,7 +11,7 @@ bailiff.squeeze	The Bailiff leans on {T} a little, to help the memory along.
 bailiff.squeeze	The grip on {T} goes up by one. There seem to be ten.
 bailiff.squeeze	The Bailiff reads {T} the charge. It is a long charge, and it squeezes at the commas.
 bailiff.comes	The Bailiff comes on, sideways, and in order.
-bailiff.comes	The Bailiff crosses the sand without hurrying. It has the whole afternoon put down for this.
+bailiff.comes	The Bailiff comes nearer, without hurrying. It has the whole afternoon put down for this.
 bailiff.comes	Six legs at a time, the Bailiff approaches {T}.
 bailiff.dazed	The Bailiff stops to write something down.
 bailiff.dazed	The Bailiff goes back over its figures, moving its mouth, or mouths.
@@ -39,8 +39,8 @@ curate.waits	The Curate waits. It has folded its hands, or what it has.
 curate.waits	The Curate looks everyone over for signs of a decline.
 curate.waits	The Curate clears its throat, to show that it is not hurrying anybody.
 curate.waits	The Curate asks whether anybody is feeling any worse.
-curate.kept	The Curate looks at the sun, and then at all of you, standing up. It has other calls to make.
-curate.kept	Nobody has got any worse. The Curate puts it down as a wasted afternoon, and goes.
+curate.kept	The Curate looks round at all of you, standing up. It has other calls to make.
+curate.kept	Nobody has got any worse. The Curate puts it down as a wasted journey, and goes.
 curate.attends.hit	The Curate has noticed that {T} [are|is] not at {Ts} best. It attends.
 curate.attends.hit	The Curate bends over {T} with every sign of concern, and a beak.
 curate.attends.hit	The Curate offers {T} comfort. It offers it quite hard.
@@ -55,9 +55,9 @@ wrecker.cuts.hit	A Wrecker cuts {T}, and mentions that it is not personal.
 wrecker.cuts.hit	A Wrecker goes in low at {T}, like a man reaching under a bed.
 wrecker.cuts.hit	A Wrecker gets {T} across the arm. He has done this before, for less.
 wrecker.cuts.hit	A Wrecker swings at {T} as if {T} [were|was] cargo.
-wrecker.cuts.miss	A Wrecker swings at {T}, and hits the afternoon.
+wrecker.cuts.miss	A Wrecker swings at {T}, and hits a good deal of nothing.
 wrecker.cuts.miss	A Wrecker misses {T}, and looks to see who saw.
-wrecker.cuts.miss	A Wrecker’s foot goes in the wet sand, and his cutlass goes over {Ts} head.
+wrecker.cuts.miss	A Wrecker’s foot goes from under him, and his cutlass goes over {Ts} head.
 wrecker.comes	A Wrecker comes round the side, whistling, so as not to look as if he is coming round the side.
 wrecker.comes	A Wrecker walks at {T}, pricing {Ts} boots.
 wrecker.comes	A Wrecker closes in, keeping a friend between himself and the work.
@@ -72,14 +72,14 @@ linkman.throws.hit	The Linkman flicks burning pitch at {T}, as you might feed a 
 linkman.throws.hit	The Linkman touches the link to {T} in passing, and begs pardon.
 linkman.throws.hit	A spark the size of a plum gets {T} in the collar.
 linkman.throws.miss	The Linkman throws fire at {T}. The wind, which was not asked, throws it back.
-linkman.throws.miss	Burning pitch lands by {T}, and writes a short word in the sand.
+linkman.throws.miss	Burning pitch lands by {T}, and writes a short word on the ground.
 linkman.lights	The Linkman looks at the oil, and at who is standing in it, and puts the link down on the edge.
 linkman.lights	The Linkman drops a light in the oil round {T}, the way you shut a door on a draft.
 linkman.comes	The Linkman walks about with the light, looking for the best place to see this from.
 linkman.comes	The Linkman keeps back, and keeps lit.
 linkman.runs	The Linkman finds that the light is wanted elsewhere.
 linkman.runs	The Linkman goes. You can see him going for a long time, because of the light.
-linkman.home	Without a light the Linkman is only a man on a beach. He goes home.
+linkman.home	Without a light the Linkman is only a man who is out late. He goes home.
 linkman.home	The Linkman looks at the wet end of the link. He was paid to hold it lit. He goes.
 linkman.dazed	The Linkman holds the light very still, and looks at it, and not at you.
 linkman.dead	The Linkman goes down. The link goes out a moment after, out of manners.

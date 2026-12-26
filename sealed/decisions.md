@@ -2,6 +2,9 @@
 
 Newest first. What was decided, why, and what it closes off.
 
+* 2026-12-26. The read for clarity before 0.4.2. Now said plainly: what the covenant is (0A11), that it is the sea which is coming back, and how many live where it will be (1C27), what a Caller and a Curate are the first time one is seen (1C10, the yard), the way to the Ribs (1C37), who Bram and his wife are to Jory for a player who never went to number nine (RD19). Left dark on purpose: why the Callers ask you, whose line the Reeve looks at, the peg, the corks, the empty line, the bass, Out: two, and who the stranger is.
+* 2026-12-26. Eleven is kept for years, for the rings (eleven hundred and four) and for the choir. Hedra was married nine days. Mrs Pask's ring went fourteen yards. Hedra had four harpoons, and the fourth is the one she does not talk about.
+* 2026-12-26. The toll at the Ribs is a dram a head and one over, which comes to five whoever you are. FS21: the drowned answer like a school answering the register. That is the first sound of the roll in Act Four.
 * 2026-12-25. Stage 4 was written to `05.md`, with these changes. A fifth place, AN, lies between the light and the Ribs, so that there is always one night with four people at the fire. Jory gets his mask at number nine, or from Bram at the steps if the player never went there. The Ribs can only be reached by way of FS and AN, so Merrin is always there for RB11.
 * 2026-12-25. AN04: one small fish. The sea is nearer than anybody says, and the reader sees it before the people do: scratches in a gutter (RD06), jars that fill faster (FS12), a cistern that has gone up (asked), wet blankets (NI02), wet boots (AN05), a well (RD24), a line (1Z02). Nobody adds them up in this build.
 * 2026-12-25. Net corks: Mrs Pask and Mr Tidy each say half of it, and only if they are asked. The stranger has a bit of one in a pocket (RB29). The Bailiff wrote "it" (asked: coat).

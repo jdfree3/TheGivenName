@@ -10,7 +10,7 @@ Jory Pask, beside you, says good morning to all of them.
 .turn 02 Look round
 
 .page 02 kind=hub
-?day<2 You have until dark to be somewhere else. It is a strange feeling, in your own lane.
+?day<2 Nobody has told you to be gone by dark. It is only that people keep saying goodbye.
 ?day>1 The town has got used to your being gone. It is taking a moment to get out of it.
 * The Reeve’s office | 03 | if !late | at 272 62
 * Number nine | 10 | if !pask_done | at 140 70
@@ -36,7 +36,7 @@ Jory Pask, beside you, says good morning to all of them.
 .page 04 T
 There is one line for every year, and there are four hundred and ten of them. After each name comes the house, and who is left in it. “Of Cross Lane, two sons. Of the net loft, a mother. Of the hythe, nobody, and a dog.”
 
-The last line is your mother’s, in her best writing. “Sorrel Hythe.” That is all it says. There is no house. After the name is a blot, and in the blot there is a thumb, as clear as day.
+The last line is your mother’s, in her best writing. “Sorrel Hythe.” That is all it says. There is no house. After the name is a blot, and in the blot is the print of a thumb, every line of it.
 .set seen_book 1
 * Hold it up to the light. | 05 | check wits notice 12 06
 * Shut it, quietly. | 03
@@ -57,10 +57,10 @@ It is a large, plain name with nothing after it. The longer you look at it the l
 .turn 03 Shut the book
 
 .page 07
-There are five pegs. Hers has the oilcloth on it. Yours has a hat that you have not worn since you were twelve. Two of them have bags.
+There are five pegs. Hers has the oilcloth on it. Yours has a hat you have not worn since you were twelve. Two of them have bags.
 
 The one by the window has nothing on it, and never has had, that you can remember, though it is the best of them. The wall all round has gone brown from the lamp. Behind that peg it is still white, in the shape of somebody with no head and no feet, standing quite still. It is a coat, or it was one.
-?button You find that you have your hand in your pocket. There is a horn button in there. It has been in every pocket that you ever had.
+?button Your hand has gone to your pocket. There is a horn button in there. It has been in every pocket you ever had.
 .set seen_pegs 1
 .turn 03 Leave it be
 
@@ -164,7 +164,7 @@ She stops you in the passage when the others have gone out. She has you by the s
 * “Is there anything you would like, from out there?” | 27 | set thursdays 3
 
 .page 27
-“My ring went off the end of the quay,” says Mrs Pask. “The night I said yes to Bram. It was the done thing. You would be surprised who has.” She turns round the one she has on. “Hedra says that it all washed the same way, whatever was thrown in. She says there is a hollow, two hours out, and you can hear it chinking.”
+“My ring went off the end of the quay,” says Mrs Pask. “The night I said yes to Bram. It was the done thing. You would be surprised who has.” She turns round the one she has on. “Hedra says it all washed the same way, whatever was thrown in. She says there is a hollow, two hours out, and you can hear it chinking.”
 
 She lets go of your cuff.
 
@@ -207,7 +207,7 @@ She puts it in the drawer with the string.
 .turn 02 Shut the door quietly
 
 .page 25
-“Eleven hundred,” says Mrs Pask. She has to sit down. “Well,” she says, a good deal later. “I thought that it was only me.”
+“Eleven hundred,” says Mrs Pask. She has to sit down. “Well,” she says, a good deal later. “I thought it was only me.”
 .set told_ring 1 re_pask +1
 .turn 02 Leave her with it
 
@@ -236,7 +236,7 @@ She puts it in the drawer with the string.
 * Let the queue come back. | 02
 
 .page 31
-“Four a head,” says Loveday, and works the handle. “That is you. That is Miss Cobb.” She looks at Jory, and at the puddle that he is standing in, and at the pencil.
+“Four a head,” says Loveday, and works the handle. “That is you. That is Miss Cobb.” She looks at Jory, and at the puddle he is standing in, and at the pencil.
 
 “I do not need any,” says Jory. “I am quite all right.”
 
@@ -247,9 +247,9 @@ She puts it in the drawer with the string.
 .page 32
 “I cannot,” says Loveday. “It would not add up.”
 
-You do not say anything. It is a thing that you learned from your mother.
+You do not say anything. It is a thing you learned from your mother.
 
-“There is my own,” says Loveday. “I do not have to put down what I do with my own.” She writes something very small, and rubs it out, and fills your jar with her back to the square. “If you should see any water out there,” she says, “would you write down where? Nobody does. They only say that it was lovely.”
+“There is my own,” says Loveday. “I do not have to put down what I do with my own.” She writes something very small, and rubs it out, and fills your jar with her back to the square. “If you should see any water out there,” she says, “would you write down where? Nobody does. They only say it was lovely.”
 .set water +5 map_crewe 1
 .turn 30 Say that you will write it down
 
@@ -263,14 +263,14 @@ You do not say anything. It is a thing that you learned from your mother.
 .page 34
 There is a pebble under the leather. It has been in there for months, at a guess, and with every stroke the pump has given a little less than the pencil said.
 
-Loveday watches you take it out. Then she stands quite still, with her lips moving. “Two hundred and six,” she says at last. “That is what the town has been short.” She gives you nine of it, for finding it. She keeps the pebble. She puts it in an envelope, and writes the date on that.
+Loveday watches you take it out. Then she stands quite still, with her lips moving. “A hundred and ninety four,” she says at last. “That is what the town has been short.” She gives you nine of it, for finding it. She keeps the pebble. She puts it in an envelope, and writes the date on that.
 .set water +9 fixed_pump 1
 .turn 30 Leave her to her sums
 
 .page 35
-You take off the plate, and there are a good many more parts behind it than you would have thought. You put them back. It is only when it is all shut up again that you find that you have a small spring.
+You take off the plate, and there are a good many more parts behind it than you would have thought. You put them back. When it is all shut up again you have a small spring left over.
 
-Loveday looks at it, in your hand. She works the handle. It goes exactly as before.
+Loveday looks at it. She works the handle. It goes exactly as before.
 
 “It has probably been wanting to come out,” she says, and she puts it in an envelope, and writes the date on that.
 .turn 30 Say that you are sorry
@@ -299,14 +299,14 @@ It is November.
 .page 42
 You lean. It is quite a comfortable door. The two of you look at the square for a while.
 
-“We had a girl, in March,” says Mr Ott, to the square. “You put them in the tin when you name them.” He turns the bucket round by the handle. “So we have not named her. We say that we cannot think of one. We just call her You.”
+“We had a girl, in March,” says Mr Ott, to the square. “You put them in the tin when you name them.” He turns the bucket round by the handle. “So we have not named her. We say we cannot think of one. We just call her You.”
 
 It is November. “She comes to it,” says Mr Ott. “She is very quick.”
 .set re_ott 1
 .turn 43
 
 .page 43
-“Your mother came round, in June,” he says. “I thought, that is that. She looked in the cot for a good long time. And then she said that it was a nice cot.” He shakes his head. He has not got to the bottom of it yet. “That is all she said. She has not been back.”
+“Your mother came round, in June,” he says. “I thought, that is that. She looked in the cot for a good long time. And then she said it was a nice cot.” He shakes his head. He has not got to the bottom of it yet. “That is all she said. She has not been back.”
 
 He looks at you sideways. You were a foundling. You may know about this sort of thing.
 
@@ -318,7 +318,7 @@ He looks at you sideways. You were a foundling. You may know about this sort of 
 .page 44
 “That is what my wife says,” says Mr Ott. “She stands on the step and says them out loud, to see if one of them looks round.”
 
-He picks up his bucket. He seems to be easier for having told somebody. It is not until he has gone that you wonder what he does with it. In all these years you have never seen anything in there.
+He picks up his bucket. He seems to be easier for having told somebody. It is not until he has gone that you wonder what the bucket is for. In all these years you have never seen anything in it.
 .turn 40 Look at the list
 
 .page 45
@@ -333,7 +333,7 @@ When you turn round, your mother is at the office window with a cup in her hand.
 .page 46
 You have your thumb in the parish ink when the whole pot comes with it.
 
-It is a good ink. It goes down the door in a long black tongue, and over the shelf, and over your boot. When it stops there are three houses without a tick, and a street and a half that you cannot read at all.
+It is a good ink. It goes down the door in a long black tongue, and over the shelf, and over your boot. When it stops there are three houses without a tick, and a street and a half you cannot read at all.
 
 After a while your mother comes out with a cloth. She looks at it for some time. “Well,” says the Reeve, “now we shall have to do the whole list again. That might take until spring.” She does not sound at all put out.
 .set inked 1 re_reeve +1
@@ -358,7 +358,7 @@ He picks up his bucket, and stands there, thinking about it. You have made it wo
 .page 50
 Your bed is still made. She has turned the corner down.
 
-The others are on the office floor, in every blanket that there is. Through the wall you can hear Hedra breathing, and the clock, and, for a long time, a pen. It stops, and does not go on, and does not go on. Then it goes on.
+The others are on the office floor, in every blanket there is. Through the wall you can hear Hedra breathing, and the clock, and, for a long time, a pen. It stops, and does not go on, and does not go on. Then it goes on.
 
 ?!scarf In the morning there is a scarf on the end of the bed. It is a very ordinary scarf. It has your name in it, twice.
 ?scarf In the morning there is toast. She has cut it into soldiers. Nobody says anything about that, and all of you eat them.

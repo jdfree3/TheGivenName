@@ -20,7 +20,7 @@ She reads it for a long time, for something so short.
 Then she looks out of the window, the way you do when you want the word for something. There is not much out there. Red sorrel, growing on the sill. Below it the landing, which in Tolcarrow they call the hythe, and the boat waiting with its lamp lit.
 
 She dips the pen, and writes a name in the book.
-* Say it to her back. What does it say? | 04 | set asked 1
+* “What does it say?” | 04 | set asked 1
 * Push the cat out first. | 05 | set cat 1
 * Keep very still. (Grace, fair) | 06 | check grace 12 3 07 | set still 1
 
@@ -81,7 +81,7 @@ Does anybody know a Sorrel Hythe? One of the top lanes, someone says. New people
 .turn 11
 
 .page 11
-It is remarkable how little a town will ask when the answer is somebody else.
+Every year the sea is given somebody, and gives back herring, and rain, and two tides a day. It is remarkable how little a town will ask when the answer is somebody else.
 
 The boat goes out past the light. The one in the stern sits very straight. You cannot see a face. You can see the coat. It is blue.
 
@@ -95,7 +95,7 @@ Your mother is watching it the way she watches you on the harbor ladder.
 
 “It was,” says your mother.
 
-She does not say anything else until the lamp is too small to see, and then she says that it is cold, as if somebody had told her so.
+She does not say anything else until the lamp is too small to see, and then she says it is cold, as if somebody had told her so.
 .turn 15
 
 .page 13

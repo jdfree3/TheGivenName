@@ -18,8 +18,9 @@ In the jaw there is a gate, and at the gate is a woman with a book.
 ?!p_drowned “I am,” says Jory, and puts his hand up.
 ?p_drowned “I am,” says Jory, and puts his hand up. You put yours up as well.
 
-?!late “You can come in until the bell,” says Mrs Grice, “and then you will have to go out. It is not me. It is the damp. It gets in the pepper.” She writes it down. “A dram a head. Two for him.”
-?late “Then you will have to stop outside,” says Mrs Grice. “It has gone sundown. It is not me. It is the damp. It gets in the pepper.” She writes it down. “A dram a head, for the rest. One for him, for the wall.”
+?!late “You can come in until the bell,” says Mrs Grice, “and then you will have to go out. It is not me. It is the damp. It gets in the pepper.” She writes it down. “A dram a head, and one over, for the wet.”
+?late&!p_drowned “Then you will have to stop outside,” says Mrs Grice. “It has gone sundown. It is not me. It is the damp. It gets in the pepper.” She writes it down. “A dram a head, and one over, for the wall.”
+?late&p_drowned “Then he will have to stop outside,” says Mrs Grice. “It has gone sundown.” She looks at your hand, and then at you. “I did not see that,” she says, and writes it down. “A dram a head, and one over, for the wall.”
 
 It is five drams in all. Behind you a man with a goat sighs, to let you know that he is there.
 * Pay her the five. | 03 | if water>4 | set water -5
@@ -57,11 +58,11 @@ All of you look at it. It goes sideways across the page, through the ink, and le
 .page 06
 There is a slate. It hangs on a tooth. It has a great many names on it, and most of them have been there for so long that people have begun to be proud of it.
 
-“You can work it off,” says Mrs Grice, writing you in, “or you can come back and pay it, or you can be somebody that I tell people about.” She thinks that over, with her chalk in the air. “I should not mind one of those. I have not had one since the bishop.”
+“You can work it off,” says Mrs Grice, writing you in, “or you can come back and pay it, or you can be somebody I tell people about.” She thinks that over, with her chalk in the air. “I should not mind one of those. I have not had one since the bishop.”
 .turn 07
 
 .page 07
-“We are looking for somebody,” you say. “They may have come through here. It would have been any time since it went.”
+“We are looking for somebody,” you say. “They may have come through here. It would have been any time in the last eleven years.”
 
 “Then they are in the book,” says Mrs Grice. “Everybody is in the book.” She puts her hand on it. “Thirty one thousand, two hundred and six. I have missed two, and I went after one of them.”
 
@@ -75,7 +76,7 @@ Her finger goes down the edge of the pages, to H, and in, and down. It stops. It
 
 It is what your mother said there would be. You are surprised how much you mind.
 
-“I have got one that is not anybody,” says Mrs Grice. “If that is any use to you.” She turns to the last page, and moves the book round. “It was Tuesday week. I said, ‘name?’ And they said, had I got one.”
+“I have got one that is not anybody,” says Mrs Grice. “If that is any use to you.” She turns to the last page, and moves the book round. “It was a week ago, on the Tuesday. I said, ‘name?’ And they said, had I got one.”
 
 “None given,” says the line. “No trade. Nothing to declare. One good coat.”
 .set note_nobody 1
@@ -123,7 +124,8 @@ It is not. Mrs Grice opens her mouth, and shuts it, and gives Merrin a stamp.
 .face grice Mrs Grice
 .page 12
 ?slate “I have got you on the slate,” says Mrs Grice. She has been telling people. You can hear one of them telling somebody else.
-?!slate “You have paid,” says Mrs Grice. She sounds a little sorry about it.
+?!slate&!jory_cold “You have paid,” says Mrs Grice. She sounds a little sorry about it.
+?!slate&jory_cold “How is that chest?” says Mrs Grice, without looking up. “I have put it down as damp.”
 * Pay what you owe. | 13 | if slate&water>5 | set water -5 slate 0
 * Ask about a word. | ask:grice
 * Go back in. | 10
@@ -131,7 +133,7 @@ It is not. Mrs Grice opens her mouth, and shuts it, and gives Merrin a stamp.
 .page 13
 She rubs you off with her sleeve, and you leave a clean place. She looks at it.
 
-“They always pay,” says Mrs Grice. “You think that you have got hold of one, and then they come back with a jar.” She hands you a penny out of the drawer, all the same. It has a hole in it. “That is what I give to the ones who came back,” she says. “I have only ever got rid of nine.”
+“They always pay,” says Mrs Grice. “You think you have got hold of one, and then they come back with a jar.” She hands you a penny out of the drawer, all the same. It has a hole in it. “That is what I give to the ones who came back,” she says. “I have only ever got rid of nine.”
 .set pennies +1
 .turn 10
 
@@ -139,7 +141,7 @@ She rubs you off with her sleeve, and you leave a clean place. She looks at it.
 .page 20
 Somebody is trying to buy an egg.
 
-They are about your age, in a good, dark coat, and they are holding the egg up to the side of their head, to see what it does. Eleven people are waiting behind them.
+They are about your age, in a good, dark coat, and they are holding the egg up to the side of their head, to see what it does. Seven people are waiting behind them.
 
 “It is four drams,” says Mrs Bole. She has said it before.
 
@@ -201,7 +203,7 @@ They eat it. They eat it as you might eat an apple, shell and all, and they take
 
 You say that you put it in your mouth, and then you see if you want the next bit.
 
-They think that this is remarkable. They crack it on the barrel, because they have watched you look at the barrel. They have some, and stand quite still, listening, for as long as you could hold your breath.
+They think this is remarkable. They crack it on the barrel, because they have watched you look at the barrel. They have some, and stand quite still, listening, for as long as you could hold your breath.
 
 “I want the next bit,” says the stranger. They say it quite quietly. They put a hand on the front of the coat, about where the voice had come from.
 .set met_s 1
@@ -210,7 +212,7 @@ They think that this is remarkable. They crack it on the barrel, because they ha
 .page 27
 They give it to you at once. They do not mind at all.
 
-“That is a pity,” says the stranger. “I was nearly sure.” And they look back over at the stall, and all the eggs on it, forty or so, in the straw. You see them cross every one of them off.
+“That is a pity,” says the stranger. “I was nearly sure.” And they look back over at the stall, and all the eggs on it, three dozen or so, in the straw. You see them cross every one of them off.
 
 You eat it. You have to, now. They watch you do it, with great attention, and when you have done they ask you what you like about them.
 .set met_s 1 life_you +2
@@ -219,7 +221,7 @@ You eat it. You have to, now. They watch you do it, with great attention, and wh
 .page 28
 “I am looking for my family,” says the stranger. “Would you mind?” And they turn their mask for you, first to the one side and then to the other, so that you can see if it is like anybody.
 
-It is a plain mask. It is not like anybody. You find that you have looked at it for a long time, though.
+It is a plain mask. It is not like anybody. All the same, you have looked at it for a long time.
 * “What is your name?” | 29
 * “Where did you last have them?” | 35
 * “Who gave you the coat?” | 36
@@ -227,13 +229,13 @@ It is a plain mask. It is not like anybody. You find that you have looked at it 
 * Say that you have to go. | 37
 
 .page 29
-“I do not think that I have it on me,” says the stranger. They feel in all the pockets, one after another, so as to be fair. In the last one there is a bit of cork. They look at that, and put it back.
+“I do not think I have it on me,” says the stranger. They feel in all the pockets, one after another, so as to be fair. In the last one there is a bit of cork. They look at that, and put it back.
 
-“I was hoping that you would know it,” they say. “You look like a person who would.”
+“I was hoping you would know it,” they say. “You look like a person who would.”
 
 They wait. They would take whatever you said, and thank you, and go off down the market in it.
 
-It seems a good deal to be handed, by a person that you met over an egg.
+It seems a good deal to be handed, by a person you met over an egg.
 .set asked_name 1
 .turn 28
 
@@ -242,25 +244,25 @@ It seems a good deal to be handed, by a person that you met over an egg.
 
 They turn one of the buttons round.
 
-“And when I got there it was morning, and there was nobody about. So I must have been too late.” They look at you to see if that was it. “I would have come sooner,” they say. “But I do not think that I was there.”
+“And when I got there it was morning, and there was nobody about. So I must have been too late.” They look at you to see if that was it. “I would have come sooner,” they say. “But I do not think I was there.”
 .set asked_where 1
 .turn 28
 
 .page 36
-“I had it on,” says the stranger. They look down at it. It is a good coat, and it was made for somebody a little shorter, and a little wider, who stood very straight. “Do you think that they will want it back?”
+“I had it on,” says the stranger. They look down at it. It is a good coat, and it was made for somebody a little shorter, and a little wider, who stood very straight. “Do you think they will want it back?”
 
-You say that it depends whether it was a present.
+You say it depends whether it was a present.
 
 “How do you tell?” says the stranger.
 .set asked_coat 1
 .turn 28
 
 .page 37
-“Yes,” says the stranger, “people do.” They shake your hand. Theirs is dry. For some reason you had been sure that it would be wet.
+“Yes,” says the stranger, “people do.” They shake your hand. Theirs is dry. For some reason you had been sure it would be wet.
 
 They go off between the stalls, and say good evening to the cheese.
 
-?!late “Who was that?” says Jory. He has come up behind you with his arms full of rope. He stands on his toes, to look after the coat, as it goes away in the crowd. “I only saw the back,” he says. “I just thought that I knew the walk.” He shakes his head. There are a good many people here, and all of them are walking.
+?!late “Who was that?” says Jory. He has come up behind you with his arms full of rope. He stands on his toes, to look after the coat, as it goes away in the crowd. “I only saw the back,” he says. “I just thought I knew the walk.” He shakes his head. There are a good many people here, and all of them are walking.
 ?late “They want a mother,” says Mrs Bole, not very loudly. She has taken two eggs off the pile, and is wrapping them in paper. She does not say who they are for.
 .set note_stranger 1
 .turn 10
@@ -321,7 +323,7 @@ They do not come back. There is a wet ring on the boards, where the mug was, and
 
 .plate ribs
 .page 34
-“He is not on until the evening,” says Mr Dray. “I think that he sleeps in the day.” The choir is having its bread and cheese. Somebody has put a piece of cheese on the cushion.
+“He is not on until the evening,” says Mr Dray. “I think he sleeps in the day.” The choir is having its bread and cheese. Somebody has put a piece of cheese on the cushion.
 .turn 10
 
 .plate rafters
@@ -333,7 +335,7 @@ There are more of them than you would have thought. They go out between the teet
 
 .plate none
 .page 60
-A thin man puts down a tray of buttons that he was selling. A little girl lets go of somebody’s hand. Mrs Grice holds the gate for them, and does not look at anybody.
+A thin man puts down a tray of buttons he was selling. A little girl lets go of somebody’s hand. Mrs Grice holds the gate for them, and does not look at anybody.
 
 ?jory_cold Jory looks at you. He is supposed to have a cold.
 ?!jory_cold&!p_drowned “It is only until the morning,” says Jory. “I do not sleep much, anyhow. I lie there.”
@@ -355,7 +357,7 @@ He is not cross. He is only showing you where he is.
 .page 41
 There is a bench out there. There are about thirty people on it, in the dark, and they all move up.
 
-Nobody talks a great deal. The thin man has brought his buttons with him. The little girl sits down next to you, because you are warm, and after a time she leans. She has got a name written inside her collar. It is so that she could be sent back to it. The ink has all run.
+Nobody talks a great deal. The thin man has brought his buttons with him. The little girl sits down next to you, because you are warm, and after a time she leans. She has a name written inside her collar, so that if she was lost somebody could bring her home. The ink has all run.
 
 “It is not a bad bench,” says Jory.
 .turn 45
@@ -367,7 +369,8 @@ He makes a very good sack. You would hardly know, except for the smell, which is
 
 You tell it to think about something else. There is a silence.
 
-“I have been thinking about her kitchen,” says the sack, a good deal later. “Did you see? She has moved the table.”
+?pask_done “I have been thinking about her kitchen,” says the sack, a good deal later. “Did you see? She has moved the table.”
+?!pask_done “I have been thinking about Bram,” says the sack, a good deal later. “I used to put my chin on the top of his head.”
 .set re_jory +1
 .turn 45
 
@@ -376,14 +379,14 @@ He makes a very good sack until he sneezes. It lifts all of the other sacks. The
 
 “That is a cold, is it?” says Mrs Grice.
 
-She does not put him out, though. She stands there. Then she says that she did not come up here, on account of her knee, and so she cannot have seen anything. She goes away down the ladder again, on two very good knees.
+She does not put him out, though. She stands there. Then she says she did not come up here, on account of her knee, and so she cannot have seen anything. She goes away down the ladder again, on two very good knees.
 .set hid_jory 1
 .turn 45
 
 .page 44
 “Right,” says Jory. “Good night, then.” He gives you his bell to look after, and then he sees that he will want it, and takes it back again.
 
-He goes out with the others. He is the tallest, and he is walking next to a little girl, and has bent down to hear something that she is telling him.
+He goes out with the others. He is the tallest, and he is walking next to a little girl, and has bent down to hear something she is telling him.
 
 It is dry in the loft, and there are blankets. You have never been so comfortable. You lie awake for a long time.
 .turn 45
@@ -420,7 +423,7 @@ They sit there for a good while, very happy, thinking about the shoes.
 .page 48
 “New,” says the stranger, at once.
 
-Then they seem to feel that it was not the right answer. They look at you, to see what the right one is, and you do not know it, either. You say that you have felt like that on a Monday.
+Then they seem to feel it was not the right answer. They look at you, to see what the right one is, and you do not know it, either. You say you have felt like that on a Monday.
 
 “Yes,” says the stranger, gratefully. “It is just like that. It is always a Monday.”
 .turn 49
@@ -429,11 +432,11 @@ Then they seem to feel that it was not the right answer. They look at you, to se
 .page 49
 You must have slept. The stranger is not there. What has woken you is the quiet.
 
-All the lanterns are leaning. They lean one way, and they stay there. You wait for them to come back, as you wait for the other boot.
+All the lanterns are leaning. They lean one way, and they stay there. You wait for them to come back, as you wait for somebody upstairs to take off the other boot.
 .turn 59
 
 .page 59
-You find that you have been holding your breath. The whole town is doing it, in the dark, in four hundred beds.
+You have been holding your breath. So has the whole town, in the dark, in four hundred beds.
 
 The lanterns come back. It takes much too long.
 
@@ -522,7 +525,7 @@ Nobody says anything to that. One at a time the doors shut.
 
 Hedra stays where she is. You bring her boots, in the end, and put them down where she can reach.
 
-“I knew the voice,” says Hedra. She has not taken her hand away. “I have been hearing that voice for eleven years, when I put my head down. I thought that it was only in there.” She moves up, to make some room on the floor.
+“I knew the voice,” says Hedra. She has not taken her hand away. “I have been hearing that voice for eleven years, when I put my head down. I thought it was only in there.” She moves up, to make some room on the floor.
 
 “You go to bed,” says Hedra Cobb. “I should like to sit with her for a bit.”
 .set re_hedra +1

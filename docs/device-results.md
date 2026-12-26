@@ -166,3 +166,21 @@ Made on the PC, and so not known yet for the reader: how long a whole page of bo
 * Drawing letters takes half the steps it did, so every screen is quicker on the PC than in 0.4.0, bone and all. The stall was 157,900 steps and is 121,500. The dearest page is 141,300.
 * A tall piece of bone is made in two halves, so that less is open in memory at once. On the PC the most that is held at one time is 1,262 KB, against 1,249 KB for the Lab he played without trouble.
 * A page that is a line or two over is set a little closer. All 282 pages from the first morning on now fit on one leaf at both sizes of letter. A few words were cut on ten of them.
+
+## A read through all the text, for 0.4.2 (26 December 2026)
+
+Before playing he asked for a read of all the text for saliency and clarity, to an award standard. Mystery is fine, he said, as long as it is intentional.
+
+Every page was read in play order, with the answers, the journal, the goods, the lessons and the words of the fights. What was unclear by accident was mended, and what is hidden on purpose was written down as such in the sealed folder. 120 of the 314 pages changed, most of them by a line or less.
+
+| Kind of fault | What was done |
+| --- | --- |
+| The stakes, and the way there, were only implied | Said plainly, once, on three early pages |
+| Creatures were named as though the reader knew them | Shown when they are first seen |
+| “It” and “they” that could mean two things | Named |
+| Pages that remembered something this player had not done | They depend on it now |
+| Sums, dates and counts that did not agree | They agree |
+| One number used for too many things | Kept for what matters |
+| Stiff sentences | Loosened, more than a hundred of them |
+| Lines in fights about sand and sun, in places with neither | Changed |
+| A button in the yard that ran off its piece of bone, in 0.4.1 | Shorter, and a test looks at every page of the yard |

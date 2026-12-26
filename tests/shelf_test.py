@@ -200,6 +200,17 @@ def every_screen():
     assert dear[0][0] <= 150000
 
 
+def yard():
+    """every page of the lesson, in both sizes and both looks"""
+    n = 0
+    for size, plain in LOOKS:
+        h = PC(BUILD, native=ALL); A = h.api; A.U.set_size(size); A.B.set.size, A.B.set.plain = size, plain
+        born(h)
+        for at in re.findall(r"^  \['(\w+)'\] = \{ n", (ROOT / 'sealed/data/3.lua').read_text(), re.M):
+            A.Te.go(at); A.set_screen('yard'); A.H.refresh(True); h.run(1500); h.trouble(); h.shot(); n += 1
+    print('the yard: %d pages' % n)
+
+
 def by_the_hour():
     """day by day and dark after dark, everywhere at once; the plain page and the empty frames when they are asked for"""
     h = PC(BUILD, native=ALL); A = h.api
@@ -448,7 +459,7 @@ def slow(n):
 if __name__ == '__main__':
     q = 'quick' in sys.argv
     t = time.time()
-    parish(); who_does_what(); by_the_hour(); every_page(); every_screen(); asking(); puts_down()
+    parish(); who_does_what(); yard(); by_the_hour(); every_page(); every_screen(); asking(); puts_down()
     tellings(24 if q else 150, 1 if q else 4, 8 if q else 30)
     for s in range(1 if q else 4): wild(300 if q else 1000, s)
     slow(80 if q else 200)

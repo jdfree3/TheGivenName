@@ -32,8 +32,16 @@ Second person, present tense, dry, and kind underneath. The reader should want t
 
 12. **Say what changed.** If somebody signs, gives, takes or agrees to something, the page names the thing. “He”, “she” and “it” point at one person only.
 
+13. **Name a thing the first time it is seen.** People in the book know what a Caller is. The reader does not, until somebody says the word and the page shows one.
+
+14. **What is at stake is said once, plainly, and early.** After that it can be left out of a room for as long as the scene likes.
+
+15. **A number that means something is not used for anything else.** If a count matters in one place, it is not also the count of the spoons.
+
+16. **Speech drops what a mouth would drop.** “I thought it was only me,” and not “I thought that it was only me.” Nobody uses contractions, so every other word has to earn its place.
+
 A secret may stay a secret. The reader should always be able to tell that something has been left out, and how the people in the room feel about it.
 
 ### How a scene gets written
 
-Outline in five lines. Draft. Cut a third. Read it as each speaker in turn, with the names covered, and rewrite any line that could belong to someone else. Read it once more as somebody who has not seen the outline, and mark every line that could mean two things: each of those gets a clue, or goes. Then a script checks facts, flags, length, repeated phrases and dashes. Rim Runner showed the cost of skipping this: text assembled from templates was varied on paper and felt the same in the hand. Here every scene is written out, and conditions choose between written lines.
+Outline in five lines. Draft. Cut a third. Read it as each speaker in turn, with the names covered, and rewrite any line that could belong to someone else. Read it once more as somebody who has not seen the outline, and mark every line that could mean two things: each of those gets a clue, or goes. Then a script checks facts, flags, length, repeated phrases and dashes. When a stage is finished, all of it is read through once more in the order a player meets it, and every doubt is sorted into two heaps: left out on purpose, or left out by accident. Rim Runner showed the cost of skipping this: text assembled from templates was varied on paper and felt the same in the hand. Here every scene is written out, and conditions choose between written lines.

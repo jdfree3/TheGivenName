@@ -1,14 +1,14 @@
 message	Jory Pask	He walked in at breakfast, after forty years. He has a message for Sorrel Hythe, and cannot say what it is. Three Callers came with him. They walked past the whole town to get to me.
-road	The road down	A dram an hour for each of us. Hedra pours. She will not let anybody say that they do not want it.
+road	The road down	A dram an hour for each of us. Hedra pours. She will not let anybody say they do not want it.
 hollow	The hollow	Everything that ever went off the end of the quay has washed to one place, two hours out. Mrs Pask has a ring in it. She does not want it back. She would like to know that it got there.
-rings	Eleven hundred and four	They are all on pegs, with labels. Mrs Pask’s went eleven yards. “J. to T. I will be late.”
+rings	Eleven hundred and four	They are all on pegs, with labels. Mrs Pask’s went fourteen yards. “J. to T. I will be late.”
 blank	The other book	There is a line in it for everybody who was given, and what they had on them. The last line is empty. It minds about that.
 log	The light at Farther Sow	“One lamp out. One lamp back. The one in the stern sat up very straight, and never moved. I thought, that is brave.”
 merrin	Merrin Lisk	She is coming with us as far as the Ribs. Her father went down the ladder in his slippers, eleven years ago, and said ten minutes.
 anchors	The Anchors	It takes a whole afternoon to get through them. Merrin knew most of the ships.
 fish	A fish	It was as long as a fingernail. We gave it the biggest ring.
-nobody	The book at the Ribs	No Hythe, not of any sort. There was one, last Tuesday week, who could not give a name. No water. One good coat. They paid with an oyster, and it was fresh.
-lisk	Out: two	“Lisk, J. In: one. Out: two.” Merrin says that it is quite a common name.
-stranger	Somebody at the egg stall	They are looking for their family. They have nothing on their mask at all. They will believe anything that I tell them.
+nobody	The book at the Ribs	No Hythe, not of any sort. There was one, a week ago, who could not give a name. No water. One good coat. They paid with an oyster, and it was fresh.
+lisk	Out: two	“Lisk, J. In: one. Out: two.” Merrin says it is quite a common name.
+stranger	Somebody at the egg stall	They are looking for their family. They have nothing on their mask at all. They will believe anything I tell them.
 bass	The choir	There are eleven of them, and a cushion. The bass has never been seen. He always comes in at the third verse.
-draft	A draft	We are to say that it is a draft.
+draft	A draft	We are to say it is a draft.

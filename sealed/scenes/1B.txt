@@ -6,7 +6,7 @@
 .set begin 1
 In the yard behind the office there is a barrel. In front of it is Hedra Cobb, who is sixty one, and was forty years on the whalers. She has a harpoon in one hand and a biscuit in the other.
 
-“The Reeve asks me every year if you can look after yourself,” says Hedra. “This is the first year that she has come to the window.”
+“The Reeve asks me every year if you can look after yourself,” says Hedra. “This is the first year she has come to the window.”
 
 There is somebody up there, behind the glass, standing well back.
 * Show her that you can. (Five minutes) | fight:yard

@@ -107,7 +107,7 @@ local HELP = {
   '\u{201C}Shoves\u{201D} or \u{201C}drags\u{201D} on a button: if it lands, they will be moved.',
   'Squares are counted along the lines, never across a corner.',
   'At 0 you go under. The others have 3 rounds to reach you.',
-  'When More says Talk, you can talk to that foe. All but one will answer, and that one minds the light.',
+  'When More says Talk, you are near enough to talk to that foe. Most of them will answer.',
 }
 -- what each of them can do
 function Te.who(gg, party, back, on)
