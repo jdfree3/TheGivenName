@@ -44,7 +44,7 @@ tidy	?		“I could order it,” says Mr Tidy. He has said that about everything,
 tidy	?		“I had one of those,” says Mr Tidy. “I sold it to a man with one arm.”
 crewe	father,chest,clerk		“He tells people I am helping,” says Loveday. “He counts the spoons, up there. I bring them up to him. He gets them right nearly every time.”
 crewe	red,date,end,run out,numbers,sum,book		“It is the third week of February,” says Loveday. “If nobody has a bath.” Then she looks at you. “You have not told anybody,” she says. “Good. They would only have baths.”
-crewe	water,sea,rain,damp,level		“It has gone up,” says Loveday, very low. She shows you. There is a pencil mark on the stone, and it is under water by the width of a finger. “It has not rained, and it has gone up. I tasted it. I have not put it down in the book. I do not know what color to use.”
+crewe	water,sea,rain,damp,level		“It has gone up,” says Loveday, very low. She shows you. There is a pencil mark on the stone, and it is under water by the width of a finger. “It has not rained, and it has gone up. I tasted it.” She wipes her mouth with the back of her hand. “I have not put it down in the book. I do not know what color to use.”
 crewe	jory,drowned,puddle,wet		“I had to make a new column,” says Loveday.
 crewe	sorrel,sorrel hythe,hythe		“They never drew any water,” says Loveday. “I went back and looked, when I got the job. I like to do the old ones. There is everybody else for that year, down to the cats.” She frowns. “I thought it was my mistake.”
 crewe	envelope,pebble,spring,date		“You never know,” says Loveday. She has a whole shelf of them.
@@ -100,7 +100,7 @@ merrin	father,slippers,lisk,newbottom,two		“It is quite a common name,” says
 merrin	light,lamp,sow,farther sow,four thousand		“I used to think, if I stop, then I will have been silly,” says Merrin. “And if I do not stop, then I will not know. It is a very good way to keep a person at it.”
 merrin	sorrel,sorrel hythe,hythe,boat,brave,log		“You do not sit like that when you are brave,” says Merrin. “I have been trying it. You lean forward. I do not know who sits up as straight as that. My aunt did, in church.”
 merrin	gull,gulls,mr prentice,prentice		“The third one bit me,” says Merrin, fondly.
-merrin	wreckers,perrin,linkman,glass,school		“Two drams each,” says Merrin. “I keep thinking of it. I had nineteen jars, with dates on.”
+merrin	wreckers,wilf,linkman,glass,school		“Two drams each,” says Merrin. “I keep thinking of it. I had nineteen jars, with dates on.”
 merrin	jory		“He thanked me,” says Merrin. “I went and stood in the oil store for a bit.”
 merrin	hedra		“She frightens me to death,” says Merrin. “I like her very much.”
 merrin	cake,birthday		“I was going to have a sponge,” says Merrin. “I had got as far as the egg.”

@@ -1,5 +1,5 @@
 # Stage 1. Your own mask: cut, hold still, name it, go out. Text as on the canvas.
-.scene 0B Your outdoors | Eleven years after
+.scene 0B Your mask | Eleven years after
 .plate none
 
 .page 01 kind=eyes
@@ -28,9 +28,9 @@
 .page 03 kind=name
 .tag head What is it
 .tag a She stands back, and looks, and puts the lid on the ink.
-.tag b “There,” she says. “What is it?”
-.tag c You would have to be the one to know.
-.tag note Tap the line and write a word. People who do not know your name will call you by this one, all over the sea floor.
+.tag b “There,” she says. “That is what came to me. What is it?”
+.tag c It is on your face. It is for you to say.
+.tag note Tap the line and write what it looks like: a heron, a kettle, an anchor. People who do not know your name will call you by this word.
 .turn 04 That is what it is
 
 .page 04 kind=out
@@ -45,5 +45,5 @@ At the bottom of the steps is the end of everything you know. Past it the harbor
 
 People go down there every day for bone and salt. You have been as far as the second buoy. It lies on its side, and somebody keeps hens in it.
 
-“{name},” your mother calls, from the top. She has the parish book under her arm, and holds it up for you to see. “Before you go getting ideas.”
+“{name},” your mother calls, from the top. She has the parish book under her arm, and holds it up for you to see. “You have not been written in yet. Come up, before you go getting ideas.”
 .turn 1A01 Go back up

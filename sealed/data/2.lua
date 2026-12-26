@@ -5,9 +5,23 @@ local D = {}
 D.party = { 'you', 'hedra' }
 D.first = { 'you', 'hedra' }                   -- others join as they are met
 D.faces = { hedra = 'fhedra', jory = 'fjory', merrin = 'fmerrin' }     -- yours is drawn by hand: L.face
-D.hour, D.dusk, D.dark, D.at = 10, 18, 21, 'town'
+D.hour, D.dusk, D.dark, D.at = 9, 18, 21, 'town'
+-- what the clock says on pages that are not read at the hour the day has got to: on the road (S.left is when you set out), and in the night.
+-- The second number is for a night that has been slept already when its page is opened
+function D.way(S, at)
+  local a, n = at:sub(1, 2), tonumber(at:sub(3))
+  if a == '1B' then return 8
+  elseif a == 'RD' then
+    local out = S.left or S.hour
+    if n < 10 or n == 19 then return out elseif n < 30 then return math.max(out, math.min(S.hour, (out + S.hour + 1) // 2)) end
+  elseif a == 'NI' then
+    if n == 1 or n == 4 or n == 5 then return 22, -1 elseif n ~= 2 and n ~= 9 and n ~= 12 then return 2 end
+  elseif a == 'RB' then
+    if n >= 41 and n <= 48 then return math.max(S.hour, 22) elseif n >= 49 and n <= 59 then return 3, 1 end
+  end
+end
 -- the look of pages that do not go by the hour: d by day, n after dark. A whole scene, or a page of one
-D.sky = { ['0A'] = 'n', ['0A15'] = 'd', ['0A16'] = 'd', ['0B'] = 'd', ['1A'] = 'n', NI = 'n', ['1Z'] = 'n', ['1Z02'] = 'd', ['1Z03'] = 'd' }
+D.sky = { ['0A'] = 'n', ['0A15'] = 'd', ['0A16'] = 'd', ['0B'] = 'd', ['1A'] = 'n', NI = 'n', NI02 = 'd', NI09 = 'd', ['1Z'] = 'n', ['1Z02'] = 'd', ['1Z03'] = 'd' }
 D.cycle, D.bare, D.parched = true, true, 2
 D.water = { 20, 14, 8 }
 D.tide = { false, false, false }
@@ -37,7 +51,7 @@ D.order = { 'town', 'hollow', 'sow', 'anchors', 'ribs' }
 D.places = {
   town = { name = 'Tolcarrow', pic = 'town', x = 66, y = 196, side = 'right', roof = true, first = 'TO01', hub = 'TO02', text = 'Nine hundred people and a tin. You could go home.', here = 'You are in Tolcarrow, where you have always been.' },
   hollow = { name = 'The Hollow', pic = 'hollow', x = 134, y = 284, side = 'right', when = 'know_hollow', first = 'HO01', hub = 'HO20', text = 'Where everything washed to that ever went off the end of the quay.', here = 'You are at the Hollow. You can hear it.' },
-  sow = { name = 'Farther Sow', pic = 'lantern', x = 216, y = 164, side = 'right', first = 'FS01', hub = 'FS40', text = 'A lighthouse on a rock. Hedra says there is somebody still up there.', here = 'You are at Farther Sow.' },
+  sow = { name = 'Farther Sow', pic = 'sow', x = 216, y = 164, side = 'right', first = 'FS01', hub = 'FS40', text = 'A lighthouse on a rock. Hedra says there is somebody still up there.', here = 'You are at Farther Sow.' },
   anchors = { name = 'The Anchors', pic = 'anchors', x = 288, y = 226, side = 'right', when = 'sow_done', first = 'AN01', hub = 'AN03', text = 'Three hundred of them, and a chain to each. It is slow going.', here = 'You are in among the anchors.' },
   ribs = { name = 'The Ribs', pic = 'ribs', x = 352, y = 118, side = 'right', roof = true, first = 'RB01', hub = 'RB10', text = 'A market town with a gate, a toll, and a book with everybody in it.', here = 'You are at the Ribs.' },
 }
@@ -55,7 +69,11 @@ function D.road(S, from, to)
   if S.hour >= 15 and once('rd_dusk') then S.hour = math.max(S.hour, 18); return 'RD30' end
   return nil
 end
-function D.camp(S) return T.with('merrin') and 'CA02' or 'CA01' end
+function D.camp(S)                              -- the place is said once a night
+  local f, k = B.S.flags, S.day * 10 + #S.at
+  f.camp_back = f.camp_was == k and 1 or 0; f.camp_was = k
+  return T.with('merrin') and 'CA02' or 'CA01'
+end
 function D.night(S)
   if B.value('night_a') == 0 then return T.with('merrin') and 'NI05' or 'NI01' end
   if T.with('merrin') and B.value('night_lit') + B.value('night_dark') + B.value('night_half') == 0 then return 'NI05' end
@@ -113,7 +131,12 @@ D.kit = { you = { arm = 'bell2', worn = 'coat1' }, hedra = { arm = 'harpoon', wo
 D.bag = { bandage = 2, pitch = 0, oil = 0, salt = 0 }
 D.bagged = { bandage = { 'one bandage', '% bandages' }, pitch = { 'nails and pitch, enough for once', 'nails and pitch, enough for %' }, oil = { 'one flask of oil', '% flasks of oil' }, salt = { 'one bag of salt', '% bags of salt' } }
 -- a picture that is no longer true
-B.hook.plate = function(p) if p == 'hollow' and B.S and (B.S.flags.killed_ho or 0) ~= 0 then return 'hollow0' end end
+B.hook.plate = function(p)
+  if p == 'hollow' and B.S and (B.S.flags.killed_ho or 0) ~= 0 then return 'hollow0' end
+  if T.S and T.with('merrin') then             -- as many people in the picture as there are on the road
+    if p == 'road3' then return 'road4' elseif p == 'pillar' then return 'pillar4' end
+  end
+end
 D.who = { bailiff = 'The Bailiff' }             -- people who can be asked, and have no mask to show
 D.shops = {
   tidy = { title = 'Tidy and Son', goods = { 'bandage', 'pitch', 'oil', 'salt', 'rope', 'cork', 'knife', 'gaff' },
@@ -149,7 +172,7 @@ D.depths = { 'For the story. Water goes twice as far, and foes are gentler. One 
 ------------------------------------------------------------------ coming back to it
 function D.aim(S)                              -- what for, in a line
   if not S.seen.town then return 'It is the morning after you were written in the parish book.' end
-  if B.value('met_s') ~= 0 then return 'There is no Sorrel Hythe in the book at the Ribs. There is somebody here with no name at all.' end
+  if B.value('met_s') ~= 0 then return 'There is no Sorrel Hythe in the book at the Ribs. There is somebody here with no name, in a coat that you know.' end
   if S.seen.ribs then return 'You are asking after Sorrel Hythe at the Ribs, where everybody is written down.' end
   return 'You are on your way to the Ribs, to look in the toll book for Sorrel Hythe.'
 end
@@ -159,7 +182,7 @@ function D.recap(S)
   local o, p = {}, B.page()
   local with = {}
   for i = 2, #D.party do with[#with + 1] = T.name(D.party[i]) end
-  local s = 'It is ' .. T.clock() .. ' on day ' .. T.number(S.day) .. ', and you are ' .. (p.kind == 'camp' and 'camped ' or '') .. AT[S.at] .. ' with ' .. (#with > 1 and table.concat(with, ', ', 1, #with - 1) .. ' and ' or '') .. with[#with] .. '.'
+  local s = 'It is ' .. T.clock() .. ' on day ' .. T.number(select(2, T.now())) .. ', and you are ' .. (p.kind == 'camp' and 'camped ' or '') .. AT[S.at] .. ' with ' .. (#with > 1 and table.concat(with, ', ', 1, #with - 1) .. ' and ' or '') .. with[#with] .. '.'
   if p.who then s = s .. ' You were talking to ' .. p.who .. '.' end
   o[1] = s
   o[2] = T.cap(D.aim(S))

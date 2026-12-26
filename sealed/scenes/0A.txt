@@ -3,7 +3,7 @@
 .plate office
 
 .page 01 T
-The lots are kept in a biscuit tin. There was a silver box once, and they sold it the winter the herring failed.
+Once a year there is a draw, and the lots are kept in a biscuit tin. There was a silver box once, and they sold it the winter the herring failed.
 
 You are ten, and under the table, which is not allowed. The cat is not allowed either. You have agreed to say nothing about each other.
 .turn 02
@@ -37,7 +37,7 @@ The cat walks out into the lamplight with its tail up, like a witness. Your moth
 
 “And is there anybody else under there,” she says, “who would like to make a statement?”
 
-You ask who it is, this year. She takes a moment over it.
+You ask whose name it is, this year. She takes a moment over it.
 
 “Nobody you know.”
 .turn 08
@@ -73,17 +73,17 @@ She looks along the pegs for hers. The good one, the blue, with the horn buttons
 
 .plate quay
 .page 10 A
-All of Tolcarrow is on the quay, and nobody is standing next to anybody’s children. The book is opened. The name is read out.
+All of Tolcarrow is on the quay, and there is a space round everybody who has brought a child. The book is opened. The name is read out.
 
 “Sorrel Hythe.”
 
-Does anybody know a Sorrel Hythe? One of the top lanes, someone says. New people. And you feel it go along the crowd, hand to hand, like a hot bottle. Not ours. Not ours.
+Does anybody know a Sorrel Hythe? One of the top lanes, someone says. New people. And you feel the relief go along the crowd, from hand to hand, like a hot bottle. Not ours. Not ours.
 .turn 11
 
 .page 11
 Every year the sea is given somebody, and gives back herring, and rain, and two tides a day. It is remarkable how little a town will ask when the answer is somebody else.
 
-The boat goes out past the light. The one in the stern sits very straight. You cannot see a face. You can see the coat. It is blue.
+The boat goes out past the harbor lamp. The one in the stern sits very straight. You cannot see a face. You can see the coat. It is blue.
 
 Your mother is watching it the way she watches you on the harbor ladder.
 * “That is your coat.” | 12 | set coat 1
@@ -107,7 +107,7 @@ It does not wash out for a week. You do not try very hard.
 .page 14
 Four. There ought to be five.
 
-You know where the fifth one is. It is in your pocket, because you were the one who pulled it off.
+You know where the fifth one is. It is in your pocket. You pulled it off in the winter, to see if it would come.
 .item A horn button | It does nothing. Keep it.
 .turn 15
 

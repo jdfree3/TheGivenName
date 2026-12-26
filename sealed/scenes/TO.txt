@@ -7,11 +7,35 @@ People who have known you since the fish basket see you coming, and remember som
 
 Jory Pask, beside you, says good morning to all of them.
 .lesson The numbers on a picture are the numbers in the list. Tap either.
-.turn 02 Look round
+.turn 60
 
+.plate none
+.page 60
+One woman does not cross the lane. She stands in the middle of it. She is the mother of the child with the bun.
+
+“I want you to go,” she says. “I am not going to put it nicely. They will be back, and if you are here they will come up those steps for you. And my Dot will be in the way again.”
+
+She has the child by the wrist, and she is holding on too hard. Dot is trying not to say so.
+
+“You were left on the landing,” says the woman. “We let her keep you. We did not have to.”
+* “I am going today.” | 02 | set told_dot 1
+* “It did not touch her.” | 61
+* Go round her. | 02
+
+.page 61
+“No,” says the woman. “I saw it look at her, though. It looked at her as if she was a gate.”
+
+She has gone red all down her neck. She does not step out of the way.
+.turn 02 Go round her
+
+.plate town
 .page 02 kind=hub
-?day<2 Nobody has told you to be gone by dark. It is only that people keep saying goodbye.
-?day>1 The town has got used to your being gone. It is taking a moment to get out of it.
+?day<2&!again Nobody has told you to be gone by dark. People do keep saying goodbye, though.
+?day<2&again&!met_crewe Behind you, one after another, the doors open again.
+?day<2&again&met_crewe&!met_ott A curtain moves, and is still, and moves.
+?day<2&again&met_crewe&met_ott It is a small town. You have been right round it, and here is the pump again.
+?day>1&!again The town has got used to your being gone. It is taking a moment to get out of it.
+?day>1&again Somebody has swept the step where Jory was standing.
 * The Reeve’s office | 03 | if !late | at 272 62
 * Number nine | 10 | if !pask_done | at 140 70
 * Number nine | 19 | if pask_done | at 140 70
@@ -22,7 +46,7 @@ Jory Pask, beside you, says good morning to all of them.
 
 .face annick The Reeve
 .page 03
-?!seen_office She is asleep at the desk, sitting up, with her outdoors pushed back and her cheek on the blotter. She cannot have been to bed. The pen is still in her hand.
+?!seen_office She told you she had one thing to write down. She is asleep at the desk, sitting up, with her outdoors pushed back and her cheek on the blotter. The pen is still in her hand. She cannot have been to bed at all.
 ?!seen_office You could wake her. You could also not wake her. It is not often that you have the room to yourself.
 ?seen_office Your mother is at the desk, writing a list of what might happen to you. She has got as far as wasps.
 ?seen_office “Well?” she says, and turns it over.
@@ -57,9 +81,9 @@ It is a large, plain name with nothing after it. The longer you look at it the l
 .turn 03 Shut the book
 
 .page 07
-There are five pegs. Hers has the oilcloth on it. Yours has a hat you have not worn since you were twelve. Two of them have bags.
+There are five pegs. Hers has the oilcloth on it. Yours has a hat you have not worn since you were twelve. Two are for visitors.
 
-The one by the window has nothing on it, and never has had, that you can remember, though it is the best of them. The wall all round has gone brown from the lamp. Behind that peg it is still white, in the shape of somebody with no head and no feet, standing quite still. It is a coat, or it was one.
+The one by the window is the best of them, and there has been nothing on it for eleven years. The wall all round has gone brown from the lamp. Behind that peg it is still white. You can see where the coat hung. It has shoulders, and no head, and no feet.
 ?button Your hand has gone to your pocket. There is a horn button in there. It has been in every pocket you ever had.
 .set seen_pegs 1
 .turn 03 Leave it be
@@ -85,19 +109,19 @@ Then she sees the daylight, and you, and lets go, one hand after the other. “I
 
 .plate town
 .page 10
-Number nine has a green door. Jory Pask stops in front of it, a long way back, as you would to look at a painting.
+Number nine is where Jory lives, or it was. He had been married for five weeks when he went out. He stops a long way back from it, as you would to look at a painting. The door is green.
 
 “It was blue,” he says.
 
-He has been talking since the quay. He has asked you about the lifeboat, and the price of herring, and if they ever did anything about the clock. Now he does not say anything. He holds his cuffs shut, one in each hand, so that they will not drip on the step.
+He has been talking since the quay, about herring, and the lifeboat, and if they ever did anything about the clock. Now he does not say anything. He holds his cuffs shut, one in each hand, so that they will not drip on the step.
 * Knock, for him. | 11
 * “Do you want to do this by yourself?” | 12 | set kind_door 1 re_jory +1
 * “We could come back another day.” | 13
 
 .page 11
-You knock. Jory looks at your hand as if it had gone off.
+You knock. Jory looks at your hand as though it had done that by itself.
 
-There are steps in the passage. They are quick, and then they are slow, and then they stop, just on the other side of the wood. Somebody is standing there with a hand on the latch. You could count to nine. Then the door opens.
+Inside the house something is dropped, and rolls. There are steps in the passage. They are quick, and then they are slow, and then they stop, just on the other side of the wood. Somebody is standing there with a hand on the latch. You could count to nine. Then the door opens.
 .turn 14
 
 .page 12
@@ -114,7 +138,7 @@ He wipes his hand down his coat, which makes both of them wetter, and knocks. It
 
 .face pask Mrs Pask
 .page 14
-Mrs Pask is fifty nine. She has flour up to the elbows, and a rolling pin, which she must have gone back to pick up. She looks at Jory. The drip from his left cuff falls four times.
+Mrs Pask is fifty nine. She has flour up to the elbows, and the rolling pin in her hand. She must have gone back to pick it up. She looks at Jory. The drip from his left cuff falls four times.
 
 He was nineteen when he went out, and he is nineteen now. Neither of them seems to have been told what the other was going to look like.
 
@@ -122,19 +146,20 @@ He was nineteen when he went out, and he is nineteen now. Neither of them seems 
 .turn 15 Go in after them
 
 .page 15
-They put him by the stove, where he steams, and does not get any drier. A big man has got up out of the other chair.
+.set till 10
+She puts him by the stove, where he steams, and does not get any drier. A big man has got up out of the other chair.
 
-“Bram,” says Jory. “Look at you. You have got old.” He is delighted. “You could not do up your own boots.”
+“Bram,” says Jory. “Look at you. You have got old.” He is delighted. “You could not tie a bowline.”
 
-“I was twelve,” says Bram Pask. He is looking at his brother’s hands. They are the ones that showed him how.
+“I was twelve,” says Bram Pask. He is looking at his brother’s hands. They are the hands that showed him how.
 
 There are two cups on the hooks over the sink. You see Jory see them. He counts them, as he counted the roofs.
 .turn 16
 
 .page 16
-“Oh,” says Jory. He looks at Bram, and he looks at her. “Well. Good.” He says it to each of them, and the second one takes him longer.
+“Oh,” says Jory. He looks at his brother, and he looks at his wife. “Well. Good.” He says it once to each of them, and the second one takes him longer.
 
-“I waited eleven years,” says Mrs Pask.
+“I waited eleven years,” says Mrs Pask. “Then I married Bram.”
 
 “I would have waited.”
 
@@ -146,11 +171,11 @@ There is a terrible noise. It is Bram, and he is laughing, with both hands over 
 .page 17
 Drowned or not, he cannot go out on the white with nothing on his face. Bram goes and gets his spare. It is a plain one, with a mend in it.
 
-Mrs Pask sits Jory down on the stool under the window. She puts her thumb in the ink, and then does not use the thumb. She takes a brush, and paints one ring, right round his left eye, very slowly, with the end of her tongue out.
+Mrs Pask sits Jory down on the stool under the window. She puts her thumb in the ink, and then does not use the thumb. She takes a brush, and paints one ring, right round his left eye, very slowly, and does not breathe until it is done.
 
 “What is it?” says Jory, holding still.
 
-“It is so that I can tell which of you I am talking to,” says Mrs Pask.
+“It is Bram’s mask,” says Mrs Pask. “I should like to be able to tell which of you I am talking to.”
 .set jory_mask 1
 .turn 18
 
@@ -164,7 +189,7 @@ She stops you in the passage when the others have gone out. She has you by the s
 * “Is there anything you would like, from out there?” | 27 | set thursdays 3
 
 .page 27
-“My ring went off the end of the quay,” says Mrs Pask. “The night I said yes to Bram. It was the done thing. You would be surprised who has.” She turns round the one she has on. “Hedra says it all washed the same way, whatever was thrown in. She says there is a hollow, two hours out, and you can hear it chinking.”
+“My ring went off the end of the quay,” says Mrs Pask. “The one he gave me. It was the night I said yes to Bram. People do throw them. You would be surprised who has.” She turns the other one round on her finger. “Hedra says it all washed the same way, whatever was thrown in. She says there is a hollow, two hours out, and you can hear it chinking.”
 
 She lets go of your cuff.
 
@@ -221,22 +246,23 @@ She puts it in the drawer with the string.
 .lesson Prices are in drams of water. What you buy goes in the bag. Hand it out from the Party page.
 * See what he has. | shop:tidy
 * Ask about a word. | ask:tidy
-* Let him open again. | 02
+* Go, and let him open. | 02
 
 .face loveday Loveday Crewe
 .page 30
 ?!met_crewe The cistern has a lid, a lock, and Loveday Crewe. She is fourteen. Her father, who is the water clerk, has a bad chest, and she has the pencil.
-?!met_crewe There is a queue. When you join it, it turns out to have been going somewhere else.
-?met_crewe Loveday looks you up in the book, though she has known you all her life. She runs her pencil down the column to be fair.
+?!met_crewe There is a queue as well. When you join it, it turns out to have been going somewhere else.
+?met_crewe&!again Loveday looks you up in the book, though she has known you all her life. She runs her pencil down the column to be fair.
+?met_crewe&again “Was there anything else?” says Loveday, and licks the pencil.
 .set met_crewe 1
 * Draw your share. | 31 | if !cist_share
 * “Could you spare a little over?” | 32 | if !cist_ask | check voice persuade 12 33 | set cist_ask 1
-* Look at the pump. It is catching. | 34 | if !cist_pump | check wits tinker 12 35 | set cist_pump 1
+* Look at the pump. The handle sticks. | 34 | if !cist_pump | check wits tinker 12 35 | set cist_pump 1
 * Ask about a word. | ask:crewe
 * Let the queue come back. | 02
 
 .page 31
-“Four a head,” says Loveday, and works the handle. “That is you. That is Miss Cobb.” She looks at Jory, and at the puddle he is standing in, and at the pencil.
+“Four a head,” says Loveday. “That is the whole week.” She works the handle. “That is you. That is Miss Cobb.” She looks at Jory, and at the puddle he is standing in, and at the pencil.
 
 “I do not need any,” says Jory. “I am quite all right.”
 
@@ -263,7 +289,7 @@ You do not say anything. It is a thing you learned from your mother.
 .page 34
 There is a pebble under the leather. It has been in there for months, at a guess, and with every stroke the pump has given a little less than the pencil said.
 
-Loveday watches you take it out. Then she stands quite still, with her lips moving. “A hundred and ninety four,” she says at last. “That is what the town has been short.” She gives you nine of it, for finding it. She keeps the pebble. She puts it in an envelope, and writes the date on that.
+Loveday watches you take it out. Then she stands quite still, with her lips moving. “A hundred and ninety four drams,” she says at last. “That is what the town has been short.” She gives you nine of it, for finding it. She keeps the pebble. She puts it in an envelope, and writes the date on that.
 .set water +9 fixed_pump 1
 .turn 30 Leave her to her sums
 
@@ -277,8 +303,8 @@ Loveday looks at it. She works the handle. It goes exactly as before.
 
 .plate town
 .page 40
-?!met_ott The tin is on a shelf inside the hall, and the list is on the door. It has every house in Tolcarrow on it. When a house has put its names in the tin, the Reeve puts a tick.
-?!met_ott There has been nobody to give anyone to for eleven years. They still fill the tin. It is one of those things that people would sooner do than talk about.
+?!met_ott The list is on the door of the hall. It has every house in Tolcarrow on it. When a house has taken its names to the office, and put them in the biscuit tin, the Reeve puts a tick.
+?!met_ott There has been no draw for eleven years, because there has been no sea to give anybody to. They still fill the tin. People would sooner do that than talk about it.
 ?!met_ott Mr Ott is leaning on the door, with his bucket, like a man who often leans there. He is leaning on three of the houses.
 ?met_ott The list is still on the door. Mr Ott is not leaning on it any more, and there are three houses without a tick. Anybody could see them, if anybody looked. You do not think that many people will.
 * “You have not got a tick, Mr Ott.” | 41 | if !met_ott | set met_ott 1
@@ -287,7 +313,7 @@ Loveday looks at it. She works the handle. It goes exactly as before.
 * Go on. | 02
 
 .page 41
-“I know that,” says Mr Ott. He looks into the bucket. “It is only that there is a new one to go in. We had a girl, in March. And you put them in when you name them.” He takes a long time over the next part. “We have not named her. We cannot think of one.”
+“I know that,” says Mr Ott. He looks into the bucket. “There is a new one to go in, you see. We had a girl, in March. And you put them in when you name them.” He takes a long time over the next part. “We have not named her. We cannot think of one.”
 
 It is November.
 
@@ -326,14 +352,14 @@ You have your thumb in the parish ink and out again before the pot has noticed. 
 
 You do the other two while you are there. One of them is number nine. You had not known that about number nine.
 
-When you turn round, your mother is at the office window with a cup in her hand. She looks at the door. She looks at you. Then she draws the curtain, in the middle of the day, like somebody who has seen nothing whatever.
+When you turn round, your mother is at the office window with a cup in her hand. She looks at the door. She looks at you. Then she draws the curtain, in the middle of the morning, like somebody who has seen nothing whatever.
 .set ticked 1 re_reeve +1
 .turn 02 Walk on, slowly
 
 .page 46
 You have your thumb in the parish ink when the whole pot comes with it.
 
-It is a good ink. It goes down the door in a long black tongue, and over the shelf, and over your boot. When it stops there are three houses without a tick, and a street and a half you cannot read at all.
+It is a good ink. It goes down the door in a long black tongue, and over the step, and over your boot. When it stops there are three houses without a tick, and a street and a half you cannot read at all.
 
 After a while your mother comes out with a cloth. She looks at it for some time. “Well,” says the Reeve, “now we shall have to do the whole list again. That might take until spring.” She does not sound at all put out.
 .set inked 1 re_reeve +1
@@ -349,7 +375,7 @@ He does not say whether it will do. He takes out a handkerchief, ties one knot i
 .turn 40 Not a word
 
 .page 48
-“It is,” says Mr Ott. “It has been very handy.” He looks worried. “Only there is school. I do not know how they would get on, if there were two.”
+“It is,” says Mr Ott. “It has been very handy.” He looks worried. “But there is school, later on. What if somebody else has had the same idea? There might be two of them.”
 
 He picks up his bucket, and stands there, thinking about it. You have made it worse. But he thanks you, because he is that sort of man.
 .turn 40 Look at the list
@@ -361,6 +387,6 @@ Your bed is still made. She has turned the corner down.
 The others are on the office floor, in every blanket there is. Through the wall you can hear Hedra breathing, and the clock, and, for a long time, a pen. It stops, and does not go on, and does not go on. Then it goes on.
 
 ?!scarf In the morning there is a scarf on the end of the bed. It is a very ordinary scarf. It has your name in it, twice.
-?scarf In the morning there is toast. She has cut it into soldiers. Nobody says anything about that, and all of you eat them.
+?scarf In the morning there is toast. She has cut it into soldiers. Even Hedra eats hers.
 .set sleep 1 water +4 scarf 1
 .turn ON Get up

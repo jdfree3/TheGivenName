@@ -27,7 +27,7 @@ local function hour()
   if B.set.plain then return nil end
   if screen == 'title' or not B.S then return 'n' end
   local code = B.S.at:sub(1, 2)
-  return D.sky[B.S.at] or D.sky[code] or T.S and (T.late() and 'n' or 'd') or 'd'
+  return D.sky[B.S.at] or D.sky[code] or T.S and (T.dark() and 'n' or 'd') or 'd'
 end
 local function see()
   local v = hour()

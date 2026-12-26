@@ -75,9 +75,10 @@ end
 
 ------------------------------------------------------------------ pages
 local scene = {}                               -- the open scene: code, title, note, pages = code -> lines
-local function open(code)
-  if scene.code == code then return scene end
+local function open(code, num)
+  if scene.code == code and (scene.pages[num] or not num) then return scene end
   local f = IDX:match(';' .. code .. '=(%d+);')
+  for part, has in IDX:gmatch(';' .. code .. '%+=(%d+):([^;]*)') do if has:find(' ' .. (num or '-') .. ' ', 1, true) then f = part end end
   if not f then error('no scene ' .. tostring(code)) end
   local s, page = { pages = {} }, nil
   P.each(string.format('s%02d.txt', tonumber(f)), function(l)
@@ -97,6 +98,7 @@ local function open(code)
 end
 
 function B.value(k)
+  if k == 'again' then return B.again() end
   local v = B.hook.get and B.hook.get(k)
   if v == nil then v = B.S.flags[k] or 0 end
   return v
@@ -123,6 +125,15 @@ local function apply(sets)
   end
 end
 B.apply = apply
+-- was this page open before, since the last walk or the last sleep? (they leave a mark in the trail)
+function B.again()
+  local t = B.S.trail
+  for i = #t, 1, -1 do
+    if t[i] == '--' then return 0 elseif t[i] == B.S.at then return 1 end
+  end
+  return 0
+end
+function B.mark_trail() local t = B.S.trail; t[#t + 1] = '--'; if #t > 30 then table.remove(t, 1) end end
 function B.name() return B.S.name ~= '' and B.S.name or 'Wyn' end
 function B.mark() return B.S.mark ~= '' and B.S.mark or 'smudge' end
 local function fill(s)
@@ -140,7 +151,7 @@ local cache
 function B.page(at)
   at = at or B.S.at
   if cache and cache.code == at then return cache end
-  local s = open(at:sub(1, 2))
+  local s = open(at:sub(1, 2), at:sub(3))
   local lines = s.pages[at:sub(3)]
   if not lines then error('no page ' .. at) end
   local p = { code = at, title = s.title, note = s.note, items = {}, choices = {}, tag = {} }
@@ -178,6 +189,7 @@ function B.page(at)
     elseif k == '>' then local go, label = t:match('^([%w:]+)\t(.*)$'); p.turn = { go = go, label = label }
     elseif k == '!' then p.sets = p.sets and p.sets .. ',' .. t or t end
   end
+  p.title = p.tag.title or p.title
   cache = p
   return p
 end
@@ -304,7 +316,7 @@ local function lay(p, bone, pitch, GAP)
     if y + 6 > floor_choice then new() end
     local cy = math.min(y + 8, floor_choice)
     if bone and not hub then                   -- where the words end, and the first answer hangs
-      leaf.foot = math.max(math.min(y + 8, 800 - ch), p.plate ~= '' and not bare and U.TOP + 300 + 80 or 326)
+      leaf.foot = math.max(math.min(y + 8, 800 - ch), p.plate ~= '' and not bare and U.TOP + 300 + 80 or p.face and 326 or math.max(U.TOP + 90, math.min(326, 794 - ch)))
       cy = leaf.foot + 6
     end
     leaf.rows, leaf.rows_y, y = rows, cy, cy + ch

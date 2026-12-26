@@ -218,7 +218,7 @@ local function draw_roll(gg)
   local sum = {}
   for i, q in ipairs(X.parts) do sum[i] = q[1] .. (q[2] < 0 and ' less ' .. -q[2] or ' ' .. q[2]) end
   local y = U.para(gg, U.l, U.y + 10, U.w, c.label) + 4
-  for _i, l in ipairs(U.wrap(table.concat(sum, ', ') .. '. You need ' .. want .. ' or better, which is ' .. min(20, 21 - want) .. ' in 20.', U.w)) do U.line(gg, U.l, y, l); y = y + U.pitch() end
+  for _i, l in ipairs(U.wrap(table.concat(sum, ', ') .. '. You need ' .. want .. ' or better on the die, which is ' .. min(20, 21 - want) .. ' in 20.', U.w)) do U.line(gg, U.l, y, l); y = y + U.pitch() end
   y = max(y + 4, U.look and 186 or 176)
   local bone = U.look
   local b, step = bone and U.sheet(y) or U.band('page', y, 28), bone and 21 or 22
@@ -232,7 +232,7 @@ local function draw_roll(gg)
   if got then
     f:write(38, 0, fy + 40, got .. ' and ' .. X.plus .. ' is ' .. (got + X.plus), 'c', W)
     f:rect(U.l, fy + 62, U.w, 3)
-    note = win and 'That will do.' or 'That will not do.'
+    note = 'It wanted ' .. ck.need .. (win and '. That will do.' or '. That will not do.')
     local list = {}
     local function again() X.got = B.d20() end
     if not win and not X.kept then

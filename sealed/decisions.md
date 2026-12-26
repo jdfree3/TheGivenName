@@ -2,6 +2,14 @@
 
 Newest first. What was decided, why, and what it closes off.
 
+* 2026-12-26. The cold read. Three readers who knew nothing were each given a different telling as text. What they all tripped on is mended in 0.4.4, and what was decided on the way is in the next six lines.
+* The message can only be given to somebody who answers yes to the name. Jory says so at the gate (RB62), before he meets anybody: it would not go to a scarecrow. So he may now meet the stranger (RB64, RB67), or only see a back (RB37), or be told later (RB66), and nothing in Act Two is used up. Flags `fetched`, `told_jory`, `hid_stranger`, `said_name`. This replaces the old line that Jory never meets the stranger in this build.
+* The player knows the coat (RB63) and may say the name aloud (RB65). The stranger will not take it, in case it is somebody's. The text stops at "you know whose the coat is".
+* The peg (TO07) has been empty for eleven years, not always. 0A09 says there was a coat on it, and the page must not call the player a liar.
+* Pages have an hour of their own (`D.way` in `2.lua`): the road by the hour you set out, the night at ten and at two, the market at three. The day starts at nine.
+* TO60: one person in Tolcarrow says it to your face, and nothing on the page makes up for it. The Linkman (FS37) leaves with a threat, not a bow. If he dies he is buried where it happened (FS31, FS24).
+* The drowned boat that keeps the light had nine in it (FS29), so that somebody is always up. That answers who keeps the wreckers out. Newbottom held a meeting and decided not to know (RD25).
+* 2026-12-26. HO08: what is paid to the Bailiff is gone. The player cannot call the advice to mind any more (`gave_advice`). If the Reeve ever says it again, it is new.
 * 2026-12-26. 0A15 and 1Z02 were a bare line, to answer each other. Josh took the first for a fault. They are pictures now, and still answer each other: 0A15 is the view from the quay with the last of the water going out and a boat lying over; 1Z02 is from the top of the rib, with nothing in it but the floor and one dark line where the sky begins. Page 0A15 stands where the plate of 1C stands, so the same buoy is on its side in both.
 * 2026-12-26. The nine who stand far off in the night plate do not all stand alike any more. One shades its eyes (NI08), one has its hands together (the hat, NI06), one holds its arms out. The pillars far off in RD are each a different person, for whoever looks.
 * 2026-12-26. The player may fix one of six things to the mask: starfish, whelk, coral, bone hooks, urchin, fork. Kept as `prop` in the save, 0 for none. It changes nothing. No companion, foe, shopkeeper or Sorrel may ever wear one, and a page may only mention it as the player's.

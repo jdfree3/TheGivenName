@@ -26,7 +26,7 @@ In the morning all the blankets are wet. Hedra wrings them out into the jar, one
 .plate night
 .page 05
 .set sleep 1 night_a 1
-“Somebody ought to put that out,” says Hedra. She means the lamp. Merrin has hung it up on a pole, where it can be seen, and it is going round a little in the wind.
+“Somebody ought to put that out,” says Hedra. She means Merrin’s small lamp. It is up on its pole, where it can be seen from anywhere, and it is going round a little in the wind.
 
 “It brings things,” says Hedra.
 .turn 04
@@ -53,23 +53,23 @@ After a while some of them wave back.
 .turn 09
 
 .page 07
-“Thank you,” says Hedra. Merrin takes it down. She does it herself. She will not let you help her.
+“Thank you,” says Hedra. Merrin takes it down by herself. She will not let you help her.
 
-You wake at two. Merrin is sitting straight up, with her finger and thumb held out in front of her, and she is trimming a wick that is not there. She is fast asleep. All round the camp, in the dark, you can hear feet going by, wet ones. There are a great many, and they are not together. They go this way, and stop, and then they go that way.
+You wake at two. Merrin is sitting straight up, with her finger and thumb held out in front of her, and she is trimming a wick that is not there. She is fast asleep. All round the camp, in the dark, you can hear feet going by, wet ones. There are a great many, and they are not together. They go this way, and stop, and then they go that way, as people do who have lost the road.
 
-Hedra is awake too. She is listening to them. She does not say anything about it, then or afterward.
+Hedra is awake too. She is listening to them.
 .turn 09
 
 .page 08
 It is turned down, halfway. It does not please anybody. It is too bright for Hedra, who puts her hat over her face. It is too low for Merrin, who gets up four times to look.
 
-You wake at two. There is just one of them, standing at the edge of the light. It has a hand up, to shade its eyes, like somebody trying to read a sign from the wrong side of the road.
+You wake at two. There is one of the drowned, just one, standing at the edge of the light. It has a hand up, to shade its eyes, like somebody trying to read a sign from the wrong side of the road.
 
 “That way,” says Jory. He points. It thanks him, and goes. He does it seven more times before the morning.
 .turn 09
 
 .page 09
-In the morning the blankets are all wet, and there is a ring of water, trodden into the salt, right round the camp. You fill the jar from it. It is not salt at all.
+In the morning the blankets are all wet, and there is a ring of water, trodden into the ground, right round the camp. You taste it. It is quite fresh, and you fill the jar.
 
 Nobody mentions the lamp. Hedra makes the tea. She makes four, and gives the first of them to Merrin, and stands there until she has tried it.
 

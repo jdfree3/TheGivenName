@@ -3,28 +3,30 @@
 .plate camp3
 
 .page 01 kind=camp
-?at_hollow You camp above the hollow, where you can hear it. It goes on all night, like a very long tea.
-?at_sow You camp at the foot of the rock, on the side where the wind is not.
-?!late It is early to stop. Hedra looks at the sun, and then at you.
+?at_hollow&!camp_back You camp above the hollow, where you can hear it. It goes on all night, like a very long tea.
+?at_sow&!camp_back You camp at the foot of the rock, on the side where the wind is not.
+?camp_back Somebody has put another stick on.
+?!late&!camp_back It is early to stop. Hedra looks at the sun, and then at you.
 * Jory: trying to get dry | 10 | if !talk_jory
-* Jory: counting stars | 16 | if talk_jory&thursdays&!told_thurs
+* Jory: counting stars | 16 | if talk_jory&thursdays&!told_thurs&late
 * Jory: lying down, eyes open | 19 | if told_thurs
 * Hedra: mending a line | 20 | if !talk_hedra
 * Hedra: asleep, sitting up | 25 | if talk_hedra
 
 .plate camp4
 .page 02 kind=camp
-?at_anchors You camp under the arm of a big anchor. There is room for four, if two of them are fond of each other.
-?at_hollow You camp above the hollow, where you can hear it. It goes on all night, like a very long tea.
-?at_sow You camp at the foot of the rock. Merrin has never seen it from this side.
-?!late It is early to stop. Hedra looks at the sun, and then at you.
+?at_anchors&!camp_back You camp under the arm of a big anchor. There is room for four, if two of them are fond of each other.
+?at_hollow&!camp_back You camp above the hollow, where you can hear it. It goes on all night, like a very long tea.
+?at_sow&!camp_back You camp at the foot of the rock. Merrin has never seen it from this side.
+?camp_back Somebody has put another stick on.
+?!late&!camp_back It is early to stop. Hedra looks at the sun, and then at you.
 * Jory: trying to get dry | 10 | if !talk_jory
-* Jory: counting stars | 16 | if talk_jory&thursdays&!told_thurs
+* Jory: counting stars | 16 | if talk_jory&thursdays&!told_thurs&late
 * Jory: lying down, eyes open | 19 | if told_thurs
 * Hedra: mending a line | 20 | if !talk_hedra
 * Hedra: asleep, sitting up | 25 | if talk_hedra
 * Merrin: trimming something | 30 | if !talk_merrin
-* Merrin: looking at the dark | 34 | if talk_merrin
+* Merrin: looking back that way | 34 | if talk_merrin
 
 .face jory Jory Pask
 .page 10
@@ -65,9 +67,12 @@ He looks at his hands, on his knees, first the backs and then the palms.
 .page 16
 Jory has got as far as two hundred. He says they are in the same places, which was kind of somebody.
 
-It is a good time to say it. There is not going to be a better one. You did tell Mrs Pask you would see about it, or something very like that.
+He went out on a Thursday. Mrs Pask would like him not to come to supper on one. There is not going to be a better time to say it.
+?thursdays<2 You told her that you would ask him.
+?thursdays>1&thursdays<3 It ought to be her who tells him. But she has had her mouth open to do it, and she could not.
+?thursdays>2 You never did tell her whether you would.
 * “Jory. It is about Thursdays.” | 17
-* Count stars with him. | 18
+* Count stars with him, and leave it. | 18
 
 .page 17
 You say it as well as you can. He nods, as people do when they are being told the way to somewhere.
@@ -86,31 +91,38 @@ He does not say anything for a long time.
 
 At about three hundred and fifty he says, without turning round, “Did she say anything? When she had hold of your sleeve?”
 
-You say she wanted to know if you had a scarf.
+He has stopped counting.
+* “She wanted to know if I had a scarf.” | 35
+* “Yes. She did.” | 17
 
-“That is like her,” says Jory. He does not count any more after that. He lies there, and looks at all the ones he has already done.
+.page 35
+“That is like her,” says Jory.
+
+He does not count any more after that. He lies there, and looks at all the ones he has already done.
 .set told_thurs 2
 .turn camp Lie there as well
 
 .page 19
-“I am all right,” says Jory. “I am only lying here. It is the best part.” He moves over, though there is a mile of room on either side of him. “It is so quiet, not being told anything.”
+?told_thurs<2&!again “Friday,” says Jory, to hear how it sounds. He lies down on his back.
+
+“I am all right,” he says. “I am only lying here. It is the best part.” He moves over, though there is a mile of room on either side of him. “It is so quiet, not being told anything.”
 * Ask about a word. | ask:jory
 * Leave him to it. | camp
 
 .face hedra Hedra Cobb
 .page 20
-Hedra has two bars cut into each of her cheeks, in black. Everybody knows how she came by them. She did it herself, with a looking glass, and that is not done. You do not mark your own.
+There are two black bars on each cheek of Hedra’s mask. They have been there for as long as she has had one, and everybody knows how. She inked them on herself, with a looking glass, and that is not done. You do not mark your own.
 
 She sees you looking. She does not stop working on the line.
 
-“Go on, then,” says Hedra. “You have been wanting to ask me since you were four.”
+“Go on, then,” says Hedra. “You have been wanting to ask me since you were ten.”
 .set talk_hedra 1
 * “Was there nobody that you could have asked?” | 21
 * “What are they?” | 22
 * “What is your business at the Ribs?” | 23
 
 .page 21
-“There were plenty,” says Hedra. “Your mother came round to the house. She had the ink with her.” She pulls a knot tight, with her teeth. “I would not have it. They have to tell you what they have put on you, and why. And she would have made it something nice.”
+“There were plenty,” says Hedra. “Your mother came round to the house. She had the ink with her.” She pulls a knot tight, with her teeth. “I would not have it. You get what somebody else sees when they look at you. And she would have made it something nice.”
 
 She holds up the line, and looks along it.
 
@@ -139,7 +151,7 @@ It is hard to know what to say to that. She lets you try, for a bit.
 .turn camp Do not ask her in whom
 
 .page 25
-She is asleep, sitting up straight, with the harpoon across her knees and both eyes open behind the mask. She has told you before that it is only resting.
+She is asleep, sitting up straight, with the harpoon across her knees and both eyes open behind the mask. She has told you before that this is not asleep. It is resting.
 
 Her lips are moving. You bend down.
 
@@ -153,7 +165,7 @@ Then she says “Left a bit,” and is quiet.
 .page 30
 Merrin has trimmed the lamp, and the candle, and the end of Hedra’s rope.
 
-“People say it must have been lonely,” says Merrin. “It was not lonely. It was only that nobody came.” She sits down on her hands. “I used to think about what I would say, if there was anybody. I had about four hours of it. And now there are three of you, and it has all gone.”
+“People say it must have been lonely,” says Merrin. “It was not lonely. Nobody came, that is all.” She sits down on her hands. “I used to think about what I would say, if there was anybody. I had about four hours of it. And now there are three of you, and it has all gone.”
 .set talk_merrin 1
 * “What was the first thing on the list?” | 31
 * “You could begin in the middle.” | 32

@@ -43,7 +43,7 @@ for n in sorted(want):
         a = a[:544]
     if n == 'card1':                                     # so narrow that it fits on bone
         a = a[:, 40:440]
-    if n == 'lantern' and a.shape[0] > 300:              # drawn taller for the design: the top of it is only sky
+    if n in ('lantern', 'sow') and a.shape[0] > 300:              # drawn taller for the design: the top of it is only sky
         a = a[60:]
     if n[0] != 'f' and n not in ('title', 'dieb', 'chart') and n[:2] not in ('mf', 'ml', 'mu', 'md') and a.shape[1] == 480:
         assert a.shape[0] in (300, 478) or n == 'card1', (n, a.shape)

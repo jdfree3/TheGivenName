@@ -48,11 +48,11 @@ def born(h, depth=2, people='coast', trade='bell', knacks=('persuade', 'notice')
     B.go('1B01'); A.H.refresh(True); h.run(1500); h.trouble()
 
 
-def show(h, code, leaf=1):
+def show(h, code, leaf=1, reopened=False):
     A = h.api
     A.T.S.at = PLACE.get(code[:2], A.T.S.at)
     A.B.S.at, A.B.S.leaf = code, leaf
-    A.B.shown = None if code in NEW else PAGES[code]['plate']
+    A.B.shown = None if code in NEW or reopened else PAGES[code]['plate']
     A.B.forget(); A.L.read(); A.set_screen('read'); A.H.refresh(True); h.run(1500); h.trouble()
 
 
@@ -87,6 +87,7 @@ def every_page():
                 T.S.water = 30
             T.S.hour, T.S.day, T.S.said = (8, 19, 12, 18, 10, 20, 18, 21)[n], 1 + n % 4, SAID
             for c in CODES:
+                if B.S.flags.again == 1: B.S.trail = h.L.table(c)       # the shorter words of a page that was open a moment ago
                 cost = h.cost(lambda: show(h, c))
                 i = 1
                 L_ = lambda: len(list(B.laid.leaves.values()))
@@ -100,6 +101,9 @@ def every_page():
                 try: h.shot()
                 except AssertionError as e: raise AssertionError('%s: %s' % (c, e))
                 dear.append((cost, c, size))
+                if PAGES[c]['plate'] and KIND[c] == '' and c not in NEW:      # put down here and opened again: the picture comes back, and may push the words over
+                    show(h, c, 1, True); h.shot()
+                    for i in range(2, L_() + 1): show(h, c, i, True); h.shot()
         print('pages %d, %s%s: run to a second leaf %d: %s. To a third: %s. Places that do not fit: %s' % (len(CODES), size, ', plain' if plain else '', len(more), ' '.join(sorted(more)) if size == 'medium' else '', ' '.join(sorted(crowd)) or 'none', ' '.join(sorted(hubs)) or 'none'))
         assert not hubs and not crowd and (plain or not more)       # on bone every page is one leaf
     dear.sort(reverse=True)
@@ -346,11 +350,12 @@ first = lambda v: v[0] if isinstance(v, tuple) else v
 tried = collections.Counter()
 
 
-def telling(k, seen, real=False, first_time=False):
+def telling(k, seen, real=False, first_time=False, h=None):
     """from the first morning to the last page. first_time: reads everything once and goes on, as a person would"""
     done, rnd = set(), random.Random(k)
-    h = PC(BUILD, native=ALL, start=100000 + 7919 * k)
-    born(h, 2 if first_time else 1 + k % 3, PEOPLE[k % 6], TRADES[k // 2 % 4], rnd.sample(KNACKS, 2))
+    if not h:
+        h = PC(BUILD, native=ALL, start=100000 + 7919 * k)
+        born(h, 2 if first_time else 1 + k % 3, PEOPLE[k % 6], TRADES[k // 2 % 4], rnd.sample(KNACKS, 2))
     A = h.api; T, B, L = A.T, A.B, A.L
     words = taps = fights = dry = 0
     log, low, scared = [], 99, 0

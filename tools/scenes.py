@@ -51,6 +51,8 @@ def parse(path):
                 scene = {'code': code, 'title': title.strip(), 'note': note.strip(), 'pages': {}, 'where': where}
                 scenes.append(scene)
                 page = None
+            elif k == 'title':                       # a heading of its own, for this page and those after it
+                scene['now'], page = a, None
             elif k == 'plate':
                 plate, face, page = '' if a == 'none' else a, None, None
             elif k == 'face':
@@ -64,6 +66,8 @@ def parse(path):
                     raise Bad(where + ': page number')
                 page = {'code': scene['code'] + w[0], 'plate': plate, 'cap': cap, 'kind': kind, 'face': face, 'lines': [], 'choices': [], 'turn': None, 'where': where}
                 scene['pages'][w[0]] = page
+                if scene.get('now'):
+                    page['lines'].append(('=', 'title\t' + scene['now']))
             elif k == 'turn':
                 go, _, label = a.partition(' ')
                 page['turn'] = go
@@ -189,7 +193,7 @@ def check(scenes, pics=None, start=('0A01',), known=()):
         s, p = pages[c]
         todo += [full(s, e) for e in [x['go'] for x in p['choices']] + [x['fail'] for x in p['choices'] if x.get('fail')] + ([p['turn']] if p['turn'] else [])]
     bad += [(c, 'cannot be reached') for c in sorted(set(pages) - seen)]
-    lost = {a for a in asked - given - set(known) if not re.match(r'(water|hour|day|depth|late|flooded|poorly|wounded|dry)$|(bag|own|heard|at|been|with|a|k|p|t)_', a)}
+    lost = {a for a in asked - given - set(known) if not re.match(r'(water|hour|day|depth|late|flooded|poorly|wounded|dry|again|camp_back)$|(bag|own|heard|at|been|with|a|k|p|t)_', a)}
     bad += [('flag', 'asked for and never given: %d %s' % (len(lost), ' '.join(sorted(lost)) if SHOW else ''))] if lost else []
     return bad
 
@@ -213,8 +217,13 @@ def pack(build, scenes):
     data, idx, files, cur = Path(build) / 'data', [], [], ''
     for code in sorted(scenes):
         s = scenes[code]
-        out = ['@%s\t%s\t%s' % (code, s['title'], s['note'])]
+        head = '@%s\t%s\t%s' % (code, s['title'], s['note'])
+        parts, out = [], [head]
+        size = lambda ls: sum(len(l.encode()) + 1 for l in ls)
         for num, p in s['pages'].items():
+            if size(out) > FILE * 0.6:              # a long scene goes on in another file, and the index says which pages
+                parts.append(out)
+                out = [head]
             out.append('#%s\t%s\t%s\t%s' % (num, p['plate'], p['cap'], p['kind']) + ('\t%s\t%s' % p['face'] if p['face'] else ''))
             for k, t in p['lines']:
                 line = k + t
@@ -223,14 +232,19 @@ def pack(build, scenes):
                     out.append(line[:cut])
                     line = '+' + line[cut + 1:]
                 out.append(line)
-        t = '\n'.join(out) + '\n'
-        if cur and len((cur + t).encode()) > FILE:
-            files.append(cur)
-            cur = ''
-        if len(t.encode()) > FILE:
-            raise Bad('scene %s is too big for one file' % code)
-        idx.append('%s=%d' % (code, len(files)))
-        cur += t
+        parts.append(out)
+        if len(parts) > 1 and size(parts[-1]) + size(parts[-2]) < FILE:
+            last = parts.pop()
+            parts[-1] += last[1:]
+        for i, out in enumerate(parts):
+            t = '\n'.join(out) + '\n'
+            if cur and len((cur + t).encode()) > FILE:
+                files.append(cur)
+                cur = ''
+            if len(t.encode()) > FILE:
+                raise Bad('scene %s is too big for one file' % code)
+            idx.append('%s=%d' % (code, len(files)) if i == 0 else '%s+=%d:%s' % (code, len(files), ' '.join([''] + [l[1:3] for l in out if l[0] == '#'] + [''])))
+            cur += t
     files.append(cur)
     for i, t in enumerate(files):
         (data / ('s%02d.txt' % i)).write_text(t)

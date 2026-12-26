@@ -196,3 +196,21 @@ Two photos, of 0A15 and 0B01. The bone is clean and the letters are sharp on bot
 | “Can you add 6 prop options for the player” | Only the eyes could be chosen | A starfish, a whelk, coral, bone hooks, an urchin and a fork, on 0B01 beside the eyes. They are seen wherever the mask is, and lie over the ink |
 
 There is a small dark speck in the same place in both photos, at about 412, 270, on different pages. The game does not draw it. It is dust or a mark on the screen.
+
+## The cold read, and The Given Name 0.4.4 (26 December 2026)
+
+A bot played Stage 4 three times, as three different people with different trades and choices, and wrote down everything the paper showed. Each telling went to a fresh reader who knew nothing about the game, with the same questions. Nothing here gives anything away.
+
+| What tripped more than one of them | In 0.4.4 |
+| --- | --- |
+| The hour in the headings and the recap did not move with the pages | Every page has an hour that is true: the road by when you set out, the night in the night |
+| Who stood where, in the first big scene | Said before it matters |
+| The player was given no way to say what the player had already seen | New choices and new pages where that hurt most |
+| People named before they were introduced | Introduced |
+| Pages that spoke of something this player had not done, or of somebody else’s people or trade | They look first |
+| Places that said the same words on every visit | Shorter, different words the second time |
+| Pictures with three travelers when there were four, or with the lamp lit at noon | Six new pictures |
+| The die: “You need 11 or better,” then “10 and 1 is 11. That will not do” | It says what the die has to show, and afterward what was wanted |
+| Everybody was kind, and every page ended neatly | Some are not, and some do not |
+
+172 of the 333 pages changed or are new. The tool also found a fault in 0.4.3: a page that was opened again after a break could run off the paper at the foot. That is mended, and tested for.

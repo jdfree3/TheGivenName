@@ -63,11 +63,13 @@ With `trip.lua` a scene can do more:
 
 Ways on that are not pages: `ON` (whatever is due next, or the place itself), `chart`, `camp`, `ask:who`, `say:where`,
 `shop:whose`, `fight:which`. Conditions can use `water>7`, `hour>17`, `late`, `flooded`, `poorly`, `own_rope`, `at_gate`,
-`been_wreck`, `with_who` and `heard_name`. A page may have several `.set` lines, and all of them count. `.covered` says that the conditions on a page's choices leave nobody out.
+`been_wreck`, `with_who` and `heard_name`. `again` is true when the page was open before since the last walk or sleep, so that a place
+need not say the same words each time you come back to it. A page may have several `.set` lines, and all of them count. `.covered` says that the conditions on a page's choices leave nobody out.
 
 An app gives `T.D`: places, legs, goods, shops, fights and lessons, as in `apps/lab/app/src/day.lua`. It may also give `first` (who is there at
 the start; the rest come with `.set join_who 1`), `make(S)` (builds the people from the save and the level), `cycle` (days come round), `parched`
-(life lost for each hour without water), and functions for `road`, `camp` and `night`. A place may have `when` (a condition for being on the chart)
+(life lost for each hour without water), `way(S, page)` (the hour a page is about, when that is not the hour the day has got to, and a
+number to add to the day), and functions for `road`, `camp` and `night`. A place may have `when` (a condition for being on the chart)
 and `roof` (no camp there). What people know is in
 `asks.txt` (who, words, what it sets, text), and the journal is in `journal.txt`.
 
@@ -99,6 +101,8 @@ step ahead, `good` uses everything, `talker` never strikes, `random` is random. 
 `python3 tests/given_test.py`, `python3 tests/lab_test.py` and `python3 tests/day_test.py` run on `tests/pc.py`, a pretend reader with the
 device's font sizes, one reader at a time, at most eight pictures, and a panel that can be slow and lose redraws.
 Text that leaves the paper, lies on other text or lies under a picture stops the test.
+`python3 tests/aloud.py OUT people trade seed` plays one telling and writes down everything the paper shows, for a cold reader. It is all plot: write it
+outside the repository.
 `python3 tests/shelf_test.py` does the same for the game from the first morning on, and plays whole tellings. `python3 tests/shelf_fights.py 200` plays
 bots through its fights with whoever would be there by then. Both print codes and numbers only.
 `python3 tests/previews.py` makes the preview pictures from safe screens only.

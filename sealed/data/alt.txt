@@ -1,0 +1,24 @@
+# what each picture shows, in a line, for somebody who only has the words (tests/aloud.py)
+0a15 The view from an empty quay. The water has drained off the sea floor, almost to the horizon. A rowing boat and a buoy lie on their sides.
+1z02 From high up. The dry sea floor, flat and white, and along the horizon one thin dark line.
+anchors Great anchors standing upright in the ground like trees, some taller than a house, and four people walking among them.
+camp3 Three people round a small fire at night, on the open floor.
+camp4 Four people round a small fire at night, on the open floor.
+day People on a quay in daylight with their backs to us, looking out over a dry sea floor. One small figure is out there, walking in.
+floor Three people walking on the dry sea floor, past the ribs of a wreck.
+hollow The inside of a large sunken place, like a hall, with a desk in it, and an enormous crab behind the desk.
+lantern A lighthouse on a tall rock at night, with its beam going out both ways. A boat hangs down the side of the rock.
+sow The same lighthouse by day, with the lamp out. There is a ladder up the rock, and a boat hanging beside it, a long way above the ground.
+road3 Three people walking in a line on the dry sea floor, past the ribs of an old boat.
+road4 Four people walking in a line on the dry sea floor, past the ribs of an old boat.
+shoe Somebody sitting on a stone, alone, emptying a shoe. The water makes a wide pool.
+wardrobe A man hauling a sledge with a tall wardrobe on it, and a woman pushing. A small child sits in the open door of the wardrobe, and two more walk beside.
+pillar4 The dry floor, with white pillars of salt standing on it, some of them nearly the shape of people. Four people have stopped beside the nearest.
+night The camp fire, somebody awake beside it, and three asleep. Far off in the dark, a row of people is standing.
+night3 The camp fire, somebody awake beside it, and two asleep. Far off in the dark, a row of people is standing.
+office A small office with a lamp, a desk and a stove. Somebody stands with their back to us, and a cat sits on the floor.
+pillar The dry floor, with white pillars of salt standing on it, some of them nearly the shape of people. Three people have stopped beside the nearest.
+quay A crowd on a quay at night, from behind. Three figures in a small boat are rowing away, with one lamp.
+rafters Inside a huge rib cage, looking up. Three gulls, larger than people, are sitting on a rib and looking down.
+ribs A street of stalls inside the rib cage of a whale, with lanterns, and people carrying things.
+town A small harbor town on its hill, seen from above. The harbor is dry.

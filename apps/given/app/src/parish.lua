@@ -66,7 +66,7 @@ function S.trade(gg, p, o)
   local q = C.TRADE[now]
   local y3 = U.para(gg, U.l, y2 + 14, U.w, q.text .. ' It leans on ' .. q.leans .. '.') + 10
   y3 = U.para(gg, U.l, y3, U.w, q.first_blow .. ' ' .. q.rest) + 10
-  if U.size == 'small' or y3 < 640 then U.para(gg, U.l, y3, U.w, 'There are four more, and they come in a later build.', 'small') end
+  if U.size == 'small' or y3 < 640 then U.para(gg, U.l, y3, U.w, 'There are four more trades. Nobody teaches them in Tolcarrow, but you may meet them.', 'small') end
 end
 local FOR = { brawn = 'Lifting, and being hit', grace = 'Not being hit, or heard', wits = 'What it is, and how it opens', nerve = 'Staying where you are', voice = 'Being listened to' }
 function S.points(gg, p, o)

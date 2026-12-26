@@ -125,8 +125,15 @@ function T.worth(id) return max(1, T.D.goods[id].price // 2) end
 
 ------------------------------------------------------------------ time and tide
 local WORD = { 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve' }
+-- the hour that the page being read is about, and its day. D.way may say that it is not the hour the day has got to
+function T.now()
+  local h, d
+  if T.D.way and B.S and B.S.at then h, d = T.D.way(T.S, B.S.at) end
+  return h or T.S.hour, T.S.day + (d or 0)
+end
+function T.dark() local h = T.now() return h >= T.D.dusk or h < 5 end
 function T.clock(h)
-  h = (h or T.S.hour) % 24
+  h = (h or (T.now())) % 24
   if h == 12 then return 'noon' elseif h == 0 then return 'midnight' end
   return WORD[(h - 1) % 12 + 1] .. (h < 12 and ' in the morning' or h < 18 and ' in the afternoon' or h < 21 and ' in the evening' or ' at night')
 end
@@ -165,7 +172,8 @@ function T.walk(to)
     S.water = 0
     S.next[1] = D.dry
   else S.water = S.water - w end
-  S.hour = S.hour + h
+  S.left, S.hour = S.hour, S.hour + h
+  B.mark_trail()
   S.walks = S.walks + 1
   local from = S.at
   S.at = to
@@ -201,13 +209,14 @@ function T.sleep()
     if enough and S.depth < 3 then S.wound[n] = nil end
     T.heal(n, enough and 12 or 4)
   end
+  B.mark_trail()
   S.day, S.hour, S.free, S.dry = S.day + 1, 5, '', not enough or nil
 end
 
 ------------------------------------------------------------------ what the pages may ask and change
 function T.note(id)
   for _i, l in ipairs(T.S.log) do if l.id == id then return end end
-  T.S.log[#T.S.log + 1] = { id = id, day = T.S.day, hour = T.S.hour }
+  T.S.log[#T.S.log + 1] = { id = id, day = select(2, T.now()), hour = (T.now()) }
 end
 function T.learn(id) if T.S and not T.S.learned[id] then T.S.learned[id] = true; return true end return false end
 local PLAIN = { water = true, hour = true, pennies = true, day = true, depth = true, walks = true, level = true }

@@ -11,8 +11,10 @@ You do not sleep. When the gaps between the ribs begin to go gray you get up, an
 .page 04
 Merrin is there already, with her knees drawn up. So is Jory. You are a little surprised at how glad you are to see the backs of their heads.
 
-?sq_kin Somebody has left a mug on the plank, with some water in it. Or it may be that nobody left it.
-.turn 02 Sit down
+There is a place on the plank beside her with no dust on it, where somebody else has been sitting.
+
+“They have just gone,” says Merrin. “I said, where? They said they thought they had better get on.” She points. You look along her arm.
+.turn 02 Look where she is pointing
 
 .plate 1z02
 .page 02 T
@@ -20,7 +22,7 @@ There is a line along the edge of the world. It is very thin, and a little darke
 
 Nobody remarks on it.
 
-By breakfast people have begun to stand on the wall.
+By breakfast people have begun to climb up, and stand along the ribs.
 .turn 03
 
 .plate none

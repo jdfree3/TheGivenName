@@ -37,5 +37,8 @@ It is rung for fire, and for fog, and for anything that comes up the harbor floo
 
 Hedra puts the rest of her biscuit in her pocket, and buttons the pocket.
 
-“Bring that,” she says. She means whatever you have in your hand.
+?t_bell “Bring that,” she says. She means your bell.
+?t_harpoon “Bring that,” she says. She means your harpoon.
+?t_lamp “Bring that,” she says. She means your lamp staff, and holds the gate well open for it.
+?t_lead “Bring that,” she says. She means your shield.
 .turn 1C01 Go down to the quay
