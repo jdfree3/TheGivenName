@@ -39,9 +39,9 @@ Mrs Grice looks at Jory. He drips. He coughs, a little late, and puts a lot into
 
 “You want to get something on that chest,” says Mrs Grice.
 
-She crosses out a word in the book, and writes another over it, and lets you all by for nothing, because it is a shilling to the town if anybody comes in with a cold and is better by the time they go. She pushes a paper across to him. It has some pepper in it.
+She pushes a twist of pepper across to him. “That is for the cold,” says Mrs Grice.
 
-“Well, they did not lose anything by asking,” she says, to the goat.
+She has not believed you for a moment. She looks at his cuffs, and at the pool on her floor, and moves her chair until it stands in front of the pool. Then she waves you all by, and does not ask for the five drams.
 .set jory_cold 1
 .turn 07
 
@@ -117,7 +117,8 @@ It is not. Mrs Grice opens her mouth, and shuts it, and gives Merrin a stamp.
 * The choir | 34 | if choir_met&!met_s&!sq_coat | at 236 118
 * The choir | 34 | if sq_coat&choir_met | at 236 118
 * The gate, and Mrs Grice | 12 | at 62 262
-* Find a bed for the night | 40 | if met_s | at 372 176
+* Find a bed for the night | 40 | if met_s&!late | at 372 176
+* Find a bed for the night | 61 | if met_s&late | at 372 176
 
 .face grice Mrs Grice
 .page 12
@@ -342,6 +343,15 @@ A thin man puts down a tray of buttons that he was selling. A little girl lets g
 * Hide in the loft, under the pepper sacks. | 42 | check grace sneak 11 43 | set hid_jory 1
 * “We will see you in the morning.” | 44 | if !p_drowned | set shut_out 1
 
+.page 61
+It is long past the bell. Through the gate you can see a bench on the other side, with a good many people on it, in the dark. The tallest of them is Jory. He puts up a hand.
+
+He is not cross. He is only showing you where he is.
+.set hour 21
+* Go out, and sit there with him. | 41 | set sat_out 1 re_jory +2
+* Bring him in, and hide in the loft, under the pepper sacks. | 42 | check grace sneak 11 43 | set hid_jory 1
+* Wave good night. | 45 | if !p_drowned | set shut_out 1
+
 .page 41
 There is a bench out there. There are about thirty people on it, in the dark, and they all move up.
 
@@ -380,7 +390,8 @@ It is dry in the loft, and there are blankets. You have never been so comfortabl
 
 .face stranger The stranger
 .page 45
-Very late, somebody sits down beside you, in a good dark coat.
+?!sat_out Very late, somebody sits down beside you, in a good dark coat.
+?sat_out Jory has gone along the bench. Somebody sits down in his place, in a good dark coat.
 
 “I do not know where people go,” says the stranger, “when it gets to this part.” You say that they go home, mostly.
 
@@ -426,13 +437,15 @@ You find that you have been holding your breath. The whole town is doing it, in 
 
 The lanterns come back. It takes much too long.
 
+?sat_out You are inside the gate before you know that you have got up.
+
 “That is not a draft,” says Hedra. She is standing in the middle of the market, in her socks.
 .turn 50
 
 .page 50
 There are three of them, up in the ribs. They are black and white, and the height of a man, with their wings folded behind them, like curates at a bedside.
 
-“They come for whoever is doing worst,” says Merrin. She turns her lamp on Hedra, and on you, and on Jory, who has come in from outside, and has left the gate open. There are wet footprints behind him, a good many, and some of them are not his.
+“They come for whoever is doing worst,” says Merrin. She turns her lamp on Hedra, and on you, and on Jory, who ought not to be in here. The gate is standing open. There are wet footprints on the boards, a good many, and most of them are not his.
 
 But the gulls are not looking at any of you. They have their heads bent. They are looking at the floor.
 * “There is a queue. You will have to wait to be called.” | 51 | check voice persuade 13 52 | help jory
@@ -469,8 +482,9 @@ The gulls listen to it all the way through. So do the footprints. They know bett
 .set talked_raft 1 sang_raft 1
 .turn 56
 
+.plate none
 .page 58
-Three Curates make a great many feathers. They come down between the ribs for a long time afterward, turning round and round, with the lanterns behind them, and people have come out on to their steps in blankets to look. A child catches one.
+There are a great many feathers in a Curate. They come down between the ribs for a long time afterward, turning round and round, with the lanterns behind them, and people have come out on to their steps in blankets to look. A child catches one.
 
 “Is it snowing?” says the child. She was born here. She has only been told about it.
 .set fought_raft 1

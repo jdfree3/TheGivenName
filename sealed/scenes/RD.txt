@@ -163,7 +163,7 @@ You say that you know.
 .page 18
 It is no nearer than it was. Perhaps it likes to be talked about.
 
-You take off your hat to it, all three of you. Then you walk on, one looking forward and two looking back, and changing about, until it is the size of a tooth.
+You take off your hat to it, all of you. Then you walk on, one looking forward and the others looking back, and changing about, until it is the size of a tooth.
 .turn ON Walk on
 
 .plate floor

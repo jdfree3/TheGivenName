@@ -28,7 +28,7 @@ end
 function Q.depth() local d = flag('deep'); return d > 0 and d or 2 end
 
 local function top(gg, p, o)
-  U.head(gg, p.tag.head, p.note, o.menu)
+  U.head(gg, p.tag.head, '', o.menu)
   return U.para(gg, 20, 56, 440, p.tag.a) + 12
 end
 local function go_on(b, p, o, ok) U.buttons(b, { { p.turn.label, function() if ok == false then return false end return o.go(p.turn.go) end, ok ~= false } }, U.FOOT) end
@@ -93,7 +93,7 @@ function S.points(gg, p, o)
   local t = C.TRADE[Q.trade()]
   local pe = C.PEOPLE[Q.people()]
   b:write(26, 20, y2 + 26, n == 0 and 'All of them placed' or n == 1 and 'One to place' or T.cap(T.number(n)) .. ' to place')
-  U.buttons(b, { { 'As a ' .. t.trade, function() suggest() end }, { p.turn.label, function() if n > 0 then return false end return o.go(p.turn.go) end, n == 0, 1.2 } }, U.FOOT)
+  U.buttons(b, { { 'The usual', function() suggest() end }, { p.turn.label, function() if n > 0 then return false end return o.go(p.turn.go) end, n == 0, 1.2 } }, U.FOOT)
   b:draw(gg)
   for _i, f in ipairs(late) do f() end
   local br, gr = math.max(2, flag('a_brawn')), math.max(2, flag('a_grace'))
@@ -119,7 +119,7 @@ function S.knack(gg, p, o)
   local know = C.TRADE[Q.trade()].knows
   local names = {}
   for _i, k in ipairs(KN()) do for _k, w in ipairs(know) do if k[1] == w then names[#names + 1] = k[2] end end end
-  local text = 'Each is 2 more on the die, when it helps. ' .. (Q.trade() == 'bell' and 'A' or 'A') .. ' ' .. C.TRADE[Q.trade()].trade .. ' has some ' .. names[1] .. ' and ' .. names[2] .. ' already.'
+  local text = 'Each is 2 more on the die, when it helps. A ' .. C.TRADE[Q.trade()].trade .. ' has some ' .. names[1] .. ' and ' .. names[2] .. ' already.'
   for _i, k in ipairs(KN()) do if k[1] == on.knack then text = k[2] .. '. ' .. k[3] .. ' ' .. (flag('k_' .. k[1]) ~= 0 and 'It is 2 more on the die, when it helps.' or '') end end
   U.para(gg, 20, y2 + 14, 440, text)
 end

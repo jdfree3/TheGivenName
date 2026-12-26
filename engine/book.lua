@@ -146,9 +146,10 @@ function B.page(at)
     local k, t = l:sub(1, 1), l:sub(2)
     if k == '#' then
       local _c, plate, cap, kind = t:match('^(%w+)\t(%w*)\t(%w*)\t(%w*)')
-      p.plate, p.cap, p.kind = plate, cap, kind
+      p.plate, p.cap, p.kind = B.hook.plate and B.hook.plate(plate) or plate, cap, kind      -- a place may have changed
+      p.where = plate
       local face, who = t:match('^%w+\t%w*\t%w*\t%w*\t(%w+)\t(.*)$')
-      if face then p.face, p.who, p.plate = face, fill(who), '' end
+      if face then p.face, p.who, p.plate, p.where = face, fill(who), '', '' end
     elseif k == 'p' then p.items[#p.items + 1] = { 'p', fill(t) }
     elseif k == '?' then local c, x = t:match('^([^\t]*)\t(.*)$'); if test(c) then p.items[#p.items + 1] = { 'p', fill(x) } end
     elseif k == 'i' then local a, x = t:match('^([^\t]*)\t(.*)$'); p.items[#p.items + 1] = { 'i', fill(x), a }
@@ -199,7 +200,7 @@ function B.go(to, why)
   log_time()
   if why then s.hist[#s.hist + 1] = s.at .. '.' .. why; if #s.hist > 30 then table.remove(s.hist, 1) end end
   local ok, was = pcall(B.page)                -- what was on the paper until now
-  B.shown = ok and (was.gave or was.plate) or nil
+  B.shown = ok and was.where or nil
   s.trail[#s.trail + 1] = s.at
   if #s.trail > 30 then table.remove(s.trail, 1) end
   s.at, s.leaf = to, 1
@@ -294,7 +295,7 @@ function B.layout(p)
   end
   leaf.bottom = y
   B.laid = { key = key, leaves = leaves, gave = p.gave }
-  if #leaves > 1 and p.plate ~= '' and p.plate ~= 'blank' and p.plate == B.shown and not hub then
+  if #leaves > 1 and p.plate ~= '' and p.plate ~= 'blank' and p.where == B.shown and not hub then
     p.plate, p.gave = '', p.plate
     return B.layout(p)
   end

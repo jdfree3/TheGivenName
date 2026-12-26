@@ -111,15 +111,21 @@ function Te.who(gg, party, back, on)
   U.head(gg, 'Who does what', '', nil)
   local b = U.band('page', 46, 754)
   foot(b, { { 'Back', back }, { 'Fight on', on, true, 1.2 } })
-  local late, y = {}, 54
-  for _i, n in ipairs(party) do
+  local late, y, pitch, gap = {}, 54, 24, 12
+  local text, lines = {}, 0
+  for i, n in ipairs(party) do
+    local k = F.KIND[n]
+    local br = F.SKILL[k.breaker]
+    text[i] = k.about .. ' With a full Swell, ' .. br.name .. ': ' .. br.gives .. '.' .. (k.gives and ' ' .. k.gives or '')
+    lines = lines + #U.wrap(text[i], 448, 'small')
+  end
+  if #party * 44 + lines * pitch > 646 then pitch, gap = 21, 6 end        -- four people, and one of them with a good deal to say
+  for i, n in ipairs(party) do
     local k = F.KIND[n]
     b:write(26, 16, y + 24, k.title .. ', ' .. k.trade)
-    local br = F.SKILL[k.breaker]
-    local t = k.about .. ' With a full Swell, ' .. br.name .. ': ' .. br.gives .. '.' .. (k.gives and ' ' .. k.gives or '')
-    local y1 = y + 32
-    late[#late + 1] = function() local q = y1; for _k, l in ipairs(U.wrap(t, 448, 'small')) do gg:text(16, q + 1, l, { font = kit.font('small') }); q = q + 24 end end
-    y = y1 + #U.wrap(t, 448, 'small') * 24 + 12
+    local t, y1 = text[i], y + 31
+    late[#late + 1] = function() local q = y1; for _k, l in ipairs(U.wrap(t, 448, 'small')) do gg:text(16, q + 1, l, { font = kit.font('small') }); q = q + pitch end end
+    y = y1 + #U.wrap(t, 448, 'small') * pitch + gap
   end
   b:draw(gg)
   for _i, f in ipairs(late) do f() end

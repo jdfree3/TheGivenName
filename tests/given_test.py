@@ -1,4 +1,4 @@
-"""The Given Name on the pretend reader: every page, both letter sizes, saves, broken hosts, a wild finger, a slow panel.
+"""The first evening of The Given Name on the pretend reader, up to the first morning (shelf_test.py goes on from there): every page, both letter sizes, saves, broken hosts, a wild finger, a slow panel.
 
     python3 tests/given_test.py [quick]      prints page codes and numbers only
 """
@@ -9,7 +9,7 @@ BUILD = __file__.rsplit('/', 2)[0] + '/apps/given/build'
 sys.path.insert(0, __file__.rsplit('/', 2)[0] + '/tools')
 import scenes
 SC = scenes.load()
-CODES = [p['code'] for s in SC.values() for p in s['pages'].values()]
+CODES = [p['code'] for s in SC.values() for p in s['pages'].values() if s['code'] in ('0A', '0B', '1A')]
 
 
 def jump(h, code, leaf=1):
@@ -59,9 +59,9 @@ def tellings(n):
         h = PC(BUILD, native=('hex', 'base64') if k % 2 else (), start=100000 + k * 7919)
         press(h, 1)
         B = h.api.B
-        for _ in range(60):
+        for _ in range(120):
             seen.add(B.S.at)
-            if B.page().kind == 'stop': ends += 1; break
+            if B.S.at not in CODES: ends += 1; break             # it is morning
             if B.page().kind == 'draw' and h.api.screen() == 'read':
                 x, y = rnd.randint(180, 300), rnd.randint(200, 380)
                 h.stroke([(x, y), (x + 9, y + 20), (x + 20, y + 44)])
@@ -77,7 +77,7 @@ def tellings(n):
         assert h2.api.B.S.at == at
         press(h2, 1); h2.shot()
         assert h2.api.screen() == 'read' and h2.api.B.S.ink == B.S.ink and h2.api.B.S.name == B.S.name
-    print('tellings %d, reached the end %d, pages seen %d of %d, missed: %s' % (n, ends, len(seen), len(CODES), ' '.join(sorted(set(CODES) - seen)) or 'none'))
+    print('tellings %d, reached the end %d, pages seen %d of %d, missed: %s' % (n, ends, len(seen & set(CODES)), len(CODES), ' '.join(sorted(set(CODES) - seen)) or 'none'))
 
 
 def broken():

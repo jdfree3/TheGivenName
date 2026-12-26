@@ -51,7 +51,7 @@ F.KIND.watcher = { side = 0, fig = 1, person = true, name = 'Hedra' }
 C.fights.steps = { id = 'steps', title = 'The harbor steps', soft = 0.6, ease = 3, all_for = 'you', lost = '1C20', won = '1C18', talked = '1C19',
   units = { { 'you', 0, 3 }, { 'hedra', 1, 1 }, { 'jory', 2, 3 }, { 'caller', 4, 1 }, { 'caller', 5, 2 }, { 'caller', 4, 4 }, { 'rock', 0, 0 }, { 'barrel', 2, 0 } },
   ground = { brine = { 3, 2, 4, 2, 4, 1, 5, 2, 3, 3, 4, 3 } } }
-C.fights.hollow = { id = 'hollow', title = 'The Bailiff of the Hollow', soft = 0.9, ease = 1, lost = 'HO32', won = 'HO30', talked = 'HO31',
+C.fights.hollow = { id = 'hollow', title = 'Found property', soft = 0.9, ease = 1, lost = 'HO32', won = 'HO30', talked = 'HO31',
   units = { { 'you', 1, 3 }, { 'hedra', 1, 1 }, { 'jory', 0, 2 }, { 'merrin', 0, 4 }, { 'bailiff', 4, 2 }, { 'curate', 5, 0 }, { 'rock', 3, 0 }, { 'rock', 2, 4 }, { 'rock', 5, 4 } },
   ground = { brine = { 3, 2, 3, 3, 4, 3 } } }
 C.fights.rock = { id = 'rock', title = 'Under the light', soft = 0.95, ease = 0, lost = 'FS33', won = 'FS31', talked = 'FS32',

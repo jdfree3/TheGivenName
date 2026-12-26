@@ -238,7 +238,7 @@ She puts it in the drawer with the string.
 .page 31
 “Four a head,” says Loveday, and works the handle. “That is you. That is Miss Cobb.” She looks at Jory, and at the puddle that he is standing in, and at the pencil.
 
-“He does not need any,” says Jory. “He is quite all right.”
+“I do not need any,” says Jory. “I am quite all right.”
 
 “He gets four,” says Loveday. “It says a head. It does not say how wet.” She fills it to the line, and not one drop over it, and then she looks at the line again, and lets one drop over.
 .set cist_share 1 water +12
@@ -340,7 +340,7 @@ After a while your mother comes out with a cloth. She looks at it for some time.
 .turn 02 Give her the pot back
 
 .page 47
-“*{said},*” says Mr Ott. He tries it again, more quietly, with his head on one side, to hear how it would sound from another room.
+“{said},” says Mr Ott. He tries it again, more quietly, with his head on one side, to hear how it would sound from another room.
 
 He does not say whether it will do. He takes out a handkerchief, ties one knot in it, and puts it away again very carefully, as if it had something in it.
 
@@ -360,6 +360,7 @@ Your bed is still made. She has turned the corner down.
 
 The others are on the office floor, in every blanket that there is. Through the wall you can hear Hedra breathing, and the clock, and, for a long time, a pen. It stops, and does not go on, and does not go on. Then it goes on.
 
-In the morning there is a scarf on the end of the bed. It is a very ordinary scarf. It has your name in it, twice.
-.set sleep 1 water +4
-.turn ON Put it on
+?!scarf In the morning there is a scarf on the end of the bed. It is a very ordinary scarf. It has your name in it, twice.
+?scarf In the morning there is toast. She has cut it into soldiers. Nobody says anything about that, and all of you eat them.
+.set sleep 1 water +4 scarf 1
+.turn ON Get up

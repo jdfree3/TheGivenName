@@ -171,7 +171,7 @@ Behind him are two more, with a cart, and a good deal of straw.
 .page 17
 You do not raise your voice. You go down the ladder, one rung after another, taking your time, and stand at the foot of it, and look at the straw.
 
-“How many of you did it take to pull that here?” you say. “Three? And one of you to hold the light.” Behind you, one after another, two more pairs of boots come down on to the salt. “I only wondered how many it would need to pull it back, with somebody in it.”
+“How many of you did it take to pull that here?” you say. “Two? And one of you to hold the light.” Behind you, one after another, two more pairs of boots come down on to the salt. “I only wondered how many it would need to pull it back, with somebody in it.”
 
 The Linkman counts. He is a man of business.
 
@@ -335,9 +335,9 @@ Nobody says anything. Then Merrin hangs her apron on the hook by the door. After
 .turn 34
 
 .page 30
-She does not do it at once. She goes round, and touches everything. Then she opens the little door, and pinches the wick, and stands there with her finger and thumb shut, holding it.
+She puts it out every morning, at seven. This is not like that. She goes round first, and touches everything. Then she opens the little door, and pinches the wick, and stands there with her finger and thumb shut, holding it.
 
-It is ten in the morning. It does not look any different. The glass goes on round.
+It does not look any different. The glass goes on round.
 
 “I thought that there would be a noise,” says Merrin.
 

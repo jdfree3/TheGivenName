@@ -43,7 +43,7 @@ Jory makes a small sound. It takes you a moment to see that he is proud of her.
 .turn 07
 
 .page 06
-“Everybody says that,” says the Bailiff. It has another look at the three of you, and it takes its time.
+“Everybody says that,” says the Bailiff. It has another look at all of you, and it takes its time.
 
 “One home,” it says, and points its pen at Jory. “One husband.” That is Hedra, halfway up the slope, with her back to you. She does not turn round. Then the pen comes to you, and stops. The Bailiff looks in its book, and then in a different book.
 
@@ -115,7 +115,7 @@ By the end of the third page you have agreed that you owe it for the consultatio
 * Snatch it, and run. | fight:hollow
 
 .page 13
-“Very wise,” says the Bailiff. “They are never the same, afterward.” It puts the card back in its place, and shuts the drawer.
+“Very wise,” says the Bailiff. “They are never what people remember.” It puts the card back in its place, and shuts the drawer.
 
 “Could I see it, though?” says Jory. “Only from here.”
 
@@ -169,7 +169,7 @@ It has left the drawer open. “Pask, T. Aged thirty. One ring. Thrown hard. It 
 .turn 14 Find the peg
 
 .page 32
-You wake up in a row. You are between a ring and an anchor, and there is a label on your coat. “Found,” it says, in a small, square, careful hand. “Three persons. Not yet claimed.”
+You wake up in a row. You are between a ring and an anchor, and there is a label on your coat. “Found,” it says, in a small, square, careful hand. “Not yet claimed.”
 
 Hedra is sitting up already, reading hers. “It has put sixty,” says Hedra. “Well, that is civil.” She is sixty one.
 
@@ -214,6 +214,7 @@ The last line has a date, and a good, black, ruled space. There is nothing in it
 .page 23
 ?killed_ho Somebody has gone over that one empty space so often with a claw that the paper has worn through. You can see the desk.
 ?killed_ho You look at it for some time. There is nobody left to ask.
+?chased_ho Somebody coughs. The Bailiff has come back, for its ink.
 ?!killed_ho “One arrived,” says the Bailiff, behind you. “I was there. I had my pen ready. I said, ‘and what have you brought?’” It takes the book from you, and smooths the page down. Just there the paper has gone thin with smoothing. “It is not that they had nothing. People have had nothing before. I put down ‘nothing.’ This time I did not know what to put.”
 * Show it the button. | 24 | if button&!killed_ho
 * “Perhaps they lost it on the way.” | 25 | if !killed_ho

@@ -1,6 +1,6 @@
 # Stage 4. Nights
 .scene NI The night
-.plate night
+.plate night3
 
 .page 01
 .set sleep 1 night_a 1
@@ -23,6 +23,7 @@ In the morning all the blankets are wet. Hedra wrings them out into the jar, one
 .set water +5 saw_damp 1
 .turn ON Get up
 
+.plate night
 .page 05
 .set sleep 1 night_a 1
 “Somebody ought to put that out,” says Hedra. She means the lamp. Merrin has hung it up on a pole, where it can be seen, and it is going round a little in the wind.

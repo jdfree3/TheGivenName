@@ -89,7 +89,9 @@ def every_page():
                 cost = h.cost(lambda: show(h, c))
                 i = 1
                 L_ = lambda: len(list(B.laid.leaves.values()))
-                if KIND[c] == 'camp': assert len(list(B.page().choices.values())) <= 4, c
+                if KIND[c] == 'camp':                # all of it is drawn in one piece: the words must end above the first name
+                    t = ' '.join(i[2] for i in B.page()['items'].values())
+                    assert len(list(B.page().choices.values())) <= 3 + 1 and 354 + len(list(h.api.U.wrap(t, 440).values())) * h.api.U.pitch() + 6 <= 522, (c, n)
                 while B.laid and KIND[c] == '' and i < L_():
                     i += 1; show(h, c, i); h.shot(); more.add(c)
                 if KIND[c] == '' and L_() > 2: crowd.add(c)
@@ -130,6 +132,18 @@ def parish():
             assert sum(v for v in A.T.D.knacks.values()) == 6
             n += 1
     print('peoples and trades: %d ways through the book' % n)
+
+
+def who_does_what():
+    """behind the heading of a fight: four people, whatever you are, and the words end above the buttons"""
+    h = PC(BUILD, native=ALL); A = h.api
+    for p, t in itertools.product(PEOPLE, TRADES):
+        born(h, 2, p, t); A.T.join(JOIN[0]); A.T.join(JOIN[1])
+        for size in ('medium', 'small'):
+            A.U.set_size(size); A.set_screen('who'); A.H.refresh(True); h.run(1500); h.trouble(); h.shot()
+            low = max(float(o[2]) for o in h.panel if o[0] == 'text')
+            assert low <= 688, (p, t, low)
+    print('who does what: 24 parties fit')
 
 
 def every_screen():
@@ -392,7 +406,7 @@ def slow(n):
 if __name__ == '__main__':
     q = 'quick' in sys.argv
     t = time.time()
-    parish(); every_page(); every_screen(); asking(); puts_down()
+    parish(); who_does_what(); every_page(); every_screen(); asking(); puts_down()
     tellings(24 if q else 150, 1 if q else 4, 8 if q else 30)
     for s in range(1 if q else 4): wild(300 if q else 1000, s)
     slow(80 if q else 200)

@@ -110,6 +110,8 @@ G.salt = { name = 'A bag of salt', kind = 'For the bag', price = 2, bag = 'salt'
 D.kit = { you = { arm = 'bell2', worn = 'coat1' }, hedra = { arm = 'harpoon', worn = 'coat2' }, jory = { arm = 'bell', worn = 'coat3' }, merrin = { arm = 'staff2', worn = 'coat4' } }
 D.bag = { bandage = 2, pitch = 0, oil = 0, salt = 0 }
 D.bagged = { bandage = { 'one bandage', '% bandages' }, pitch = { 'nails and pitch, enough for once', 'nails and pitch, enough for %' }, oil = { 'one flask of oil', '% flasks of oil' }, salt = { 'one bag of salt', '% bags of salt' } }
+-- a picture that is no longer true
+B.hook.plate = function(p) if p == 'hollow' and B.S and (B.S.flags.killed_ho or 0) ~= 0 then return 'hollow0' end end
 D.who = { bailiff = 'The Bailiff' }             -- people who can be asked, and have no mask to show
 D.shops = {
   tidy = { title = 'Tidy and Son', goods = { 'bandage', 'pitch', 'oil', 'salt', 'rope', 'cork', 'knife', 'gaff' },

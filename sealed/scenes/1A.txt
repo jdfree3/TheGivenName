@@ -4,7 +4,10 @@
 
 .page 01 T
 The office has not changed. There is the stove, and the lamp, and the biscuit tin on its shelf. There is still sorrel on the sill, and your mother still waters it out of her own cup. Only you no longer fit under the table.
+.turn 10
 
+.plate none
+.page 10
 Everybody is entered in the parish book at twenty one. She finds the page, and you read it upside down. Your name is there already, in ink that has gone brown. The rest of the line has been waiting since the day she wrote it.
 .turn 02 Sit down
 
@@ -56,7 +59,10 @@ Then she turns the book round, so that it is the right way up for you. There are
 .plate office
 .page 08
 She reads the line over from the beginning, with her lips moving. Then she signs it.
+.turn 11
 
+.plate none
+.page 11
 She does not shut the book at once. She turns back through it, a good many pages, to one line, and looks at that as you would look at a stove, to be sure that it is out. It is somebody else’s line. You cannot see whose.
 
 When she notices you watching she shuts the book, and puts her hand on it.

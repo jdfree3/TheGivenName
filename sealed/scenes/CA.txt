@@ -5,7 +5,7 @@
 .page 01 kind=camp
 ?at_hollow You camp above the hollow, where you can hear it. It goes on all night, like a very long tea.
 ?at_sow You camp at the foot of the rock, on the side where the wind is not.
-?!late It is early to stop. Hedra looks at the sun, and says nothing in a marked way.
+?!late It is early to stop. Hedra looks at the sun, and then at you.
 * Jory: trying to get dry | 10 | if !talk_jory
 * Jory: counting stars | 16 | if talk_jory&thursdays&!told_thurs
 * Jory: lying down, eyes open | 19 | if told_thurs
@@ -14,10 +14,10 @@
 
 .plate camp4
 .page 02 kind=camp
-?at_anchors You camp under the arm of a big anchor. There is room there for four, if two of them are fond of each other.
+?at_anchors You camp under the arm of a big anchor. There is room for four, if two of them are fond of each other.
 ?at_hollow You camp above the hollow, where you can hear it. It goes on all night, like a very long tea.
-?at_sow You camp at the foot of the rock. Merrin has never seen it from this side. She keeps going to look.
-?!late It is early to stop. Hedra looks at the sun, and says nothing in a marked way.
+?at_sow You camp at the foot of the rock. Merrin has never seen it from this side.
+?!late It is early to stop. Hedra looks at the sun, and then at you.
 * Jory: trying to get dry | 10 | if !talk_jory
 * Jory: counting stars | 16 | if talk_jory&thursdays&!told_thurs
 * Jory: lying down, eyes open | 19 | if told_thurs
@@ -182,7 +182,7 @@ It must be half an hour. Then she lets out her breath, and leans back on the roc
 .turn camp Stay a bit longer
 
 .page 34
-?lamp_kept “You cannot see it from here,” says Merrin. “I have been to look.” She does not say how often.
+?lamp_kept “You cannot see it from down here,” says Merrin. “I have been to look.” She does not say how often.
 ?lamp_carried She has the little lamp on her knee, turned down as low as it will go. She has a hand round it, on the side where the wind is.
 ?lamp_out “I keep thinking that I have left something on,” says Merrin. “And then I think, no.”
 * Ask about a word. | ask:merrin
