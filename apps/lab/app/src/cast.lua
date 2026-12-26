@@ -32,8 +32,8 @@ C.fights = {
 }
 
 ------------------------------------------------------------------ the drill hall: any trade, any level, with whoever is about
-local P, Late = require('people'), require('late')
-C.LATE = Late
+local P, Late, Five = require('people'), require('late'), require('five')
+C.LATE, C.FIVE = Late, Five
 C.PEOPLE = {
   you = { fig = 20, name = 'you', title = 'You' },
   tam = { fig = 1, name = 'Tam', title = 'Tam', trade = 'harpoon', gift = true, way = 'lineman', second = 'pilot', school = 'bone' },
@@ -44,7 +44,7 @@ C.PEOPLE = {
   tuck = { fig = 25, name = 'Nan Tuck', title = 'Nan Tuck', trade = 'bone', way = 'surgeon', second = 'lead', school = 'bone' },
   purl = { fig = 26, name = 'Ensign Purl', title = 'Ensign Purl', trade = 'pilot', way = 'navigator', second = 'wreck', school = 'bell' },
 }
-C.FRIENDS = { { 'tam', 'tallow', 'copy' }, { 'loosely', 'spill', 'tuck' }, { 'purl', 'tuck', 'copy' }, { 'spill', 'purl', 'tam' }, { 'loosely', 'tallow', 'purl' } }
+C.FRIENDS = { { 'tam', 'tallow', 'copy' }, { 'loosely', 'spill', 'tuck' }, { 'purl', 'tuck', 'copy' }, { 'spill', 'purl', 'tam' }, { 'loosely', 'tallow', 'purl' }, Five.THREE }      -- the sixth is whoever was chosen at the fire
 C.TRADES = { 'lead', 'harpoon', 'wreck', 'lamp', 'bell', 'tide', 'bone', 'pilot' }
 C.LEVELS = { 1, 3, 6, 10 }
 C.SCHOOLS = { 'lamp', 'bell', 'brine', 'bone' }
@@ -78,10 +78,15 @@ function C.hall_fight(id, o)
     else l[#l + 1] = u end
   end
   q.id = 'h_' .. id
+  local comes = {}
+  for _i, k in ipairs(n) do comes[k] = true end
+  q.stays = function(S)                        -- the rest have looked after the camp
+    for _i, k in ipairs(C.BACK) do if not comes[k] and not (o.out or {})[k] then Five.STAYS[k][2](S) end end
+  end
   return q
 end
-C.HALLS = { 'slip', 'low', 'light', 'sheet', 'under', 'stair' }
-C.SHORT = { slip = 'The Slipway', low = 'Low Landing', light = 'False Light', sheet = 'Under the Sheet', under = 'Understudies', stair = 'The Last Stair' }
+C.HALLS = { 'slip', 'low', 'light', 'sheet', 'under', 'stair', 'shift', 'lend', 'fund', 'guests' }
+C.SHORT = { slip = 'The Slipway', low = 'Low Landing', light = 'False Light', sheet = 'Under the Sheet', under = 'Understudies', stair = 'The Last Stair', shift = 'The Night Shift', lend = 'Lend and Sons', fund = 'The Treasurer', guests = 'Stone Guests' }
 C.BACK = { 'you', 'tam', 'tallow', 'copy', 'loosely', 'spill', 'tuck', 'purl' }
 C.HEARD = { slip = 'harriet', low = 'nineteen', light = 'thrift' }      -- the name that is said in the page before each
 function C.title(id) id = id:gsub('^h_', ''); return (C.fights[id] or C.halls[id] or C.fights.low).title end
@@ -92,4 +97,5 @@ C.halls = {
     ground = { brine = { 3, 4, 4, 4, 4, 3, 2, 4 }, oil = { 3, 1 } }, bag = { bandage = 2, pitch = 1, oil = 1, salt = 1 } },
 }
 for k, v in pairs(Late.places) do C.halls[k] = v end
+for k, v in pairs(Five.places) do C.halls[k] = v end
 return C

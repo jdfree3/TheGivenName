@@ -1,7 +1,8 @@
 -- The rules of a fight, and nothing else: no drawing, no words except short reasons. The board screen and
 -- the test bots both play through this module. A state is a plain table, so it can be saved as it stands.
 --
--- The board is six squares by five. Distances are counted along the lines, never across a corner.
+-- The board is six squares by five, or as much of that as there is: a place may leave squares out, and put buildings on
+-- others. Distances are counted along the lines, never across a corner, and round a building, never through it.
 -- One rule for a roll: a d20, what the hero adds, against the foe's Guard. 5 over is half as much again,
 -- a 20 is double.
 local F = { W = 6, H = 5, KIND = {}, SKILL = {}, ITEM = {} }
@@ -28,9 +29,41 @@ local function pick(S, l) return l[floor(F.rand(S) * #l) + 1] end
 
 ------------------------------------------------------------------ the board
 local function key(c, r) return r * F.W + c + 1 end
-local function on(c, r) return c >= 0 and c < F.W and r >= 0 and r < F.H end
-local function dist(a, b) return abs(a.c - b.c) + abs(a.r - b.r) end
-F.key, F.on, F.dist = key, on, dist
+local GAP, WALL, FAR, mapped                 -- squares that are not there, squares with a building on them, and how far it is round those
+local function on(c, r) return c >= 0 and c < F.W and r >= 0 and r < F.H and not (GAP and GAP[key(c, r)]) end
+local function straight(a, b) return abs(a.c - b.c) + abs(a.r - b.r) end
+local function dist(a, b)
+  local q = FAR and FAR[key(a.c, a.r)]
+  return q and q[key(b.c, b.r)] or straight(a, b)
+end
+F.key, F.on, F.dist, F.straight = key, on, dist, straight
+function F.wall(c, r) return WALL and c >= 0 and c < F.W and r >= 0 and r < F.H and WALL[key(c, r)] or false end
+-- the place this fight is in. Worked out once, when it begins or is picked up again
+function F.map(S)
+  if mapped == S then return end
+  mapped, GAP, WALL, FAR, F.walls = S, nil, nil, nil, ''
+  for i = 1, #(S.gaps or '') do if S.gaps:sub(i, i) ~= '#' then GAP = GAP or {}; GAP[i] = true end end
+  for _i, u in ipairs(S.units) do if F.KIND[u.kind].tall then WALL = WALL or {}; WALL[key(u.c, u.r)] = true; F.walls = F.walls .. key(u.c, u.r) .. ',' end end
+  if not WALL then return end
+  FAR = {}
+  local W, n = F.W, F.W * F.H
+  for i = 1, n do
+    if not WALL[i] then                        -- how far from here to everywhere. A gap can be thrown across, and a building cannot
+      local d, todo, at1 = { [i] = 0 }, { i }, 1
+      while todo[at1] do
+        local j = todo[at1]
+        local c, far = (j - 1) % W, d[j] + 1
+        at1 = at1 + 1
+        for k = 1, 4 do
+          local m = k == 1 and j - W or k == 2 and j + W or k == 3 and c > 0 and j - 1 or k == 4 and c < W - 1 and j + 1 or 0
+          if m >= 1 and m <= n and not d[m] and not WALL[m] then d[m] = far; todo[#todo + 1] = m end
+        end
+      end
+      for j = 1, n do if not d[j] and not WALL[j] then d[j] = 99 end end
+      FAR[i] = d
+    end
+  end
+end
 function F.here(u) return not u.gone end
 function F.up(u) return not u.gone and not u.under end
 local up = F.up
@@ -39,7 +72,7 @@ local at = F.at
 function F.ground(S, c, r) local g = S.ground[key(c, r)]; return g and g.k or nil end
 local ground = F.ground
 function F.lay(S, c, r, k, t)
-  if not on(c, r) or S.out and S.out.c == c and S.out.r == r then return end      -- nothing lies on a stair
+  if not on(c, r) or F.wall(c, r) or S.out and S.out.c == c and S.out.r == r then return end      -- nothing lies on a stair, or under a house
   S.ground[key(c, r)] = k and { k = k, t = t } or nil
   S.gver = (S.gver or 0) + 1
 end
@@ -100,6 +133,7 @@ local function check_over(S)
     S.over = 'won'
     for _i, u in ipairs(S.units) do if u.side == 1 and not u.gone then u.gone = 'taken'; S.left = (S.left or 0) + 1 end end
   elseif not h then S.over = 'lost' elseif not f and not S.lesson and not (S.more and #S.more > 0) then S.over = 'won' end
+  if S.over then for _i, u in ipairs(S.units) do if u.gone == 'off' then u.gone = nil end end end      -- whoever was off comes back to hear about it
 end
 F.check_over = check_over
 function F.leave(S, u, how)                    -- how: dead, left
@@ -112,13 +146,14 @@ function F.leave(S, u, how)                    -- how: dead, left
 end
 local hurt_
 function F.hurt(S, t, n, from, sort)
-  if not up(t) or n <= 0 then return 0 end
+  if not up(t) or n <= 0 or t.side == 3 then return 0 end      -- 3: somebody who is standing in for one of yours
   local k = F.kind(t)
   if sort == 'blade' and k.oak then n = max(1, n - 2) end
   if sort == 'fire' and k.oak then n = n + 4 end
   if sort == 'fire' and k.burns then n = n + 1 end
   if t.side == 1 and S.shield and S.shield == S.round then note(S, 'spared', t); return 0 end
   if k.wrapped then note(S, 'wrapped', t); return 0 end      -- nothing hurts it until somebody says what it is
+  if k.books then t.owed = (t.owed or 0) + n; note(S, 'entered', t, nil, n); return n end      -- it does not hurt him. It goes in the book
   if t.ward then                               -- a ward takes the first of it
     local w = min(n, t.ward)
     t.ward = t.ward > w and t.ward - w or nil
@@ -226,6 +261,7 @@ function F.reach(S, u, steps)
     for d = 1, 4 do local c, r = h.c + DIR[d][1], h.r + DIR[d][2]; if on(c, r) then occ[r * W + c + 1] = 3 end end
   end end end
   for _i, o in ipairs(S.units) do if not o.gone then occ[o.r * W + o.c + 1] = (o.side == u.side and o.side > 0) and 1 or 2 end end
+  for i in pairs(GAP or {}) do occ[i] = 3 end
   local start = u.r * W + u.c + 1
   local best, found = { [0] = { [start] = 0 } }, {}
   for s = 0, steps - 1 do
@@ -381,8 +417,10 @@ function F.can_push(S, u, t)
   if u.acts < 1 then return false, 'No actions' end
   if dist(u, t) ~= 1 then return false, 'Too far' end
   if F.kind(t).heavy then return false, 'Too heavy' end
+  if F.kind(t).take then return t.has ~= nil, 'Nothing on it' end      -- not to be pushed. What hangs on it can be taken down
   if t.side == 0 and not F.kind(t).push then return false, 'It stays' end
   if t.under then return false, 'Gone under' end
+  if t.side == 3 then return false, 'On your side' end
   local dc, dr = away(u, t)
   if t.kind ~= 'barrel' and not on(t.c + dc, t.r + dr) then return false, 'The edge' end
   return true
@@ -392,6 +430,7 @@ function F.push(S, u, t)
   u.acts = u.acts - 1
   S.again = nil
   u.hid = nil
+  if F.kind(t).take then F.kind(t).take(S, u, t); return true end
   local dc, dr = away(u, t)
   note(S, 'pushed', u, t)
   if t.kind == 'barrel' then F.spill(S, t, dc, dr) else F.slide(S, t, dc, dr, 1, u) end
@@ -475,7 +514,7 @@ F.drag = drag
 -- from: the square u would have walked to first
 function F.would(S, u, name, t, from)
   local m = name == 'push' and { 'shoves', 1 } or K[name] and K[name].moves
-  if not m or not t or not t.side then return nil end
+  if not m or not t or not t.side or F.kind(t).take then return nil end
   if t.brace == S.round then return nil end
   local n = m[2] - ((F.kind(t).heavy and name ~= 'line') and 1 or 0) + (F.has(u, m[1] == 'shoves' and 'rammer' or 'lineman') and 1 or 0)
   local uc, ur, tc, tr = u.c, u.r, t.c, t.r
@@ -576,6 +615,7 @@ function F.swell_full(u) return (u.swell or 0) >= 6 and not spent(u) end
 function F.can(S, u, name, t)
   local s = K[name]
   if not up(u) then return false, 'Gone under' end
+  if u.lost and u.lost[name] then return false, 'Taken' end
   if u.acts < s.cost then return false, 'No actions' end
   if s.breaker and not F.swell_full(u) then return false, 'Swell ' .. (u.swell or 0) .. ' of 6' end
   if s.breath and (u.breath or 0) < F.breath(u, s) then return false, 'No Breath' end
@@ -759,7 +799,7 @@ function F.stands_for(S, t)
   for _i, h in ipairs(F.heroes(S)) do if h.stand == S.round and h.id ~= t.id and dist(h, t) <= (F.has(h, 'seawall') and 2 or 1) then return h end end
   return t
 end
-F.BLOW = { copies = true, strikes = true, grip = true, grasp = true, attends = true, cuts = true, throws = true, bites = true, turns = true }   -- what somebody else can take for you
+F.BLOW = { takes = true, bills = true, falls = true, copies = true, strikes = true, grip = true, grasp = true, attends = true, cuts = true, throws = true, bites = true, turns = true }   -- what somebody else can take for you
 function F.lands_on(S, it)                     -- who an intent will really hurt
   local t = it.t and S.units[it.t]
   return t and F.BLOW[it.what] and F.stands_for(S, t) or t
@@ -794,6 +834,7 @@ function F.their_turn(S)
   local out = {}
   local function add(e) out[#out + 1] = e; return e end
   S.log = {}
+  S.theirs = true
   for _i, f in ipairs(S.units) do
     if f.side == 2 and up(f) and not S.over then
       local from = { c = f.c, r = f.r }
@@ -817,6 +858,15 @@ function F.their_turn(S)
       if (f.tied or 0) > 1 then f.tied = f.tied - 1 else f.tied, f.trip = nil, nil end
     end
   end
+  -- what some kinds do when everybody has had their turn
+  for _i, u in ipairs(S.units) do
+    local d = not u.gone and not S.over and F.kind(u).dusk
+    if d then
+      local e = d(S, u)
+      if e then e.f, e.n, e.from, e.to, e.more = u.id, e.n or 0, e.from or { c = u.c, r = u.r }, { c = u.c, r = u.r }, F.take_log(S); add(e) end
+    end
+  end
+  S.theirs, S.seen = nil, nil
   -- the ground, and those who are under it
   if not S.over then
     for _i, u in ipairs(S.units) do if up(u) and ground(S, u.c, u.r) == 'fire' then burn_unit(S, u) end end
@@ -926,6 +976,7 @@ function F.new(def, depth, seed, party)
   S.soft, S.ease, S.all_for = def.soft, def.ease, def.all_for         -- soft: how much of their life and harm foes have here. ease: less on their rolls
   S.out = def.out and { c = def.out[1], r = def.out[2] } or nil        -- the foot of a stair
   S.rise = def.rise
+  S.gaps, S.slab = def.shape and table.concat(def.shape), def.slab      -- squares that are not there, and the picture of what is
   if def.more then S.more = {}; for j, q in ipairs(def.more) do S.more[j] = { q[1], q[2], q[3], q[4] } end end
   if def.called then S.called = {}; for k in pairs(def.called) do S.called[k] = true end end      -- names that have been said since the last sleep
   local i = 0
@@ -942,6 +993,7 @@ function F.new(def, depth, seed, party)
     end
   end
   for k, l in pairs(def.ground or {}) do for i = 1, #l, 2 do S.ground[key(l[i], l[i + 1])] = { k = k } end end
+  F.map(S)
   for _i = 1, 5 do F.rand(S) end
   for _i, f in ipairs(S.units) do
     local s = F.kind(f).start; if s then s(S, f) end
@@ -952,6 +1004,7 @@ function F.new(def, depth, seed, party)
       if F.has(f, 'lamper') then S.bag.oil = (S.bag.oil or 0) + 1 end
     end
   end
+  if def.stays then def.stays(S) end           -- what those who stayed behind have done
   F.your_turn(S)
   for _i, u in ipairs(S.units) do if u.side == 1 and F.kind(u).quick then u.acts = u.acts + 1 end end
   return S

@@ -87,6 +87,27 @@ A boss is a fight with a rule of its own, and a way through that kills nobody.
 | The Understudies | Four players, and each is one of you. Whatever one of you does last, theirs does next: a blow is a blow, help is help, and talk is nothing at all | The one it is playing can applaud it off, for a whole turn |
 | The Last Stair | The water takes a row of squares every round, and Callers come in with it. The row that goes next is marked | You do not have to win. Get to the stair, one at a time, and go up. Whoever is still under is left behind |
 
+### Four more, in Given Lab 0.6.2
+
+They are in the drill hall, on the second page. The rules are in `engine/boss.lua`, with no names in it.
+
+| In the Lab | Its rule | Without killing anybody |
+| --- | --- | --- |
+| The Night Shift | Four porters, and each has come to relieve one of you and nobody else. Whoever is touched is off the board for a turn, and the porter stands in and hits for your side. Then they change back. All four of you off at once is a loss | Report to the porter who came for you, from 2 squares. It has to be true (somebody is hurt, the barrel is over, there is a fire, somebody has gone off), and each thing is only news once. Make things true in order to say them |
+| Lend and Sons | What Mr Lend hits comes off. One of your three buttons is hung on a post, and cannot be used until somebody beside the post takes it down. He hits 3 harder for each thing that is hanging | Buy it all back with three things from the bag. Or ask what he would give for himself, which gets easier each time you take something down |
+| The Treasurer | Nothing hurts him. Harm goes into his book, and when there is 10 in it he charges 10 to whichever of you has the most life and still owes. Whoever is standing after that has settled | Settle all four accounts. He also takes a bandage or a bag of salt, twice |
+| The Stone Guests | What is looked at does not move. Each of you looks at the nearest one you can see, and nobody sees round a house or through fog. A dotted line shows who is looking where | Finish three turns with all four of them looked at. Or kill them, slowly |
+
+The Treasurer was changed after the bots had played him. At first he charged whoever had the most life, settled or not, and a player who did not plan could be charged for ever.
+
+## The fire
+
+Seven people, and three come with you. The others look after the camp, and each does something for the fight: one more bandage, a flask of oil, a bag of salt, nails and pitch, 1 more Breath each, 3 more life each, or 1 more square a walk in the first round. Tap anybody to talk to them, and to ask them along. Whoever has been coming longest sits down to make room. It is on the second page of the drill hall, under the depths: tap the line that says who is with you.
+
+## Buildings, and boards of other shapes
+
+What they do is in the [design](design.md), under The ground. Lend and Sons has houses, The Treasurer stands on a jetty, and The Stone Guests have a summer house in a garden with the corners cut off.
+
 ## The harder depths, and the walk home
 
 * **The Flood** has less water, harder foes, and nobody writes the names down for you.
@@ -114,6 +135,15 @@ Bots played every trade, both ways it can turn, at levels 1, 3, 6 and 10, with `
 | The Understudies | 100 in 100 | 95 in 100 | 0.9 |
 | The Last Stair | 99 in 100 | 85 in 100 | 2.9, and 1.6 left behind |
 
+And for the four in 0.6.2, 2,240 fights each for The Treasurer and 560 for the others:
+
+| Place | Won on the Ebb | Won on the Flood | Went under, on the Ebb |
+| --- | --- | --- | --- |
+| The Night Shift | 100 in 100 | 98 in 100 | 0.1 |
+| Lend and Sons | 93 in 100 | 66 in 100 | 1.5 |
+| The Treasurer | 100 in 100 | 99 in 100 | 0.7 |
+| The Stone Guests | 100 in 100 | 100 in 100 | 0.9 |
+
 Josh found The False Light harder than the bots do, so on the Ebb nothing new was made harder than that. On the Flood, The Thing Under the Sheet is. The Low Landing is the old fight: it is won 91 times in 100 at level 3, and gets hard at levels 6 and 10 for somebody who only presses the first button. A bot that plans wins all six at both depths. It leaves somebody behind on The Last Stair about every second time.
 
 ## Room
@@ -122,8 +152,10 @@ On 26 December the late rules were left out of the game, and the day out was lef
 
 ## Still to be tried on the reader
 
-
 * Whether the list of craft under More is quick enough to use with ten things in it.
 * Whether typing a name in the middle of a fight is fun or a chore.
-* Whether each boss's rule is understood in the first two rounds.
-* How long a board takes to draw when everybody on it moves at once. On the PC it is up to 480,000 steps, against 385,000 for the dearest tap before, and that one took 826 ms on the reader.
+* Whether each boss's rule is understood in the first two rounds, the four new ones most of all.
+* Whether anybody misses a square behind a house. Its ring is drawn a little higher than usual.
+* Whether it is worth going to the fire before every fight, or only sometimes.
+* Twelve taps on the bigger board.
+* How long a board takes to draw when everybody on it moves at once. On the PC it is up to 535,000 steps, on The Last Stair, against 385,000 for the dearest tap before, and that one took 826 ms on the reader.

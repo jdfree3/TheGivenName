@@ -21,6 +21,7 @@ function L.head(gg, title, tag, menu)
   local bars = menu and tag ~= '' and 18 or 0
   local q = { 'hea0', 0, 480, 464 }
   if tag ~= '' then for i = 3, 1, -1 do if i == 3 or wide(tag) + bars <= TAGS[i][3] - 2 then q = TAGS[i] end end end
+  if not menu and tag ~= '' and (R.width(26, title) or 0) > q[4] - 16 then q, tag = { 'hea0', 0, 480, 464 }, '' end      -- a long name has the heading to itself
   local kind, x, w = q[1], q[2], q[3] - bars
   if wide(tag) > w then
     while wide(tag .. '\u{2026}') > w do tag = kit.drop_last(tag) end

@@ -24,6 +24,8 @@ def words():
         want |= {name + '.dazed', name + '.dead'}
         for l in (k.says.values() if k.says else []):
             want |= {'say.' + x for x in (l.yes, l.no) if isinstance(x, str)} | ({'say.sheet%d' % i for i in range(1, 6)} if l.yes and not isinstance(l.yes, str) else set())
+    five = (ROOT / 'apps/lab/app/src/five.lua').read_text()
+    want |= {'say.r_' + k for k in re.findall(r"B\.report\('(\w+)'", five)} | {'porter.misses', 'porter.helps', 'porter.idles', 'guest.all', 'guest.given', 'treasurer.shuts', 'say.inkind', 'lost.off'}
     base = {re.sub(r'\.(hit|miss)$', '', x) for x in have}
     missing = sorted(w for w in want if w not in base)
     hitmiss = sorted(b for b in base if (b + '.hit' in have) != (b + '.miss' in have))
@@ -70,8 +72,8 @@ def terms():
                 if u.side == 2: ats.append(dict(foe=u))
             who = S.units[1]
             ats += [dict(skill=n, u=who) for n in ('hew', 'trip', 'cut', 'whack') if F.SKILL[n]] + [dict(term=k) for k in T if k[0] in 'st'] + [dict(all=True)]
-            for k in ('linkman', 'wrecker', 'lanternmouth', 'sheeted', 'clock', 'understudy'):
-                f = h.L.table_from(dict(S.units[5].items())); f.kind = k; f.of = 1; ats.append(dict(foe=f))
+            for k in ('linkman', 'wrecker', 'lanternmouth', 'sheeted', 'clock', 'understudy', 'porter', 'lend', 'treasurer', 'guest'):
+                f = h.L.table_from(dict(S.units[5].items())); f.kind = k; f.of = f.want = 1; ats.append(dict(foe=f))
             for at in ats:
                 G.mode = 'read'; A.Rd.open(h.L.table_from(at)); pages += 1
                 for leaf in range(9):
@@ -324,7 +326,7 @@ def hall(n):
         for trade in ways:
             for i, way in enumerate(ways[trade]):
                 H = A.HALL(); H.trade, H.way, H.school, H.level, H.all, H.friends = trade, way, ('lamp', 'bell', 'brine', 'bone')[len(trade) % 4], (1, 3, 6, 10)[(len(trade) + i) % 4], i == 1, 1 + (len(trade) + i) % 5
-                H.salt, H.depth, H.fight = (0, 4, 8)[i], 1 + (len(trade) + i) % 4, list(A.C.HALLS.values())[seen % 6]
+                H.salt, H.depth, H.fight = (0, 4, 8)[i], 1 + (len(trade) + i) % 4, list(A.C.HALLS.values())[seen % len(A.C.HALLS)]
                 for p in ('hall', 'hallwho', 'hall2', 'salt'):
                     A.open(p); A.H.refresh(True); h.run(1500); h.trouble(); h.shot()
                     if p != 'hallwho': assert max(op[2] for op in h.panel if op[0] == 'text' and op[2] < 716) < 698 or p == 'salt', (p, trade, way)
@@ -347,25 +349,25 @@ def hall(n):
         rnd = random.Random(4000 + k); h = PC(BUILD, native=ALL, start=100000 + 7919 * k); A, G = h.api, h.api.G
         if k % 5 == 4: A.U.set_size('small')
         H = A.HALL(); H.trade = rnd.choice(sorted(ways)); H.way = rnd.choice(ways[H.trade]); H.school = rnd.choice(('lamp', 'bell', 'brine', 'bone')); H.level = rnd.choice((1, 3, 6, 10)); H.all = rnd.random() < .5
-        H.friends = 1 + k % 5; H.fight = list(A.C.HALLS.values())[k % len(A.C.HALLS)]; H.depth = 1 + k // 6 % 4; H.salt = rnd.randrange(11)
+        H.friends = 1 + k % 5; H.fight = list(A.C.HALLS.values())[k % len(A.C.HALLS)]; H.depth = 1 + (k + k // 10) % 4; H.salt = rnd.randrange(11)
         if k % 7 == 3: H.out[list(A.C.FRIENDS[H.friends].values())[k % 3]] = 1
         if k % 7 == 5: H.home[list(A.C.FRIENDS[H.friends].values())[k % 3]] = rnd.choice(('matter', 'trade', 'you'))
         A.SET.hour = 'dn'[k % 2]; A.open('hall2'); A.H.refresh(True); h.run(1500); h.shot(); press(h, -1); assert A.screen() == 'fight'
         h.shot(); alike(h, G.S)
         for part in range(30):
-            c = []; play(h, rnd, 10, c); costs += [(x, H.trade) for x, _, _ in c]
+            c = []; play(h, rnd, 10, c); costs += [(x, H.trade, H.fight, m_, w_) for x, m_, w_ in c]
             if A.screen() == 'fight' and G.S and not G.S.over and G.mode == 'act':        # something from the list, by hand
                 u = G.S.units[G.sel]; more = list(A.F.KIND[u.kind].more.values()) if A.F.KIND[u.kind].more else []
                 if more and u.acts > 0:
                     G.mode = 'craft'; A.H.refresh(True); h.run(1500); h.shot()
                     l = [q for q in A.U.hits.values() if q[3] == 480 and q[4] < 90 and q[2] > 480]; q = rnd.choice(l)
-                    costs.append((h.cost(lambda: h.tap(200, int(q[2] + q[4] / 2))), 'craft')); h.trouble(); h.shot(); pressed.add(G.mode)
+                    costs.append((h.cost(lambda: h.tap(200, int(q[2] + q[4] / 2))), 'craft', H.fight)); h.trouble(); h.shot(); pressed.add(G.mode)
                     if G.lost: LOST.add((True, G.lost)); G.lost = None
             if A.screen() == 'fight' and G.S and not G.S.over and G.mode == 'act' and G.S.units[G.sel].acts > 0 and rnd.random() < .5:      # and a name, typed
                 word = rnd.choice(('Cold Harriet', 'cold hariet', 'nineteen men', 'MOTHER THRIFT', 'a clock', 'Tam', 'you', 'wrecker', 'my aunt'))
                 G.mode = 'more'; G.list_of = None; A.H.refresh(True); h.run(1500)
                 q = min((q for q in A.U.hits.values() if q[3] == 480 and q[2] > 480), key=lambda q: q[2]); acts = G.S.units[G.sel].acts; called = dict(G.S.called or {}); u = G.S.units[G.sel]
-                h.answer(word); costs.append((h.cost(lambda: h.tap(200, int(q[2] + q[4] / 2))), 'aloud')); h.trouble(); h.shot(); assert h.kb[0] == 'Say which name?' and (G.mode == 'act' and G.say or G.mode in ('told', 'last') and G.told), (h.kb, G.mode, G.say, G.told, word, A.screen(), u.acts, acts)
+                h.answer(word); costs.append((h.cost(lambda: h.tap(200, int(q[2] + q[4] / 2))), 'aloud', H.fight)); h.trouble(); h.shot(); assert h.kb[0] == 'Say which name?' and (G.mode == 'act' and G.say or G.mode in ('told', 'last') and G.told), (h.kb, G.mode, G.say, G.told, word, A.screen(), u.acts, acts)
                 came = dict(G.S.called or {}) != called or G.mode == 'told'; assert came == (G.mode != 'act'), G.say; said[word] = said.get(word, 0) + came
                 assert u.acts == acts - came, (word, G.say)
                 if G.mode == 'told': press(h, -1); assert G.mode == 'act'
@@ -385,7 +387,124 @@ def hall(n):
     assert not LOST, LOST
     costs.sort()
     print('the hall: %d pages of who does what, %d fights, ended on %s, from the list into %s; dearest tap %d steps (%s); %d walks home, names that were answered %s, up the stair in %d' % (seen, n, ends, ' '.join(sorted(pressed)), costs[-1][0], costs[-1][1], walks, said, out))
-    assert costs[-1][0] <= 500000, costs[-3:]        # the whole board and all the bone drawn again; the fights before it went to 385,000
+    assert costs[-1][0] <= 550000, costs[-3:]        # the whole board, its ground and all the bone drawn again, on The Last Stair; the fights before it went to 385,000
+
+
+def five():
+    """boards of other shapes, buildings, and the four fights that go with them, by the rules and by tapping; and the fire"""
+    h = PC(BUILD, native=ALL); A = h.api; F, C, G, H = A.F, A.C, A.G, A.HALL()
+    T = h.L.table_from
+    def go(where, depth=2, friends=1):
+        H.fight, H.friends, H.depth, H.level, H.trade, H.way = where, friends, depth, 3, 'lead', 'seawall'
+        A.hall_go(); G.changed(); A.H.refresh(True); h.run(1500); h.trouble(); h.shot(); return G.S
+    def show(): G.say = None; G.changed(); A.H.refresh(True); h.run(1500); h.trouble(); h.shot(); return h.words()
+    def by(S, kind): return [u for u in S.units.values() if u.kind == kind and not u.gone]
+    def sq(c, r): return T(dict(c=c, r=r))
+    # buildings: nobody stands on one, and how far it is is counted round it. Squares that are not there are not there
+    for where in ('lend', 'guests', 'fund'):
+        S = go(where); walls = {(u.c, u.r) for u in by(S, 'wall')}; gone = {(c, r) for r in range(5) for c in range(6) if S.gaps and S.gaps[r * 6 + c] != '#'}
+        assert bool(walls) == (where != 'fund') and bool(gone) == (where != 'lend')
+        def true(a, b):                              # the same again, worked out another way
+            seen, todo = {a: 0}, [a]
+            for q in todo:
+                for d in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    n = (q[0] + d[0], q[1] + d[1])
+                    if 0 <= n[0] < 6 and 0 <= n[1] < 5 and n not in walls and n not in seen: seen[n] = seen[q] + 1; todo.append(n)
+            return seen[b]
+        free = [(c, r) for r in range(5) for c in range(6) if (c, r) not in walls]
+        for a in free:
+            assert F.on(*a) == (a not in gone)
+            for b in free: assert F.dist(sq(*a), sq(*b)) == (true(a, b) if walls else abs(a[0] - b[0]) + abs(a[1] - b[1])), (where, a, b)
+        for u in S.units.values():
+            if u.side in (1, 2):
+                for q in F.reach(S, u).values(): assert (q.c, q.r) not in walls | gone and F.way(S, u, q)
+        for q in gone | walls: F.lay(S, q[0], q[1], 'oil'); assert not F.ground(S, *q)
+    S = go('low'); assert F.dist(sq(0, 0), sq(5, 4)) == 9 and F.on(0, 0), 'the last place is still in force'
+    # the Night Shift: a touch, somebody stands in, and changes back
+    S = go('shift'); you, p = S.units[1], by(S, 'porter')[0]; assert p.want == 1 and [q.want for q in by(S, 'porter')] == [1, 2, 3, 4]
+    p.c, p.r, p.knows = 0, 1, True; at = (you.c, you.r); you.hp -= 6; hp = you.hp
+    assert 'and will not miss' in A.W.means(S, p, F.intent(S, p)), A.W.means(S, p, F.intent(S, p))
+    F.their_turn(S); assert you.gone == 'off' and p.side == 3 and (p.c, p.r) == at and not S.over
+    w = by(S, 'wrecker')[0]; w.c, w.r, life = 1, 2, w.hp; S.units[4].c = 3; words_ = show(); assert 'standing in' in words_
+    F.their_turn(S); assert not you.gone and p.side == 2 and p.signs and you.hp >= hp and w.hp == life - 8 and (you.c, you.r) == at and you.acts == 2, (you.gone, w.hp, life)
+    q = next(l for l in F.lines(S, you, p).values() if 'hurt' in l.l.text) if F.dist(you, p) <= 2 else None
+    p.c, p.r = 0, 1; S.units[2].c, S.units[2].r = 5, 0; you.acts = 2
+    lines = {l.l.text: l for l in F.lines(S, you, p).values()}; assert len(lines) == 5, list(lines)
+    F.speak(S, you, p, lines['Report: there is a fire.']); assert not p.gone and p.knows, 'it was not true'
+    F.speak(S, you, p, lines['Report: somebody is hurt.']); assert p.gone == 'left' and S.told.hurt
+    q = by(S, 'porter')[0]; u = S.units[q.want]; q.c, q.r = u.c, u.r; assert not any('hurt' in l.l.text for l in F.lines(S, u, q).values()), 'it is only news once'
+    S = go('shift')
+    for x, y in zip(by(S, 'porter'), (1, 2, 3, 4)): A.Bo.relieve(S, x, S.units[y])
+    assert S.over == 'lost' and S.off and not any(u.gone == 'off' for u in S.units.values()); G.mode = 'over'; G.ended(); A.H.refresh(True); h.run(1500); h.shot(); assert 'tucked in' in h.words()
+    # Mr Lend: a button goes, and comes back
+    S = go('lend'); l, you = by(S, 'lend')[0], S.units[1]; k = F.KIND.you; hit = F.intent(S, l)
+    A.Bo.peg(S, you); name = next(iter(you.lost)); assert name == k.does[3] and F.can(S, you, name)[1] == 'Taken' and len([o for o in by(S, 'post') if o.has]) == 1
+    G.sel, G.tgt = 1, next(o.id for o in by(S, 'post') if o.has); you.acts = 2; assert 'On a post' in show(); G.say = None
+    post = S.units[G.tgt]; assert A.G.shape(S, post, False) == 'f48'
+    ok = F.can_push(S, you, post); assert ok[0] is False
+    you.c, you.r = next((c, r) for c, r in ((post.c + 1, post.r), (post.c - 1, post.r), (post.c, post.r + 1), (post.c, post.r - 1)) if F.on(c, r) and not F.at(S, c, r))
+    show(); h.tap(90, 610); assert not you.lost[name] and not post.has and you.acts == 1 and 'has it back' not in (G.say or '') and 'have it back' in G.say, G.say
+    for _ in range(3): A.Bo.peg(S, S.units[2])
+    assert A.Bo.hung(S)[0] == 3 and not A.Bo.peg(S, S.units[2]), 'three buttons, and no more'
+    l.c, l.r = 0, 3; you.c, you.r = 0, 2; you.acts = 2; n = F.intent(S, l).n; assert n == 5 + 9, n
+    had = sum(S.bag.values()); buy = next(x for x in F.lines(S, you, l).values() if 'Buy' in x.l.text); F.speak(S, you, l, buy); assert l.gone == 'left' and A.Bo.hung(S)[0] == 0 and not S.units[2].lost.throw and sum(S.bag.values()) == had - 3
+    # the Treasurer: nothing hurts him, and four charges shut the book
+    S = go('fund'); t = by(S, 'treasurer')[0]; n = 0
+    while not S.over and n < 12:
+        n += 1; was = t.hp; F.hurt(S, t, 12, S.units[1]); assert t.hp == was and t.owed >= 10
+        for u in S.units.values():
+            if u.side == 1: u.hp, u.under = u.max, None
+        it = F.intent(S, t); best = max((u for u in S.units.values() if u.side == 1 and not u.settled), key=lambda u: (u.hp, -u.id)); assert it.what == 'charges' and it.t == best.id and it.n == 10
+        assert 'still owe' in A.W.means(S, t, it); show(); F.their_turn(S)
+    assert S.over == 'won' and n == 4, (S.over, n)
+    # the Stone Guests: whoever is looked at does not move, and the line on the board says who is looking
+    S = go('guests'); moved_ = kept = 0
+    for turn in range(40):
+        if S.over: break
+        seen = dict(A.Bo.seen(S)); at = {u.id: (u.c, u.r) for u in by(S, 'guest')}
+        for u in S.units.values():
+            if u.side == 1:
+                u.hp, u.under, x = u.max, None, A.Bo.looking(S, u)
+                if x: assert not crosses((u.c, u.r), (x.c, x.r), {(w.c, w.r) for w in by(S, 'wall')}), 'nobody sees through a house'
+        assert set(seen) <= set(at) and h.words() is not None; seen = dict(A.Bo.seen(S))
+        F.their_turn(S)
+        for g in by(S, 'guest'):
+            if g.id in seen: assert (g.c, g.r) == at[g.id], 'it was being looked at'; kept += 1
+            else: moved_ += (g.c, g.r) != at[g.id]
+        if turn % 9 == 0: show()
+    assert moved_ and kept
+    S = go('guests')
+    for g, c, r in zip(by(S, 'guest'), (4, 5, 4, 1), (0, 1, 3, 3)): g.c, g.r = c, r
+    for i, (c, r) in enumerate(((3, 0), (5, 2), (4, 4), (1, 4)), 1): S.units[i].c, S.units[i].r = c, r
+    for i in range(3): assert len(dict(A.Bo.seen(S))) == 4, dict(A.Bo.seen(S)); assert not S.over; F.their_turn(S)
+    assert S.over == 'won' and S.stills == 3
+    # the fire: three at a time, whoever they are, kept when the reader is put away; and what the rest have done
+    A.G.S = None; people = [p for p in C.BACK.values() if p != 'you']; pages = 0
+    for size in ('medium', 'small'):
+        A.U.set_size(size); H.friends = 2; A.fire(); assert list(C.FIVE.THREE.values()) == ['loosely', 'spill', 'tuck']
+        for n in people * 2:
+            A.H.refresh(True); h.run(1500); h.trouble(); h.shot(); i = people.index(n); row = [q for q in A.U.hits.values() if q[3] == 480 and q[2] > 90][i]
+            h.tap(200, int(row[2] + 40)); assert A.screen() == 'speak' and A.FIRE.at == n; h.shot(); pages += 1; there = n in C.FIVE.THREE.values(); press(h, -1)
+            three = list(C.FIVE.THREE.values()); assert A.screen() == 'fire' and n in three and len(set(three)) == 3
+            if not there: assert 'gets up' in h.words()
+    h.G.on_leave(); h2 = PC(BUILD, native=ALL, store=h.store, start=h.now); assert list(h2.api.C.FIVE.THREE.values()) == three and h2.api.HALL().friends == 6
+    A.U.set_size('medium'); C.FIVE.THREE[1], C.FIVE.THREE[2], C.FIVE.THREE[3] = 'tuck', 'purl', 'copy'; S = go('slip', friends=6)
+    assert [u.kind for u in S.units.values() if u.side == 1] == ['you', 'tuck', 'purl', 'copy'] and dict(S.bag) == dict(bandage=2, pitch=2, oil=2, salt=2), dict(S.bag)
+    A.open('home'); A.H.refresh(True); h.run(1500)
+    # a board of eight by six, to try with a finger: twelve rings, one of them missed
+    for size in ('medium', 'small'):
+        A.U.set_size(size); A.open('home'); A.H.refresh(True); h.run(1500); press(h, -3); assert A.screen() == 'big'; h.run(1500); h.trouble(); h.shot(); press(h, -1); G_ = A.BIG; been = set(); h.tap(3, 480); assert G_.wrong == 1 and G_.left == 12
+        while G_.left > 0: been.add((G_.c, G_.r)); h.shot(); h.tap(32 + 46 * G_.c + 17 * G_.r + 9, 246 - 13 * G_.c + 36 * G_.r - 8)
+        assert G_.wrong == 1 and len(been) == 12, been; h.trouble(); h.shot(); q = [q for q in A.U.hits.values() if 600 < q[2] < 700][1]; h.tap(int(q[1] + 20), int(q[2] + 20)); assert A.ANS.bigsee == 'Nearly'; h.shot(); press(h, -2); assert A.screen() == 'home'
+        A.open('results'); A.H.refresh(True); h.run(1500); h.shot()
+    print('five new rules: distances round buildings, four fights won and lost by their own rule, %d pages at the fire' % pages)
+
+
+def crosses(a, b, walls):
+    for i in range(1, 400):
+        t = i / 400; x, y = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
+        if any(abs(x - c) < .47 and abs(y - r) < .47 for c, r in walls): return True
+    return False
 
 
 def full():
@@ -511,7 +630,7 @@ def poses():
 if __name__ == '__main__':
     q = sys.argv[1:] == ['quick']
     t = time.time()
-    words(); terms(); yard(); moved(4 if q else 10); look(); touching(); bases(); poses(); hall(8 if q else 40); fights(6 if q else 30); full(); print('dice shown: %(yours)d of yours, %(theirs)d of theirs' % DICE, '; read about something %d times' % READ[0])
+    words(); terms(); yard(); moved(4 if q else 10); look(); touching(); bases(); poses(); five(); hall(10 if q else 40); fights(6 if q else 30); full(); print('dice shown: %(yours)d of yours, %(theirs)d of theirs' % DICE, '; read about something %d times' % READ[0])
     for s in range(1 if q else 4): wild(300 if q else 1000, s, native=ALL if s else ())
     wild(200, 9, fail_images=True); wild(200, 10, refuse=['seek'])
     slow(100 if q else 200)

@@ -202,6 +202,16 @@ def fight_art(pk, both, one):
             pk.figure('g%d%02d' % (kind, shape), a, m)
 
 
+def boards(pk, shapes=()):
+    """buildings (w<which neighbors are building too>), and boards with squares left out: plain, by day and after dark"""
+    for n in range(16):
+        pk.figure('w%02d' % n, pic('is_w%02da' % n), pic('is_w%02dm' % n))
+    for s in shapes:
+        pk.picture('slab' + s, pic('isboard_' + s))
+        for h in 'dn':
+            pk.picture(h + 'slab' + s, pic('lk_%sslab_%s' % (h, s)))
+
+
 STRIPS = ('head hea0 hea1 hea2 slab who skl pty pty1 pty2 ptop stop mid foot1 foot2 foot3 talk wide wbot rtop0 rtop1 rmid rbot0 rbot1 deep').split()
 
 

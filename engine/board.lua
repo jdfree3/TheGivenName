@@ -8,6 +8,7 @@ local G = { S = nil }
 -- a little right: your side is the left edge. sealed/workshop/art/iso.py has the same six numbers.
 local CX, CY, RX, RY, OX, OY = 61, -17, 22, 47, 43, 174
 local BY, BH = 46, 408
+local WALLX, WALLY = 44, 80                    -- the middle of the square, in the picture of a square of building (sealed/workshop/art/boards.py)
 local floor = math.floor
 G.BOTTOM = BY + BH
 local function centre(c, r) return OX + CX * c + RX * r, OY + CY * c + RY * r end
@@ -21,6 +22,7 @@ local function square_at(x, y)                 -- the square under a finger, or 
 end
 G.square_at = square_at
 -- who stands in the square just in front: their head comes up into the right of this one
+local function behind(c, r) return F.wall(c, r + 1) end      -- a building stands in front of this square, and hides most of it
 local function hidden(S, c, r)
   local u = F.on(c, r + 1) and F.at(S, c, r + 1)
   return u and u.side ~= 0 and not u.under and not F.kind(u).low and u or nil
@@ -69,11 +71,17 @@ local function ground_of(S)
   local o = {}
   for i = 1, F.W * F.H do local g = S.ground[i]; o[i] = g and TILE[g.k] or '.' end
   if S.out then o[F.key(S.out.c, S.out.r)] = 4 end
-  return table.concat(o) .. (S.lesson and 'y' or '') .. (U.look or '') .. (S.rise and S.rise >= 0 and '|' .. S.rise or '')
+  return table.concat(o) .. (S.lesson and 'y' or '') .. (S.slab or '') .. '/' .. (F.walls or '') .. (U.look or '') .. (S.rise and S.rise >= 0 and '|' .. S.rise or '')
 end
--- the slab, and the ground that lies on it
+-- a square of building, by which of its neighbors are building too
+local function house(cv, c, r)
+  local b, e = figure(string.format('w%02d', (F.wall(c, r - 1) and 1 or 0) + (F.wall(c + 1, r) and 2 or 0) + (F.wall(c, r + 1) and 4 or 0) + (F.wall(c - 1, r) and 8 or 0)))
+  local x, y = centre(c, r)
+  R.stamp(cv, b, e, x - WALLX, y - WALLY)
+end
+-- the slab, and the ground that lies on it, and the buildings, which stay where they are
 local function lay_ground(S, key)
-  local cv = R.from((P.bytes((U.look or '') .. 'slab')))
+  local cv = R.from((P.bytes((U.look or '') .. 'slab' .. (S.slab or ''))))
   local function is(c, r, n) return F.on(c, r) and key:sub(F.key(c, r), F.key(c, r)) == n end
   for _i, l in ipairs(LAYERS) do
     local n = tostring(TILE[l])
@@ -97,6 +105,10 @@ local function lay_ground(S, key)
     local x, y = centre((at - 1) % F.W, (at - 1) // F.W)
     for i = 0, 1 do local d, e = P.bytes('stair' .. i); R.stamp(cv, d, e, x - 88 + 96 * i, y - 157) end      -- in two pieces: it is wider than a stamp may be
   end
+  local l = {}
+  for _i, u in ipairs(S.units) do if F.kind(u).tall then l[#l + 1] = u end end
+  table.sort(l, function(a, b) return depth(a) < depth(b) end)
+  for _i, u in ipairs(l) do house(cv, u.c, u.r) end
   return R.bmp(cv)
 end
 -- words, bars and numbers are drawn by the host on top, so a blow that moves nobody costs no new picture
@@ -117,10 +129,10 @@ local function labels(S)
   if memo.labels then return memo.labels end
   local out, people, f = {}, bodies(S), kit.font('small')
   local foes = F.foes(S)
-  for _i, u in ipairs(S.units) do if u.hid and F.up(u) then foes[#foes + 1] = u end end      -- and yours who cannot be seen
+  for _i, u in ipairs(S.units) do if F.up(u) and (u.hid or u.side == 3) then foes[#foes + 1] = u end end      -- and yours who cannot be seen, and whoever is standing in for one of you
   table.sort(foes, function(a, b) return depth(a) < depth(b) end)
   for _i, t in ipairs(foes) do
-    local word = t.side == 1 and 'hidden' or W.label(intent(S, t))
+    local word = t.side == 1 and 'hidden' or t.side == 3 and 'standing in' or W.label(intent(S, t))
     local w = kit.width(f, word) + 8
     local cx, cy = centre(t.c, t.r)
     local head = cy + BY - (F.kind(t).low and 40 or 58)
@@ -165,9 +177,9 @@ local function disc(gg, x, y, n)               -- a number for the plate
 end
 -- no two in a fight stand alike. Those who come in numbers are drawn three ways, and take them in turn
 local THREE = { '', 'b', 'c' }
-local WAYS = { [4] = THREE, [6] = THREE, [12] = THREE, [19] = { '', 'b', 'c', 'd' }, [29] = { '', 'b', 'c', 'd' } }       -- 19: a hand, where somebody has gone under
+local WAYS = { [4] = THREE, [6] = THREE, [12] = THREE, [19] = { '', 'b', 'c', 'd' }, [29] = { '', 'b', 'c', 'd' }, [43] = { '', 'b', 'c', 'd' }, [46] = { '', 'b', 'c', 'd' } }       -- 19: a hand, where somebody has gone under
 local function shape(S, u, right)
-  local fig, n = u.under and 19 or F.kind(u).fig, 1
+  local fig, n = u.under and 19 or u.has and F.kind(u).figs or F.kind(u).fig, 1
   if not WAYS[fig] then return string.format('f%02d%s', fig, right and 'r' or '') end
   for _i, o in ipairs(S.units) do
     if o == u then break end
@@ -179,7 +191,20 @@ local function build(S)
   local key = ground_of(S)
   if ground_key ~= key then ground = lay_ground(S, key); ground_key = key end
   local cv, order = R.from(ground), {}
-  for _i, u in ipairs(S.units) do if not u.gone then order[#order + 1] = u end end
+  for _i, u in ipairs(S.units) do if not u.gone and not F.kind(u).tall then order[#order + 1] = u end end
+  for _i, u in ipairs(S.units) do              -- a building is drawn again only over somebody who stands behind it
+    if F.kind(u).tall then
+      local x, y = centre(u.c, u.r)
+      local g = F.ground(S, u.c, u.r - 1)
+      if u.r > 0 and (g == 'fog' or g == 'fire') then order[#order + 1] = u end
+      for _j, o in ipairs(S.units) do
+        if not o.gone and not F.kind(o).tall and depth(o) < depth(u) then
+          local a, b = centre(o.c, o.r)
+          if math.abs(a - x) < 66 and y - b < 84 then order[#order + 1] = u break end
+        end
+      end
+    end
+  end
   for i = 1, F.W * F.H do
     local g = S.ground[i]
     if g and (g.k == 'fire' or g.k == 'fog' and F.at(S, (i - 1) % F.W, (i - 1) // F.W)) then order[#order + 1] = { c = (i - 1) % F.W, r = (i - 1) // F.W, fire = g.k == 'fire', fog = g.k == 'fog', id = 0 } end
@@ -189,11 +214,11 @@ local function build(S)
     if p ~= q then return p < q end
     return (a.fire and 0 or a.fog and 2 or 1) < (b.fire and 0 or b.fog and 2 or 1)   -- they stand in front of a fire, and behind fog
   end)
-  -- what they stand on says whose they are: white is yours, black is theirs, gray is somebody who is nobody's
+  -- what they stand on says whose they are: white is yours, or somebody standing in for one of yours, black is theirs, gray is somebody who is nobody's
   for _i, u in ipairs(order) do
     if u.kind and not u.under then
       local k = F.kind(u)
-      local base = u.side == 1 and 'basew' or u.side == 2 and 'baseb' or k.person and 'baseg'
+      local base = (u.side == 1 or u.side == 3) and 'basew' or u.side == 2 and 'baseb' or k.person and 'baseg'
       if base then
         if k.low then base = base .. 'big' end
         local x, y = centre(u.c, u.r)
@@ -204,10 +229,13 @@ local function build(S)
   end
   for _i, u in ipairs(order) do
     local x, y = centre(u.c, u.r)
-    local right = u.kind and not u.under and (u.side == 0 and u.kind == 'rock' and u.c > 2 or u.side ~= 0 and looks_right(S, u))
-    local name = u.fire and 'f22' or u.fog and 'bank' or shape(S, u, right)
-    local b, e = figure(name)
-    R.stamp(cv, b, e, x - 45, y - (u.fire and 82 or u.fog and 44 or 75))
+    if u.kind and F.kind(u).tall then house(cv, u.c, u.r)
+    else
+      local right = u.kind and not u.under and (u.side == 0 and u.kind == 'rock' and u.c > 2 or u.side ~= 0 and looks_right(S, u))
+      local name = u.fire and 'f22' or u.fog and 'bank' or shape(S, u, right)
+      local b, e = figure(name)
+      R.stamp(cv, b, e, x - 45, y - (u.fire and 82 or u.fog and 44 or 75))
+    end
   end
   return R.bmp(cv)
 end
@@ -254,6 +282,7 @@ local INK = { fill = true }
 local function flat(gg, x, y, dx, r, how) gg:circle(x - dx, y, r, how); gg:circle(x + dx, y, r, how); gg:rect(x - dx, y - r, 2 * dx + 1, 2 * r + 1, how) end
 local function ring_at(S, q)
   local x, y = centre(q.c, q.r)
+  if S and behind(q.c, q.r) then return x - 7, y + BY - 12 end
   if S and hidden(S, q.c, q.r) then return x - 6, y + BY - 4 end
   return x, y + BY
 end
@@ -386,6 +415,7 @@ function G.resume(def, text)
   if not S or S.v ~= 1 or not S.units or S.id ~= def.id then return false end
   for _i, u in ipairs(S.units) do if not F.KIND[u.kind] then return false end end
   S.log = S.log or {}
+  F.map(S)
   changed()
   G.plan = nil
   G.S, G.def, G.mode, G.say, G.sure, G.events = S, def, S.over and 'over' or 'act', nil, false, nil
@@ -456,6 +486,7 @@ local function press(name)                     -- a skill button
   local shown = G.plan
   tick()
   local S, u, s = G.S, sel(), F.SKILL[name]
+  if u.lost and u.lost[name] then G.say = s.name .. ' is hanging on a post. Take it down to have it back: stand beside the post, tap it, and tap Take down.' return end
   if s.on == 'self' then return did(name) end
   if s.on == 'square' then
     local l = {}
@@ -500,6 +531,7 @@ local function under_button(name, room)        -- the small line on a skill butt
     for i = 1, #l - 1 do if kit.width(kit.font('small'), l[i]) <= room then return l[i] end end
     return l[#l]
   end
+  if u.lost and u.lost[name] then return 'On a post' end
   if u.acts < 1 then return 'No actions' end
   if s.on ~= 'foe' then
     if s.breath and (u.breath or 0) < F.breath(u, s) then return 'No Breath' end
@@ -524,6 +556,7 @@ end
 local function describe(t)                     -- what is known of the one you are looking at
   local S, k = G.S, F.kind(t)
   if t.side == 0 then
+    if F.kind(t).take then return t.has and F.SKILL[t.has].name .. ' is hanging on it. It came off ' .. W.name(S.units[t.of]) .. '. Anybody who stands beside it can take it down.' or 'A post, with nothing on it yet.' end
     if t.kind == 'barrel' then return 'A barrel of lamp oil. Stand beside it and push, and it goes over.' end
     return W.cap(k.name) .. '. It is in the way.'
   end
@@ -594,9 +627,11 @@ local function hold_board(S)
     end
     local c, r = square_at(x, y - BY)
     best = best or c and F.at(S, c, r)
-    if best and best.side == 2 then return read({ foe = best }) end
+    if best and best.side >= 2 then return read({ foe = best }) end
     if best and best.side == 1 then return about(best) end
     if best and F.kind(best).push then return read({ term = 's.push' }) end
+    if best and F.kind(best).take then return read({ term = 's.takedown' }) end
+    if best and F.kind(best).tall then return read({ term = 't.wall' }) end
     local k = c and F.ground(S, c, r)
     if not best and k then return read({ term = 't.' .. k }) end
     return false
@@ -630,11 +665,11 @@ local function skill_buttons(S, u, t)
   end
   if S.again and S.again.u == u.id then
     names[1] = { 'Roll again', function() tick(); F.take_log(S); F.again(S); finish_action({ W.roll(S.roll) }, S.roll) end, true, 1, 'Once a fight', k.does[1] }
-  elseif t and t.side == 0 and F.kind(t).push then
+  elseif t and t.side == 0 and (F.kind(t).push or F.kind(t).take and t.has) then
     local ok, why = F.can_push(S, u, t)
-    names[1] = { 'Push', function() tick(); F.take_log(S); if F.push(S, u, t) then G.tgt = nil; finish_action({}) else G.say = why .. '.' end end, true, 1, ok and (F.would(S, u, 'push', t) and 'Shoves, no roll' or 'No roll') or why, 'push' }
+    names[1] = { F.kind(t).take and 'Take down' or 'Push', function() tick(); F.take_log(S); if F.push(S, u, t) then G.tgt = nil; finish_action({}) else G.say = why .. '.' end end, true, 1, ok and (F.would(S, u, 'push', t) and 'Shoves, no roll' or 'No roll') or why, 'push' }
   end
-  for i, n in ipairs(k.does) do holds[i] = function() return read(names[i][1] == 'Push' and { term = 's.push' } or { skill = n, u = u }) end end
+  for i, n in ipairs(k.does) do holds[i] = function() return read(names[i][1] == 'Push' and { term = 's.push' } or names[i][1] == 'Take down' and { term = 's.takedown' } or { skill = n, u = u }) end end
   return names, holds
 end
 local function other_buttons(S, u, t)
@@ -730,6 +765,8 @@ local function draw_act(gg)
       if it.t and it.n then pointer(gg, t, F.lands_on(S, it), true) end
     end
   end
+  local eye = F.LOOKS and F.LOOKS(S, u)        -- in some fights it matters who is looking at what
+  if eye and not p then pointer(gg, u, eye, true) end
   brackets(gg, u)
   local spots = {}
   for _i, q in ipairs(walk) do                 -- while a walk is being shown its ring goes, and any other square leaves it
@@ -878,7 +915,8 @@ local function draw_more(gg)
   for _i, o in ipairs(S.units) do
     if not o.gone and o.id ~= u.id and F.dist(o, u) == 1 then
       local ok = F.can_push(S, u, o)
-      if ok then add('Push ' .. W.name(o), 'One square, no roll', function() tick(); F.take_log(S); F.push(S, u, o); finish_action({}) end, 's.push') end
+      if ok and F.kind(o).take then add('Take down ' .. F.SKILL[o.has].name, 'No roll', function() tick(); F.take_log(S); F.push(S, u, o); finish_action({}) end, 's.takedown')
+      elseif ok then add('Push ' .. W.name(o), 'One square, no roll', function() tick(); F.take_log(S); F.push(S, u, o); finish_action({}) end, 's.push') end
     end
   end
   for _i, it in ipairs({ 'bandage', 'pitch' }) do

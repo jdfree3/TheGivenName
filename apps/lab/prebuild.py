@@ -11,7 +11,8 @@ packer.engine(build)
 for p in ('maker.lua', 'ink.lua'):                   # no drawing on masks in this stage
     (build / 'src' / p).unlink()
 pk = packer.Pack(build)
-packer.fight_art(pk, both=(1, 2, 3, 4, 5, 6, 12, 13, 14, 17, 20, 23, 24, 25, 26, 27, 28, 29), one=(16, 19, 21, 22))
+packer.fight_art(pk, both=(1, 2, 3, 4, 5, 6, 12, 13, 14, 17, 20, 23, 24, 25, 26, 27, 28, 29, 43, 44, 45, 46), one=(16, 19, 21, 22, 47, 48))
+packer.boards(pk, ('jetty', 'cross'))
 pk.figure('gnext', packer.pic('isnexta'), packer.pic('isnextm'))
 a, m = packer.pic('isstaira'), packer.pic('isstairm')
 for i in range(2):
@@ -24,7 +25,7 @@ packer.terms(build, HERE / 'terms.txt')
 scenes.SHOW = True
 sc = scenes.load(HERE / 'scenes')
 day = (HERE / 'app/src/day.lua').read_text()
-want = {'dieb', 'lchart', 'lflood', 'lsalt0', 'lsalt4', 'lsalt8'} | set(re.findall(r"pic = '(\w+)'", day)) | set(re.findall(r"'(l\w+)'", re.search(r'D\.faces = (.*)', day)[1]))
+want = {'dieb', 'lchart', 'lflood', 'lsalt0', 'lsalt4', 'lsalt8', 'lbig'} | set(re.findall(r"pic = '(\w+)'", day)) | set(re.findall(r"'(l\w+)'", re.search(r'D\.faces = (.*)', day)[1]))
 for s in sc.values():
     for p in s['pages'].values():
         want |= {p['plate']} - {''} | ({'l' + p['face'][0]} if p['face'] else set()) | ({'init' + p['cap']} if p['cap'] else set())

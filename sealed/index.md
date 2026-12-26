@@ -16,6 +16,7 @@
 ## Workshop
 
 * `art/` C ray marcher (`eng.h`) that prints true one bit wood engravings. `cast.c` masks, `plates.c` places, `spr.c` board figures, `title.c`, `board.py` and `yard.py` battle boards, `map.py`, `initials.py`, `sheet.py` for contact sheets. Build with `gcc -O3 -march=native -ffast-math -fopenmp cast.c -o cast -lm`, run as `K=0 ./cast out.pgm 3`
+* `art/boards.py` draws boards of other shapes and the squares of building, and `art/bigger.py` the board of eight by six. Figures 43 to 48 are the Lab’s
 * `art/iso.py` draws the fighting board, the ground on it, and every figure turned both ways
 * `art/lab.c`, `art/things.c` and `art/labart.py` draw the Practice Shore for Given Lab. Nothing in them is plot
 * `art/shelf.c`, `art/folk.h` and `art/shelf.py` draw the plates of Stage 4. Its four new masks are K 19 to 22 in `cast.c`

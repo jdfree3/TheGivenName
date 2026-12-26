@@ -43,19 +43,23 @@ local function value(S, talker)
   local v = 0
   for _, u in ipairs(S.units) do
     if u.side == 1 then
-      if u.gone == 'out' then v = v + u.hp + 60 elseif u.gone then v = v - 60 elseif u.under then v = v - 45 else
+      if u.gone == 'out' then v = v + u.hp + 60 elseif u.gone == 'off' then v = v + u.hp - 18 elseif u.gone then v = v - 60 elseif u.under then v = v - 45 else
         v = v + u.hp + 8 + (u.swell or 0) * 0.8 + (u.breath or 0) * 0.7 + (u.light and 5 or 0) - (u.held and 9 or 0)
         if u.hp * 2 < u.max then v = v - 6 end
         v = v + (u.ward or 0) * .4 + (u.splint or 0) + (u.knit or 0) * 2.2 - (u.limp and 5 or 0) - (u.bleed or 0) * 3 + (u.hid and 1 or 0) + (u.aimed and 4 or 0) + (u.bond and 6 or 0) + math.min(2, u.acts) * 1.1
         if u.ox == S.round and u.acts > 0 then v = v + 2 * math.min(2, u.acts) end
         if F.ground(S, u.c, u.r) == 'fire' then v = v - 6 end
         if F.ground(S, u.c, u.r) == 'oil' then v = v - 1 end
+        for _ in pairs(u.lost or {}) do v = v - 9 end
+        if u.settled then v = v + 16 end
         if S.out then v = v - 4.5 * dist(u, S.out) - (F.ground(S, u.c, u.r) == 'brine' and 3 or 0) end
       end
     elseif u.side == 2 and up(u) then
       v = v - u.hp * 0.9 - 16
       if F.kind(u).wrapped then v = v - 45 + 9 * math.min(3, u.asked or 0) end
       if u.stun then v = v + 5 end
+      if F.kind(u).books then v = v + math.min(u.owed or 0, 16) * .8 end
+      if u.knows then v = v - 8 end
       if u.wait then v = v + u.wait * 3 end
       if u.paid then v = v + 14 end
       if u.doused then v = v + 12 end
@@ -63,6 +67,7 @@ local function value(S, talker)
     end
   end
   for i, n in pairs(S.bag) do v = v + n * 2 end
+  if S.stills then v = v + S.stills * 25 end
   -- what is about to happen
   for _, f in ipairs(F.foes(S)) do
     local it = F.intent(S, f)
@@ -94,6 +99,20 @@ local function novice(S, S2)
         if not done and t.side == 2 and up(t) and F.kind(t).wrapped then
           if (t.asked or 0) >= 4 then done = B.aloud.say(S, u, F.kind(t).truth:match('^[^,]+'))
           elseif (S.asks or 0) ~= S.round then for _, l in ipairs(F.lines(S, u, t)) do if l.n == 1 and not done then done = F.speak(S, u, t, l); S.asks = S.round end end end
+        end
+      end
+      for _, t in ipairs(S.units) do           -- what they have been told to do: report what is so, and fetch back what was taken
+        if not done and t.side == 2 and up(t) and t.want == u.id and not t.knows and F.kind(t).family == 'porters' then
+          for _, l in ipairs(F.lines(S, u, t)) do
+            if not done and not l.l.text:find('quiet') then
+              local T = copy(S); F.speak(T, T.units[u.id], T.units[t.id], l)
+              if T.units[t.id].gone then done = F.speak(S, u, t, l) end
+            end
+          end
+        end
+        if not done and t.has and t.of == u.id and u.lost and u.lost[d] then
+          if F.can_push(S, u, t) then done = F.push(S, u, t)
+          else local q, bd; for _, w in ipairs(F.reach(S, u)) do local x = dist(w, t) + w.harm; if not bd or x < bd then q, bd = w, x end end if q and bd < dist(u, t) then done = F.move(S, u, q) end end
         end
       end
       for _, t in ipairs(S.units) do

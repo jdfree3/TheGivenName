@@ -13,7 +13,7 @@ import packer, scenes, shrink
 build, SEALED = Path(sys.argv[1]), ROOT / 'sealed/data'
 (build / 'data').mkdir(exist_ok=True)
 packer.engine(build)
-for p in ('trades.lua', 'people.lua'):                 # the late rules, still in the Lab. They come in with Stage 5
+for p in ('trades.lua', 'people.lua', 'boss.lua'):                 # the late rules, still in the Lab. They come in with Stage 5
     (build / 'src' / p).unlink()
 for src, name in (('1', 'cast'), ('2', 'day'), ('3', 'yard')):
     (build / 'src' / (name + '.lua')).write_text((SEALED / (src + '.lua')).read_text())

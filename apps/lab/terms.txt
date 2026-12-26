@@ -6,3 +6,19 @@ m.copies	Copies		It does what its hero did last, to whoever is nearest. It hits 
 m.mends	Mends		If the last thing you did was to help somebody, it helps one of its own: 6 life.
 m.mutters	Mutters		If the last thing you did was to speak, it says that over to itself and does nothing.
 t.wrapped	Covered up		All harm to it comes to nothing. It can still be dazed, pinned, spoken to and got away from.
+f.porter	A Night Porter	theirs	It has come to relieve one of you, and nobody else, and it does no harm. If it is told something true about tonight by the one it came for, it writes that down and goes home.
+f.lend	Mr Lend	theirs,heavy,post	He lends money on things. What he hits comes off, and he hangs it up. Three things from the bag will buy it all back. He is also not quite sure what he is worth himself.
+f.treasurer	The Treasurer	theirs,account	He cannot be hurt. Harm to him is entered, and charged to one of you. When everybody has settled he shuts the book, and takes his men with him.
+f.guest	A Stone Guest	theirs,heavy,looking	It is a statue, for as long as somebody is looking. It is not one when nobody is.
+m.relieves	Relieves	standin	A touch, and no harm. Whoever it came for goes off, and it stands in their square on your side until the end of the next turn. If all of you are off at once you have lost.
+m.signs	Signs		After it has been back a moment it signs the book, and does nothing else that turn.
+m.takes	Takes	post	Harm to somebody beside him: 5, and 3 more for each thing that is hanging on a post. If it lands, one of their three buttons comes off, and is hung on an empty post.
+m.charges	Charges	account	When there is 10 or more in the book he charges 10 of it, with no roll, to whichever of you has the most life and has not settled yet. The rest stays in the book.
+m.bills	Bills		5 harm to somebody beside him, while there is not yet enough in the book to charge.
+m.falls	Falls	looking	11 harm to somebody beside it, if nobody is looking.
+s.takedown	Take down	post,action	Take what is hanging on a post beside you. There is no roll. Whoever it came off has it back at once.
+t.wall	Building		Nobody walks through it, and nothing is thrown, aimed or said through it. How far it is to somebody is counted round it.
+t.post	Post		Something of yours that is hanging on a post cannot be used until it is taken down. Any of you can do that, from beside it.
+t.account	Account		Each of you has one. It is settled by taking a charge and still being on your feet, or by handing something over.
+t.looking	Looking		Each of you looks at the nearest one you can see. You cannot see round a building, or through fog, and nobody looks while they are under. The dotted line shows it.
+t.standin	Standing in		On your side for a turn. It does 8 harm, with no roll, to a foe within 3 squares. Then whoever it relieved comes back with 4 more life.

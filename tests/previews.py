@@ -42,14 +42,12 @@ def lab():
         G.mode = 'more'; G.list_of = None; A.H.refresh(True); h.run(1500)
         q = min((q for q in A.U.hits.values() if q[3] == 480 and q[2] > 480), key=lambda q: q[2]); h.answer(word); h.tap(200, int(q[2] + q[4] / 2))
     A.open('home'); see(False)
-    A.open('full'); see(False)
-    H.trade, H.way, H.level = 'tide', 'spring', 6
-    A.open('hall'); see(False); H.fight = 'stair'; A.open('hall2'); see(False); H.salt = 8; A.open('salt'); see(False); H.salt = 0
-    fight('slip', 'd', 2); G.mode = 'craft'; see(False); G.mode = 'act'; say('Cold Harriet'); see(False)
-    S = fight('sheet', 'n', 3); G.tgt = 5; G.say = None; G.changed(); see(False)      # not what it is: he is to find that out
-    S = fight('under', 'd', 4); S.units[1].last = 'douse'; G.tgt = next(u.id for u in S.units.values() if u.of == 1); G.say = None; G.changed(); see(False)
-    S = fight('stair', 'n', 1); G.sure = True; G.end_turn(); see(False); G.mode = 'act'; G.say = None; u = S.units[1]; S.units[5].gone = 'left'; u.c, u.r = 1, 0; G.changed(); see(False)
-    A.G.S = None; A.open('home'); A.walk('tuck'); see(False)
+    H.fight = 'lend'; A.open('hall2'); see(False); A.fire(); see(False); A.FIRE.at = 'tuck'; A.open('speak'); see(False)
+    S = fight('shift', 'n'); p = [u for u in S.units.values() if u.kind == 'porter']; p[1].c, p[1].r, p[1].knows = 1, 0, True; A.F.their_turn(S); G.tgt = p[1].id; G.say = None; G.changed(); see(False)
+    S = fight('lend', 'd'); A.Bo.peg(S, S.units[1]); A.Bo.peg(S, S.units[2]); S.units[1].c, S.units[1].r = 3, 1; G.tgt = next(u.id for u in S.units.values() if u.has); G.say = None; G.changed(); see(False)
+    S = fight('fund', 'n'); t = next(u for u in S.units.values() if u.kind == 'treasurer'); A.F.hurt(S, t, 14, S.units[1]); G.tgt = t.id; G.say = None; G.changed(); see(False)
+    S = fight('guests', 'd'); G.sel = 2; S.units[2].c, S.units[2].r = 2, 0; G.tgt = next(u.id for u in S.units.values() if u.kind == 'guest'); G.say = None; G.changed(); see(False)
+    A.G.S = None; A.open('home'); A.open('big'); see(False); A.ANS.full = None
     save('lab', o, 4)
 
 

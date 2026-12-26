@@ -295,7 +295,7 @@ class PC:
 
 def alike(h, S):
     """no two people or creatures on a board may be drawn from the same picture, whichever way they face and whoever has gone under"""
-    A = h.api; units = [u for u in S.units.values() if u.kind not in ('rock', 'barrel', 'hull')]; was = [u.under for u in units]
+    A = h.api; units = [u for u in S.units.values() if u.kind not in ('rock', 'barrel', 'hull', 'post', 'wall')]; was = [u.under for u in units]
     def look():
         names = [A.G.shape(S, u, False) for u in units]; assert len(set(names)) == len(names), names
         for u, n in zip(units, names):

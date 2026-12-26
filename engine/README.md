@@ -18,6 +18,7 @@ Shared by both apps. `apps/*/prebuild.py` copies these modules into the build, s
 | `foes.lua` | What each kind of foe means to do, does, and can be told |
 | `trades.lua` | All eight trades, the sixteen callings and the four schools: every working, and what belongs to whom |
 | `people.lua` | Puts a fighter together from a trade, a level, a calling, a school, Salt, and what was left behind on the walk home |
+| `boss.lua` | Four rules that a fight can have of its own, for whoever has the name for them, and the square of building. Not in the game yet |
 | `aloud.lua` | Names said aloud: what was typed, whether slips are forgiven, and what answers. Each app fills in its own names |
 | `teach.lua` | The yard where fighting is learned, and the pages behind the heading of a fight. The words of the yard come from the app |
 | `words.lua` | What happened, as sentences. The foes' own lines come from a `words.txt` |
@@ -87,6 +88,8 @@ A page that does not fit runs on to another leaf by itself. `python3 tools/scene
 nowhere, pages nobody can reach, missing pictures, dashes, straight quotes and exclamation marks. It prints codes only.
 
 ## Fights
+
+A place can leave squares out: `shape` is five rows of six, with `#` for floor, and `slab` is the name of its picture (`SHAPES` in `boards.py` in the workshop, and `packer.boards`). A building is a unit called `wall`, one for each square.
 
 A fight is a list of units and some ground, as in `apps/lab/app/src/cast.lua`. A foe is an entry in `foes.lua`: `plan` says
 what it means to do, `do_<what>` does it, and `says` holds the lines that can be tried on it. The word over its head comes

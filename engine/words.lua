@@ -32,6 +32,7 @@ local function fill(s, S, v)
   s = s:gsub('{(%a+)}', function(k)
     if k == 'Ts' then return you(v.T) and 'your' or W.name(v.T) .. '\u{2019}s' end
     if k == 'n' then return tostring(v.n or 0) end
+    if k == 's' then return v.s or '' end
     local x = v[k]
     return x and W.name(x) or ''
   end)
@@ -90,6 +91,13 @@ local PLAIN = {
   wrapped = 'It goes into {A}, and nothing comes of it.',
   rises = 'The water comes up another row.',
   climbed = '{A} [go|goes] up the stair, and [do|does] not look round.',
+  entered = 'It goes in the book: {n}.',
+  settled = 'That settles the account of {A}. Still open: {n}.',
+  pegged = '{s} comes off {A}, and is hung on a post.',
+  mine = '{A} [take|takes] {s} down off the post, and [have|has] it back.',
+  redeemed = '{A} [take|takes] {s} down off the post, and {B} [have|has] it back.',
+  given = '{A} [have|has] {s} back.',
+  rested = '{A} [come|comes] back on, {n} life better for the rest.',
   salted = 'It leaves some of itself behind. {A} [have|has] 1 more Salt.',
   hides = '{A} [are|is] not there any more. Nobody saw anybody go.',
   fooled = '{A} [have|has] been told something, and now [look|looks] at a friend in a new way.',
@@ -169,11 +177,12 @@ function W.note(S, l)
   local a, b = l.a and S.units[l.a], l.b and S.units[l.b]
   if l.what == 'dead' then return W.pick(S, a.kind .. '.dead', { T = a }) or fill('{A} [are|is] dead.', S, { A = a }) end
   if l.what == 'tolled' and (l.n or 0) == 0 then return 'Nobody was standing in brine. It is a good bell, though.' end
+  if l.what == 'stills' then return 'That is ' .. l.n .. ' of ' .. F.DEPTH[S.depth].waits .. '.' end
   if l.what == 'more' then return l.n == 1 and 'Somebody has come in with it.' or 'Some more have come in with it.' end
   if l.what == 'dragged' then return fill(l.n == 1 and '{A} [come|comes] a square nearer.' or '{A} [come|comes] {n} squares nearer.', S, { A = a, n = l.n }) end
   if l.what == 'burned' and (l.n or 0) == 0 then return nil end
   local t = PLAIN[l.what]
-  return t and fill(t, S, { A = a, B = b, n = l.n }) or nil
+  return t and fill(t, S, { A = a, B = b, n = l.n, s = l.s and F.SKILL[l.s].name }) or nil
 end
 function W.notes(S, log)
   local o, burned = {}, {}
@@ -220,7 +229,7 @@ function W.event(S, e)
 end
 
 ------------------------------------------------------------------ the word over a head, and the same thing said in full
-local SHORT = { turns = 'at its own', spoiled = 'lost', flees = 'flees', lured = 'looks', squeeze = 'holds', attends = 'pecks', lights = 'fire', cuts = 'cuts', home = 'leaves', drifts = 'dark' }
+local SHORT = { turns = 'at its own', spoiled = 'lost', flees = 'flees', lured = 'looks', squeeze = 'holds', attends = 'pecks', lights = 'fire', cuts = 'cuts', home = 'leaves', drifts = 'dark', keeps = 'watched', signs = 'signs' }
 function W.label(it)
   local s = SHORT[it.what] or it.what
   if it.n then s = s .. ' ' .. it.n end

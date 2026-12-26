@@ -215,3 +215,61 @@ hall.light	You know this one as well. Mrs Tallow is counting the oil. “My aunt
 hall.sheet	Two Wreckers have carried something up the beach, and stood it on the sand with a sheet over it. It is taller than either of them. They were paid extra not to ask. Nothing you do will hurt it until one of you says aloud what it is, and it does not like to be kept waiting.
 hall.under	Four people in paper ruffs have been watching from the dunes, and writing things down. Now they come down and stand across from you, one each, and stand the way you stand. Whatever one of you does last, the one who is you will do next. Now and then one of them stops, and listens for clapping.
 hall.stair	The tide has turned, and there is one stair off this beach. The water will take a row of squares every round, from the right, and Callers are coming in with it. Two Wreckers have got to the stair first, and are charging. You do not have to beat anybody. Get everybody to the stair, one at a time, and go up.
+# four more with a rule of their own (five.lua)
+porter.relieves	{F} taps {T} on the shoulder, and stands where {T} stood. {T} [go|goes] off, yawning.
+porter.relieves	“You can go,” says {F}, quite kindly, and takes the place of {T}. {T} [find|finds] that {T} [have|has] gone.
+porter.misses	{F} holds out the candle for {T} to take. {T} [do|does] not take it.
+porter.misses	{F} says that it is time. {T} [say|says] that it is not, and [look|looks] so sure that {F} checks.
+porter.comes	{F} comes toward {T} in carpet slippers, with one hand round the candle.
+porter.comes	{F} is coming for {T}. It stops on the way to wind a watch.
+porter.signs	{F} signs the book, and blots it, and looks for the place where the time goes.
+porter.waits	{F} has come to relieve {T}, and somebody has done it already. It waits.
+porter.helps	{F} does the work of whoever it relieved, by the book, and does it to {T}.
+porter.idles	{F} has stood where it was put, and seen nothing, and will say so in the book.
+porter.dazed	{F} has gone to sleep standing up. The candle has not.
+porter.dead	{T} lies down as if there were a bed there. The candle goes out by itself.
+say.r_hurt	{U} [report|reports] that somebody is hurt. {F} looks, and nods, and writes it down. Then it goes home to bed.
+say.r_barrel	{U} [report|reports] that the barrel is over. {F} puts a finger in the oil, writes down “oil,” and goes home to bed.
+say.r_fire	{U} [report|reports] a fire. {F} holds the candle up to see it by, writes it down, and goes home to bed.
+say.r_off	{U} [report|reports] that somebody has gone off already. {F} finds the name in the book, ticks it, and goes home to bed.
+say.untrue	{F} looks round. It is not so, and it does not write it down. It looks at {U} over the candle. It will not miss next time.
+lend.takes.hit	Mr Lend hits {T} with the stick, once, and holds out his other hand for what comes off.
+lend.takes.hit	“Let us see what you have got,” says Mr Lend, and shakes {T} until something drops.
+lend.takes.miss	Mr Lend swings the three brass balls at {T}. They go round, and he has to go round with them.
+lend.takes.miss	Mr Lend makes {T} an offer. {T} [duck|ducks].
+lend.comes	Mr Lend walks toward {T}, looking at {T} the way that people look at a clock they may not buy.
+lend.waits	Mr Lend polishes one of the balls on his sleeve, and waits for trade.
+lend.dazed	Mr Lend is holding a coin up to the light, and biting it, and holding it up again.
+lend.dead	Mr Lend sits down on the step of his own shop. The bell over the door rings, and nobody comes.
+say.bought	{U} [put|puts] three things in his hand, one after another. He weighs them. He takes everything down off the posts, turns the card in the window to SHUT, and goes in.
+say.himself	{U} [ask|asks] what he would give for himself. He gets out his glass, and looks himself over, and names a figure. It is not much. He writes out the ticket, pins it to his own coat, and goes and stands in the window. Everything on the posts comes down.
+say.nohimself	{U} [ask|asks] what he would give for himself. “I am not for sale,” says Mr Lend. He says it a little too fast.
+treasurer.charges	The Treasurer adds it up, and reads out the name at the foot of the column. It is {T}.
+treasurer.charges	The Treasurer tears off a page, and folds it, and gives it to {T} with a small bow. It weighs a good deal.
+treasurer.bills.hit	The Treasurer presents {T} with a bill. He presents it with the whole weight of the ledger.
+treasurer.bills.miss	The Treasurer brings the ledger down where {T} [were|was], and loses his page.
+treasurer.comes	The Treasurer comes along the jetty toward {T}, adding up as he walks.
+treasurer.shuts	There is nobody left who owes anything. The Treasurer shuts the book, and looks quite lost without it.
+treasurer.waits	The Treasurer sharpens his pen. There is nobody here to charge.
+treasurer.dazed	The Treasurer has lost count, and starts again from the top.
+treasurer.dead	The Treasurer lies down on his own ledger, to keep the place.
+say.inkind	{U} [settle|settles] up, in kind. The Treasurer turns it over twice, writes it in, and draws a line under the name.
+say.dispute	{U} [put|puts] a finger on the last item, and [ask|asks] what that is. The Treasurer cannot read it either. He crosses out half.
+say.nodispute	{U} [dispute|disputes] the last item. The Treasurer has a note of it, and a note of who was there, and a note of the weather.
+guest.falls.hit	Nobody was looking. The Stone Guest is suddenly beside {T}, leaning, and then it is not leaning any more.
+guest.falls.hit	There is a sound like a drawer being shut. A Stone Guest has moved one arm, and {T} [were|was] under it.
+guest.falls.miss	A Stone Guest comes down where {T} [were|was]. When everybody looks round it is standing up again, as if it had always been there.
+guest.comes	One of the Stone Guests is nearer than it was. Nobody saw it do that.
+guest.comes	A Stone Guest is not where it was. It is looking the other way, and there is a scrape in the sand behind it.
+guest.all	Not one of the Stone Guests has moved. You can hear them not moving.
+guest.given	They have been looked at for too long. One after another the Stone Guests turn their faces away, and will not play any more.
+guest.waits	A Stone Guest stands in the garden, being a statue.
+guest.dazed	A Stone Guest has one foot off the ground, and would like nobody to mention it.
+guest.dead	A Stone Guest goes over sideways, and is four pieces, and a hand.
+say.dance	{U} [ask|asks] it to dance. It is made of stone, and it blushes: you can see it come up the marble. It will not move at all this turn.
+say.nodance	{U} [ask|asks] it to dance. It was going to anyway.
+lost.off	All four of you have been relieved. You wake up in four beds, in a row, tucked in, with the candles out. It is the middle of the afternoon.
+hall.shift	Four Night Porters have come down the beach with candles, in nightcaps. Each has come to relieve one of you, and nobody else, and none of them means any harm. Whoever is touched goes off for a turn, and the porter stands in, on your side. If all of you are off at once, that is that. Or hand over properly: stand within 2 squares of the one who has come for you, and report something. It has to be true, and each thing is only news once.
+hall.lend	There is a shop at the top of the lane, with four posts outside. Mr Lend is in front of it with a stick. What he hits comes off, and he hangs it on a post, and until somebody takes it down you cannot use it. He hits harder for everything that is hanging there. Stand beside a post, tap it, and tap Take down. Nobody can reach through a house: you have to go round.
+hall.fund	The Treasurer has set up his desk at the end of a short jetty. You cannot hurt him. Whatever you do to him he enters in a book. Once it comes to 10 he charges 10 to whichever of you has the most life and still owes. If they are standing after that, they have settled. Settle all four, and he shuts the book. He will also take a bandage or a bag of salt, twice.
+hall.guests	There is a summer house in the Winter Gardens, and four Stone Guests round it who were not on the lawn yesterday. They cannot move while they are looked at. Each of you looks at the nearest one you can see, and nobody can see round a house. The dotted line shows who is looking where. Finish three turns with all four of them looked at, and they will give it up.

@@ -209,7 +209,7 @@ One roll does everything: **a d20, plus an attribute, plus a knack, plus help, a
 
 ## Combat
 
-Four of you fight on a board six squares by five. It is seen from a corner, with your side along the near left edge, and everybody turns to face whoever is nearest. A white base underfoot is yours, a black one is theirs, and a gray one belongs to nobody. Every throw is shown as a small die, in the same colors. (The picture below was drawn before that, and is flat.) Your side acts, in any order you like, then theirs. A fight lasts four to six rounds and about six minutes.
+Four of you fight on a board of up to six squares by five. It is seen from a corner, with your side along the near left edge, and everybody turns to face whoever is nearest. A white base underfoot is yours, a black one is theirs, and a gray one belongs to nobody. Every throw is shown as a small die, in the same colors. (The picture below was drawn before that, and is flat.) Your side acts, in any order you like, then theirs. A fight lasts four to six rounds and about six minutes.
 
 ### Your turn
 
@@ -246,6 +246,18 @@ Each kind of foe has 12 to 20 captions, chosen by what happened and to whom, so 
 | Salt | The drowned will not cross it | Brine washes it away |
 
 Barrels, masts, ice, ladders and the edges of things can be pushed, dropped or cut.
+
+### Buildings, and boards of other shapes
+
+Asked for by Josh on 26 December 2026, and in Given Lab 0.6.2 the same day, because it turned out to cost very little.
+
+* **Buildings** fill whole squares. Nobody stands on them. How far it is to somebody is counted round a building and never through it, so nothing is thrown, struck, aimed or said through a house. They are drawn low, so that whoever is behind one can be seen from the waist up.
+* **Shapes.** Any of the 30 squares can be left out, so a board can be a jetty, a crossroads, a deck or two rooms and a door. Nobody can be pushed off the edge of one. A gap can be thrown across.
+* Neither needs new rules for the player, because a foe still shows what it means to do and who it can reach.
+
+![Two boards from the Lab: a lane with houses on it, and a garden with a summer house in the middle](images/two-boards-with-houses-on-them.png)
+
+What it is for: a street should not feel like a beach. A narrow way makes the Breakwater matter. A corner makes it matter who can see whom.
 
 ### Breakers
 
@@ -431,3 +443,30 @@ Title, depth, people, opening, mask, trade, yard, chart, place, talk, check, bat
 ### The lock screen
 
 It is optional. It shows the time, the tide table, and one line about what your companions are doing while you are away. The reader holds one lock screen app at a time, so choosing it replaces Word of the Day.
+
+## Parking lot
+
+Ideas that are wanted and are not being built yet. Each says what it would cost, and what would have to be known first. When one is taken out of here it goes into the [build process](build-process.md).
+
+### Boards with more squares than thirty
+
+Asked for by Josh on 26 December 2026, with buildings and odd shapes, which are built. More squares are parked. There are three ways to have them.
+
+| Way | How it would play | What it costs | What to find out first |
+|---|---|---|---|
+| **A. Eight by six, all on the page** | 48 squares. Everything is three quarters of the size | A second set of every figure, about 150 KB in the package. The labels over heads take up more of the board. Squares shrink from 61 by 47 dots to 46 by 36 | Can a finger hit them, and can everybody still be told apart. Given Lab 0.6.2 has a page for it, called A bigger board: twelve taps |
+| **B. A window on a larger place** | Thirty squares are shown at a time, and the board moves along when somebody walks to the edge | Every move of the window is a whole new picture, a little under a second at worst. Foes out of sight have to be shown at the edge. You cannot plan with what you cannot see, and seeing what everybody means to do is the heart of these fights | Whether anybody would like it. It is the weakest of the three |
+| **C. Rooms, one after another** | A fight goes through a door from one board to the next. Whoever goes through is on the new board, and what was left behind stays behind | Little. The Last Stair already lets people leave a board one at a time, and boards can have any shape | How a fight that is split in two reads, and what happens to somebody who stays |
+
+![The same figures on a board of eight by six](images/a-bigger-board.png)
+
+What we would do now: C for the one or two large set pieces, because it costs least and is a story as well. A only if the twelve taps go well, and then for a battle in a town. Not B.
+
+### Smaller things
+
+| Idea | From | Waiting for |
+|---|---|---|
+| Buildings that can be gone into, or climbed | The houses in 0.6.2 | Whether plain houses are fun first |
+| Walls that can be knocked down, by a Breakwater or a barrel | The same | The same |
+| Doors and gates that somebody has to hold | Boards of other shapes | A place in the story that wants one |
+
