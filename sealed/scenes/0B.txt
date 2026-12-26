@@ -6,8 +6,9 @@
 .tag a It is white out here from edge to edge. A week of it will take your eyes.
 .tag b So everybody wears a mask. In Tolcarrow they call it your outdoors.
 .tag c You cut your own, out of whalebone, of which there is no shortage. How do you cut the eyes?
-.tag note Tap one to try it on. A thick frame is the one you have. None of them is wrong, and they only change how you look.
-.tag d The mark is not up to you. Somebody who knows you has to put it on. The Reeve has got the ink down already.
+.tag e And what do you fix to it?
+.tag note Tap one to try it on. Tap a prop a second time to take it off. All of this only changes how you look.
+.tag d The mark is not up to you. Somebody who knows you has to put it on.
 .turn 02 Hold still
 
 .page 02 kind=draw

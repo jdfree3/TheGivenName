@@ -129,6 +129,8 @@ Everybody on the dry sea wears a mask against the glare. The coast calls it your
 
 - **You cut the eyes.** There are four shapes. They change the picture and nothing else.
 
+- **You fix something to it.** A starfish, a whelk, a branch of coral, a row of bone hooks, an urchin or a fork, or nothing. This too is only for looks. Nobody else in the game wears any of the six.
+
 - **The Reeve puts on the mark.** She says hold still, and your finger is hers. You draw whatever she draws. There are six she already knows, each with a line of her own, for anyone who would rather not.
 
 - **You say what it is.** The game cannot tell a heron from a teapot, so she asks, and you type a word. Strangers call you by it: here comes the one with the heron.
@@ -415,6 +417,12 @@ No picture in the game shows a living face. A pale mask with one bold mark reads
 5. **Shapes come from tools and wreckage.** No mask copies one that a real people holds sacred.
 
 6. **When a mask comes off, the picture looks away.** There are no exceptions.
+
+### No two alike
+
+In one picture no two people have the same pose, and no two creatures either. That goes for the plates, for the board, where foes who come in numbers are drawn three ways, and for the small masks under a fight, which are each held at their own angle. Josh asked for this on 26 December 2026.
+
+A picture that is meant to be empty still has to be a picture. A line across a white page looks like something that did not load.
 
 ### Screen list
 

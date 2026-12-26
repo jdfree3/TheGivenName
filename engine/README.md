@@ -32,7 +32,7 @@ The Lab's invented day is in `apps/lab/scenes`.
 
 ```
 .scene 9Z Title of the heading | Note at its right
-.plate name of a picture, or blank, or none
+.plate name of a picture, or none
 
 .page 01 T                     a page; the letter is a cut initial
 First paragraph, on one line or several.

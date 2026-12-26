@@ -14,7 +14,7 @@ Merrin is there already, with her knees drawn up. So is Jory. You are a little s
 ?sq_kin Somebody has left a mug on the plank, with some water in it. Or it may be that nobody left it.
 .turn 02 Sit down
 
-.plate blank
+.plate 1z02
 .page 02 T
 There is a line along the edge of the world. It is very thin, and a little darker than the sky. It was not there yesterday.
 

@@ -111,7 +111,7 @@ You know where the fifth one is. It is in your pocket, because you were the one 
 .item A horn button | It does nothing. Keep it.
 .turn 15
 
-.plate blank
+.plate 0a15
 .page 15 I
 In the morning the tide goes out. Nobody remarks on it. It is what tides do.
 

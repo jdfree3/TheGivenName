@@ -175,10 +175,14 @@ def fight_art(pk, both, one):
     """the slab, the ground tiles (g<kind><shape>), and the figures: f05 faces left, f05r faces right"""
     pk.picture('slab', pic('isboard'))
     for k in sorted(set(both) | set(one)):
-        old = not (shop() / 'img' / ('is_l%02da.png' % k)).exists()
-        pk.figure('f%02d' % k, pic('sp%02da' % k if old else 'is_l%02da' % k), pic('sp%02dm' % k if old else 'is_l%02dm' % k))
-        if k in both:
-            pk.figure('f%02dr' % k, pic('is_r%02da' % k), pic('is_r%02dm' % k))
+        if not (shop() / 'img' / ('is_l%02da.png' % k)).exists():
+            pk.figure('f%02d' % k, pic('sp%02da' % k), pic('sp%02dm' % k))
+            continue
+        for way in ('', 'b', 'c', 'd'):                   # f12b and f12c: the second and the third of a kind, who do not stand as the first does
+            for side, r in (('l', ''), ('r', 'r'))[:2 if k in both else 1]:
+                n = 'is_%s%02d%s' % (side, k, way)
+                if way == '' or (shop() / 'img' / (n + 'a.png')).exists():
+                    pk.figure('f%02d%s%s' % (k, way, r), pic(n + 'a'), pic(n + 'm'))
     for n in ('basew', 'baseb', 'baseg', 'basewbig', 'basebbig', 'diew', 'dieb'):
         pk.figure(n.replace('die', 'small'), pic('is_%sa' % n), pic('is_%sm' % n))
     pk.figure('bank', pic('is_banka'), pic('is_bankm'))
@@ -223,6 +227,20 @@ def look_art(pk, faces=(), small=None):
         piece('mk' + f, 'lk_m_' + f)
     for f in faces:
         piece('fc' + f, 'lk_f_' + f)
+
+
+def mask_props(pk):
+    """what the player can fix to their mask. pr1l0, pr1l1: the first of them, on the mask held level, in pieces of 96"""
+    for n in range(1, 7):
+        for v in 'ludf':
+            a, m = pic('pr%d%sa' % (n, v)), pic('pr%d%sm' % (n, v))
+            xs = np.where(m.any(0))[0]
+            for i, x in enumerate(range(xs[0], xs[-1] + 1, 96)):
+                part = np.zeros_like(m)
+                part[:, x:x + 96] = m[:, x:x + 96]
+                pk.figure('pr%d%s%d' % (n, v, i), a, part)
+        for v in 'si':
+            pk.figure('pr%d%s' % (n, v), pic('pr%d%sa' % (n, v)), pic('pr%d%sm' % (n, v)))
 
 
 def words(build, path):

@@ -200,6 +200,49 @@ def every_screen():
     assert dear[0][0] <= 150000
 
 
+def dressed():
+    """the six things that can be fixed to your mask: chosen, taken off, saved, over the ink, and wherever the mask is"""
+    h = PC(BUILD, native=ALL); A = h.api; B, M = A.B, A.M
+    A.begin(); B.S.name, B.S.mark = 'Wyn', 'heron'; dear = 0
+    def at(c): B.go(c); A.H.refresh(True); h.run(1500); h.trouble(); return h.shot()
+    def spots(): return [q for q in A.U.hits.values() if q[4] == 62]
+    for eyes in range(1, 5):
+        B.S.eyes = eyes; bare = {c: at(c).tobytes() for c in ('0B01', '0B02', '0B04')}; looks = {c: {bare[c]} for c in bare}
+        for i in range(1, 7):
+            at('0B01'); assert B.S.prop == 0 and len(spots()) == 6
+            q = spots()[i - 1]; dear = max(dear, h.cost(lambda: h.tap(int(q[1] + 30), int(q[2] + 30)))); h.run(1500); h.trouble(); assert B.S.prop == i
+            s = B.load_text(B.save_text()); assert s.prop == i
+            for c in bare: looks[c].add(at(c).tobytes())
+            at('0B01'); q = spots()[i - 1]; h.tap(int(q[1] + 30), int(q[2] + 30)); h.run(1500); assert B.S.prop == 0
+        assert all(len(v) == 7 for v in looks.values()), 'two of them look the same'
+    assert B.load_text(re.sub('prop=.*\n', '', B.save_text())).prop == 0, 'an old save has nothing on it'
+    assert max(float(o[2]) for o in h.panel if o[0] == 'text') < 760
+    # ink that is drawn across it lies underneath
+    for i in range(1, 7):
+        B.S.prop, B.S.ink = i, ''; M.leave(); a = at('0B02').crop((42, 128, 442, 528)); x = [q for q in A.U.hits.values()]
+        m = Image.open(ROOT / ('sealed/workshop/img/pr%dfm.png' % i)).convert('L'); on = Image.new('L', (400, 400), 255)
+        for y in (60, 90, 120, 150, 190): h.stroke([(60, 126 + y), (240, 126 + y + 6), (420, 126 + y)])
+        dear = max(dear, h.cost(lambda: h.stroke([(150, 300), (240, 420), (330, 300)])))
+        b = h.shot().crop((42, 128, 442, 528)); assert a.tobytes() != b.tobytes()
+        assert Image.composite(a, on, m).tobytes() == Image.composite(b, on, m).tobytes(), 'ink on top of number %d' % i
+    # and in a fight, on the small one
+    born(h); A.T.join(JOIN[0]); show(h, KNOW['fight'][0]); press(h, -1); assert A.screen() == 'fight'; seen = set()
+    A.G.sel = 2
+    for i in range(7): B.S.prop = i; A.G.changed(); A.H.refresh(True); h.run(1500); h.trouble(); seen.add(h.shot().crop((0, 700, 484, 804)).tobytes())
+    assert len(seen) == 7, len(seen)
+    assert dear <= 150000, dear
+    print('dressed: 6 things on 4 cuts of the eyes, on, off, saved and in a fight; dearest %d' % dear)
+
+
+def poses():
+    n = 0
+    for p in PEOPLE:
+        for f in ENDS:
+            h = PC(BUILD, native=ALL); A = h.api; born(h, 2, p, 'bell'); A.T.join(JOIN[0]); A.T.join(JOIN[1])
+            A.L.fight(f); assert A.screen() == 'fight'; n += alike(h, A.G.S)
+    print('poses: %d figures in %d fights, nobody like anybody else' % (n, len(PEOPLE) * len(ENDS)))
+
+
 def yard():
     """every page of the lesson, in both sizes and both looks"""
     n = 0
@@ -459,7 +502,7 @@ def slow(n):
 if __name__ == '__main__':
     q = 'quick' in sys.argv
     t = time.time()
-    parish(); who_does_what(); yard(); by_the_hour(); every_page(); every_screen(); asking(); puts_down()
+    parish(); who_does_what(); dressed(); poses(); yard(); by_the_hour(); every_page(); every_screen(); asking(); puts_down()
     tellings(24 if q else 150, 1 if q else 4, 8 if q else 30)
     for s in range(1 if q else 4): wild(300 if q else 1000, s)
     slow(80 if q else 200)

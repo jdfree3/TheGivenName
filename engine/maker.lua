@@ -2,6 +2,10 @@
 local P, U, H, K, B = require('pics'), require('ui'), require('host'), require('ink'), require('book')
 local M = {}
 local EYES = { 'Slit', 'Round', 'Low', 'Wide' }
+-- what can be fixed to it. Nobody else in either game may wear one of these (sealed/workshop/art/props.py)
+local PROPS = { 'A starfish', 'A whelk', 'Coral', 'Bone hooks', 'An urchin', 'A fork' }
+M.PROPS = PROPS
+local function prop(view) return B.S.prop > 0 and 'pr' .. B.S.prop .. view or nil end
 local SIX = { 'Thumb', 'Ladder', 'Rain', 'Two tides', 'Fishbone', 'Button' }
 local pen, six, said, board = 2, false, nil, nil
 local asked = false                             -- the keyboard was offered once; nobody has to type
@@ -17,18 +21,20 @@ M.kept = kept
 function M.face(gg, slot, tilt, x, y)
   local l, v = kept()
   local pic = ({ level = 'ml', up = 'mu', down = 'md' })[tilt] .. (B.S.eyes - 1)
-  if not K.portrait(gg, slot, 'you', pic, tilt, x, y, l, v) then gg:rect(x, y, 180, 210, { line_width = 1 }) end
+  if not K.portrait(gg, slot, 'you', pic, tilt, x, y, l, v, prop(({ level = 'l', up = 'u', down = 'd' })[tilt])) then gg:rect(x, y, 180, 210, { line_width = 1 }) end
 end
 
 -- the same on the small mask in a fight, which was cut 3 px from the edge of its picture
 local tiny, tinyver
 function M.small(b, x, y)
   local l, v = kept()
-  if #l == 0 then return end
+  local on = prop('s')
+  if #l == 0 then if on then b:stamp(on, x, y) end return end
   if tinyver ~= v then tiny, tinyver = K.bent('you', 'level', l, .4), v end
   local o = {}
   for i, p in ipairs(tiny) do local q = {}; for k = 1, #p, 2 do q[k], q[k + 1] = p[k] + x + 3, p[k + 1] + y + 3 end; o[i] = q end
   b:pen('w' .. v, o, 5, true); b:pen('b' .. v, o, 2)
+  if on then b:stamp(on, x, y) end
 end
 
 local S = {}
@@ -37,16 +43,26 @@ function S.eyes(gg, p, o)
   local top, w = U.y + 10, U.r - 212
   local y = U.para(gg, 212, top, w, p.tag.a) + 8
   U.para(gg, 212, y, w, p.tag.b)
-  y = U.para(gg, U.l, top + 222, U.w, p.tag.c) + 8
+  y = U.para(gg, U.l, top + 218, U.w, p.tag.c) + 6
   local b, late = U.sheet(y), nil
-  for i = 1, 4 do U.pick(b, U.l + (i - 1) * (U.w + 8) // 4, y, U.w // 4 - 6, 48, EYES[i], B.S.eyes == i, function() if B.S.eyes == i then return false end B.S.eyes = i end) end
-  y = y + 48 + 16
-  if B.set.lessons then local h; late, h = U.note(b, gg, U.l, y, U.w, p.tag.note); y = y + h + 16 end
+  for i = 1, 4 do U.pick(b, U.l + (i - 1) * (U.w + 8) // 4, y, U.w // 4 - 6, 42, EYES[i], B.S.eyes == i, function() if B.S.eyes == i then return false end B.S.eyes = i end) end
+  y = y + 42 + 8
+  local ask, on = y, B.S.prop
+  if on > 0 then b:write(26, U.r, y + 19, PROPS[on], 'r') end
+  y = y + 30
+  for i = 1, 6 do
+    local e, x, w = P.entry('pr' .. i .. 'i'), U.l + (i - 1) * (U.w + 6) // 6, U.w // 6 - 5
+    U.pick(b, x, y, w, 62, not e and PROPS[i]:sub(-4) or nil, on == i, function() B.S.prop = on == i and 0 or i end)
+    if e then b:stamp('pr' .. i .. 'i', x + (w - 64) // 2, y + 2) end
+  end
+  y = y + 62 + 12
+  if B.set.lessons then local h; late, h = U.note(b, gg, U.l, y, U.w, p.tag.note); y = y + h + 10 end
   b:rect(U.l, y, U.w, 3)
-  local y2 = y + 12
+  local y2 = y + 8
   U.buttons(b, { { p.turn.label, function() return o.go(p.turn.go) end, true } }, U.FOOT)
   b:draw(gg)
   M.face(gg, 'mask', 'level', U.l, top + 2)
+  U.para(gg, U.l, ask, U.w, p.tag.e)
   U.para(gg, U.l, y2, U.w, p.tag.d)
   if late then late() end
 end
@@ -59,7 +75,7 @@ function M.front()
     board.changed = function(b) said = nil; save_ink(b); if #b.list == 0 then B.S.mark = '' end end
     board.dry = function() if said ~= 'dry' then said = 'dry'; H.refresh(false) end end
   end
-  board.pic, board.w = 'mf' .. (B.S.eyes - 1), pen
+  board.pic, board.w, board.over = 'mf' .. (B.S.eyes - 1), pen, prop('f')
   return board
 end
 function S.draw(gg, p, o)

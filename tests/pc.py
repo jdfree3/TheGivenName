@@ -5,7 +5,7 @@
 
 Fonts are DejaVu Serif at 19, 23 and 28 px, the sizes that matched photos of the reader (XteinkStuff device notes).
 """
-import re
+import itertools, re
 import base64, os, sys, zlib
 from io import BytesIO
 from lupa import lua55
@@ -286,6 +286,24 @@ class PC:
             f = Image.new('L', (484, 804), 0); f.paste(im, (2, 2)); im = f
         if path: im.save(path)
         return im
+
+
+def alike(h, S):
+    """no two people or creatures on a board may be drawn from the same picture, whichever way they face and whoever has gone under"""
+    A = h.api; units = [u for u in S.units.values() if u.kind not in ('rock', 'barrel', 'hull')]; was = [u.under for u in units]
+    def look():
+        names = [A.G.shape(S, u, False) for u in units]; assert len(set(names)) == len(names), names
+        for u, n in zip(units, names):
+            assert A.P.entry(n), n
+            if not u.under: assert A.G.shape(S, u, True) == n + 'r' and A.P.entry(n + 'r'), n
+    look()
+    ours = [u for u in units if u.side == 1]
+    for k in range(1, len(ours) + 1):
+        for some in itertools.combinations(ours, k):
+            for u in ours: u.under = 2 if u in some else None
+            look()
+    for u, w in zip(units, was): u.under = w
+    return len(units)
 
 
 def sheet(ims, path, cols=5, zoom=0.6):

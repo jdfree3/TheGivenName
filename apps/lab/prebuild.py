@@ -22,7 +22,7 @@ day = (HERE / 'app/src/day.lua').read_text()
 want = {'dieb', 'lchart', 'lflood'} | set(re.findall(r"pic = '(\w+)'", day)) | set(re.findall(r"'(l\w+)'", re.search(r'D\.faces = (.*)', day)[1]))
 for s in sc.values():
     for p in s['pages'].values():
-        want |= {p['plate']} - {'', 'blank'} | ({'l' + p['face'][0]} if p['face'] else set()) | ({'init' + p['cap']} if p['cap'] else set())
+        want |= {p['plate']} - {''} | ({'l' + p['face'][0]} if p['face'] else set()) | ({'init' + p['cap']} if p['cap'] else set())
         if p['face']:
             p['face'] = ('l' + p['face'][0], p['face'][1])
 special = {'lharpoon': 'harpoon'}

@@ -110,36 +110,50 @@ function K.bent(who, tilt, list, zoom)
   end
   return bent
 end
-function K.portrait(gg, slot, who, pic, tilt, x, y, list, ver)
-  if #list == 0 then return P.pic(gg, slot, pic, x, y) end
-  return P.show(gg, slot, pic .. tilt .. ver, x, y, function()
+-- over: something fixed to the mask, which lies on top of the ink. It is stored in pieces of 96: pr1l0, pr1l1
+local function lay(cv, over)
+  for i = 0, 3 do
+    if not P.entry(over .. i) then return end
+    local b, e = P.bytes(over .. i)
+    R.stamp(cv, b, e, 0, 0)
+  end
+end
+function K.portrait(gg, slot, who, pic, tilt, x, y, list, ver, over)
+  if #list == 0 and not over then return P.pic(gg, slot, pic, x, y) end
+  return P.show(gg, slot, pic .. tilt .. ver .. (over or ''), x, y, function()
     local cv = R.from((P.bytes(pic)))
     local bent = K.bent(who, tilt, list)
     for i, s in ipairs(list) do R.stroke(cv, bent[i], K.THIN[s.w] + 3, true) end
     for i, s in ipairs(list) do R.stroke(cv, bent[i], K.THIN[s.w]) end
+    if over then lay(cv, over) end
     return R.bmp(cv)
   end)
 end
 
 ------------------------------------------------------------------ the board you draw on
--- o: who, pic, x, y, list, ver, w (pen), changed() when a stroke is finished or taken back
+-- o: who, pic, over, x, y, list, ver, w (pen), changed() when a stroke is finished or taken back
 local D = {}
 D.__index = D
 function K.board(o) o.ver = o.ver or 1; return setmetatable(o, D) end
 local function front(b)
-  if b.base_name ~= b.pic then b.base, b.base_name, b.done, b.done_n = (P.bytes(b.pic)), b.pic, nil, 0 end
+  local name = b.pic .. (b.over or '')
+  if b.base_name ~= name then
+    b.base, b.base_name, b.done, b.done_n = (P.bytes(b.pic)), name, nil, 0
+    if b.over then local cv = R.from(b.base); lay(cv, b.over); b.base = R.bmp(cv) end
+  end
   -- finished strokes are kept in the picture; only new ones are added to it
   if not b.done or b.done_n > #b.list or b.stale then b.done, b.done_n, b.stale = b.base, 0, nil end
   if b.done_n < #b.list then
     b.last, b.last_n = b.done, b.done_n        -- one step back is kept, for Undo
     local cv = R.from(b.done)
     for i = b.done_n + 1, #b.list do R.stroke(cv, smooth(b.list[i].p), K.PEN[b.list[i].w]) end
+    if b.over then lay(cv, b.over) end         -- ink does not take on it
     b.done, b.done_n = R.bmp(cv), #b.list
   end
   return b.done
 end
 function D:draw(gg)
-  local ok = P.show(gg, 'front', self.pic .. self.ver, self.x, self.y, function() return front(self) end)
+  local ok = P.show(gg, 'front', self.pic .. self.ver .. (self.over or ''), self.x, self.y, function() return front(self) end)
   if not ok then gg:circle(self.x + 200, self.y + 200, 190, { line_width = 1 }) end
   local c = self.cur
   if c and (K.live or not ok) then

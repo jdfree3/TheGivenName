@@ -402,10 +402,21 @@ def touching():
     assert found > 55
 
 
+def poses():
+    """no two in a picture stand alike: neither in the pictures of the pages, nor in a fight"""
+    sys.path.insert(0, str(ROOT / 'sealed/workshop/art')); import poses as art
+    bad, n = art.count(); assert not bad, 'the same pose twice: %s' % bad
+    h = PC(BUILD, native=ALL); m = 0
+    for f in ('low', 'light'):
+        h.api.intro(f); h.api.H.refresh(True); h.run(1500); press(h, -1); m += alike(h, h.api.G.S)
+    near = art.nearest(); assert near[0] > .12, near
+    print('poses: %d figures in the pictures and %d in two fights, each with its own; the two nearest on the board are %s and %s, %.2f apart' % (n, m, near[1], near[2], near[0]))
+
+
 if __name__ == '__main__':
     q = sys.argv[1:] == ['quick']
     t = time.time()
-    words(); terms(); yard(); moved(4 if q else 10); look(); touching(); bases(); fights(6 if q else 30); print('dice shown: %(yours)d of yours, %(theirs)d of theirs' % DICE, '; read about something %d times' % READ[0])
+    words(); terms(); yard(); moved(4 if q else 10); look(); touching(); bases(); poses(); fights(6 if q else 30); print('dice shown: %(yours)d of yours, %(theirs)d of theirs' % DICE, '; read about something %d times' % READ[0])
     for s in range(1 if q else 4): wild(300 if q else 1000, s, native=ALL if s else ())
     wild(200, 9, fail_images=True); wild(200, 10, refuse=['seek'])
     slow(100 if q else 200)

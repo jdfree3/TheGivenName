@@ -154,7 +154,7 @@ def check(scenes, pics=None, start=('0A01',), known=()):
         if p['choices'] and all(c['if'] for c in p['choices']) and not p.get('covered') and p['kind'] not in ('hub', 'camp'):
             bad.append((p['code'], 'may have no choice open'))
         if pics is not None:
-            for want in ([p['face'][0]] if p['face'] else []) + ([p['plate']] if p['plate'] not in ('', 'blank') else []) + (['init' + p['cap']] if p['cap'] else []):
+            for want in ([p['face'][0]] if p['face'] else []) + ([p['plate']] if p['plate'] else []) + (['init' + p['cap']] if p['cap'] else []):
                 if want not in pics:
                     bad.append((p['code'], 'picture missing'))
         for k, t in p['lines']:

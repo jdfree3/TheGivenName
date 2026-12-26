@@ -184,3 +184,15 @@ Every page was read in play order, with the answers, the journal, the goods, the
 | Stiff sentences | Loosened, more than a hundred of them |
 | Lines in fights about sand and sun, in places with neither | Changed |
 | A button in the yard that ran off its piece of bone, in 0.4.1 | Shorter, and a test looks at every page of the yard |
+
+## The first pages on bone, and The Given Name 0.4.3 (26 December 2026)
+
+Two photos, of 0A15 and 0B01. The bone is clean and the letters are sharp on both. No shadow of the page before can be seen in either.
+
+| What he wrote | What it was | In 0.4.3 |
+| --- | --- | --- |
+| “I've noticed many models have the same poses in the pictures” | Everybody in the plates was one figure, standing or sitting, turned and dressed differently | About fifty poses, and each figure asks for its own. 156 figures in 31 pictures, and no pose twice in any of them. On the board, foes who come in numbers are drawn three ways, so is a hand where somebody has gone under, and the small masks are each held at their own angle. Tests stop on a repeat |
+| “Why is this page so blank?” (0A15) | The picture was one line across white, on purpose. It looked like a picture that had not loaded | A real picture of the empty floor. The one other page that used the bare line has a real picture too |
+| “Can you add 6 prop options for the player” | Only the eyes could be chosen | A starfish, a whelk, coral, bone hooks, an urchin and a fork, on 0B01 beside the eyes. They are seen wherever the mask is, and lie over the ink |
+
+There is a small dark speck in the same place in both photos, at about 412, 270, on different pages. The game does not draw it. It is dust or a mark on the screen.

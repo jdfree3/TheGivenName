@@ -20,6 +20,7 @@ pk = packer.Pack(build)
 packer.fight_art(pk, both=(0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 13, 14, 17, 20), one=(16, 19, 21, 22))
 called = dict(l.split() for l in (SEALED / 'pics.txt').read_text().split('\n') if l and l[0] != '#')
 packer.look_art(pk, sorted(n[1:] for n in called), sorted(set(re.findall(r"(\w+) = 'f", re.search(r'D\.faces = (.*)', day)[1]))) + ['you%d' % i for i in range(4)])
+packer.mask_props(pk)
 packer.words(build, ROOT / 'apps/lab/words.txt')
 packer.terms(build)
 sc = scenes.load()
@@ -27,7 +28,7 @@ want = {'title', 'dieb'} | {k + str(i) for k in ('mf', 'ml', 'mu', 'md') for i i
 want |= set(re.findall(r"(?:pic =|return) '([a-z]\w+)'", day)) | set(re.findall(r"'(f\w+)'", re.search(r'D\.faces = (.*)', day)[1])) | set(re.findall(r"D\.chart.* = '(\w+)', '(\w+)'", day)[0])
 for s in sc.values():
     for p in s['pages'].values():
-        if p['plate'] not in ('', 'blank'):
+        if p['plate']:
             want.add(p['plate'])
         if p['cap']:
             want.add('init' + p['cap'])

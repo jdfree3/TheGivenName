@@ -9,7 +9,7 @@ local W = 480
 
 ------------------------------------------------------------------ the telling: everything that is saved
 function B.fresh()
-  return { at = B.start, leaf = 1, name = '', mark = '', eyes = 4, ink = '', flags = {}, hist = {}, trail = {}, secs = 0, times = {}, roll = 0, plus = 0, need = 0 }
+  return { at = B.start, leaf = 1, name = '', mark = '', eyes = 4, prop = 0, ink = '', flags = {}, hist = {}, trail = {}, secs = 0, times = {}, roll = 0, plus = 0, need = 0 }
 end
 -- plain: no bone. clear: an empty white or black frame before a new page, against shadows of the last one
 B.set = { lessons = true, codes = true, live = false, size = 'medium', quotes = 'auto', plain = false, clear = 'none' }
@@ -18,7 +18,7 @@ local function words(t) local o = {}; for k, v in pairs(t) do o[#o + 1] = k .. '
 local function clean(s) return (tostring(s or ''):gsub('[%c]', ' ')) end
 function B.save_text()
   local s, o = B.S, { 'v=1' }
-  for _i, k in ipairs({ 'at', 'leaf', 'name', 'mark', 'eyes', 'ink', 'roll', 'plus', 'need' }) do o[#o + 1] = k .. '=' .. clean(s[k]) end
+  for _i, k in ipairs({ 'at', 'leaf', 'name', 'mark', 'eyes', 'prop', 'ink', 'roll', 'plus', 'need' }) do o[#o + 1] = k .. '=' .. clean(s[k]) end
   o[#o + 1] = 'secs=' .. math.floor(s.secs)
   o[#o + 1] = 'flags=' .. words(s.flags)
   o[#o + 1] = 'hist=' .. table.concat(s.hist, ',')
@@ -34,7 +34,7 @@ function B.load_text(t)
   if k.v ~= '1' or k['end'] ~= '1' or not k.at then return nil end
   local s = B.fresh()
   for _i, n in ipairs({ 'at', 'name', 'mark', 'ink' }) do s[n] = k[n] or '' end
-  for _i, n in ipairs({ 'leaf', 'eyes', 'roll', 'plus', 'need', 'secs' }) do s[n] = tonumber(k[n]) or s[n] end
+  for _i, n in ipairs({ 'leaf', 'eyes', 'prop', 'roll', 'plus', 'need', 'secs' }) do s[n] = tonumber(k[n]) or s[n] end
   for _i, w in ipairs(list(k.flags)) do local a, b = w:match('^(.-):(%-?%d+)$'); if a then s.flags[a] = tonumber(b) end end
   for n, x in pairs(B.extra) do if k[n] then s[n] = x.unpack(k[n]) end end
   s.hist, s.trail, s.times = list(k.hist), list(k.trail), list(k.times)
@@ -323,7 +323,7 @@ function B.layout(p)
     if i == 0 or #l == 1 then leaves = l; if #l == 1 then break end end
   end
   B.laid = { key = key, leaves = leaves, gave = p.gave }
-  if #leaves > 1 and p.plate ~= '' and p.plate ~= 'blank' and p.where == B.shown and not hub then
+  if #leaves > 1 and p.plate ~= '' and p.where == B.shown and not hub then
     p.plate, p.gave = '', p.plate
     return B.layout(p)
   end
@@ -391,8 +391,7 @@ local function draw_bone(gg, o, p, l, leaf, n)
     Lk.spare = spare or Lk.spare
   end
   b:draw(gg)
-  if plate and p.plate == 'blank' then gg:rect(0, U.TOP + 214, W, 1, { fill = true })
-  elseif plate and not P.pic(gg, 'plate', p.plate, 0, U.TOP) then gg:rect(20, U.TOP + 20, W - 40, 260, { line_width = 1 }) end
+  if plate and not P.pic(gg, 'plate', p.plate, 0, U.TOP) then gg:rect(20, U.TOP + 20, W - 40, 260, { line_width = 1 }) end
   if rows and n == 1 and plate then numbers(p, rows, late, gg, o) end
   for _i, q in ipairs(leaf) do
     local k = q[1]
@@ -417,8 +416,7 @@ function B.draw(gg, o)
   if U.look then return draw_bone(gg, o, p, l, leaf, n) end
   local LEFT, WIDE = U.l, U.w
   U.head(gg, p.title, p.note, o.menu)
-  if p.plate == 'blank' then gg:rect(0, U.TOP + 214, W, 1, { fill = true })
-  elseif p.plate ~= '' then
+  if p.plate ~= '' then
     if not P.pic(gg, 'plate', p.plate, 0, U.TOP) then gg:rect(20, U.TOP + 20, W - 40, 260, { line_width = 1 }) end
   end
   local y0 = p.plate ~= '' and U.TOP + 300 or U.TOP

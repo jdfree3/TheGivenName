@@ -151,6 +151,18 @@ local function disc(gg, x, y, n)               -- a number for the plate
   local f, s = kit.font('small'), tostring(n)
   gg:text(x - kit.width(f, s) // 2, y - 10, s, { font = f })
 end
+-- no two in a fight stand alike. Those who come in numbers are drawn three ways, and take them in turn
+local THREE = { '', 'b', 'c' }
+local WAYS = { [4] = THREE, [6] = THREE, [12] = THREE, [19] = { '', 'b', 'c', 'd' } }       -- 19: a hand, where somebody has gone under
+local function shape(S, u, right)
+  local fig, n = u.under and 19 or F.kind(u).fig, 1
+  if not WAYS[fig] then return string.format('f%02d%s', fig, right and 'r' or '') end
+  for _i, o in ipairs(S.units) do
+    if o == u then break end
+    if u.under and o.under or not u.under and F.kind(o).fig == fig then n = n + 1 end
+  end
+  return string.format('f%02d%s%s', fig, WAYS[fig][(n - 1) % #WAYS[fig] + 1], right and 'r' or '')
+end
 local function build(S)
   local key = ground_of(S)
   if ground_key ~= key then ground = lay_ground(S, key); ground_key = key end
@@ -181,13 +193,13 @@ local function build(S)
   for _i, u in ipairs(order) do
     local x, y = centre(u.c, u.r)
     local right = u.kind and not u.under and (u.side == 0 and u.kind == 'rock' and u.c > 2 or u.side ~= 0 and looks_right(S, u))
-    local name = u.fire and 'f22' or u.fog and 'bank' or u.under and 'f19' or string.format('f%02d%s', F.kind(u).fig, right and 'r' or '')
+    local name = u.fire and 'f22' or u.fog and 'bank' or shape(S, u, right)
     local b, e = figure(name)
     R.stamp(cv, b, e, x - 45, y - (u.fire and 82 or u.fog and 44 or 75))
   end
   return R.bmp(cv)
 end
-G.build = build
+G.build, G.shape = build, shape
 local function stamp_of(S)                     -- what the picture depends on
   if memo.s then return memo.s end
   local k = { U.look or '', S.gver }
