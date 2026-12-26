@@ -59,7 +59,7 @@ local function page(S, at, t)
   elseif at.foe then
     local f = at.foe
     local k, q = F.kind(f), T['f.' .. f.kind]
-    o[1] = { nil, 'Life ' .. math.floor(f.hp) .. ' of ' .. f.max .. ', Guard ' .. F.guard(S, f) .. ', walks ' .. plural(k.move, 'square') .. ', adds ' .. k.atk + F.DEPTH[S.depth].atk .. ' to the die. ' .. (q and q[3] or '') }
+    o[1] = { nil, 'Life ' .. math.floor(f.hp) .. ' of ' .. f.max .. ', Guard ' .. F.guard(S, f) .. ', walks ' .. plural(k.move, 'square') .. ', adds ' .. F.atk(S, f) .. ' to the die. ' .. (q and q[3] or '') }
     local it = F.intent(S, f)
     o[2] = { nil, W.means(S, f, it) }
     o[2].rule = true

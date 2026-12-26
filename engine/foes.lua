@@ -5,7 +5,7 @@ local K = F.KIND
 local dist, up = F.dist, F.up
 -- how hard each of them hits
 local N = { grip = 13, squeeze = 10, grasp = 11, calls = 5, attends = 13, cuts = 11, throws = 8, lights = 4, bites = 17 }
-local function H(S, what) return math.floor(N[what] * F.DEPTH[S.depth].harm + 0.5) end
+local function H(S, what) return math.floor(N[what] * F.DEPTH[S.depth].harm * (S.soft or 1) + 0.5) end
 F.force = H
 
 local function find(l, fn) local b, bv; for _i, t in ipairs(l) do local v = fn(t); if v and (not b or v < bv) then b, bv = t, v end end return b end

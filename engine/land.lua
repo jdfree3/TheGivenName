@@ -109,7 +109,7 @@ B.hook.go = function(where, why)
     if #s.hist > 30 then table.remove(s.hist, 1) end
   end
   if where == 'chart' then aside('chart') return true end
-  if where == 'camp' then B.go(T.D.camp); read(); return true end
+  if where == 'camp' then B.go(T.page(T.D.camp)); read(); return true end
   local k, id = where:match('^(%a+):(%w+)$')
   if k == 'ask' then ask_about(id, B.page()) return true
   elseif k == 'say' then say_name(id) return true
@@ -146,7 +146,9 @@ local function drops(n) return n .. (n == 1 and ' dram' or ' drams') end
 
 ------------------------------------------------------------------ a page
 local function hub_feet()
-  return { { 'Party', function() aside('party') end }, { 'Camp', function() B.go(T.D.camp); read() end }, { 'Chart', function() aside('chart') end, true } }
+  local l = { { 'Party', function() aside('party') end }, { 'Camp', function() B.go(T.page(T.D.camp)); read() end }, { 'Chart', function() aside('chart') end, true } }
+  if T.D.places[T.S.at].roof then table.remove(l, 2) end      -- nobody pitches a tent in the street
+  return l
 end
 local function pick(c, n)
   if c.check then to('roll', { c = c, n = n }) return end
@@ -179,7 +181,7 @@ local function draw_camp(gg, p)
       if T.under(T.S.at) then T.onward() end
       return
     end
-    B.go(T.D.night)
+    B.go(T.page(T.D.night))
   end, can, 1.6 }, { 'Mend', function() aside('mend') end } }, 654, 50)
   U.buttons(b, { { 'Journal', function() aside('journal') end }, { 'Party', function() aside('party') end }, { 'Up', function() T.onward() end, not can } }, 712, 50)
   b:draw(gg)
@@ -190,6 +192,7 @@ end
 local function draw_read(gg)
   local p = B.page()
   if p.kind == 'camp' then draw_camp(gg, p)
+  elseif L.kind and L.kind(gg, p) then -- the app has drawn it
   else
     if T.S and p.note == '' then p.note = 'Water ' .. T.S.water end
     B.draw(gg, ACTS)
@@ -261,9 +264,14 @@ end
 
 ------------------------------------------------------------------ the chart
 local CH = 478
+local function known()                         -- the places that are on the chart by now
+  local o = {}
+  for _i, id in ipairs(T.D.order) do if B.test(T.D.places[id].when) then o[#o + 1] = id end end
+  return o
+end
 local function chart_picture(where, wet)
   local cv = R.from((P.bytes(wet and T.D.chart_wet or T.D.chart)))
-  for _i, id in ipairs(T.D.order) do
+  for _i, id in ipairs(known()) do
     local p = T.D.places[id]
     local w = R.width(26, p.name) or 60
     local x = p.side == 'left' and p.x - 20 - w or p.side == 'under' and p.x - w // 2 or p.x + 20
@@ -283,10 +291,10 @@ local function draw_chart(gg)
   local S, D = T.S, T.D
   U.head(gg, D.chart_title, T.cap(T.clock()), function() aside('menu') end)
   local wet = T.flooded()
-  if not P.show(gg, 'plate', 'chart' .. S.at .. (wet and 'w' or ''), 0, TOP, function() return chart_picture(S.at, wet) end) then
-    for _i, id in ipairs(D.order) do local p = D.places[id]; gg:text(p.x, p.y + TOP, p.name, { font = kit.font(SM) }) end
+  if not P.show(gg, 'plate', 'chart' .. S.at .. #known() .. (wet and 'w' or ''), 0, TOP, function() return chart_picture(S.at, wet) end) then
+    for _i, id in ipairs(known()) do local p = D.places[id]; gg:text(p.x, p.y + TOP, p.name, { font = kit.font(SM) }) end
   end
-  for _i, id in ipairs(D.order) do
+  for _i, id in ipairs(known()) do
     local p = D.places[id]
     U.hit(p.side == 'left' and p.x - 130 or p.x - 40, p.y + TOP - 38, 170, 76, function() if X.on == id then return false end X.on = id end)
   end
@@ -335,9 +343,10 @@ local function kit_line(n)
   for _i, s in ipairs(T.SLOTS) do local id = T.S.kit[n][s]; if id then o[#o + 1] = T.good(id).name end end
   return #o > 0 and table.concat(o, ', ') or 'Nothing much'
 end
+function L.party_title() return ({ 'You', 'The two of you', 'The three of you' })[#T.D.party] or 'The four of you' end
 local function draw_party(gg)
   local S = T.S
-  U.head(gg, 'The four of you', 'Water ' .. S.water, nil)
+  U.head(gg, L.party_title(), 'Water ' .. S.water, nil)
   local b = U.band('page', TOP, 800 - TOP)
   local late = {}
   for i, n in ipairs(T.D.party) do
@@ -380,7 +389,7 @@ local function draw_who(gg)
   local n, S = X.n, T.S
   local k = F.KIND[n]
   U.head(gg, T.name(n), k.trade .. (S.wound[n] and ', with a wound' or ', level ' .. k.level), nil)
-  P.pic(gg, 'face', T.D.faces[n], 14, TOP + 10)
+  if not (L.face and L.face(gg, n, 14, TOP + 10)) then P.pic(gg, 'face', T.D.faces[n], 14, TOP + 10) end
   local late = {}
   for i, a in ipairs(ATTR) do
     local y = TOP + 14 + (i - 1) * 30
@@ -410,7 +419,7 @@ local function draw_who(gg)
   local at = 1
   for i, m in ipairs(T.D.party) do if m == n then at = i end end
   local nx = T.D.party[at % #T.D.party + 1]
-  U.buttons(b, { { 'Back', go_back }, { T.name(nx), function() X = { n = nx } end, false, 1.4 } }, FOOT)
+  U.buttons(b, #T.D.party > 1 and { { 'Back', go_back }, { T.name(nx), function() X = { n = nx } end, false, 1.4 } } or { { 'Back', go_back } }, FOOT)
   b:draw(gg)
   for _i, f in ipairs(late) do f() end
 end
@@ -567,7 +576,7 @@ local function draw_journal(gg)
   local S = T.S
   local leaves, head = journal_leaves()
   X.leaf = min(X.leaf or 1, #leaves)
-  U.head(gg, S.day == 1 and 'The first day' or 'The second day', #leaves > 1 and X.leaf .. ' of ' .. #leaves or T.cap(T.clock()), nil)
+  U.head(gg, T.D.cycle and 'Day ' .. T.number(S.day) or S.day == 1 and 'The first day' or 'The second day', #leaves > 1 and X.leaf .. ' of ' .. #leaves or T.cap(T.clock()), nil)
   local b = U.band('page', TOP, 800 - TOP)
   local late = {}
   if X.leaf == 1 then late[1] = function() U.para(gg, 20, TOP + 10, 440, head) end end
@@ -575,7 +584,7 @@ local function draw_journal(gg)
     b:rect(20, q[1] - 6, 440, 1)
     b:write(26, 20, q[1] + 22, q[2][1])
     late[#late + 1] = function()
-      U.right(gg, 460, q[1] + 1, (q[3].day == 1 and '' or 'Day 2, ') .. T.clock(q[3].hour):gsub(' in the.*$', ''):gsub(' at night$', ''), SM)
+      U.right(gg, 460, q[1] + 1, (q[3].day == 1 and '' or 'Day ' .. q[3].day .. ', ') .. T.clock(q[3].hour):gsub(' in the.*$', ''):gsub(' at night$', ''), SM)
       U.para(gg, 20, q[1] + 32, 440, q[2][2], SM)
     end
   end
@@ -651,7 +660,7 @@ local function draw_menu(gg)
   local late = rows(b, TOP + 10, 62, {
     { 'Go on', 'Page ' .. B.S.at, go_back },
     { 'Where you are', T.cap(T.clock()), function() aside('recap', { here = true }) end },
-    { 'The four of you', nil, function() aside('party') end },
+    { L.party_title(), nil, function() aside('party') end },
     { 'Journal', nil, function() aside('journal') end },
     { 'How it is done', nil, function() aside('lessons') end },
     { 'How deep', F.DEPTH[T.S.depth].name, function() aside('depth') end },

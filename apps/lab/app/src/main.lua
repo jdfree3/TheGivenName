@@ -1,6 +1,7 @@
 -- Given Lab, Stage 3: a day on the Practice Shore, a yard to learn in, and two fights. Nothing here is from the story.
 -- The reader tests of Stage 0 are in the history at 0.0.1; their answers are in docs/device-results.md.
 local H, P, U, F, W, G, C = require('host'), require('pics'), require('ui'), require('fight'), require('words'), require('board'), require('cast')
+local Te = require('teach')
 local B, T, L, D, Lk = require('book'), require('trip'), require('land'), require('day'), require('look')
 B.start = 'GA01'
 local VERSION = '@VERSION@'
@@ -36,7 +37,7 @@ local function rows(b, y0, h, list)            -- large labels with a small note
 end
 
 ------------------------------------------------------------------ the yard, a lesson in eight pages
-local Y = { at = '1' }
+local Y = Te.Y
 F.KIND.watcher = { side = 0, fig = 1, person = true, name = 'Tam' }
 local YARD = {
   ['1'] = { n = 1, p = { 'Everyone here learned to fight on that barrel. It has a better record than most of them. \u{201C}Show me how you walk,\u{201D} says Tam.' },
@@ -59,91 +60,8 @@ local YARD = {
   ['8c'] = { n = 6, p = { 'The yard is very bright for two rounds. Somebody comes to a window and looks at Tam. Tam looks at you.', 'The Curate has gone. So have your eyebrows, under there.' } },
 }
 for _i, k in ipairs({ '8a', '8b', '8c' }) do YARD[k].l = 'That is all of it. The rest comes up as you go, and is kept under the heading of every fight.'; YARD[k].b = { { 'Out by the gate', 'done' } } end
-local function yard_state(at)
-  local S = F.new({ id = 'yard', lesson = true, units = { { 'you', 0, 3 }, { 'barrel', 3, 2 }, { 'watcher', 5, 1 }, { 'curate', 3, 0 }, { 'rock', 0, 0 }, { 'rock', 5, 4 }, { 'barrel', 1, 0 }, { 'barrel', 0, 1 } } }, 2, 7)
-  local you, cask, cur = S.units[1], S.units[2], S.units[4]
-  local n = tonumber(at:sub(1, 1))
-  cur.gone = 'left'
-  if n >= 2 then you.c, you.r = 2, 2 end
-  if n >= 4 then
-    cask.c, cask.kind = 4, 'hull'
-    for _i, q in ipairs({ { 3, 2 }, { 4, 2 }, { 4, 3 } }) do F.lay(S, q[1], q[2], at == '8c' and 'fire' or 'oil', 9) end
-  end
-  if n >= 5 and n < 8 then cur.gone = nil; if n >= 6 then cur.r = 1 end end
-  S.gver = 'y' .. at
-  return S
-end
-local function yard_go(k)
-  if k == 'home' then open('home') return end
-  if k == 'done' then ANS.yard = 'done'; open('home') return end
-  Y.at, Y.S = k, yard_state(k)
-  G.changed()
-end
-function Y.draw(gg)
-  local q = YARD[Y.at]
-  U.head(gg, 'The yard', 'Lesson ' .. q.n .. ' of 6', nil)
-  local discs
-  if q.nums then
-    local a, b, c = { G.centre(3, 1) }, { G.centre(4, 2) }, { G.centre(5, 1) }
-    discs = { { a[1] - 30, a[2] - 40, 1 }, { b[1] + 30, b[2] - 26, 2 }, { c[1] - 28, c[2] - 44, 3 } }
-  end
-  G.picture(gg, Y.S, { labels = q.labels, discs = discs })
-  for _i, r in ipairs(q.rings or {}) do G.ring(gg, { c = r[1], r = r[2] }, false, Y.S) end
-  if q.big then
-    G.ring(gg, { c = q.big[1], r = q.big[2] }, true, Y.S)
-    G.touch(Y.S, { { c = q.big[1], r = q.big[2], ring = true, fn = function() yard_go('2') end } })
-  end
-  G.brackets(gg, Y.S.units[1])
-  if q.aim then G.oval(gg, Y.S.units[2]) end
-  local top = G.BOTTOM
-  -- your size of letter if it fits, small if not
-  local size, pitch
-  local FOOT = 736
-  local floor_y = q.o and 800 - 8 - 46 * #q.o or FOOT - 4
-  for _i, s in ipairs({ { U.size, U.pitch() }, { U.size, U.pitch() - (U.size == 'medium' and 3 or 0) }, { 'small', 26 } }) do
-    size, pitch = s[1], s[2]
-    local h = 8
-    for k, p in ipairs(q.p or {}) do h = h + math.max(q.die and k == 1 and 66 or 0, #U.wrap(p, 448, size, q.die and k == 1 and 74 or nil, q.die and math.ceil(66 / pitch) or nil) * pitch) + 6 end
-    for _k, p in ipairs(q.nums or {}) do h = h + #U.wrap(p, 416, size) * pitch + 4 end
-    if q.l then h = h + 26 + #U.wrap(q.l, 431, size) * pitch end
-    if top + h <= floor_y then break end
-  end
-  local b = U.band('panel', top, 800 - top)
-  b:rect(0, top, W0, 3)
-  local late, y = {}, top + 8
-  local function para(x, w, s) for _k, t in ipairs(U.wrap(s, w, size)) do local yy = y; late[#late + 1] = function() gg:text(x, yy + (pitch - kit.line_h(size)) // 2, t, { font = kit.font(size) }) end; y = y + pitch end end
-  for i, p in ipairs(q.nums or {}) do b:write(26, 18, y + pitch // 2 + 9, tostring(i)); para(48, 416, p); y = y + 4 end
-  for i, p in ipairs(q.p or {}) do
-    if q.die and i == 1 then                   -- a throw: the die stands beside the first lines
-      local n, y1 = math.ceil(66 / pitch), y
-      b:die(16, y + 2, q.die)
-      for k, t in ipairs(U.wrap(p, 448, size, 74, n)) do local yy = y; late[#late + 1] = function() gg:text(k <= n and 90 or 16, yy + (pitch - kit.line_h(size)) // 2, t, { font = kit.font(size) }) end; y = y + pitch end
-      y = math.max(y, y1 + 66)
-    else para(16, 448, p) end
-    y = y + 6
-  end
-  if q.l then
-    local h = 26 + #U.wrap(q.l, 431, size) * pitch
-    b:rect(16, y, 5, h); b:write(26, 33, y + 20, 'How it is done')
-    y = y + 26; para(33, 431, q.l)
-  end
-  local subs
-  if q.o then
-    for i, o in ipairs(q.o) do
-      local yy = floor_y + 4 + (i - 1) * 46
-      b:write(26, 22, yy + 31, tostring(i)); b:rect(20, yy, 440, 1)
-      late[#late + 1] = function() U.line(gg, 56, yy + 10, o[1], 'small') end
-      U.hit(0, yy, W0, 46, function() yard_go(o[2]) end)
-    end
-  else
-    local l = {}
-    for i, o in ipairs(q.b) do l[i] = { o[1], function() yard_go(o[2]) end, i == #q.b, 1, o[3] } end
-    subs = U.buttons(b, l, FOOT, 56)
-  end
-  b:draw(gg)
-  for _i, f in ipairs(late) do f() end
-  if subs then U.subs(gg, subs) end
-end
+Te.yard(YARD, function(k) if k == 'done' then ANS.yard = 'done' end open('home') end)
+local yard_go = Te.go
 
 ------------------------------------------------------------------ the day
 local sure = false
@@ -352,56 +270,14 @@ local function draw_over(gg)
 end
 
 ------------------------------------------------------------------ under the heading of a fight
-local HELP = {
-  'White underfoot is yours, black is theirs, gray is nobody\u{2019}s. The dice are the same.',
-  'You each have two actions a turn. A walk is one, and so is a blow, a push or a word.',
-  'Hold a finger on a skill, a foe or a square to read about it, or tap the question mark.',
-  'Tap a foe to hear what it means to do. The dotted arrow points at its target.',
-  '\u{201C}Walk first\u{201D} on a button: one tap shows the way, a second one walks there and does it.',
-  '\u{201C}Shoves\u{201D} or \u{201C}drags\u{201D} on a button: if it lands, they will be moved.',
-  'Squares are counted along the lines, never across a corner.',
-  'At 0 you go under. The others have 3 rounds to reach you.',
-  'When More says Talk, you can talk to that foe. All but one will answer, and that one minds the light.',
-}
-local giving_up = false
-local function draw_who(gg)                    -- what each of the four can do
-  U.head(gg, 'Who does what', '', nil)
-  local b = U.band('page', 46, 754)
-  foot(b, { { 'Back', function() screen = 'help' end }, { 'Fight on', function() screen = 'fight' end, true, 1.2 } })
-  local late, y = {}, 54
-  for _i, n in ipairs(C.party) do
-    local k = F.KIND[n]
-    b:write(26, 16, y + 24, k.title .. ', ' .. k.trade)
-    local br = F.SKILL[k.breaker]
-    local t = k.about .. ' With a full Swell, ' .. br.name .. ': ' .. br.gives .. '.'
-    local y1 = y + 32
-    late[#late + 1] = function() local q = y1; for _k, l in ipairs(U.wrap(t, 448, 'small')) do gg:text(16, q + 1, l, { font = kit.font('small') }); q = q + 24 end end
-    y = y1 + #U.wrap(t, 448, 'small') * 24 + 12
-  end
-  b:draw(gg)
-  for _i, f in ipairs(late) do f() end
-end
+local function draw_who(gg) Te.who(gg, C.party, function() screen = 'help' end, function() screen = 'fight' end) end
 local function draw_help(gg)
-  U.head(gg, 'How it is done', '', nil)
-  local y, size, pitch, gap = 56, 'small', 26, 10
-  local n = 0
-  for _i, s in ipairs(HELP) do n = n + #U.wrap(s, 448, U.size) end
-  if U.size == 'medium' and n * 28 + #HELP * 6 <= 590 then size, pitch, gap = 'medium', 28, 6 end
-  local b = U.band('page', 640, 160)
-  foot(b, { { giving_up and 'Sure?' or 'Give up', function()
-    if not giving_up then giving_up = true return end
-    giving_up = false
+  local h = SET.hour == 'n' and 'd' or 'n'
+  Te.help(gg, function()
     if dayfight then return day_after(true) end
     G.S = nil; G.free(); kept = nil; open('home')
-  end }, { 'Put it down', function() open('home') end, false, 1.2 }, { 'Fight on', function() screen = 'fight' end, true, 1.2 } })
-  local k = { { 'Who does what', function() screen = 'who' end } }
-  if G.S and G.S.look then local h = SET.hour == 'n' and 'd' or 'n'; k[2] = { HOURS[h], function() set_hour(h); screen = 'fight' end } end
-  U.buttons(b, k, 650, 50)
-  b:draw(gg)
-  for _i, s in ipairs(HELP) do
-    for _k, l in ipairs(U.wrap(s, 448, size)) do gg:text(16, y + (pitch - kit.line_h(size)) // 2, l, { font = kit.font(size) }); y = y + pitch end
-    y = y + gap
-  end
+  end, function() open('home') end, function() screen = 'fight' end, function() screen = 'who' end,
+    G.S and G.S.look and { HOURS[h], function() set_hour(h); screen = 'fight' end })
 end
 
 ------------------------------------------------------------------ home and results
@@ -488,7 +364,7 @@ end
 
 ------------------------------------------------------------------ wiring
 local DRAW = { home = draw_home, look = draw_look, saw = draw_saw, talk = draw_talk, intro = draw_intro, over = draw_over, help = draw_help, who = draw_who, results = draw_results, begin = draw_begin, day = function(gg) if L.screen == 'read' and B.page().kind == 'end' then draw_end(gg) else L.draw(gg) end end, yard = function(gg) Y.draw(gg) end,
-  fight = function(gg) G.draw(gg, function() giving_up = false; screen = 'help' end) end }
+  fight = function(gg) G.draw(gg, function() Te.sure = false; screen = 'help' end) end }
 function open(name)
   if name == 'home' and G.S and (dayfight or not G.S.over) then   -- one from the day counts even if it was put down at the end
     if dayfight then dkept = G.save() or dkept else kept = G.save() or kept end
@@ -509,7 +385,7 @@ H.start({
   back = function()
     if screen == 'home' then return false end
     if screen == 'day' then L.press_back()
-    elseif screen == 'fight' then if not G.back() then giving_up = false; screen = 'help' end
+    elseif screen == 'fight' then if not G.back() then Te.sure = false; screen = 'help' end
     elseif screen == 'help' then screen = 'fight'
     elseif screen == 'who' then screen = 'help'
     elseif screen == 'talk' or screen == 'saw' then open('look')

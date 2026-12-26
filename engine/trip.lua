@@ -1,24 +1,35 @@
 -- A day's walking: where you are, what o'clock it is, the water, and what everybody carries and how they are.
 -- Rules only, no drawing. What places there are, and what is sold in them, comes from the app in T.D.
+-- An app may give D.first (who is there at the start; others join), D.make(S) (builds the people from the save),
+-- D.cycle (days come round), and functions for D.road, D.camp and D.night.
 local F, B = require('gear'), require('book')
 local T = { S = nil, D = nil }
 local floor, max, min = math.floor, math.max, math.min
 B.extra.trip = { pack = F.pack, unpack = F.unpack }
 
 ------------------------------------------------------------------ beginning
-function T.begin(depth)
+local function people(S)                       -- who is with you, and what they are made of
+  if S.with then T.D.party = S.with end
+  if T.D.make then T.D.make(S); F.rebase() end
+end
+local function arrive(S, n)
+  S.kit[n] = {}
+  for k, v in pairs(T.D.kit[n] or {}) do S.kit[n][k] = v end
+  S.hp[n] = F.KIND[n].life
+  S.breath[n] = F.KIND[n].breath
+end
+-- keep: go on with the telling that is open. me: what the player is, for D.make
+function T.begin(depth, keep, me)
   local D = T.D
   local S = { v = 1, depth = depth, water = D.water[depth], hour = D.hour, day = 1, pennies = 1, at = D.at, seen = {}, walks = 0, sat = 1,
     next = {}, hp = {}, wound = {}, breath = {}, kit = {}, bag = {}, own = {}, log = {}, learned = {}, heard = {}, free = '', secs = 0 }
-  for _i, n in ipairs(D.party) do
-    S.kit[n] = {}
-    for k, v in pairs(D.kit[n]) do S.kit[n][k] = v end
-    S.hp[n] = F.KIND[n].life
-    S.breath[n] = F.KIND[n].breath
-  end
+  S.me = me
+  if D.first then S.with, S.level = {}, 1; for i, n in ipairs(D.first) do S.with[i] = n end end
+  people(S)
+  for _i, n in ipairs(D.party) do arrive(S, n) end
   for k, v in pairs(D.bag) do S.bag[k] = v end
   for i, k in ipairs(D.own or {}) do S.own[i] = k end
-  B.S = B.fresh()
+  if not keep then B.S = B.fresh() end
   B.S.trip = S
   T.S = S
   T.dress()
@@ -28,8 +39,29 @@ function T.wake()
   local S = B.S and B.S.trip
   if not S or S.v ~= 1 or not S.hp or not T.D.places[S.at or ''] then T.S = nil; return false end
   T.S = S
+  people(S)
   T.dress()
   return true
+end
+function T.with(n) for _i, m in ipairs(T.D.party) do if m == n then return true end end return false end
+function T.join(n)
+  local S = T.S
+  if T.with(n) then return end
+  S.with[#S.with + 1] = n
+  people(S)
+  if not S.kit[n] then arrive(S, n) end        -- somebody who comes back has what they went with
+  T.dress()
+end
+function T.part(n)
+  for i, m in ipairs(T.S.with) do if m == n then table.remove(T.S.with, i) return end end
+end
+function T.rise(by)                            -- a level for everybody, and the life that goes with it
+  local S, was = T.S, {}
+  for _i, n in ipairs(T.D.party) do was[n] = F.KIND[n].life end
+  S.level = (S.level or 1) + by
+  people(S)
+  for _i, n in ipairs(T.D.party) do S.hp[n] = min(T.max(n), S.hp[n] + F.KIND[n].life - was[n]) end
+  T.dress()
 end
 
 ------------------------------------------------------------------ people
@@ -41,7 +73,7 @@ local SLOTS = { 'arm', 'worn', 'cord' }
 T.SLOTS = SLOTS
 local function has_on(kit) local o = {}; for _i, s in ipairs(SLOTS) do if kit[s] then o[#o + 1] = T.D.goods[kit[s]] end end return o end
 function T.dress()                             -- the fight reads what they have on from their kinds
-  for _i, n in ipairs(T.D.party) do F.outfit(n, has_on(T.S.kit[n]), has_on(T.D.kit[n])) end
+  for _i, n in ipairs(T.D.party) do F.outfit(n, has_on(T.S.kit[n]), T.D.bare and {} or has_on(T.D.kit[n])) end
 end
 function T.undress() for _i, n in ipairs(T.D.party) do F.outfit(n) end end
 local function anyone(fn) for _i, n in ipairs(T.D.party) do if fn(n) then return true end end return false end
@@ -104,10 +136,10 @@ function T.number(n) return WORD[n] or (n == 0 and 'no') or tostring(n) end
 function T.tide() return T.D.tide[T.S.depth] or nil end  -- the hour the water comes in, or nil
 function T.flooded(h)
   local t = T.tide()
-  return T.S.day == 1 and t ~= nil and (h or T.S.hour) >= t
+  return T.S.day == 1 and t ~= nil and t ~= false and (h or T.S.hour) >= t
 end
 function T.under(id, h) return T.D.places[id].low and T.flooded(h) or false end
-function T.late() return T.S.day > 1 or T.S.hour >= T.D.dusk end
+function T.late() return not T.D.cycle and T.S.day > 1 or T.S.hour >= T.D.dusk or T.S.hour < 5 end
 function T.leg(a, b)                           -- hours, and drams for everybody
   local h = T.D.legs[a .. ' ' .. b] or T.D.legs[b .. ' ' .. a] or 1
   return h, T.S.depth == 1 and h * 2 or h * #T.D.party
@@ -118,8 +150,8 @@ function T.can_walk(to)
   local h = T.leg(S.at, to)
   if T.under(to) then return false, 'Under water' end
   if T.under(to, S.hour + h) then return false, 'Under by then' end
-  if S.day == 1 and S.hour + h > T.D.dark then return false, 'Too dark to walk' end
-  if S.day > 1 and not T.D.places[to].morning then return false, 'No time now' end
+  if (S.day == 1 or T.D.cycle) and S.hour + h > T.D.dark then return false, 'Too dark to walk' end
+  if not T.D.cycle and S.day > 1 and not T.D.places[to].morning then return false, 'No time now' end
   return true
 end
 function T.walk(to)
@@ -134,9 +166,11 @@ function T.walk(to)
   else S.water = S.water - w end
   S.hour = S.hour + h
   S.walks = S.walks + 1
+  local from = S.at
   S.at = to
-  local e = D.road[S.walks]
-  if e and S.day == 1 then S.next[#S.next + 1] = e end
+  local e = D.road
+  if type(e) == 'function' then e = e(S, from, to) elseif S.day == 1 then e = e[S.walks] else e = nil end
+  if e then S.next[#S.next + 1] = e end
   T.onward()
   return true
 end
@@ -147,14 +181,16 @@ function T.onward()
   if not to then
     local p = D.places[S.at]
     if T.under(S.at) then to = D.flood
-    elseif S.day > 1 then to = p.morning or p.hub
+    elseif S.day > 1 and not D.cycle then to = p.morning or p.hub
     elseif not S.seen[S.at] then S.seen[S.at] = true; to = p.first
     else to = p.hub end
   end
   B.go(to)
 end
 function T.sleep_cost() return #T.D.party end
-function T.can_sleep() return T.S.day == 1 and T.S.hour >= T.D.dusk - 1 end
+function T.can_sleep() return (T.S.day == 1 or T.D.cycle or false) and T.S.hour >= T.D.dusk - 1 end
+-- a page of the app's that may depend on where you are and what has happened
+function T.page(p) if type(p) == 'function' then return p(T.S) end return p end
 function T.sleep()
   local S = T.S
   local enough = S.water >= #T.D.party
@@ -173,7 +209,7 @@ function T.note(id)
   T.S.log[#T.S.log + 1] = { id = id, day = T.S.day, hour = T.S.hour }
 end
 function T.learn(id) if T.S and not T.S.learned[id] then T.S.learned[id] = true; return true end return false end
-local PLAIN = { water = true, hour = true, pennies = true, day = true, depth = true, walks = true }
+local PLAIN = { water = true, hour = true, pennies = true, day = true, depth = true, walks = true, level = true }
 B.hook.get = function(k)
   local S = T.S
   if not S then return nil end
@@ -186,12 +222,14 @@ B.hook.get = function(k)
   elseif a == 'own' then return T.owns(b) and 1 or 0
   elseif a == 'heard' then return S.heard[b] and 1 or 0
   elseif a == 'at' then return S.at == b and 1 or 0
+  elseif a == 'with' then return T.with(b) and 1 or 0
   elseif a == 'been' then return S.seen[b] and 1 or 0 end
   return nil
 end
 B.hook.set = function(k, v, more)
   local S = T.S
   if not S then return false end
+  if k == 'level' then T.rise(v) return true end
   if PLAIN[k] then
     S[k] = max(0, more and S[k] + v or v)
     if k == 'pennies' then S.pennies = min(3, S.pennies) end
@@ -206,6 +244,8 @@ B.hook.set = function(k, v, more)
   elseif a == 'heard' then S.heard[b] = true
   elseif a == 'at' then S.at = b
   elseif a == 'note' then T.note(b)
+  elseif a == 'join' then T.join(b)
+  elseif a == 'part' then T.part(b)
   elseif a == 'learn' then T.learn(b)
   elseif a == 'next' then S.next[#S.next + 1] = b
   else return false end

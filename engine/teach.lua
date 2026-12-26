@@ -1,0 +1,146 @@
+-- What is taught about fighting: a yard to learn in, eight pages long, and the pages behind the heading of a fight.
+-- The rules and the pictures are here. What is said in the yard belongs to the app.
+local U, F, G = require('ui'), require('fight'), require('board')
+local W = 480
+local Te = { Y = { at = '1' }, sure = false }
+local Y, YARD, leave = Te.Y, nil, nil
+local function foot(b, list) U.buttons(b, list, U.FOOT) end
+
+------------------------------------------------------------------ the yard
+local function yard_state(at)
+  local S = F.new({ id = 'yard', lesson = true, units = { { 'you', 0, 3 }, { 'barrel', 3, 2 }, { 'watcher', 5, 1 }, { 'curate', 3, 0 }, { 'rock', 0, 0 }, { 'rock', 5, 4 }, { 'barrel', 1, 0 }, { 'barrel', 0, 1 } } }, 2, 7)
+  local you, cask, cur = S.units[1], S.units[2], S.units[4]
+  local n = tonumber(at:sub(1, 1))
+  cur.gone = 'left'
+  if n >= 2 then you.c, you.r = 2, 2 end
+  if n >= 4 then
+    cask.c, cask.kind = 4, 'hull'
+    for _i, q in ipairs({ { 3, 2 }, { 4, 2 }, { 4, 3 } }) do F.lay(S, q[1], q[2], at == '8c' and 'fire' or 'oil', 9) end
+  end
+  if n >= 5 and n < 8 then cur.gone = nil; if n >= 6 then cur.r = 1 end end
+  S.gver = 'y' .. at
+  return S
+end
+local function yard_go(k)
+  if k == 'home' or k == 'done' then return leave(k) end
+  Y.at, Y.S = k, yard_state(k)
+  G.changed()
+end
+Te.go = yard_go
+function Te.yard(words, done) YARD, leave = words, done end
+function Y.draw(gg)
+  local q = YARD[Y.at]
+  U.head(gg, YARD.title or 'The yard', 'Lesson ' .. q.n .. ' of 6', nil)
+  local discs
+  if q.nums then
+    local a, b, c = { G.centre(3, 1) }, { G.centre(4, 2) }, { G.centre(5, 1) }
+    discs = { { a[1] - 30, a[2] - 40, 1 }, { b[1] + 30, b[2] - 26, 2 }, { c[1] - 28, c[2] - 44, 3 } }
+  end
+  G.picture(gg, Y.S, { labels = q.labels, discs = discs })
+  for _i, r in ipairs(q.rings or {}) do G.ring(gg, { c = r[1], r = r[2] }, false, Y.S) end
+  if q.big then
+    G.ring(gg, { c = q.big[1], r = q.big[2] }, true, Y.S)
+    G.touch(Y.S, { { c = q.big[1], r = q.big[2], ring = true, fn = function() yard_go('2') end } })
+  end
+  G.brackets(gg, Y.S.units[1])
+  if q.aim then G.oval(gg, Y.S.units[2]) end
+  local top = G.BOTTOM
+  -- your size of letter if it fits, small if not
+  local size, pitch
+  local FOOT = 736
+  local floor_y = q.o and 800 - 8 - 46 * #q.o or FOOT - 4
+  for _i, s in ipairs({ { U.size, U.pitch() }, { U.size, U.pitch() - (U.size == 'medium' and 3 or 0) }, { 'small', 26 } }) do
+    size, pitch = s[1], s[2]
+    local h = 8
+    for k, p in ipairs(q.p or {}) do h = h + math.max(q.die and k == 1 and 66 or 0, #U.wrap(p, 448, size, q.die and k == 1 and 74 or nil, q.die and math.ceil(66 / pitch) or nil) * pitch) + 6 end
+    for _k, p in ipairs(q.nums or {}) do h = h + #U.wrap(p, 416, size) * pitch + 4 end
+    if q.l then h = h + 26 + #U.wrap(q.l, 431, size) * pitch end
+    if top + h <= floor_y then break end
+  end
+  local b = U.band('panel', top, 800 - top)
+  b:rect(0, top, W, 3)
+  local late, y = {}, top + 8
+  local function para(x, w, s) for _k, t in ipairs(U.wrap(s, w, size)) do local yy = y; late[#late + 1] = function() gg:text(x, yy + (pitch - kit.line_h(size)) // 2, t, { font = kit.font(size) }) end; y = y + pitch end end
+  for i, p in ipairs(q.nums or {}) do b:write(26, 18, y + pitch // 2 + 9, tostring(i)); para(48, 416, p); y = y + 4 end
+  for i, p in ipairs(q.p or {}) do
+    if q.die and i == 1 then                   -- a throw: the die stands beside the first lines
+      local n, y1 = math.ceil(66 / pitch), y
+      b:die(16, y + 2, q.die)
+      for k, t in ipairs(U.wrap(p, 448, size, 74, n)) do local yy = y; late[#late + 1] = function() gg:text(k <= n and 90 or 16, yy + (pitch - kit.line_h(size)) // 2, t, { font = kit.font(size) }) end; y = y + pitch end
+      y = math.max(y, y1 + 66)
+    else para(16, 448, p) end
+    y = y + 6
+  end
+  if q.l then
+    local h = 26 + #U.wrap(q.l, 431, size) * pitch
+    b:rect(16, y, 5, h); b:write(26, 33, y + 20, 'How it is done')
+    y = y + 26; para(33, 431, q.l)
+  end
+  local subs
+  if q.o then
+    for i, o in ipairs(q.o) do
+      local yy = floor_y + 4 + (i - 1) * 46
+      b:write(26, 22, yy + 31, tostring(i)); b:rect(20, yy, 440, 1)
+      late[#late + 1] = function() U.line(gg, 56, yy + 10, o[1], 'small') end
+      U.hit(0, yy, W, 46, function() yard_go(o[2]) end)
+    end
+  else
+    local l = {}
+    for i, o in ipairs(q.b) do l[i] = { o[1], function() yard_go(o[2]) end, i == #q.b, 1, o[3] } end
+    subs = U.buttons(b, l, FOOT, 56)
+  end
+  b:draw(gg)
+  for _i, f in ipairs(late) do f() end
+  if subs then U.subs(gg, subs) end
+end
+
+------------------------------------------------------------------ behind the heading of a fight
+local HELP = {
+  'White underfoot is yours, black is theirs, gray is nobody\u{2019}s. The dice are the same.',
+  'You each have two actions a turn. A walk is one, and so is a blow, a push or a word.',
+  'Hold a finger on a skill, a foe or a square to read about it, or tap the question mark.',
+  'Tap a foe to hear what it means to do. The dotted arrow points at its target.',
+  '\u{201C}Walk first\u{201D} on a button: one tap shows the way, a second one walks there and does it.',
+  '\u{201C}Shoves\u{201D} or \u{201C}drags\u{201D} on a button: if it lands, they will be moved.',
+  'Squares are counted along the lines, never across a corner.',
+  'At 0 you go under. The others have 3 rounds to reach you.',
+  'When More says Talk, you can talk to that foe. All but one will answer, and that one minds the light.',
+}
+-- what each of them can do
+function Te.who(gg, party, back, on)
+  U.head(gg, 'Who does what', '', nil)
+  local b = U.band('page', 46, 754)
+  foot(b, { { 'Back', back }, { 'Fight on', on, true, 1.2 } })
+  local late, y = {}, 54
+  for _i, n in ipairs(party) do
+    local k = F.KIND[n]
+    b:write(26, 16, y + 24, k.title .. ', ' .. k.trade)
+    local br = F.SKILL[k.breaker]
+    local t = k.about .. ' With a full Swell, ' .. br.name .. ': ' .. br.gives .. '.'
+    local y1 = y + 32
+    late[#late + 1] = function() local q = y1; for _k, l in ipairs(U.wrap(t, 448, 'small')) do gg:text(16, q + 1, l, { font = kit.font('small') }); q = q + 24 end end
+    y = y1 + #U.wrap(t, 448, 'small') * 24 + 12
+  end
+  b:draw(gg)
+  for _i, f in ipairs(late) do f() end
+end
+function Te.help(gg, give_up, put_down, on, who, extra)
+  U.head(gg, 'How it is done', '', nil)
+  local y, size, pitch, gap = 56, 'small', 26, 10
+  local n = 0
+  for _i, s in ipairs(HELP) do n = n + #U.wrap(s, 448, U.size) end
+  if U.size == 'medium' and n * 28 + #HELP * 6 <= 590 then size, pitch, gap = 'medium', 28, 6 end
+  local b = U.band('page', 640, 160)
+  foot(b, { { Te.sure and 'Sure?' or 'Give up', function()
+    if not Te.sure then Te.sure = true return end
+    Te.sure = false
+    return give_up()
+  end }, { 'Put it down', put_down, false, 1.2 }, { 'Fight on', on, true, 1.2 } })
+  U.buttons(b, { { 'Who does what', who }, extra }, 650, 50)
+  b:draw(gg)
+  for _i, s in ipairs(HELP) do
+    for _k, l in ipairs(U.wrap(s, 448, size)) do gg:text(16, y + (pitch - kit.line_h(size)) // 2, l, { font = kit.font(size) }); y = y + pitch end
+    y = y + gap
+  end
+end
+return Te

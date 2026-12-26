@@ -14,6 +14,7 @@ K.whack = { name = 'Whack', cost = 1, reach = 1, on = 'foe', attr = 'grace', har
 -- kind: who. now: list of the things they have on, was: the things their numbers were worked out with.
 -- A thing may give skill, about, guard, move (at most), burns (more harm from fire), light, quick
 local BASE = {}
+function F.rebase() BASE = {} end                -- the people themselves have changed: a level, or a new hand
 function F.outfit(kind, now, was)
   local k = F.KIND[kind]
   local b = BASE[kind]

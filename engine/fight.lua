@@ -627,10 +627,11 @@ function F.lands_on(S, it)                     -- who an intent will really hurt
   local t = it.t and S.units[it.t]
   return t and F.BLOW[it.what] and F.stands_for(S, t) or t
 end
+function F.atk(S, f) return F.kind(f).atk + F.DEPTH[S.depth].atk - (S.ease or 0) end
 function F.blow(S, f, t, n, sort)              -- a foe strikes. Harm done, who took it, whether it was meant for them
   local w = F.stands_for(S, t)
   local d = F.d20(S)
-  local a = F.kind(f).atk + F.DEPTH[S.depth].atk
+  local a = F.atk(S, f)
   S.thrown = d                                 -- shown beside what came of it
   if d == 1 or (d < 20 and d + a < F.guard(S, w)) then return 0, w, w ~= t end
   if w ~= t then F.swell(S, w, 1) end
@@ -716,14 +717,19 @@ function F.new(def, depth, seed, party)
     rnd = { seed % 30000 + 1, seed // 7 % 30000 + 1, seed // 49 % 30000 + 1 }, bag = {}, gift = {}, lesson = def.lesson }
   for k, v in pairs(def.bag or {}) do S.bag[k] = v end
   local d = F.DEPTH[S.depth]
-  for i, q in ipairs(def.units) do
+  S.soft, S.ease = def.soft, def.ease         -- soft: how much of their life and harm foes have here. ease: less on their rolls
+  local i = 0
+  for _i, q in ipairs(def.units) do
     local k = F.KIND[q[1]]
+    if k and not (party and k.side == 1 and not party[q[1]]) then     -- somebody who is not with you is not there
+    i = i + 1
     local life = q.life or k.life or 1
-    if k.side == 2 then life = floor(life * d.life + 0.5) end
+    if k.side == 2 then life = floor(life * d.life * (S.soft or 1) + 0.5) end
     S.units[i] = { id = i, kind = q[1], side = k.side or 0, c = q[2], r = q[3], hp = life, max = life, acts = 0, breath = k.breath, swell = k.side == 1 and 0 or nil }
     if k.gift or (k.side == 1 and S.depth == 1) then S.gift[i] = true end
     local p = party and party[q[1]]
     if p then local u = S.units[i]; u.hp, u.max, u.breath = p.hp, p.max, p.breath; u.light = k.lit end
+    end
   end
   for k, l in pairs(def.ground or {}) do for i = 1, #l, 2 do S.ground[key(l[i], l[i + 1])] = { k = k } end end
   for _i = 1, 5 do F.rand(S) end
