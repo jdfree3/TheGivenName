@@ -48,6 +48,9 @@ def lab():
     S = fight('fund', 'n'); t = next(u for u in S.units.values() if u.kind == 'treasurer'); A.F.hurt(S, t, 14, S.units[1]); G.tgt = t.id; G.say = None; G.changed(); see(False)
     S = fight('guests', 'd'); G.sel = 2; S.units[2].c, S.units[2].r = 2, 0; G.tgt = next(u.id for u in S.units.values() if u.kind == 'guest'); G.say = None; G.changed(); see(False)
     A.G.S = None; A.open('home'); A.open('big'); see(False); A.ANS.full = None
+    S = fight('slip', 'd', 1); G.steps = True
+    for _ in range(2): G.sure = True; G.end_turn(); G.steps = _ == 0; G.step = G.step if _ == 0 else None; see(False); G.step, G.mode, G.events = None, 'act', None
+    G.sure, G.steps = True, True; G.end_turn(); see(False); G.steps = False
     save('lab', o, 4)
 
 

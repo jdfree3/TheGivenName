@@ -288,11 +288,11 @@ def by_the_hour():
     # the two settings, and that they are kept
     A.to('settings'); is_('n'); n = len(list(A.U.hits.values())); blank = lambda: int(A.H.blanks or 0)
     assert blank() == 0
-    press(h, 7); assert A.B.set.clear == 'white'; press(h, 7); assert A.B.set.clear == 'black'
+    press(h, 8); assert A.B.set.clear == 'white'; press(h, 8); assert A.B.set.clear == 'black'; press(h, 3); assert A.B.set.steps and A.G.steps and 'One by one' in h.words()
     press(h, -1); was = blank(); assert was >= 1, 'no empty frame'
-    A.to('settings'); A.H.refresh(True); h.run(1500); press(h, 6); assert A.B.set.plain and A.U.look is None
+    A.to('settings'); A.H.refresh(True); h.run(1500); press(h, 7); assert A.B.set.plain and A.U.look is None
     h.G.on_leave(); h = PC(BUILD, native=ALL, store=h.store, start=h.now); A = h.api
-    assert A.B.set.plain and A.B.set.clear == 'black' and A.U.look is None; h.shot()
+    assert A.G.steps and A.B.set.plain and A.B.set.clear == 'black' and A.U.look is None; h.shot()
     A.to('report'); A.H.refresh(True); h.run(1500); h.trouble(); h.shot(); assert 'day' in h.words() and 'dark' in h.words(), h.words()
     print('by the hour: day, dark and plain, on pages, screens and in fights; settings kept')
 

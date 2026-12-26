@@ -236,3 +236,7 @@ Made on the PC, and not known yet for the reader. 211,190 words in 2,376 pages, 
 Making it found one real limit. A package holds 128 files of data, and at 30 KB a file the finished game would have needed about 290. Pictures are now 118 KB a file, and scenes up to 120 KB. The reader goes straight to the byte that is wanted, so a page should open as quickly from a large file as from a small one. The page called The full size measures that: it opens 48 pages from all over, one after another by itself, and says how long the words, the picture and the whole page took. Then it fetches 177 KB more code, looks for an answer in a list of 1,300, and writes and reads a save of 11 KB.
 
 What to compare with: a page turn with a new picture took 178 to 200 ms on 24 December, and he called that quick.
+
+Josh was playing 0.6.1 at 11:25 on 26 December. So a package of 9.9 MB installs and opens. The times from The full size are still to come.
+
+He asked for a way to step through the foes' turn. It is in Given Lab 0.6.3 and The Given Name 0.4.5: see Their turn: the exchange, in the [design](design.md). On the PC the dearest step costs 325,000 Lua steps, less than the dearest tap of his own turn.

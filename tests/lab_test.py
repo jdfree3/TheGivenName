@@ -493,11 +493,49 @@ def five():
     A.open('home'); A.H.refresh(True); h.run(1500)
     # a board of eight by six, to try with a finger: twelve rings, one of them missed
     for size in ('medium', 'small'):
-        A.U.set_size(size); A.open('home'); A.H.refresh(True); h.run(1500); press(h, -3); assert A.screen() == 'big'; h.run(1500); h.trouble(); h.shot(); press(h, -1); G_ = A.BIG; been = set(); h.tap(3, 480); assert G_.wrong == 1 and G_.left == 12
+        A.U.set_size(size); A.open('home'); A.H.refresh(True); h.run(1500); press(h, -4); assert A.screen() == 'big'; h.run(1500); h.trouble(); h.shot(); press(h, -1); G_ = A.BIG; been = set(); h.tap(3, 480); assert G_.wrong == 1 and G_.left == 12
         while G_.left > 0: been.add((G_.c, G_.r)); h.shot(); h.tap(32 + 46 * G_.c + 17 * G_.r + 9, 246 - 13 * G_.c + 36 * G_.r - 8)
         assert G_.wrong == 1 and len(been) == 12, been; h.trouble(); h.shot(); q = [q for q in A.U.hits.values() if 600 < q[2] < 700][1]; h.tap(int(q[1] + 20), int(q[2] + 20)); assert A.ANS.bigsee == 'Nearly'; h.shot(); press(h, -2); assert A.screen() == 'home'
         A.open('results'); A.H.refresh(True); h.run(1500); h.shot()
     print('five new rules: distances round buildings, four fights won and lost by their own rule, %d pages at the fire' % pages)
+
+
+def stepped(n):
+    """their turn one by one (0.6.3): the same things in the same order, each on the board as it was, and the setting is kept"""
+    turns = steps = 0; dear = []
+    h = PC(BUILD, native=ALL); A = h.api; G, F, H = A.G, A.F, A.HALL()
+    def spots(S): return [(u.kind, u.c, u.r, round(u.hp), u.under, u.gone, u.side) for u in S.units.values()]
+    for k in range(n):
+        rnd = random.Random(700 + k); A.U.set_size('small' if k % 4 == 3 else 'medium'); A.hour('dn'[k % 2])
+        H.fight, H.friends, H.depth, H.level = list(A.C.HALLS.values())[k % len(A.C.HALLS)], 1 + k % 5, 2 + k % 2, 3
+        A.hall_go(); S = G.S; G.steps = True; A.H.refresh(True); h.run(1500)
+        for _ in range(7):
+            if S.over: break
+            for u in S.units.values():                       # a walk or two of yours, so that no turn is like the last
+                if u.side == 1 and not u.gone and not u.under and u.acts > 0:
+                    q = list(F.reach(S, u).values())
+                    if q: F.move(S, u, rnd.choice(q))
+            if S.over: break
+            before = spots(S); G.changed(); G.sure = True; G.end_turn(); A.H.refresh(True); h.run(1500); h.trouble(); turns += 1
+            ev = list(G.events.values())
+            if not ev: press(h, -1); continue
+            assert G.step == 1 and all(e.now for e in ev); told = []
+            for i, e in enumerate(ev):
+                assert G.step == i + 1 and '%d of %d' % (i + 1, len(ev)) in h.words(); h.shot(); steps += 1; told.append(e.text)
+                assert ' '.join(e.text.encode('latin-1').decode('utf-8').split()) in ' '.join(h.words().split()) or G.laid and len(G.laid.leaves) > 1, (e.text, h.words())
+                now = spots(e.now)
+                if e.f and e.now.units[e.f].gone is None: assert (e.now.units[e.f].c, e.now.units[e.f].r) == (e.to.c, e.to.r)
+                if i == 1 and k % 3 == 0:                    # changed in the middle, and changed back: from the first of them again
+                    press(h, -2); assert G.step is None and not G.steps and 'Their turn' in h.words() or '1 of' not in h.words(); h.shot(); press(h, -2); assert G.step == 1 and G.steps; press(h, -1); assert G.step == 2
+                while G.laid and G.leaf < len(G.laid.leaves): press(h, -1); h.shot()
+                if i + 1 < len(ev): dear.append(h.cost(lambda: press(h, -1)))
+            assert [x for x in now if x[5] != 'off'] is not None
+            press(h, -1); assert G.mode == ('over' if S.over else 'act') and G.step is None, G.mode
+        A.G.S = None; A.open('home'); A.H.refresh(True); h.run(1500)
+    # it can be changed on the first page as well, and is still so tomorrow
+    assert 'One by one' in h.words(); h.G.on_leave(); h = PC(BUILD, native=ALL, store=h.store, start=h.now); A = h.api; assert A.G.steps
+    A.H.refresh(True); h.run(1500); press(h, -3); assert not A.G.steps and A.screen() == 'home' and 'All at once' in h.words()
+    print('one by one: %d turns in %d steps, dearest step %d' % (turns, steps, max(dear))); assert max(dear) <= 550000
 
 
 def crosses(a, b, walls):
@@ -630,7 +668,7 @@ def poses():
 if __name__ == '__main__':
     q = sys.argv[1:] == ['quick']
     t = time.time()
-    words(); terms(); yard(); moved(4 if q else 10); look(); touching(); bases(); poses(); five(); hall(10 if q else 40); fights(6 if q else 30); full(); print('dice shown: %(yours)d of yours, %(theirs)d of theirs' % DICE, '; read about something %d times' % READ[0])
+    words(); terms(); yard(); moved(4 if q else 10); look(); touching(); bases(); poses(); five(); stepped(10 if q else 30); hall(10 if q else 40); fights(6 if q else 30); full(); print('dice shown: %(yours)d of yours, %(theirs)d of theirs' % DICE, '; read about something %d times' % READ[0])
     for s in range(1 if q else 4): wild(300 if q else 1000, s, native=ALL if s else ())
     wild(200, 9, fail_images=True); wild(200, 10, refuse=['seek'])
     slow(100 if q else 200)

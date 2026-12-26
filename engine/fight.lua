@@ -829,10 +829,20 @@ function F.nearest(S, f, l)
   return best
 end
 
--- the foes' whole turn: a list of { f, what, t, n, from, to, more } in the order it happened
-function F.their_turn(S)
+-- the fight as it stands, to be looked at later. Whatever happens to the fight does not happen to this
+function F.still(S)
+  local V = {}
+  for k, v in pairs(S) do V[k] = v end
+  V.units, V.ground = {}, {}
+  for i, u in ipairs(S.units) do local o = {}; for k, v in pairs(u) do o[k] = v end V.units[i] = o end
+  for i, g in pairs(S.ground) do V.ground[i] = g end
+  return V
+end
+-- the foes' whole turn: a list of { f, what, t, n, from, to, more, now } in the order it happened. now: how it
+-- stood after each, if they are to be looked at one by one
+function F.their_turn(S, keep)
   local out = {}
-  local function add(e) out[#out + 1] = e; return e end
+  local function add(e) e.now = keep and F.still(S) or nil; out[#out + 1] = e; return e end
   S.log = {}
   S.theirs = true
   for _i, f in ipairs(S.units) do

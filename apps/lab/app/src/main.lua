@@ -476,7 +476,7 @@ end
 ------------------------------------------------------------------ home and results
 local function draw_home(gg)
   U.head(gg, 'Given Lab', 'The late rules', nil)
-  local y0 = U.para(gg, 28, 58, 424, Fu.have() and 'New: this Lab is as big as the finished game. Try The full size first. Everything else is as it was, and the day out is back.' or 'New in the drill hall: four fights with a rule of their own, boards with houses on them, and a fire where you choose who comes.') + 12
+  local y0 = U.para(gg, 28, 58, 424, Fu.have() and 'New: this Lab is as big as the finished game. Try The full size first. Everything else is as it was, and the day out is back.' or 'New: foes can take their turn one by one. In the drill hall: four fights with a rule of their own, houses, and a fire where you choose who comes.') + 12
   local b = U.band('page', y0, 800 - y0)
   local l = {}
   local on = kept and kept:match('id="([%w_]+)"')
@@ -498,6 +498,7 @@ local function draw_home(gg)
   end
   if Fu.have() then l[#l + 1] = { 'The full size', ANS.full and 'Done' or 'One minute, by itself', function() open('full') end } end
   l[#l + 1] = { 'A bigger board', ANS.big and 'Done' or 'Twelve taps', function() BIG.left = nil; open('big') end }
+  l[#l + 1] = { 'Foes\u{2019} turn', G.steps and 'One by one' or 'All at once', function() G.steps = not G.steps end }
   l[#l + 1] = { 'Letters', SET.size == 'medium' and 'Medium' or 'Small', function() SET.size = SET.size == 'medium' and 'small' or 'medium'; U.set_size(SET.size) end }
   l[#l + 1] = { 'Results', 'To photograph', function() open('results') end }
   local late = rows(b, y0, math.min(62, (766 - y0) // #l), l)
@@ -670,7 +671,7 @@ H.start({
       local t = G.S and (dayfight or not G.S.over) and G.save() or nil
       if dayfight then dkept = t else kept = t end
     end
-    local o = { 'v=2', 'size=' .. SET.size, 'depth=' .. SET.depth, 'hour=' .. SET.hour, 'clear=' .. SET.clear, 'hall=' .. hall_text(), 'out=' .. some(HALL.out), 'home=' .. some(HALL.home), 'names=' .. some(HALL.kept), 'with=' .. table.concat(C.FIVE.THREE, ',') }
+    local o = { 'v=2', 'size=' .. SET.size, 'depth=' .. SET.depth, 'hour=' .. SET.hour, 'clear=' .. SET.clear, 'steps=' .. (G.steps and 1 or 0), 'hall=' .. hall_text(), 'out=' .. some(HALL.out), 'home=' .. some(HALL.home), 'names=' .. some(HALL.kept), 'with=' .. table.concat(C.FIVE.THREE, ',') }
     for k, v in pairs(ANS) do o[#o + 1] = 'a_' .. k .. '=' .. v end
     for i, s in ipairs(LOG) do o[#o + 1] = 'log' .. i .. '=' .. s end
     kit.write('lab.txt', table.concat(o, '\n') .. '\n')
@@ -685,6 +686,7 @@ function on_load()
     local k = kit.kv(kit.read('lab.txt'))
     if k.v == '2' then
       if k.size == 'small' then SET.size = 'small' end
+      G.steps = k.steps == '1'
       SET.depth = math.max(1, math.min(3, tonumber(k.depth) or 2))
       if k.hour == 'd' then SET.hour = 'd' end
       hall_read(k.hall, k)

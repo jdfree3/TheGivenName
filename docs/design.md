@@ -231,6 +231,8 @@ This is the signature screen. The enemy turn is not played out move by move, whi
 
 3. The other stands in the brine and says a name. It is not one of yours.
 
+It can also be shown one foe at a time. Josh asked for that on 26 December 2026. The board is then drawn as it stood when that foe had finished, with its caption alone, a ring round whoever acted, and the harm over the head of whoever took it. The button at the left of the plate changes from one way to the other and back, in the middle of a turn if you like, and the choice is kept. It is on the Settings page as well. All at once is how it comes, because one by one is a new picture for every foe who moves.
+
 Each kind of foe has 12 to 20 captions, chosen by what happened and to whom, so the plates read as an account and not as a log.
 
 ![The battle screen on your turn, and the same board as a numbered plate on theirs](images/the-battle-screen-on-your.png)

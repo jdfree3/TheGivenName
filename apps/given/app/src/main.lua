@@ -265,6 +265,7 @@ local SETS = {
     B.set.size = U.size == 'small' and 'medium' or 'small'; U.set_size(B.set.size)
   end },
   { 'Lessons', function() return B.set.lessons and 'On' or 'Off' end, function() B.set.lessons = not B.set.lessons end },
+  { 'Foes\u{2019} turn', function() return G.steps and 'One by one' or 'All at once' end, function() G.steps = not G.steps; B.set.steps = G.steps end },
   { 'Ink', function() return B.set.live and 'Follows the finger' or 'When the finger lifts' end, function() B.set.live = not B.set.live; K.live = B.set.live end },
   { 'Quotes', function() return U.straight and 'Plain' or 'Curly' end, function() U.straight = not U.straight; B.set.quotes = U.straight and 'plain' or 'curly'; U.reset() end },
   { 'Page codes', function() return B.set.codes and 'Shown' or 'Hidden' end, function() B.set.codes = not B.set.codes end },
@@ -278,7 +279,7 @@ local function draw_settings(gg)
   local b, late = rows(gg, U.y + 8, 46, l)
   U.buttons(b, { { 'Back', function() to(back_to or 'title') end } }, U.FOOT)
   b:draw(gg); late()
-  local y = U.y + 344
+  local y = U.y + 390
   U.line(gg, 28, y, '\u{201C}These are curly,\u{201D} says the cat.'); U.line(gg, 28, y + U.pitch(), '"These are plain," says the cat.')
   U.para(gg, 28, y + 2 * U.pitch() + 12, 424, U.q('The lots are kept in a biscuit tin. There was a silver box once, and they sold it the winter the herring failed.'))
 end
@@ -402,6 +403,7 @@ H.start({
 function on_load()
   local ok, e = pcall(function()
     B.load_set()
+    G.steps = B.set.steps; G.on_steps = function(on) B.set.steps = on; B.save_set() end
     U.set_size(B.set.size); K.live = B.set.live
     local can = U.find_quotes()
     U.straight = B.set.quotes == 'plain' or (B.set.quotes == 'auto' and not can)

@@ -569,7 +569,7 @@ local function end_turn()
   for _i, u in ipairs(F.heroes(S)) do left = left + u.acts end
   if left > 1 and not G.sure then G.sure = true; G.say = 'You have ' .. left .. ' actions left between you. Tap Done again to let them go.' return end
   G.sure = false
-  local ev = F.their_turn(S)
+  local ev = F.their_turn(S, true)
   changed()
   G.events = {}
   local n, people = 0, bodies(S)
@@ -592,10 +592,11 @@ local function end_turn()
           if not cost or v < cost then x, y, cost = xx, yy, v end
         end
       end
-      G.events[n] = { n = n, text = text, x = x, y = y, from = e.from, to = e.to, f = e.f, d = e.d }
+      G.events[n] = { n = n, text = text, x = x, y = y, from = e.from, to = e.to, f = e.f, d = e.d, t = e.t, hurt = e.n or 0, now = e.now }
     end
   end
   G.mode, G.leaf, G.say = 'foes', 1, nil
+  G.step = G.steps and n > 0 and 1 or nil      -- G.steps: they are shown one by one. A setting, kept by the app
   if S.over and G.ended then G.ended() end
 end
 G.end_turn = end_turn
@@ -984,31 +985,57 @@ end
 
 -- their turn, as a numbered plate: in your size of letter, a little closer set, on as few leaves as it takes
 local FOOT = 738
-local function foes_layout()
-  if G.laid and G.laid.of == G.events and G.laid.size == U.size and G.laid.look == U.look then return G.laid end
+local function foes_layout(events)
+  if G.laid and G.laid.of == events and G.laid.size == U.size and G.laid.look == U.look then return G.laid end
   local best
   local first, last, wide = TOP + 9, FOOT + 2, 426
   if U.look then first, last, wide = TOP + 24, Lk.IN[3] + 2, 398 end
   for _i, z in ipairs({ { U.size, U.size == 'medium' and 28 or U.pitch() }, { SM, 25 } }) do
     local leaf, y = {}, first
     local leaves = { leaf }
-    for _k, e in ipairs(G.events) do
+    for _k, e in ipairs(events) do
       local l = U.wrap(e.text, e.d and wide - 58 or wide, z[1])
       local h = math.max(e.d and 50 or 0, #l * z[2]) + 5
       if y + h > last and #leaf > 0 then leaf = {}; leaves[#leaves + 1] = leaf; y = first end
       leaf[#leaf + 1] = { e = e, l = l, y = y }; y = y + h
     end
-    if not best or #leaves < #best.leaves then best = { of = G.events, size = U.size, look = U.look, leaves = leaves, font = z[1], pitch = z[2] } end
+    if not best or #leaves < #best.leaves then best = { of = events, size = U.size, look = U.look, leaves = leaves, font = z[1], pitch = z[2] } end
     if #best.leaves == 1 then break end
   end
   G.laid = best
   return best
 end
+-- how the board stood when the one that is being shown had finished. The last of them is how it stands now
+local function shown() local e = G.step and G.events[G.step]; return e and G.step < #G.events and e.now or G.S end
+local function tag(gg, S, u, s)                -- a word over somebody's head
+  local f = kit.font('small')
+  local x, y = centre(u.c, u.r)
+  local w = kit.width(f, s) + 10
+  x, y = math.max(3, math.min(476 - w, x - w // 2)), math.max(BY + 3, y + BY - (u.under and 74 or F.kind(u).low and 72 or 92))
+  gg:rect(x - 2, y - 2, w + 4, 30, WHITE); gg:rect(x, y, w, 26, WHITE); gg:rect(x, y, w, 26, { line_width = 2 })
+  gg:text(x + 5, y + 3, s, { font = f })
+end
+local function set_steps(on)                   -- all of them on one plate, or one by one
+  tick()
+  G.steps, G.step, G.leaf = on, on and 1 or nil, 1
+  changed()
+  if G.on_steps then G.on_steps(on) end
+end
 local function draw_foes(gg)
-  local S = G.S
-  local l = foes_layout()
+  local S, e = G.S, G.step and G.events[G.step]
+  if e then e.alone = e.alone or { e } end
+  local l = foes_layout(e and e.alone or G.events)
   local leaf = l.leaves[G.leaf] or l.leaves[1]
-  for _i, q in ipairs(G.events) do
+  if e then                                    -- who it was, and who it was done to
+    local V = shown()
+    local f, t = e.f and V.units[e.f], e.t and V.units[e.t]
+    if f and not f.gone then oval(gg, f) end
+    if f and t and t ~= f and not t.gone and not f.gone and (e.hurt > 0 or e.d) then
+      if F.straight(f, t) > 1 then pointer(gg, f, t, true) end
+      tag(gg, V, t, e.hurt > 0 and e.hurt .. ' harm' or 'missed')
+    end
+  end
+  for _i, q in ipairs(e and e.alone or G.events) do
     if q.from and q.to and (q.from.c ~= q.to.c or q.from.r ~= q.to.r) then
       local ax, ay = centre(q.from.c, q.from.r); local bx, by = centre(q.to.c, q.to.r)
       local p = {}
@@ -1023,14 +1050,19 @@ local function draw_foes(gg)
     if q.e.d then b:die(U.look and 404 or 418, q.y + 1, q.e.d, true) end
   end
   local more = G.leaf < #l.leaves
-  local out = { { more and 'Go on' or S.over and 'So that is that' or 'Your turn', function()
+  local next_ = e and G.step < #G.events
+  local out = { { (more or next_) and (e and 'Next' or 'Go on') or S.over and 'So that is that' or 'Your turn', function()
     tick()
     if more then G.leaf = G.leaf + 1 return end
+    if next_ then G.step, G.leaf = G.step + 1, 1; changed() return end
+    G.step = nil
     if S.over then G.mode = 'over' return end
     G.mode, G.say, G.events, G.laid = 'act', nil, nil, nil
+    changed()
     if not F.up(sel()) then G.sel = first_ready(S).id end
     aim()
   end, true } }
+  if #G.events > 1 then table.insert(out, 1, { e and 'All at once' or 'One by one', function() set_steps(not e) end }) end
   if U.look then Lk.foot(b, out) else U.buttons(b, out, FOOT, 52) end
   b:draw(gg)
   for _i, q in ipairs(leaf or {}) do for i, t in ipairs(q.l) do gg:text(U.look and 52 or 40, q.y + (i - 1) * l.pitch + (l.pitch - kit.line_h(l.font)) // 2, t, { font = kit.font(l.font) }) end end
@@ -1053,11 +1085,12 @@ function G.draw(gg, menu)
   local S = G.S
   if G.mode == 'read' then return Rd.draw(gg, S, tgt(), read_on) end
   local foes = G.mode == 'foes'
-  if U.look then Lk.head(gg, G.def.title, foes and 'Their turn' or 'Round ' .. S.round, menu)
-  else U.head(gg, G.def.title, 'Round ' .. (foes and S.round - 1 or S.round) .. (foes and ', their turn' or ', your turn'), menu) end
+  local of = foes and G.step and G.step .. ' of ' .. #G.events
+  if U.look then Lk.head(gg, G.def.title, of or foes and 'Their turn' or 'Round ' .. S.round, menu)
+  else U.head(gg, G.def.title, 'Round ' .. (foes and S.round - 1 or S.round) .. (of and ', ' .. of or foes and ', their turn' or ', your turn'), menu) end
   local discs = {}
-  if foes then for _i, e in ipairs(G.events) do if e.x then discs[#discs + 1] = { e.x, e.y, e.n } end end end
-  local words = G.picture(gg, S, { discs = discs }) and not foes and G.mode ~= 'last'
+  if foes and not of then for _i, e in ipairs(G.events) do if e.x then discs[#discs + 1] = { e.x, e.y, e.n } end end end
+  local words = G.picture(gg, foes and shown() or S, { discs = discs }) and not foes and G.mode ~= 'last'
   if foes then draw_foes(gg) elseif G.mode == 'more' then draw_more(gg) elseif G.mode == 'craft' then draw_craft(gg) elseif G.mode == 'speak' then draw_speak(gg) elseif G.mode == 'pick' then draw_pick(gg) elseif G.mode == 'last' or G.mode == 'told' then draw_last(gg) else draw_act(gg) end
   if words then draw_labels(gg, S) end         -- last, so that no ring lies across a word
 end
@@ -1069,6 +1102,6 @@ function G.place()
   local S = G.S
   if not S then return '' end
   if G.mode == 'read' then return 'read' .. S.round .. '.' .. Rd.place() end
-  return (G.mode or '') .. S.round .. '.' .. (G.leaf or 0) .. '.' .. (G.mode == 'act' and stamp_of(S) .. G.sel .. (G.plan and G.plan.name or '') or '')
+  return (G.mode or '') .. S.round .. '.' .. (G.leaf or 0) .. (G.step and 's' .. G.step or '') .. '.' .. (G.mode == 'act' and stamp_of(S) .. G.sel .. (G.plan and G.plan.name or '') or '')
 end
 return G

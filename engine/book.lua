@@ -12,7 +12,7 @@ function B.fresh()
   return { at = B.start, leaf = 1, name = '', mark = '', eyes = 4, prop = 0, ink = '', flags = {}, hist = {}, trail = {}, secs = 0, times = {}, roll = 0, plus = 0, need = 0 }
 end
 -- plain: no bone. clear: an empty white or black frame before a new page, against shadows of the last one
-B.set = { lessons = true, codes = true, live = false, size = 'medium', quotes = 'auto', plain = false, clear = 'none' }
+B.set = { lessons = true, codes = true, live = false, size = 'medium', quotes = 'auto', plain = false, clear = 'none', steps = false }
 
 local function words(t) local o = {}; for k, v in pairs(t) do o[#o + 1] = k .. ':' .. tostring(v) end table.sort(o); return table.concat(o, ',') end
 local function clean(s) return (tostring(s or ''):gsub('[%c]', ' ')) end
@@ -63,11 +63,11 @@ function B.load()
 end
 function B.save_set()
   local s = B.set
-  kit.write('settings.txt', table.concat({ 'lessons=' .. (s.lessons and 1 or 0), 'codes=' .. (s.codes and 1 or 0), 'live=' .. (s.live and 1 or 0), 'plain=' .. (s.plain and 1 or 0), 'clear=' .. s.clear, 'size=' .. s.size, 'quotes=' .. s.quotes }, '\n') .. '\n')
+  kit.write('settings.txt', table.concat({ 'lessons=' .. (s.lessons and 1 or 0), 'codes=' .. (s.codes and 1 or 0), 'live=' .. (s.live and 1 or 0), 'plain=' .. (s.plain and 1 or 0), 'steps=' .. (s.steps and 1 or 0), 'clear=' .. s.clear, 'size=' .. s.size, 'quotes=' .. s.quotes }, '\n') .. '\n')
 end
 function B.load_set()
   local k, s = kit.kv(kit.read('settings.txt')), B.set
-  for _i, n in ipairs({ 'lessons', 'codes', 'live', 'plain' }) do if k[n] then s[n] = k[n] == '1' end end
+  for _i, n in ipairs({ 'lessons', 'codes', 'live', 'plain', 'steps' }) do if k[n] then s[n] = k[n] == '1' end end
   if k.size == 'medium' or k.size == 'small' then s.size = k.size end
   if k.clear == 'white' or k.clear == 'black' then s.clear = k.clear end
   if k.quotes == 'curly' or k.quotes == 'plain' then s.quotes = k.quotes end
