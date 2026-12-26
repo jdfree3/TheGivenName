@@ -114,12 +114,17 @@ def asking():
         i = next(i for i, r in enumerate(h.api.K.page().choices.values(), 1) if r['go'].startswith('ask:'))
         for w, words, sets, text in rows:
             if w not in (who, 'all') or words == '?': continue
+            cond = ''
+            if words[0] == '[':                      # said only when something has happened, or has not
+                cond, words = words[1:].split(']', 1); h.api.K.S.flags[cond.lstrip('!')] = 0 if cond[0] == '!' else 1
             for word in words.split(',')[:3]:
-                show(h, page); h.answer(word.title()); press(h, i + 1)
+                show(h, page); i = next(i for i, r in enumerate(h.api.K.page().choices.values(), 1) if r['go'].startswith('ask:'))
+                h.answer(word.title()); press(h, i + 1)
                 got = h.api.L.about()
-                want = [t.encode().decode('latin-1') for a, b, c, t in rows if any(' %s ' % x in ' %s ' % word for x in b.split(',')) and a in (who, 'all')]
-                assert got.text in want, (who, word, got.text)
+                want = [t.encode().decode('latin-1') for a, b, c, t in rows if any(' %s ' % x in ' %s ' % word for x in b.split(']')[-1].split(',')) and a in (who, 'all')]
+                assert got.text in want and (not cond or got.text == text.encode().decode('latin-1')), (who, word, got.text)
                 h.shot(); n += 1
+            if cond: h.api.K.S.flags[cond.lstrip('!')] = 0
         show(h, page); h.answer('zebra'); press(h, i + 1); assert h.api.L.about().known is False; h.shot()
     for typed, words, ok in (('Dutchess', 'duchess', True), ('the duchess!', 'duchess', True), ('duches', 'duchess', True), ('duke', 'duchess', False), ('Mr. Toler', 'toller', True), ('tea', 'ten', False), ('about your mother', 'mother', True)):
         assert bool(T.hears(typed, words)) == ok, typed

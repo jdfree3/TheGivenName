@@ -148,6 +148,8 @@ function W.means(S, f, it)
   local t = it.t and S.units[it.t]
   if it.what == 'waits' then return it.n and 'It is waiting for somebody to be poorly. That is ' .. it.n .. ' of ' .. F.DEPTH[S.depth].waits .. '.' or 'It waits.' end
   if it.what == 'comes' then return t and fill('Coming for {T}, and not there yet.', S, { T = t }) or 'Keeping its distance.' end
-  return fill(MEANS[it.what] or '', S, { T = t, n = it.n })
+  local s, other = fill(MEANS[it.what] or '', S, { T = t, n = it.n }), F.lands_on(S, it)
+  if other and other ~= t then s = s .. fill(' {A} [are|is] in the way, and will take it.', S, { A = other }):gsub('^ (%l)', function(c) return ' ' .. c:upper() end) end
+  return s
 end
 return W

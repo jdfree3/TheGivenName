@@ -229,6 +229,41 @@ function F.approach(S, u, t, n)
   end
   return best
 end
+-- where u would have to walk first for this skill to work on t, if a walk is what is wanting and there are actions for both
+function F.first_to(S, u, name, t)
+  local s = F.SKILL[name]
+  if s.on ~= 'foe' or not t or t.side ~= 2 or u.acts < s.cost + 1 then return nil end
+  local ok, why = F.can(S, u, name, t)
+  if ok or why ~= 'Too far' and why ~= 'Fog' then return nil end
+  return F.approach(S, u, t, s.reach)
+end
+-- the squares u steps on to get to q, which came from F.reach: round friends if it is no farther, past them if it is
+function F.way(S, u, q)
+  local k, l, past = F.kind(u), {}, false
+  local function go(c, r, s, h)
+    if c == q.c and r == q.r and s == q.steps and h == q.harm then return true end
+    if s >= q.steps then return false end
+    for d = 1, 4 do
+      local x, y = c + (d == 2 and 1 or d == 4 and -1 or 0), r + (d == 3 and 1 or d == 1 and -1 or 0)
+      if on(x, y) then
+        local o, g = at(S, x, y), ground(S, x, y)
+        if (not o or past and o.side == u.side and o.side > 0 or k.flies) and not (g == 'salt' and k.drowned) then
+          local n = s + ((g == 'brine' and not k.swims and not k.flies) and 2 or 1)
+          local hh = h + ((g == 'fire' and not k.flies) and 4 or 0)
+          if n <= q.steps and hh <= q.harm then
+            l[#l + 1] = { c = x, r = y }
+            if go(x, y, n, hh) then return true end
+            l[#l] = nil
+          end
+        end
+      end
+    end
+    return false
+  end
+  if go(u.c, u.r, 0, 0) then return l end
+  past = true
+  return go(u.c, u.r, 0, 0) and l or {}
+end
 -- nobody can aim past one square into fog or out of it
 function F.sees(S, a, b, _n)
   if dist(a, b) <= 1 then return true end
@@ -328,17 +363,22 @@ end
 -- a skill: name, cost (actions), breath, reach, on ('foe', 'friend', 'self', 'square'), attr (rolls if set),
 -- harm, sort, and after(S, u, t, n): what else it does. swell: 1 if it is the trade doing its work
 local K = F.SKILL
+local function nearer(S, u, t)                 -- the next square on the way from t to u, or nothing
+  if dist(u, t) <= 1 then return nil end
+  local dc, dr = away(t, u)
+  local c, r = t.c + dc, t.r + dr
+  if at(S, c, r) then
+    if dc ~= 0 and t.r ~= u.r then dc, dr = 0, u.r > t.r and 1 or -1 elseif dr ~= 0 and t.c ~= u.c then dc, dr = u.c > t.c and 1 or -1, 0 end
+    c, r = t.c + dc, t.r + dr
+  end
+  if not on(c, r) or at(S, c, r) then return nil end
+  return c, r
+end
 local function drag(S, u, t, n)
   local went = 0
   for _i = 1, n do
-    if dist(u, t) <= 1 then break end
-    local dc, dr = away(t, u)
-    local c, r = t.c + dc, t.r + dr
-    if at(S, c, r) then
-      if dc ~= 0 and t.r ~= u.r then dc, dr = 0, u.r > t.r and 1 or -1 elseif dr ~= 0 and t.c ~= u.c then dc, dr = u.c > t.c and 1 or -1, 0 end
-      c, r = t.c + dc, t.r + dr
-    end
-    if not on(c, r) or at(S, c, r) then break end
+    local c, r = nearer(S, u, t)
+    if not c then break end
     if went == 0 then freed(S, t); let_go(S, t) end
     t.c, t.r = c, r; went = went + 1
     arrive(S, t)
@@ -348,13 +388,42 @@ local function drag(S, u, t, n)
   return went
 end
 F.drag = drag
+-- would this skill move t, if it lands? How many squares, where to, and 'shoves' or 'drags'. Nothing is changed.
+-- from: the square u would have walked to first
+function F.would(S, u, name, t, from)
+  local m = name == 'push' and { 'shoves', 1 } or K[name] and K[name].moves
+  if not m or not t or not t.side then return nil end
+  local n = m[2] - ((F.kind(t).heavy and name ~= 'line') and 1 or 0)
+  local uc, ur, tc, tr = u.c, u.r, t.c, t.r
+  if from then u.c, u.r = from.c, from.r end
+  local went, slid = 0, false
+  if m[1] == 'shoves' then
+    local dc, dr = away(u, t)
+    while n > 0 do
+      local c, r = t.c + dc, t.r + dr
+      if not on(c, r) or at(S, c, r) then break end
+      t.c, t.r = c, r; went = went + 1; n = n - 1
+      if n == 0 and not slid and ground(S, c, r) == 'oil' then slid = true; n = 1 end
+    end
+  else
+    for _i = 1, n do
+      local c, r = nearer(S, u, t)
+      if not c then break end
+      t.c, t.r = c, r; went = went + 1
+    end
+  end
+  local land = { c = t.c, r = t.r }
+  u.c, u.r, t.c, t.r = uc, ur, tc, tr
+  if went == 0 then return nil end
+  return went, land, m[1]
+end
 K.lead = { name = 'Strike', cost = 1, reach = 1, on = 'foe', attr = 'brawn', harm = 5, sort = 'blunt' }
 K.stand = { name = 'Stand', cost = 1, on = 'self', sub = 'Guard 2', after = function(S, u) u.stand = S.round; F.swell(S, u, 1); note(S, 'stands', u) end }
-K.ram = { name = 'Ram', cost = 1, reach = 1, on = 'foe', attr = 'brawn', harm = 3, sort = 'blunt', after = function(S, u, t, n)
+K.ram = { name = 'Ram', cost = 1, reach = 1, on = 'foe', attr = 'brawn', harm = 3, sort = 'blunt', moves = { 'shoves', 2 }, after = function(S, u, t, n)
   if n > 0 and up(t) then local dc, dr = away(u, t); if F.slide(S, t, dc, dr, 2, u) > 0 then F.swell(S, u, 1) end end end }
-K.throw = { name = 'Throw', cost = 1, reach = 3, on = 'foe', attr = 'brawn', harm = 7, sort = 'blade', after = function(S, u, t, n)
+K.throw = { name = 'Throw', cost = 1, reach = 3, on = 'foe', attr = 'brawn', harm = 7, sort = 'blade', moves = { 'drags', 1 }, after = function(S, u, t, n)
   if n > 0 and up(t) and not F.kind(t).heavy and drag(S, u, t, 1) > 0 then F.swell(S, u, 1) end end }
-K.haul = { name = 'Haul', cost = 1, reach = 3, on = 'any', sub = 'No roll', after = function(S, u, t)
+K.haul = { name = 'Haul', cost = 1, reach = 3, on = 'any', sub = 'No roll', moves = { 'drags', 2 }, after = function(S, u, t)
   if drag(S, u, t, F.kind(t).heavy and 1 or 2) > 0 then F.swell(S, u, 1) end end }
 K.pin = { name = 'Pin', cost = 1, reach = 2, on = 'foe', attr = 'grace', harm = 4, sort = 'blade', after = function(S, _u, t, n)
   if n > 0 and up(t) then t.trip = true; note(S, 'pinned', t) end end }
@@ -363,7 +432,7 @@ K.lamp = { name = 'Lamp', cost = 1, reach = 2, on = 'foe', attr = 'wits', harm =
 K.flare = { name = 'Set light', lit = true, cost = 1, breath = 1, reach = 4, on = 'square', sub = 'Breath 1', after = function(S, u, q)
   if F.flame(S, q.c, q.r, u) then F.swell(S, u, 2) end end }
 K.leave = { name = 'Night light', fits = function(t) return not t.light end, cost = 1, breath = 2, reach = 3, on = 'friend', sub = 'Breath 2', after = function(S, u, t) t.light = true; F.swell(S, u, 1); note(S, 'light', u, t) end }
-K.bell = { name = 'Bell', cost = 1, reach = 1, on = 'foe', attr = 'voice', harm = 5, sort = 'blunt', after = function(S, u, t, n)
+K.bell = { name = 'Bell', cost = 1, reach = 1, on = 'foe', attr = 'voice', harm = 5, sort = 'blunt', moves = { 'shoves', 1 }, after = function(S, u, t, n)
   if n > 0 and up(t) then local dc, dr = away(u, t); if F.slide(S, t, dc, dr, 1, u) > 0 then F.swell(S, u, 1) end end end }
 K.toll = { name = 'Toll', cost = 1, breath = 2, on = 'self', sub = 'Breath 2', after = function(S, u)
   local n = 0
@@ -384,7 +453,7 @@ K.steady = { name = 'Steady', fits = function(t) return t.under or t.held or t.h
   F.swell(S, u, 1); note(S, 'steadied', u, t, t.hp - was) end }
 -- breakers: once a fight, with a full Swell
 K.no = { name = 'No', gives = 'nothing hurts any of you until your next turn', cost = 1, breaker = true, on = 'self', after = function(S, u) S.shield = S.round; note(S, 'b_no', u) end }
-K.line = { name = 'All the line', gives = '16 harm to any one foe, with no roll', cost = 1, breaker = true, reach = 9, on = 'foe', after = function(S, u, t)
+K.line = { name = 'All the line', gives = '16 harm to any one foe, with no roll', cost = 1, breaker = true, reach = 9, on = 'foe', moves = { 'drags', 9 }, after = function(S, u, t)
   note(S, 'b_line', u, t, hurt(S, t, 16, u, 'blade')); if up(t) then drag(S, u, t, 9); t.trip = true end end }
 K.day = { name = 'Broad day', gives = '4 harm to every foe, and none of them act', lit = true, cost = 1, breaker = true, on = 'self', after = function(S, u)
   note(S, 'b_day', u); for _i, t in ipairs(F.foes(S)) do t.stun = true; t.trip = true; hurt(S, t, 4, u, 'fire') end end }
@@ -552,6 +621,11 @@ function F.stands_for(S, t)
   if t.stand == S.round then return t end
   for _i, h in ipairs(F.heroes(S)) do if h.stand == S.round and h.id ~= t.id and dist(h, t) == 1 then return h end end
   return t
+end
+F.BLOW = { grip = true, grasp = true, attends = true, cuts = true, throws = true, bites = true }   -- what somebody else can take for you
+function F.lands_on(S, it)                     -- who an intent will really hurt
+  local t = it.t and S.units[it.t]
+  return t and F.BLOW[it.what] and F.stands_for(S, t) or t
 end
 function F.blow(S, f, t, n, sort)              -- a foe strikes. Harm done, who took it, whether it was meant for them
   local w = F.stands_for(S, t)

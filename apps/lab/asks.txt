@@ -12,6 +12,7 @@ crake	keyhole,mask,mark,outdoors		“My mother put it on,” says Miss Crake, an
 crake	boy,bees,failed,honey		“He sends a jar every autumn,” says Miss Crake. She looks up at a shelf, which is full. “I have not opened any of them.”
 crake	you,miss crake,crake,yourself		“I am the gate,” says Miss Crake, and thinks. “I mean that I keep it.”
 crake	water,drams,pump		“There is the pump,” says Miss Crake. “Sleep costs a dram each as well. People never believe that until it is dark.”
+crake	ledger,book,record,records,remarks,column,list		“That is the ledger,” says Miss Crake, and lays her hand flat on it. “Everybody who has gone out by the far gate is in there. So is everybody who had to come back and do it again.”
 crake	?		“That will be on the board,” says Miss Crake. It is not on the board.
 crake	?		“I could not say,” says Miss Crake. She means that she could, and has thought better of it.
 crake	?		She writes the word down, in a column of words like it. “Go on,” she says.
@@ -28,6 +29,8 @@ pell	ship,wreck,second attempt,first attempt,boat		“The First Attempt floated,
 pell	sister,letter,family		“She keeps a public house, and has never been rescued from anything,” says Mr Pell. “We write.”
 pell	sluice,tide,flood,wet		“I am taken off at a quarter to,” says Mr Pell, “in a small boat, by a man called Eric. I do not count those.”
 pell	anchor,mask,mark		“It is an anchor,” says Mr Pell, “but it is upside down, so that I can see it is an anchor. One needs reminding.”
+pell	[!sig_pell]ticket,signature,sign,autograph,pen		“After,” says Mr Pell, and lies down again. “I never sign before I have been rescued.”
+pell	[sig_pell]ticket,signature,sign,autograph,pen		“You have it,” says Mr Pell. “Two flourishes. If she says that she can only see one, turn it to the light.”
 pell	?		“I am unconscious,” says Mr Pell.
 pell	?		He gives it some thought, and then groans, which seems to be the answer.
 pell	?		“Now that,” says Mr Pell, “is what I would call a good word to go down with.”
@@ -46,6 +49,8 @@ nance	bailiff,rent,night,fifth		“It took a jug from me once,” says Mrs Nance
 nance	practice,sword,wooden		“That one is called Practice,” says Mrs Nance. “Two drams. I have sold it six times. They will bring it back.”
 nance	rope,line		“Mr Pell likes a rope,” says Mrs Nance. “It makes him feel that somebody has gone to trouble.”
 nance	tally,mask,mark		“Five to a gate,” says Mrs Nance. “My mother put it on. She was counting something, and I was the nearest thing.”
+nance	[!sig_nance]ticket,signature,sign,pen		“I sign for customers,” says Mrs Nance, and moves a jug an inch toward you.
+nance	[sig_nance]ticket,signature,sign,pen		“It is signed,” says Mrs Nance, and taps the pocket that you keep the ticket in.
 nance	?		“I do not stock it,” says Mrs Nance.
 nance	?		“If I had one of those, I would have sold it to you,” says Mrs Nance.
 nance	?		She looks under the counter for it, to be polite.
@@ -61,6 +66,8 @@ rudge	nance,mrs nance,stall,jug		“That is a proper robber,” says Rudge, with
 rudge	targets,target,straw,arrows		“They do not hit back,” says Rudge. “It gives people ideas.”
 rudge	knee,leg,fourteen		“That is Denny’s,” says Rudge, and pats his own, to show you which. “He got it from getting up again. He was always the first to get up.”
 rudge	left,drop		Rudge swings at nothing, and lets his left hand fall, to show you. “That is you,” he says. “You want to see to that while you are young.”
+rudge	[!sig_rudge]ticket,signature,sign,pen		“You get that when we have finished with you,” says Rudge. He pats his pockets, and finds the pen, and shows you that he has one.
+rudge	[sig_rudge]ticket,signature,sign,pen		“That is me, there,” says Rudge, and finds his name on your ticket for you, with his thumb.
 rudge	?		“You would have to ask Denny,” says Rudge. Denny shakes his head.
 rudge	?		He turns his paper over to see if it is on the back.
 rudge	?		“No idea,” says Rudge. He is a happy man.
@@ -72,6 +79,7 @@ toller	board,parish,sign		“It was going to say DO NOT FEED IT,” says Mr Toll
 toller	moon,mask,mark		“My wife put it on,” says Mr Toller. “She said that it was so that she would know which way was up, if I came home late.”
 toller	wife,mrs toller		“She was the one who heard it first,” says Mr Toller. “Down there. She said, that is only somebody who wants their supper.”
 toller	nance,mrs nance,stall		“She tells people things,” says Mr Toller. He does not seem to mind.
+toller	ticket,signature,pen		“I hope that you can read it,” says Mr Toller. “I am out of practice. There was nobody down there to write to.”
 toller	?		“I could not tell you,” says Mr Toller. “I have been down a hole.”
 toller	?		He cups a hand to his ear, and then listens to something else.
 all	tam		Tam looks round at his name, and is handed something to hold.
@@ -81,4 +89,5 @@ all	sea,her,tide,ocean		There is a short silence, of the kind that people leave 
 all	weather,rain,sky		You are told that it looks like being fine. It has looked like being fine for years.
 all	jug		Everybody has one of Mrs Nance’s jugs. Nobody has ever seen anyone buy one.
 all	practice,practice shore,shore		“You get out of it what you put in,” you are told. “Mostly people put in a foot.”
+all	ledger,book,record,records		“That is at the gate,” you are told. “She has everybody in it.”
 all	parish		“They mean well,” you are told, in the voice that people keep for it.

@@ -36,7 +36,8 @@ def lab():
     A.open('home'); see(False)
     A.hour('n'); A.open('look'); see(False)
     q = [q for q in A.U.hits.values() if q[4] == 60]; h.tap(200, q[0][2] + 30)
-    S = A.G.S; o.append(h.shot())
+    S = A.G.S; A.G.tgt = 6; A.G.say = None; A.G.changed(); see(False)          # the dotted line and its arrow
+    o[-1] = (h.tap(90, 610), h.shot())[1]; A.G.plan = None              # a walk, shown before it is taken
     A.G.sel = 2; S.units[2].hp, S.units[2].swell = 13, 4; A.G.tgt = 6; A.G.say = A.F.KIND.tam.about; A.F.flame(S, 3, 1, S.units[3]); A.G.changed(); see(False)
     A.hour('d'); A.G.sel = 3; S.units[3].hp, S.units[3].swell = 12, 6; A.G.say = None; A.G.changed(); see(False)
     h.hold(90, 610); o.append(h.shot()); A.G.S = None                 # what a skill does

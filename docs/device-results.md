@@ -97,3 +97,38 @@ He sent a photo of page BU04 in the day out and asked what it meant. The remark 
 | Found on the way | At the far gate Miss Crake said that Rudge had written walked, whichever way he had signed. She now says what fits. The journal also tells the three ways apart |
 
 The first photo shows a portrait, letters at medium and the heading of a page drawn as they should be. The second shows very faint marks of the page before on a plain white page, so a little shadow is there without any bone look. Compare what he says of the bone look with that.
+
+## What Josh asked for in 0.3.7 (25 December 2026)
+
+After Toll he saw the dotted line between Tam and a foe, and took it for a throw of Tam's. It was the foe's: the line had no direction to it, and the one sentence about it is behind the heading, where nobody looks in the middle of a fight. He also asked for a sign that an attack will cause somebody to move.
+
+| What | What was built |
+| --- | --- |
+| Which way the dotted line goes | An arrowhead at the one who will be hurt, also when the two stand side by side. If somebody is standing in the way, it points at them, and the words say so |
+| Reading about it | Dotted line is an entry in Every word, and on the page of any foe that is aiming at somebody |
+| An attack that walks first | The button says Walk first. The first tap shows footprints, the square they end on and what will happen, and spends nothing. The second tap does it. A tap on any other square leaves it |
+| An attack that moves the other one | Shoves or drags on the button, only when they would really move. While a walk or a Haul is being chosen, a solid arrow shows where they would end up |
+| Found on the way | With a rock picked, a skill walked up to it and did nothing. It now says that it is not a foe |
+
+`F.would` says who would be moved and where to, `F.first_to` where somebody would walk first. `tests/lab_test.py` holds both against what the rules then do.
+
+## The results of Stage 3 (25 December 2026, Given Lab 0.3.5)
+
+**Stage 3 passes:** he stopped and came back five times, and was not lost.
+
+| What | Result | What it means |
+| --- | --- | --- |
+| The day, on the Ebb | 21 min in 5 sittings, 4 names, 4 walks, 3 of 4 throws, nobody under | Shorter than the 45 minutes planned. He never went to the village, and bought nothing. The home page now says 20 to 40 minutes |
+| Come back without being lost | Yes | The gate for Stage 3 |
+| Length | Right | Days of 20 to 25 minutes are good |
+| Counting water | Fine, and none left at five in the morning | It bites at the end, as it should. Do not make it tighter |
+| Another day | Maybe | Not a yes. Ask what was missing |
+| The rent | Won in 5 rounds, 7 min 25 s, 63 taps, 3 killed, nothing said | Fits the 5 to 7 minutes. He still does not talk to foes |
+| Words he typed | ledger, signature, ticket. The first two had no answer | Everybody now has something to say about the ticket and about signing, and the ledger is known |
+| A plain fight, from tap to page | 294 usual, 826 worst | The measure for the bone look, which he has not tried yet |
+| Board, ms | 266, 135, 79, 367 | Below the 465 that he called quick |
+| Taps, frames, pictures | 39 with none too early, 101, 73 by seek and host | No trouble |
+
+| What Josh saw | What changed in 0.3.7 |
+| --- | --- |
+| The text on GB05 is a mess | Miss Crake's remarks were notes with nobody in them, such as Knocked. She now reads them out as whole sentences to you. GB06 says what Tam is asking about |

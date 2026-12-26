@@ -254,6 +254,46 @@ local function brackets(gg, u)                 -- the four corners of the square
   end
 end
 G.brackets = brackets
+-- an arrow over the board from one place to another, stopping at the feet of whoever is there. dots: what a foe means to do.
+-- Without: where somebody will be moved to. white under it, so that it shows on the dark rings
+local function pointer(gg, a, z, dots, land)
+  local ax, ay = centre(a.c, a.r)
+  local bx, by = centre(z.c, z.r)
+  ay, by = ay + BY, by + BY
+  local d = math.max(1, math.sqrt((bx - ax) ^ 2 + (by - ay) ^ 2))
+  local ux, uy = (bx - ax) / d, (by - ay) / d
+  local tip = land and d or d - 27
+  local from = math.min(land and 26 or 40, tip - 15)
+  local function pt(i, side) return floor(ax + ux * i - uy * side + 0.5), floor(ay + uy * i + ux * side + 0.5) end
+  local function line(i, j, si, sj, w, c)
+    local x, y = pt(i, si); local xx, yy = pt(j, sj)
+    gg:line(x, y, xx, yy, c and { line_width = w, color = c } or { line_width = w })
+  end
+  if dots then for i = from, tip - 8, 14 do line(i, math.min(i + 7, tip - 3), 0, 0, 3) end
+  elseif tip - from > 8 then line(from, tip - 4, 0, 0, 9, 0); line(from, tip - 4, 0, 0, 5) end
+  for _i, w in ipairs({ 9, 5 }) do
+    local c = w == 9 and 0 or nil
+    line(tip - 13, tip, 9, 0, w, c); line(tip - 13, tip, -9, 0, w, c)
+  end
+end
+G.pointer = pointer
+local function footprints(gg, S, u, q)         -- the way somebody would walk, and the square they would stop on
+  local x, y = centre(u.c, u.r)
+  local l, left = F.way(S, u, q), 1
+  for k, s in ipairs(l) do
+    local xx, yy = centre(s.c, s.r)
+    local d = math.sqrt((xx - x) ^ 2 + (yy - y) ^ 2)
+    local ux, uy = (xx - x) / d, (yy - y) / d
+    for i = k == 1 and 34 or 6, d - (k == #l and 26 or 6), 13 do
+      left = -left
+      local px, py = x + ux * i - uy * 5 * left, y + BY + uy * i + ux * 5 * left
+      local ax, ay, bx, by = floor(px - ux * 3.5), floor(py - uy * 3.5), floor(px + ux * 3.5), floor(py + uy * 3.5)
+      gg:line(ax, ay, bx, by, { line_width = 9, color = 0 }); gg:line(ax, ay, bx, by, { line_width = 5 })
+    end
+    x, y = xx, yy
+  end
+  ring(gg, q, true, S); brackets(gg, q)
+end
 local function oval(gg, u, w)
   local x, y = centre(u.c, u.r)
   local p = {}
@@ -304,6 +344,7 @@ function G.begin(def, depth, seed, party)
   G.S = F.new(def, depth, seed, party)
   changed()
   G.def, G.mode, G.say, G.sure, G.events = def, 'act', nil, false, nil
+  G.plan = nil
   G.time, G.since, G.taps = 0, H.now(), 0
   G.sel = first_ready(G.S).id
   G.tgt = nil
@@ -321,6 +362,7 @@ function G.resume(def, text)
   if not S or S.v ~= 1 or not S.units or S.id ~= def.id then return false end
   S.log = S.log or {}
   changed()
+  G.plan = nil
   G.S, G.def, G.mode, G.say, G.sure, G.events = S, def, S.over and 'over' or 'act', nil, false, nil
   G.time, G.since, G.taps = S.time or 0, H.now(), S.taps or 0
   local u = S.sel and S.units[S.sel]
@@ -331,7 +373,10 @@ function G.resume(def, text)
 end
 -- seconds of play, not counting long pauses
 function G.elapsed() return (G.time or 0) end
-local function tick() local t = H.now(); G.time = (G.time or 0) + math.max(0, math.min(60, (t - (G.since or t)) / 1000)); G.since = t; G.taps = (G.taps or 0) + 1 end
+local function tick()
+  if G.plan then G.plan, G.say = nil, nil end  -- a walk that was only being shown
+  local t = H.now(); G.time = (G.time or 0) + math.max(0, math.min(60, (t - (G.since or t)) / 1000)); G.since = t; G.taps = (G.taps or 0) + 1
+end
 
 -- r: the throw it came to, if there was one. It is shown as a die beside the words
 local function finish_action(lines, r)
@@ -370,7 +415,18 @@ local function did(name, t)                    -- a skill, at t
   if S.roll then lines[1] = W.roll(S.roll) end
   finish_action(lines, S.roll)
 end
+local function fits_three(s) return #U.wrap(s, U.look and 431 or 448, 'small') <= 3 end
+local function plan_says(S, u, t, name, q)     -- what the second tap will do
+  local s, you, n = F.SKILL[name], u.kind == 'you', #F.way(S, u, q)
+  local a = W.cap(W.name(u)) .. (you and ' walk ' or ' walks ') .. n .. (n == 1 and ' square' or ' squares') .. ' first, then ' .. s.name .. ', ' .. F.odds(S, u, t, s.attr) .. ' in 20.'
+  local went, _land, how = F.would(S, u, name, t, q)
+  local b = went and ' If it lands, they are ' .. (how == 'shoves' and 'shoved ' or 'dragged ') .. went .. (went == 1 and ' square.' or ' squares.') or ''
+  local z = ' Tap ' .. s.name .. ' again to do it.'
+  for _i, l in ipairs({ a .. b .. ' That is both actions.' .. z, a .. b .. z }) do if fits_three(l) then return l end end
+  return a .. z
+end
 local function press(name)                     -- a skill button
+  local shown = G.plan
   tick()
   local S, u, s = G.S, sel(), F.SKILL[name]
   if s.on == 'self' then return did(name) end
@@ -389,37 +445,50 @@ local function press(name)                     -- a skill button
     for _i, t in ipairs(S.units) do if F.can(S, u, name, t) then l[#l + 1] = t end end
     if #l == 0 then G.say = 'Nobody near enough needs that.' return end
     if s.on == 'any' and tgt() and F.can(S, u, name, tgt()) and #l == 1 then return did(name, tgt()) end
-    G.mode, G.pick = 'pick', { list = l, ask = s.name .. ': who? Tap one of the rings.', go = function(q) did(name, q) end }
+    G.mode, G.pick = 'pick', { list = l, ask = s.name .. ': who? Tap one of the rings.' .. (s.moves and ' The arrows show where they would be moved to.' or ''), skill = s.moves and name, go = function(q) did(name, q) end }
     return
   end
   local t = tgt()
   if not t then return false end
   if F.can(S, u, name, t) then return did(name, t) end
-  -- too far, but a walk would do it
-  if u.acts >= s.cost + 1 then
-    local q = F.approach(S, u, t, s.reach)
-    if q then
-      F.take_log(S)
-      F.move(S, u, q)
-      if F.up(u) and F.can(S, u, name, t) then return did(name, t) end
-      return finish_action({})
+  -- too far, but a walk would do it. The first tap shows the way, the second goes
+  local q = F.first_to(S, u, name, t)
+  if q then
+    if not (shown and shown.name == name and shown.u == u.id and shown.t == t.id) then
+      G.plan = { name = name, u = u.id, t = t.id, q = q }
+      G.say = plan_says(S, u, t, name, q)
+      return
     end
+    F.take_log(S)
+    F.move(S, u, q)
+    if F.up(u) and F.can(S, u, name, t) then return did(name, t) end
+    return finish_action({})
   end
   local _ok, why = F.can(S, u, name, t)
   G.say = why .. '.'
 end
-local function under_button(name)              -- the small line on a skill button
+local function under_button(name, room)        -- the small line on a skill button
   local S, u, s, t = G.S, sel(), F.SKILL[name], tgt()
+  local function first(l)                      -- the fullest of them that there is room for
+    for i = 1, #l - 1 do if kit.width(kit.font('small'), l[i]) <= room then return l[i] end end
+    return l[#l]
+  end
   if u.acts < 1 then return 'No actions' end
   if s.on ~= 'foe' then
     if s.breath and (u.breath or 0) < s.breath then return 'No Breath' end
     if s.lit and u.dark then return 'Covered' end
+    if name == 'haul' then return first({ 'Drags, no roll', 'Drags' }) end
     return s.sub or ''
   end
   if not t or t.side ~= 2 then return 'Nobody' end
   local ok, why = F.can(S, u, name, t)
-  if ok then return s.attr and F.odds(S, u, t, s.attr) .. ' in 20' or 'No roll' end
-  if why == 'Too far' and u.acts >= s.cost + 1 and F.approach(S, u, t, s.reach) then return 'Walk, ' .. F.odds(S, u, t, s.attr) end
+  if ok and not s.attr then return 'No roll' end
+  if ok then
+    local o = F.odds(S, u, t, s.attr)
+    local went, _land, how = F.would(S, u, name, t)
+    return went and first({ o .. ' in 20, ' .. how, o .. ', ' .. how }) or o .. ' in 20'
+  end
+  if F.first_to(S, u, name, t) then return G.plan and G.plan.name == name and 'Tap again' or 'Walk first' end
   return why
 end
 local function describe(t)                     -- what is known of the one you are looking at
@@ -469,7 +538,11 @@ end
 G.end_turn = end_turn
 
 ------------------------------------------------------------------ reading, in the middle of it all: nothing is spent
-local function read(at) tick(); G.was, G.mode = G.mode, 'read'; Rd.open(at) end
+local function read(at)
+  local p, s = G.plan, G.say
+  tick(); G.plan, G.say = p, s
+  G.was, G.mode = G.mode, 'read'; Rd.open(at)
+end
 local function read_on() if Rd.at and Rd.at.from then Rd.at = Rd.at.from; Rd.laid = nil else G.mode = G.was or 'act'; Rd.drop() end end
 local function about(u) return read({ skill = F.kind(u).does[1], u = u }) end
 G.about = about
@@ -521,12 +594,15 @@ local HINTS = { 'Tap a ring to walk, a foe to look at it.', 'Hold a finger on an
 -- what the buttons of a turn say and do, and what can be read about each
 local function skill_buttons(S, u, t)
   local k, names, holds = F.kind(u), {}, {}
-  for i, n in ipairs(k.does) do names[i] = { F.SKILL[n].name, function() return press(n) end, false, 1, under_button(n), n } end
+  for i, n in ipairs(k.does) do
+    local title = F.SKILL[n].name
+    names[i] = { title, function() return press(n) end, G.plan and G.plan.name == n, 1, under_button(n, not U.look and 138 or (R.width(26, title) or 90) <= 100 and 104 or 146), n }
+  end
   if S.again and S.again.u == u.id then
     names[1] = { 'Roll again', function() tick(); F.take_log(S); F.again(S); finish_action({ W.roll(S.roll) }, S.roll) end, true, 1, 'Once a fight', k.does[1] }
   elseif t and t.side == 0 and F.kind(t).push then
     local ok, why = F.can_push(S, u, t)
-    names[1] = { 'Push', function() tick(); F.take_log(S); if F.push(S, u, t) then G.tgt = nil; finish_action({}) else G.say = why .. '.' end end, true, 1, ok and 'No roll' or why, 'push' }
+    names[1] = { 'Push', function() tick(); F.take_log(S); if F.push(S, u, t) then G.tgt = nil; finish_action({}) else G.say = why .. '.' end end, true, 1, ok and (F.would(S, u, 'push', t) and 'Shoves, no roll' or 'No roll') or why, 'push' }
   end
   for i, n in ipairs(k.does) do holds[i] = function() return read(names[i][1] == 'Push' and { term = 's.push' } or { skill = n, u = u }) end end
   return names, holds
@@ -606,21 +682,28 @@ local function draw_act(gg)
   local S, u, t = G.S, sel(), tgt()
   -- on the board: where you can walk, who you are, who you are looking at
   local walk = u.acts > 0 and reach(S, u) or {}
-  for _i, q in ipairs(walk) do ring(gg, q, false, S) end
+  local p = G.plan
+  if p and (p.u ~= u.id or not t or p.t ~= t.id) then p = nil end
+  if not p then for _i, q in ipairs(walk) do ring(gg, q, false, S) end end
   if t then
     oval(gg, t)
-    if t.side == 2 then
+    if p then                                  -- the way there, and where the other one ends up
+      footprints(gg, S, u, p.q)
+      local went, land = F.would(S, u, p.name, t, p.q)
+      if went then pointer(gg, t, land, false, true) end
+    elseif t.side == 2 then
       local it = intent(S, t)
-      if it.t and it.n then
-        local ax, ay = centre(t.c, t.r); local v = S.units[it.t]; local bx, by = centre(v.c, v.r)
-        local d = math.max(1, math.sqrt((bx - ax) ^ 2 + (by - ay) ^ 2))
-        for i = 40, d - 30, 14 do gg:line(floor(ax + (bx - ax) * i / d), floor(ay + BY + (by - ay) * i / d), floor(ax + (bx - ax) * (i + 7) / d), floor(ay + BY + (by - ay) * (i + 7) / d), { line_width = 2 }) end
-      end
+      if it.t and it.n then pointer(gg, t, F.lands_on(S, it), true) end
     end
   end
   brackets(gg, u)
   local spots = {}
-  for _i, q in ipairs(walk) do spots[#spots + 1] = { c = q.c, r = q.r, ring = true, fn = function() tick(); F.take_log(S); F.move(S, u, q); finish_action({}) end } end
+  for _i, q in ipairs(walk) do                 -- while a walk is being shown its ring goes, and any other square leaves it
+    spots[#spots + 1] = { c = q.c, r = q.r, ring = not p or q.c == p.q.c and q.r == p.q.r, fn = function()
+      if p then if q.c == p.q.c and q.r == p.q.r then return press(p.name) end tick() return end
+      tick(); F.take_log(S); F.move(S, u, q); finish_action({})
+    end }
+  end
   for _i, o in ipairs(S.units) do
     if not o.gone then
       spots[#spots + 1] = { c = o.c, r = o.r, body = true, low = o.under or o.side == 0 or F.kind(o).low, fn = function()
@@ -763,6 +846,10 @@ local function draw_pick(gg)
     if q.id then oval(gg, q, 5) else ring(gg, q, true, G.S) end -- people get theirs at their feet
     spots[i] = { c = q.c, r = q.r, body = q.id and true, ring = not q.id, low = q.under, fn = function() tick(); return p.go(q) end }
   end
+  for _i, q in ipairs(p.skill and p.list or {}) do
+    local went, land = F.would(G.S, sel(), p.skill, q)
+    if went then pointer(gg, q, land, false, true) end
+  end
   touch(G.S, spots)
   brackets(gg, sel())
   local b = panel(gg)
@@ -856,6 +943,6 @@ function G.place()
   local S = G.S
   if not S then return '' end
   if G.mode == 'read' then return 'read' .. S.round .. '.' .. Rd.place() end
-  return (G.mode or '') .. S.round .. '.' .. (G.leaf or 0) .. '.' .. (G.mode == 'act' and stamp_of(S) .. G.sel or '')
+  return (G.mode or '') .. S.round .. '.' .. (G.leaf or 0) .. '.' .. (G.mode == 'act' and stamp_of(S) .. G.sel .. (G.plan and G.plan.name or '') or '')
 end
 return G

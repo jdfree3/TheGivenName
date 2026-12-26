@@ -355,12 +355,13 @@ end
 local HELP = {
   'White underfoot is yours, black is theirs, gray is nobody\u{2019}s. The dice are the same.',
   'You each have two actions a turn. A walk is one, and so is a blow, a push or a word.',
-  'Hold a finger on a skill, a foe or a square to read all about it. So does the question mark.',
-  'Tap a foe to hear what it means to do. The dashes run to its target.',
-  '\u{201C}Walk, 12\u{201D} on a button: you walk up first, and then have 12 chances in 20.',
+  'Hold a finger on a skill, a foe or a square to read about it, or tap the question mark.',
+  'Tap a foe to hear what it means to do. The dotted arrow points at its target.',
+  '\u{201C}Walk first\u{201D} on a button: one tap shows the way, a second one walks there and does it.',
+  '\u{201C}Shoves\u{201D} or \u{201C}drags\u{201D} on a button: if it lands, they will be moved.',
   'Squares are counted along the lines, never across a corner.',
   'At 0 you go under. The others have 3 rounds to reach you.',
-  'When More says Talk, you can talk to that foe. All of them but one will answer, and that one minds the light.',
+  'When More says Talk, you can talk to that foe. All but one will answer, and that one minds the light.',
 }
 local giving_up = false
 local function draw_who(gg)                    -- what each of the four can do
@@ -414,7 +415,7 @@ local function draw_home(gg)
     local over = B.page().kind == 'end'
     l[1] = { over and 'The end' or 'Go on', over and 'The day is done' or T.S.fighting and 'In a fight' or T.cap(T.clock()) .. ', ' .. D.places[T.S.at].name:gsub('^The', 'the'), day_go }
   end
-  l[#l + 1] = { 'A day out', day_on() and 'Begin again' or 'About 40 minutes', function() sure = false; open('begin') end }
+  l[#l + 1] = { 'A day out', day_on() and 'Begin again' or '20 to 40 minutes', function() sure = false; open('begin') end }
   l[#l + 1] = { 'The new look', ANS.lk_keep and 'Answered' or 'New: a fight and a talk', function() open('look') end }
   if on and C.fights[on] then l[#l + 1] = { 'Fight on', C.fights[on].title, function() T.undress(); dayfight = false; if G.resume(C.fights[on], kept) then screen = 'fight' else kept = nil end end } end
   l[#l + 1] = { 'The yard', ANS.yard and 'Done' or 'Five minutes, and first', function() yard_go('1'); screen = 'yard' end }

@@ -56,30 +56,30 @@ Everybody looks at Fair Copy.
 .turn 05 Let it go first
 
 .page 05
-“There is a space for remarks,” says Miss Crake. “I have filled it in.”
+“There is a space for remarks,” says Miss Crake. She reads yours out to you from the ticket, with a finger under each one.
 
-?lead_you Said who was in charge. Was.
-?lead_tam Said that Tam was in charge. Tam has asked for a copy.
-?lead_tallow Said that Mrs Tallow was in charge. Correct.
-?lead_none Took turns. Nobody could say whose it was.
-?gave_back Gave back a dram.
-?kept_dram One dram out, at Nance’s. We know.
-?pell_true Told Mr Pell the truth. He has not stopped talking about it.
-?pell_kind Lied to Mr Pell. He is delighted.
-?took_note Borrowed one diver’s brass. Left a note. Nobody has ever left a note.
-?took_brass Owes the wreck one diver’s brass.
-?washed Washed up after Toller.
-?knocked Knocked.
+?lead_you “You told me that you were in charge. That was true.”
+?lead_tam “You told me that Tam was in charge.” Tam asks if he can have that in writing.
+?lead_tallow “You told me that Mrs Tallow was in charge. That was correct.”
+?lead_none “You told me that you take turns. I never found out whose turn it was.”
+?gave_back “Mrs Nance slipped you a dram too many, and you gave it back.”
+?kept_dram “Mrs Nance slipped you a dram too many, and you kept it. She told me. She does it to everybody.”
+?pell_true “You told Mr Pell that he groans too long. He has talked of nothing else.”
+?pell_kind “You told Mr Pell that he was very good. He believed you.”
+?took_note “You borrowed a brass from the wreck, and left a note. Nobody has ever left a note.”
+?took_brass “You took a brass from the wreck, and left nothing on the peg. You owe us one.”
+?washed “You washed Mr Toller’s cup for him while he was away.”
+?knocked “You knocked at the front door in the village.” She taps that one twice. “Most people walk round it.”
 .set note_out 1
 .turn 06 Go through
 
 .plate lout
 .page 06
-The far gate is just like the near one, except that nobody has painted it. At six it opens. On the other side is the same white floor, with no wall round it.
+The far gate is just like the near one, except that nobody has painted it. At six it opens. It is the same white floor out there, with no wall round it.
 
-?saw_post There is a board on this side too, put up by the parish, for morale. It says YOU ARE NOT IN PRACTICE NOW.
-?promise_tam “Is it now?” says Tam, very low. “Not yet,” you tell him. “I will say.”
-?true_tam “All the time?” says Tam, very low. “All the time.” He nods, and settles his hat.
+?saw_post The parish has put up a board, for morale. It says YOU ARE NOT IN PRACTICE NOW.
+?promise_tam “Is it now that I ought to be frightened?” says Tam, very low. “Not yet,” you tell him. “I will say.”
+?true_tam “Frightened all the time?” says Tam, very low. “All the time,” you say. He settles his hat.
 ?!promise_tam&!true_tam Tam looks as if he would like to ask you something. He settles his hat.
 .turn 07 Go out
 

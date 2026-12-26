@@ -3,6 +3,7 @@
 # {n} is worked out from the rules. tests/lab_test.py checks the numbers against them.
 t.action	Action		Everybody has two each turn. Walking is one. So is each skill, each push, each thing out of the bag, and most things said to a foe.
 t.brine	Brine		Slow going: each square of it is two steps. The drowned swim in it, and those standing in it mend 2 Life a round. Any flame turns the whole pool to fog.
+t.aimed	Dotted line		It runs from the foe you have picked, the one with a second ring, to whoever it means to hurt on its next turn. The arrow is at the one who will be hurt. It is a warning: nobody has done anything yet.
 t.breath	Breath		What some skills cost. It does not come back during a fight. A night’s sleep brings it back.
 t.covered	Covered		While the lamp is covered nothing can find you by it. Its blows are blunt, light nothing, and Set light and Broad day will not work. Covering it is an action, and so is uncovering it.
 t.dazed	Dazed		They do nothing at all on their next turn.
@@ -27,6 +28,7 @@ t.swell	Swell		It fills to 6: 1 whenever you are hurt, 2 when a friend goes unde
 t.theirs	Their rolls		A die with 20 sides, and what they add to it, against your Guard. A 20 always hits, and is half as much harm again. A 1 always misses.
 t.under	Under		Off their feet, with 3 rounds left. A bandage gets them up, and so does Steady. After that they are out of this fight.
 t.poorly	Poorly		At less than half of their Life.
+t.walkfirst	Walk first		It does not reach from where you stand. The first tap shows the way you would go, and where you would stop. The second tap walks there and does it, and that is both of your actions.
 s.lead	Strike	roll,guard,harm	5 harm to somebody beside you. There is nothing else to it, which is what people like about it.
 s.stand	Stand	guard,swell	Until your next turn you have 2 more Guard, and a blow meant for a friend beside you falls on you instead. Being called, squeezed or burned is not a blow. 1 Swell, and 1 more for each blow you take for somebody else.
 s.ram	Ram	shoved,roll,swell	3 harm to somebody beside you. If it lands, they are shoved 2 squares. 1 Swell if they move.

@@ -54,12 +54,14 @@ local function page(S, at, t)
     if s.breaker then o[2] = { nil, 'Once a fight, with a full Swell. ' .. (u.kind == 'you' and 'You have ' or F.kind(u).title .. ' has ') .. (u.used and 'spent it.' or (u.swell or 0) .. ' of 6.') } end
     if s.attr then o[#o + 1] = { nil, odds_line(S, u, s, t) } end
     o[#o].rule = true
-    terms(o, q[2], been)
+    local far = F.first_to(S, u, at.skill, t)
+    terms(o, (far and 'walkfirst,' or '') .. q[2], been)
   elseif at.foe then
     local f = at.foe
     local k, q = F.kind(f), T['f.' .. f.kind]
     o[1] = { nil, 'Life ' .. math.floor(f.hp) .. ' of ' .. f.max .. ', Guard ' .. F.guard(S, f) .. ', walks ' .. plural(k.move, 'square') .. ', adds ' .. k.atk + F.DEPTH[S.depth].atk .. ' to the die. ' .. (q and q[3] or '') }
-    o[2] = { nil, W.means(S, f, F.intent(S, f)) }
+    local it = F.intent(S, f)
+    o[2] = { nil, W.means(S, f, it) }
     o[2].rule = true
     local by = q and q[2] or ''
     for m in (MOVES[f.kind] or ''):gmatch('%a+') do
@@ -70,6 +72,7 @@ local function page(S, at, t)
       end
     end
     o[#o].rule = true
+    if it.t and it.n then by = 'aimed,' .. by end
     if f.stun then by = 'dazed,' .. by end
     if f.trip then by = 'pinned,' .. by end
     if (f.cracked or 0) > 0 then by = 'opened,' .. by end

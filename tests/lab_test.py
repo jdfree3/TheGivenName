@@ -181,6 +181,73 @@ def fights(n):
     print('fights %d, ended on: %s, modes seen: %s, save %d bytes' % (n, ends, ' '.join(sorted(seen)), len(h.store.get('fight.txt', ''))))
 
 
+def moved(n):
+    """what the board says about who will be moved is what happens, and a walk is shown before it is taken (0.3.7)"""
+    checked = {}; ways = 0
+    for k in range(n):
+        rnd = random.Random(900 + k); h = PC(BUILD, native=ALL, start=100000 + 7919 * k); A = h.api; F, G = A.F, A.G
+        A.intro(('low', 'light')[k % 2]); A.H.refresh(True); h.run(1500); press(h, -1)
+        for part in range(12):
+            play(h, rnd, 4)
+            if A.screen() != 'fight': break
+            S = G.S; text = F.pack(S)
+            for u in list(S.units.values()):
+                if u.side != 1 or not F.up(u): continue
+                for q in list(F.reach(S, u).values()):
+                    way = list(F.way(S, u, q).values()); ways += 1
+                    assert way and (way[-1].c, way[-1].r) == (q.c, q.r), 'a way that does not arrive'
+                    c, r = u.c, u.r
+                    for s in way: assert abs(s.c - c) + abs(s.r - r) == 1; c, r = s.c, s.r
+                    assert len(way) <= q.steps
+                for name in [x for x in F.SKILL if F.SKILL[x].moves] + ['push']:
+                    for t in list(S.units.values()):
+                        if t.id == u.id or t.gone or t.under: continue
+                        if name == 'push':
+                            ok = F.can_push(S, u, t); ok = ok[0] if isinstance(ok, tuple) else ok
+                            if t.kind == 'barrel' or not ok: continue
+                        elif t.side == 0 and not F.KIND[t.kind].push or t.side != 2 and F.SKILL[name].on == 'foe': continue
+                        froms = [None]
+                        if name != 'push' and F.SKILL[name].on == 'foe':
+                            q = F.approach(S, u, t, F.SKILL[name].reach)
+                            if F.dist(u, t) > F.SKILL[name].reach: froms = [q] if q else []
+                        for q in froms:
+                            said = F.would(S, u, name, t, q)
+                            S2 = F.unpack(text); S2.log = S2.log or h.L.table(); u2, t2 = S2.units[u.id], S2.units[t.id]; t2.hp = 999
+                            if q: u2.c, u2.r = q.c, q.r
+                            was = (t2.c, t2.r)
+                            if name == 'push': F.push(S2, u2, t2)
+                            else: F.SKILL[name].after(S2, u2, t2, 1)
+                            went = (t2.c, t2.r) != was
+                            assert went == bool(said), (name, t.kind, said)
+                            if went: assert (said[1].c, said[1].r) == (t2.c, t2.r), (name, t.kind)
+                            checked[name] = checked.get(name, 0) + 1
+            assert F.pack(S) == text, 'looking at it changed the fight'
+    assert {'ram', 'bell', 'throw', 'haul', 'push', 'line'} <= set(checked), checked
+    # one tap shows the walk, the next one goes. Anything else leaves it
+    h = PC(BUILD, native=ALL, start=103000); A = h.api; G = A.G
+    for look in (None, 'n'):
+        A.intro('low'); A.H.refresh(True); h.run(1500); press(h, -1); S = G.S; S.look = look; G.tgt = 6; G.changed(); A.H.refresh(True); h.run(1500)
+        def board(): return h.shot().crop((0, 46, 480, 454)).tobytes()
+        was, plain = bare(h, S), board()
+        h.tap(90, 610); assert G.plan and G.plan.name == 'bell' and bare(h, S) == was and board() != plain and 'Tap again' in h.words(), h.words()
+        q = G.plan.q; shown = board()
+        h.hold(90, 610); assert G.mode == 'read' and 'It does not reach from where you stand' in h.words(), h.words()
+        press(h, 5); assert G.mode == 'act' and G.plan and board() == shown, 'reading about it does not leave it'
+
+        free = [r for r in A.F.reach(S, S.units[1]).values() if (r.c, r.r) != (q.c, q.r)][0]; x, y = A.G.centre(free.c, free.r); h.tap(int(x), int(y) + 46)
+        assert not G.plan and bare(h, S) == was and board() == plain, 'another square leaves it, and nobody has moved'
+        h.tap(90, 610); h.tap(400, 610); assert not G.plan or G.plan.name != 'bell'
+        G.sel = 1; S.units[1].acts = 2; S.units[1].c, S.units[1].r = 0, 3; G.say = None; G.changed(); A.H.refresh(True); h.run(1500)
+        G.tgt = 6; A.H.refresh(True); h.run(1500)
+        h.tap(90, 610); q = G.plan.q; h.tap(90, 610); u = S.units[1]
+        assert (u.c, u.r) == (q.c, q.r) and u.acts == 0 and S.roll and not G.plan, 'the second tap walks and rings'
+        # by the ring instead of the button
+        A.intro('low'); A.H.refresh(True); h.run(1500); press(h, -1); S = G.S; S.look = look; G.tgt = 6; G.changed(); A.H.refresh(True); h.run(1500)
+        h.tap(90, 610); q = G.plan.q; x, y = A.G.centre(q.c, q.r); h.tap(int(x), int(y) + 46); u = S.units[1]
+        assert (u.c, u.r) == (q.c, q.r) and u.acts == 0, 'so does the ring'
+    print('who is moved: %s, all as the board said. Ways walked %d. A walk is shown first' % (', '.join('%s %d' % x for x in sorted(checked.items())), ways))
+
+
 def look():
     """the bone look, on trial (0.3.5): every page of it by day and after dark, in both sizes of letter, and nothing else touched"""
     h = PC(BUILD, native=ALL); A, G = h.api, h.api.G
@@ -238,6 +305,8 @@ def look():
             G.say = t; G.changed(); A.H.refresh(True); h.run(1500); h.trouble(); assert not G.lost, G.lost
     A.U.set_size('medium')
     h.tap(100, 20); q = [q for q in A.U.hits.values() if 640 < q[2] < 700]; assert len(q) == 2
+    for size in ('small', 'medium'):                # the page under the heading clears its own buttons
+        A.U.set_size(size); A.H.refresh(True); h.run(1500); assert max(op[2] for op in h.panel if op[0] == 'text' and op[2] < 700) < 626
     A.open('results'); A.H.refresh(True); h.run(1500); h.shot(); assert 'New look' in h.words(), h.words()
     A.open('home'); A.H.refresh(True); h.run(1500)
     A.G.S = None; A.intro('low'); A.H.refresh(True); h.run(1500); press(h, -1); assert G.S.look is None and ink(h.shot()) < 90, 'the other fights stay plain'
@@ -336,7 +405,7 @@ def touching():
 if __name__ == '__main__':
     q = sys.argv[1:] == ['quick']
     t = time.time()
-    words(); terms(); yard(); look(); touching(); bases(); fights(6 if q else 30); print('dice shown: %(yours)d of yours, %(theirs)d of theirs' % DICE, '; read about something %d times' % READ[0])
+    words(); terms(); yard(); moved(4 if q else 10); look(); touching(); bases(); fights(6 if q else 30); print('dice shown: %(yours)d of yours, %(theirs)d of theirs' % DICE, '; read about something %d times' % READ[0])
     for s in range(1 if q else 4): wild(300 if q else 1000, s, native=ALL if s else ())
     wild(200, 9, fail_images=True); wild(200, 10, refuse=['seek'])
     slow(100 if q else 200)
