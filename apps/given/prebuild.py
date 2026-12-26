@@ -8,12 +8,12 @@ import json, re, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
-import packer, scenes
+import packer, scenes, shrink
 
 build, SEALED = Path(sys.argv[1]), ROOT / 'sealed/data'
 (build / 'data').mkdir(exist_ok=True)
 packer.engine(build)
-for p in ('trades.lua', 'people.lua'):                 # the late rules, still in the Lab. Everything here is held in memory, and there is not much of it
+for p in ('trades.lua', 'people.lua'):                 # the late rules, still in the Lab. They come in with Stage 5
     (build / 'src' / p).unlink()
 for src, name in (('1', 'cast'), ('2', 'day'), ('3', 'yard')):
     (build / 'src' / (name + '.lua')).write_text((SEALED / (src + '.lua')).read_text())
@@ -64,4 +64,5 @@ packer.bends(build, ['you'], packer.ready_marks())
 n = pk.write(build)
 m = build / 'src/main.lua'
 m.write_text(m.read_text().replace('@VERSION@', json.loads((build / 'manifest.json').read_text())['version']))
+shrink.files(sorted((build / 'src').glob('*.lua')))      # a package holds 512 KB of code at most
 print('%d pictures in %d records, %d scenes, %d words' % (len(pk.idx), n, len(sc), scenes.count(sc)))

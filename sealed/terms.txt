@@ -63,3 +63,26 @@ Marigold
 met_s
 sow_done
 know_hollow
+Carlyon
+Wenna
+Miss Trewin
+Pip Lacey
+Mr Hobb
+Mr Sayle
+Mrs Trice
+Mr Bodilly
+Senara
+Wilmot
+John Lisk
+the Long Acre
+the Second Light
+Out: two
+the Watch Bill
+the middle watch
+the rug
+shore leave
+sq_cry
+sq_it
+sq_found
+knows_rug
+tull_told

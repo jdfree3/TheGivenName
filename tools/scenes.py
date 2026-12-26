@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'sealed/scenes'
 SPECIAL = re.compile(r'(ON|chart|camp|(ask|say|shop|fight):\w+)$')   # ways on that are not pages
-LINE, FILE = 400, 30720
+LINE, PART, FILE = 400, 30720, 122880            # a line, as much of one scene as is read at once, and a file
 SHOW = False                                   # names of flags may give things away, so only the Lab prints them
 
 
@@ -221,7 +221,7 @@ def pack(build, scenes):
         parts, out = [], [head]
         size = lambda ls: sum(len(l.encode()) + 1 for l in ls)
         for num, p in s['pages'].items():
-            if size(out) > FILE * 0.6:              # a long scene goes on in another file, and the index says which pages
+            if size(out) > PART * 0.6:              # a long scene goes on in another file, and the index says which pages
                 parts.append(out)
                 out = [head]
             out.append('#%s\t%s\t%s\t%s' % (num, p['plate'], p['cap'], p['kind']) + ('\t%s\t%s' % p['face'] if p['face'] else ''))
@@ -233,7 +233,7 @@ def pack(build, scenes):
                     line = '+' + line[cut + 1:]
                 out.append(line)
         parts.append(out)
-        if len(parts) > 1 and size(parts[-1]) + size(parts[-2]) < FILE:
+        if len(parts) > 1 and size(parts[-1]) + size(parts[-2]) < PART:
             last = parts.pop()
             parts[-1] += last[1:]
         for i, out in enumerate(parts):
@@ -241,14 +241,16 @@ def pack(build, scenes):
             if cur and len((cur + t).encode()) > FILE:
                 files.append(cur)
                 cur = ''
-            if len(t.encode()) > FILE:
+            if len(t.encode()) > PART:
                 raise Bad('scene %s is too big for one file' % code)
-            idx.append('%s=%d' % (code, len(files)) if i == 0 else '%s+=%d:%s' % (code, len(files), ' '.join([''] + [l[1:3] for l in out if l[0] == '#'] + [''])))
+            at = len(cur.encode())                  # the byte it begins at: the reader goes straight there
+            idx.append('%s=%d,%d' % (code, len(files), at) if i == 0 else '%s+=%d,%d:%s' % (code, len(files), at, ' '.join([''] + [l[1:3] for l in out if l[0] == '#'] + [''])))
             cur += t
     files.append(cur)
     for i, t in enumerate(files):
         (data / ('s%02d.txt' % i)).write_text(t)
-    (Path(build) / 'src/sceneidx.lua').write_text("-- made by tools/scenes.py: scene = file\nreturn ';%s;'\n" % ';'.join(idx))
+    import packer
+    (data / 'ixs.txt').write_text(packer.index(idx))
 
 
 if __name__ == '__main__':

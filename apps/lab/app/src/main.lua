@@ -1,7 +1,7 @@
 -- Given Lab, Stage 3: a day on the Practice Shore, a yard to learn in, and two fights. Nothing here is from the story.
 -- The reader tests of Stage 0 are in the history at 0.0.1; their answers are in docs/device-results.md.
 local H, P, U, F, W, G, C = require('host'), require('pics'), require('ui'), require('fight'), require('words'), require('board'), require('cast')
-local Te = require('teach')
+local Te, Fu = require('teach'), require('full')
 local B, T, L, D, Lk = require('book'), require('trip'), require('land'), require('day'), require('look')
 B.start = 'GA01'
 local VERSION = '@VERSION@'
@@ -416,7 +416,7 @@ end
 ------------------------------------------------------------------ home and results
 local function draw_home(gg)
   U.head(gg, 'Given Lab', 'The late rules', nil)
-  local y0 = U.para(gg, 28, 58, 424, 'New: a drill hall, with all eight trades, three names and three fights that break a rule. None of it is in the game.') + 12
+  local y0 = U.para(gg, 28, 58, 424, Fu.have() and 'New: this Lab is as big as the finished game. Try The full size first. Everything else is as it was, and the day out is back.' or 'A drill hall, with all eight trades, three names and three fights that break a rule. None of it is in the game.') + 12
   local b = U.band('page', y0, 800 - y0)
   local l = {}
   local on = kept and kept:match('id="([%w_]+)"')
@@ -429,44 +429,39 @@ local function draw_home(gg)
     if on:sub(1, 2) == 'h_' then if not hall_go(kept) then kept = nil end return end
     C.usual(); T.undress(); dayfight = false; if C.fights[on] and G.resume(C.fights[on], kept) then screen = 'fight' else kept = nil end
   end } end
-  if T.begin then l[#l + 1] = { 'A day out', day_on() and 'Begin again' or '20 to 40 minutes', function() sure = false; open('begin') end } end      -- not in the package: see noday.lua
+  l[#l + 1] = { 'A day out', day_on() and 'Begin again' or '20 to 40 minutes', function() sure = false; open('begin') end }
   l[#l + 1] = { 'The yard', ANS.yard and 'Done' or 'Five minutes, and first', function() yard_go('1'); screen = 'yard' end }
   for _i, k in ipairs({ 'low', 'light' }) do
     local n = 0
     for _k, s in ipairs(LOG) do if s:find(C.fights[k].title:gsub('^The ', ''), 1, true) then n = n + 1 end end
     l[#l + 1] = { C.fights[k].title, n == 0 and 'Not yet' or n == 1 and 'Once' or n .. ' times', function() pickd = k; open('intro') end }
   end
+  if Fu.have() then l[#l + 1] = { 'The full size', ANS.full and 'Done' or 'One minute, by itself', function() open('full') end } end
   l[#l + 1] = { 'Letters', SET.size == 'medium' and 'Medium' or 'Small', function() SET.size = SET.size == 'medium' and 'small' or 'medium'; U.set_size(SET.size) end }
   l[#l + 1] = { 'Results', 'To photograph', function() open('results') end }
   local late = rows(b, y0, math.min(62, (766 - y0) // #l), l)
   b:draw(gg); late(gg)
   U.right(gg, 464, 772, VERSION, 'small')
 end
--- what the reader's Lua will do, for the size of the whole game: can code come in pieces, and is there any count of memory?
-local asked_
-local function able()
-  if asked_ then return asked_ end
-  local G0, o = _G, {}
-  local function try(name, f) local ok, v = pcall(f); o[#o + 1] = name .. ' ' .. (ok and v and tostring(v) or 'no') end
-  local load, need = rawget(G0, 'load'), rawget(G0, 'require')
-  try('load', function() return load('return 6 + 1')() == 7 and 'yes' end)
-  try('strip', function() return load(string.dump(function() return 7 end, true), 'x', 'b')() == 7 and 'yes' end)
-  try('second file', function() return need('probe').n == 7 and 'yes' end)
-  local function names(t) local l = {}; for k, v in pairs(t) do if #tostring(k) < 24 and not tostring(k):find('/', 1, true) then l[#l + 1] = tostring(k) .. (type(v) == 'function' and '()' or '') end end table.sort(l); return table.concat(l, ' ') end
-  try('gc', function() return type(ctx.gc) == 'table' and names(ctx.gc) or type(ctx.gc) end)
-  for _i, k in ipairs({ 'count', 'used', 'info', 'stats' }) do
-    try('gc ' .. k, function() local v = ctx.gc[k](ctx.gc); return type(v) == 'table' and names(v) or v end)
-  end
-  try('globals', function() return names(G0) end)
-  asked_ = 'Code: ' .. table.concat(o, ', ') .. '.'
-  return asked_
-end
 -- how much more could be held: four kilobytes at a time, until it says no, and then all of it is let go
 local function room()
   local t, n = {}, 0
   local ok = pcall(function() for i = 1, 500 do t[i] = string.rep(string.char(i % 200 + 32), 4096 - 32) .. i; n = i end end)
   t = nil
-  ANS.room = n * 4 .. ' KB' .. (ok and ' or more' or '')
+  ANS.room = n * 4 .. ' KB' .. (ok and ', or a good deal,' or '')
+end
+local function draw_full(gg)                   -- before it, during it and after it
+  if Fu.on then return Fu.draw(gg, function(k, v) ANS[k] = v end) end
+  U.head(gg, 'The full size', 'One minute', nil)
+  local w, p, n = Fu.about()
+  local function big(x) return (tostring(x):reverse():gsub('(%d%d%d)(%d)', '%1,%2'):reverse()) end
+  local y = 58
+  for _i, t in ipairs(ANS.full and { ANS.full, 'That is all of it. The same is on the Results page, to photograph.' } or
+    { 'This Lab has been made as big as the finished game: ' .. big(w) .. ' words, ' .. big(p) .. ' pages and ' .. big(n) .. ' pictures. The words are nonsense, shuffled out of the day on the Practice Shore.',
+      'Press Begin and put the reader down. It opens 48 pages from all over, one after another, and then says how long they took.' }) do y = U.para(gg, 20, y, 440, t) + 12 end
+  local b = U.band('page', 640, 160)
+  foot(b, { { 'Home', function() open('home') end }, { ANS.full and 'Again' or 'Begin', function() Fu.start() end, true, 1.4 } })
+  b:draw(gg)
 end
 local function result_lines()
   local o = {}
@@ -486,8 +481,9 @@ local function result_lines()
   end
   for i = #LOG, math.max(1, #LOG - 4), -1 do o[#o + 1] = LOG[i] end
   if #LOG == 0 then o[#o + 1] = 'No fights finished yet.' end
-  o[#o + 1] = able()
-  if ANS.room then o[#o + 1] = 'Room: ' .. ANS.room .. '.' end
+  if ANS.full then o[#o + 1] = 'Full size: ' .. ANS.full end
+  local used = H.memory()
+  o[#o + 1] = 'Memory: ' .. (used and used .. ' KB in use' or 'not said') .. (ANS.peak and ', most in a fight ' .. ANS.peak or '') .. (ANS.room and ', room for ' .. ANS.room .. ' more' or '') .. '.'
   local a = {}
   for _i, k in ipairs({ 'low', 'light', 'h_slip', 'h_low', 'h_light', 'h_sheet', 'h_under', 'h_stair' }) do if ANS['fun_' .. k] or ANS['long_' .. k] then a[#a + 1] = (k:sub(1, 2) == 'h_' and 'Hall, ' or '') .. C.title(k) .. ': fun ' .. (ANS['fun_' .. k] or '?') .. ', length ' .. (ANS['long_' .. k] or '?') end end
   a[#a + 1] = 'Letters ' .. SET.size
@@ -505,7 +501,7 @@ local function result_lines()
   local t, n, sum, worst = {}, 0, 0, 0
   for _i, q in ipairs(H.turns) do if q.code == 'fight' then n = n + 1; sum = sum + q.draw; worst = math.max(worst, q.draw); t[#t + 1] = math.floor(q.wait + q.draw) end end
   o[#o + 1] = 'Board, ms: ' .. (n > 0 and table.concat(t, ' ') .. ', worst ' .. math.floor(worst) or 'none yet')
-  o[#o + 1] = 'Taps ' .. H.taps .. ', too early ' .. H.ignored .. ', frames ' .. H.frames .. ', pictures ' .. P.made .. ' by ' .. P.way .. ' and ' .. P.hexway .. (P.why and ', trouble ' .. P.why or ', no trouble')
+  o[#o + 1] = 'Taps ' .. H.taps .. ', too early ' .. H.ignored .. ', frames ' .. H.frames .. ', pictures ' .. P.made .. (P.way ~= '' and ' by ' .. P.way .. ' and ' .. P.hexway or '') .. (P.why and ', trouble ' .. P.why or ', no trouble')
   return o
 end
 local rleaf = 1
@@ -527,7 +523,7 @@ local function draw_results(gg)
 end
 
 ------------------------------------------------------------------ wiring
-local DRAW = { hall = draw_hall, hall2 = draw_hall2, hallwho = draw_hallwho, salt = draw_salt, walk = draw_walk, home = draw_home, look = draw_look, saw = draw_saw, talk = draw_talk, intro = draw_intro, over = draw_over, help = draw_help, who = draw_who, results = draw_results, begin = draw_begin, day = function(gg) if L.screen == 'read' and B.page().kind == 'end' then draw_end(gg) else L.draw(gg) end end, yard = function(gg) Y.draw(gg) end,
+local DRAW = { full = draw_full, hall = draw_hall, hall2 = draw_hall2, hallwho = draw_hallwho, salt = draw_salt, walk = draw_walk, home = draw_home, look = draw_look, saw = draw_saw, talk = draw_talk, intro = draw_intro, over = draw_over, help = draw_help, who = draw_who, results = draw_results, begin = draw_begin, day = function(gg) if L.screen == 'read' and B.page().kind == 'end' then draw_end(gg) else L.draw(gg) end end, yard = function(gg) Y.draw(gg) end,
   fight = function(gg) G.draw(gg, function() Te.sure = false; screen = 'help' end) end }
 function open(name)
   if name == 'home' and G.S and (dayfight or not G.S.over) then   -- one from the day counts even if it was put down at the end
@@ -536,6 +532,7 @@ function open(name)
   end
   if name == 'home' then L.drop(); L.read() end
   if name == 'home' or name == 'intro' or name == 'hall' or name == 'hall2' then G.free() end
+  Fu.stop()
   if hallfight and name ~= 'fight' and name ~= 'over' then C.usual(); hallfight = false end
   screen = name
 end
@@ -549,6 +546,7 @@ H.start({
   swipe = function(d) return screen == 'day' and L.swipe(d) end,
   back = function()
     if screen == 'home' then return false end
+    if screen == 'full' and Fu.on then Fu.stop() return true end
     if screen == 'day' then L.press_back()
     elseif screen == 'fight' then if not G.back() then Te.sure = false; screen = 'help' end
     elseif screen == 'help' then screen = 'fight'
@@ -560,12 +558,13 @@ H.start({
     else open('home') end
     return true
   end,
-  place = function() return screen .. (screen == 'fight' and G.place() or '') .. (screen == 'yard' and Y.at or '') .. (screen == 'day' and L.place() or '') .. (screen == 'talk' and SAY.at or '') .. (screen == 'results' and rleaf or '') end,
+  place = function() return screen .. (screen == 'fight' and G.place() or '') .. (screen == 'yard' and Y.at or '') .. (screen == 'day' and L.place() or '') .. (screen == 'talk' and SAY.at or '') .. (screen == 'results' and rleaf or '') .. (screen == 'full' and Fu.at() or '') end,
   -- a page of another kind than the one before, and what to show for a moment in between
   look = function() return U.look end,
   scene = function() return screen .. (screen == 'fight' and G.mode or screen == 'talk' and SAY.at or '') .. (U.look or '') end,
   clear = function() if (screen == 'fight' and G.S and G.S.look or screen == 'talk' or U.look) and SET.clear ~= 'none' then return SET.clear end end,
   noted = function(l)
+    if l.code == 'fight' then local m = H.memory(); if m and m > (tonumber(ANS.peak) or 0) then ANS.peak = m end end
     if l.code ~= 'fight' and l.code ~= 'talk' then return end
     local k = 'ms_' .. (l.look == 'n' and 'dark' or l.look == 'd' and 'day' or 'plain') .. l.code:sub(1, 1)
     local n, sum, worst = (ANS[k] or ''):match('^(%d+)/(%d+)/(%d+)$')

@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 SHOP = ROOT / 'sealed/workshop'
-PAY, PER = 240, 120
+PAY, PER = 240, 480                              # 118 KB a file: a package holds 128 files at most, and the reader seeks
 STRIDE = PAY + 6
 
 
@@ -47,6 +47,17 @@ def figure(a, m):
     return np.stack([mb, ab], axis=2).tobytes()
 
 
+def index(parts):
+    """entries with ; between them, in lines the reader will take"""
+    out, cur = [], ''
+    for p in parts:
+        if len(cur) + len(p) > 380:
+            out.append(cur)
+            cur = ''
+        cur += p + ';'
+    return '\n'.join(out + [cur]) + '\n'
+
+
 class Pack:
     def __init__(self, build):
         self.out = Path(build) / 'data'
@@ -74,9 +85,8 @@ class Pack:
         for f in range(0, len(self.recs), PER):
             body = ''.join('%05x%s\n' % (f + i, r) for i, r in enumerate(self.recs[f:f + PER]))
             (self.out / ('p%02d.txt' % (f // PER))).write_text(body)
-        (Path(build) / 'src/picidx.lua').write_text(
-            '-- made by tools/packer.py: name = first record, records, bytes, width (figures: groups of 24), height, offsets\n'
-            "return { stride = %d, per = %d, idx = ';%s;' }\n" % (STRIDE, PER, ';'.join(self.idx)))
+        # name = first record, records, bytes, width (figures: groups of 24), height, offsets. Read by engine/pics.lua
+        (self.out / 'ixp.txt').write_text('%d %d\n' % (STRIDE, PER) + index(self.idx))
         return len(self.recs)
 
 

@@ -6,6 +6,7 @@
 Fonts are DejaVu Serif at 19, 23 and 28 px, the sizes that matched photos of the reader (XteinkStuff device notes).
 """
 import itertools, re
+from pathlib import Path
 import base64, os, sys, zlib
 from io import BytesIO
 from lupa import lua55
@@ -27,10 +28,11 @@ ctx = {
   input = { text = function(_, o, fn) pykeyboard(o.title, o.text, fn) end },
   budget = { extend = function() end },
   perf = { info = function() return { heap_used = 412345, heap_free = 611000, fps = 2 } end },
-  package = {},
+  package = {}, gc = { count = function() return GCC and GCC('count') * 1024 or 1126594 end, collect = function() end },
 }
 collectgarbage = nil
 utf8 = nil
+require = function(n) return pyrequire(n) end
 __TEST = {}
 '''
 
@@ -53,7 +55,7 @@ class PC:
         self.wcache = {}
         g.rec = lambda *a: self.ops.append(a)
         g.pymeasure, g.pyinv, g.pyafter, g.pynow = self._measure, self._inv, self._after, lambda: self.now
-        g.pystore, g.pyload, g.pydecode, g.pykeyboard = self._write, lambda n: self.store.get(n), self._decode, self._keyboard
+        g.pyrequire, g.pystore, g.pyload, g.pydecode, g.pykeyboard = self._require, self._write, lambda n: self.store.get(n), self._decode, self._keyboard
         L.execute(CTX)
         c = L.eval('ctx')
         c.package.open_text, c.package.read_text = self._open, self._read_text
@@ -87,6 +89,9 @@ class PC:
         self.want = True
 
     def _after(self, ms, fn): self.timers.append((self.now + ms, fn))
+
+    def _require(self, n):
+        return self.L.execute((Path(self.build) / (n + '.lua')).read_bytes().decode('latin-1'))
 
     def _write(self, n, d): self.store[n] = d; self.writes += 1
 

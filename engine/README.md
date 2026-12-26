@@ -122,7 +122,6 @@ bots through its fights with whoever would be there by then. Both print codes an
 
 ```
 git clone https://github.com/jdfree3/XteinkStuff ../xteinkstuff
-python3 ../xteinkstuff/tools/build_app.py apps/lab              # for the tests: the day and the hall
-LEAN=1 python3 ../xteinkstuff/tools/build_app.py apps/lab       # for the reader: without the day
+python3 ../xteinkstuff/tools/build_app.py apps/lab
 python3 ../xteinkstuff/tools/build_app.py apps/given
 ```

@@ -118,20 +118,10 @@ Josh found The False Light harder than the bots do, so on the Ebb nothing new wa
 
 ## Room
 
-Everything an app is made of is held in the reader's memory at once, code and all, and there is about 1 MB of it. The late rules are a fifth more code. Measured on the PC as a 32 bit chip holds it:
-
-| Build | Code held | The most in use in a fight, 64 bit |
-| --- | --- | --- |
-| Given Lab 0.3.9, which Josh played | 572 KB | 1,083 KB |
-| The Given Name 0.4.4, which he is playing | 639 KB | 1,195 KB |
-| Given Lab with the day and the drill hall both in it | 731 KB | 1,444 KB |
-| Given Lab 0.6.0 as it is installed, without the day | 567 KB | 1,182 KB |
-
-So the day out is left out of 0.6.0, and the late rules are left out of the game until they are needed. The whole game will not fit this way: Act Two needs all eight trades and the days as well. The way round it is to load code a piece at a time, or to strip what is only there for error messages, which is a fifth of it. Whether the reader allows either is not known, so 0.6.0 asks: the Results page has a line that begins with Code, and a button, Room, that finds out how much is left.
+On 26 December the late rules were left out of the game, and the day out was left out of Given Lab 0.6.0, because the notes said that an app has about 1 MB of memory. The notes were wrong. The reader had 1.1 MB in use on the Results page and took 2 MB more without trouble. It is all back in 0.6.1. What does limit the game is in the [build process](build-process.md), under Budgets.
 
 ## Still to be tried on the reader
 
-* What the Code line on the Results page says, and the number that comes up after Room is pressed.
 
 * Whether the list of craft under More is quick enough to use with ten things in it.
 * Whether typing a name in the middle of a fight is fun or a chore.

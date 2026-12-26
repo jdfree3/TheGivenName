@@ -30,7 +30,7 @@ The version number of a build matches its stage, so 0.3.8 is the ninth build of 
 | 8 Acts Three and Four | Game | 50,000 words and eight endings | Finish the game | You reach an ending. Do not tell me which one you wanted |
 | 9 The whole book | Game | Balance, the deepest setting, the lock screen, the second telling. 10,000 words, for 210,000 in all | Your second playthrough, start to finish | Version 1.0 |
 
-**Where things stand (26 December 2026):** Stages 0, 1, 2 and 3 have passed on the reader. What it told us is in [device results](device-results.md). Both fights were fun and the right length, at 7 min 24 s and 6 min 46 s, so the numbers stay as they are. The day out took him 21 minutes in 5 sittings, and he could come back to it each time. Given Lab 0.3.8 answered what he found on the way, and 0.3.9 has only new pictures. Josh has seen the bone look on the reader and likes it. Stage 4 is built: The Given Name 0.4.4 has 14 scenes, days, fights and four trades, all of it on bone. He began on 26 December and has not told us yet how it plays past the mask. At his request all of its text was read through for clarity before he began. While he plays, Stage 6 has been built ahead of its turn, because it needs nothing from the story: Given Lab 0.6.0 has a drill hall with the late rules in it.
+**Where things stand (26 December 2026):** Stages 0, 1, 2 and 3 have passed on the reader. What it told us is in [device results](device-results.md). Both fights were fun and the right length, at 7 min 24 s and 6 min 46 s, so the numbers stay as they are. The day out took him 21 minutes in 5 sittings, and he could come back to it each time. Given Lab 0.3.8 answered what he found on the way, and 0.3.9 has only new pictures. Josh has seen the bone look on the reader and likes it. Stage 4 is built: The Given Name 0.4.4 has 14 scenes, days, fights and four trades, all of it on bone. He began on 26 December and has not told us yet how it plays past the mask. At his request all of its text was read through for clarity before he began. While he plays, Stage 6 has been built ahead of its turn, because it needs nothing from the story: Given Lab 0.6.0 has a drill hall with the late rules in it, and 0.6.1 is filled up to the size of the finished game, to see whether the reader minds. The plan for Stage 5 is written, and its pictures are drawn, in the sealed folder. No pages of it are.
 
 Nothing after Stage 4 is written in full until Stage 4 is good. The sealed folder opens after your first or second playthrough, whenever you say.
 
@@ -91,10 +91,12 @@ If you are stuck, ask for a **nudge**, a **hint** or the **answer**. You get onl
 
 | Item | Plan | Limit |
 | --- | --- | --- |
-| Code | Under 400 KB | 512 KB |
-| Story text | 210,000 words, about 1.2 MB in 40 files | 30 KB a file by our own rule |
-| Pictures | About 3 MB | One plate and two masks open at once |
-| Package | About 4.6 MB | 34 MB was refused by the installer |
+| Code | 265 KB at Stage 4, about 420 KB when finished | 512 KB in one package. `tools/shrink.py` makes the names in it short, which saves a fifth |
+| Story text | 210,000 words, about 1.4 MB in 12 files | A scene is read in parts of 30 KB at most, straight from the byte it begins at |
+| Pictures | About 8 MB in 70 files | One plate and two masks open at once |
+| Files of data | About 90 | 128 in one package |
+| Package | About 10 MB | 34 MB was refused by the installer |
+| Memory | 1.1 MB in use on a plain page of the Lab | At least 3.1 MB |
 | A tap inside a screen | Under 150,000 Lua steps | Our own rule |
 | Draw commands | Under 400 a frame | About 1,024 |
 | Save | Under 8 KB | 128 MB in total |
@@ -103,7 +105,7 @@ If you are stuck, ask for a **nudge**, a **hint** or the **answer**. You get onl
 
 | Risk | What we do about it |
 | --- | --- |
-| The code outgrows the reader's memory, which is about 1 MB for everything | Measured on every build. The Lab's 0.6.0 asks the reader whether code can be loaded in pieces. If it cannot, what each act does not need is left out of that act's build |
+| The finished game is too big for something | Given Lab 0.6.1 is as big as the finished game will be, and times itself |
 | Page turns are slow enough to spoil the reading | Stage 0 measures it before anything else is built |
 | Drawing lags behind the finger | Stage 0 tests it. If the ink trails too far, only finished strokes are drawn |
 | The writing sags in the middle | The Stage 4 gate, cold readers for every act, and cutting places before cutting quality |

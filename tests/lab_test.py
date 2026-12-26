@@ -388,6 +388,26 @@ def hall(n):
     assert costs[-1][0] <= 500000, costs[-3:]        # the whole board and all the bone drawn again; the fights before it went to 385,000
 
 
+def full():
+    """the Lab made as big as the game will be (FULL=1): it opens pages from all over by itself, and says how long it took"""
+    if not (Path(BUILD) / 'data/full.txt').exists(): print('the full size: not in this build'); return
+    for kw in (dict(native=ALL), dict(native=ALL, refuse=['seek']), dict(fail_images=True)):
+        h = PC(BUILD, **kw); A = h.api
+        A.open('home'); A.H.refresh(True); h.run(1500); assert 'One minute, by itself' in h.words(); h.shot()
+        A.open('full'); A.H.refresh(True); h.run(1500); h.shot(); press(h, -1); h.run(300); seen = {h.words()}
+        h.shot(); A.H.err = None
+        for _ in range(4000):
+            h.run(50); seen.add(h.words()); h.trouble()
+            if A.ANS.full: break
+        h.run(1500); h.shot(); s = A.ANS.full; assert s and '48 opened' in s and len(seen) >= 40, (s, len(seen))
+        if 'fail_images' not in kw: assert 'Trouble' not in s and 'More code 1' in s and 'back in no' not in s, s
+        A.open('results'); A.H.refresh(True); h.run(1500); h.shot(); assert h.most <= 6
+    A.ANS.full = None; A.open('full'); A.H.refresh(True); h.run(1500); press(h, -1); h.run(900); assert h.G.on_input
+    A.open('home'); A.H.refresh(True); h.run(3000); assert A.screen() == 'home' and not A.ANS.full, 'left in the middle, it stops'
+    w, pages, pics = open(Path(BUILD) / 'data/full.txt').readline().split()
+    print('the full size: %s words, %s pages, %s pictures, %d data files, %d KB of code; %s' % (w, pages, pics, len(list((Path(BUILD) / 'data').iterdir())), sum(f.stat().st_size for f in Path(BUILD).glob('*.lua')) // 1024, s[:90]))
+
+
 def wild(n, seed, **kw):
     rnd = random.Random(seed)
     h = PC(BUILD, **kw)
@@ -491,7 +511,7 @@ def poses():
 if __name__ == '__main__':
     q = sys.argv[1:] == ['quick']
     t = time.time()
-    words(); terms(); yard(); moved(4 if q else 10); look(); touching(); bases(); poses(); hall(8 if q else 40); fights(6 if q else 30); print('dice shown: %(yours)d of yours, %(theirs)d of theirs' % DICE, '; read about something %d times' % READ[0])
+    words(); terms(); yard(); moved(4 if q else 10); look(); touching(); bases(); poses(); hall(8 if q else 40); fights(6 if q else 30); full(); print('dice shown: %(yours)d of yours, %(theirs)d of theirs' % DICE, '; read about something %d times' % READ[0])
     for s in range(1 if q else 4): wild(300 if q else 1000, s, native=ALL if s else ())
     wild(200, 9, fail_images=True); wild(200, 10, refuse=['seek'])
     slow(100 if q else 200)

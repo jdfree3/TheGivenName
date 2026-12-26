@@ -1,9 +1,18 @@
 -- Pictures from the data files. Records are fetched by seeking, or from the top, or from the whole file,
 -- whichever works first (Rim Runner 0.18.1). One reader is open at most. Finished pictures are kept in slots.
-local IDX = require('picidx')
 local P = { off = false, made = 0, fails = 0, way = '', hexway = '' }
+local IDX                                      -- where every picture is: read from the package once, not part of the code
 
+function P.index()
+  if IDX then return IDX end
+  local l, head = {}, nil
+  P.each('ixp.txt', function(s) if head then l[#l + 1] = s else head = s end end)
+  local s, p = head:match('^(%d+) (%d+)$')
+  IDX = { stride = tonumber(s), per = tonumber(p), idx = ';' .. table.concat(l) }
+  return IDX
+end
 function P.entry(name)
+  P.index()
   local a, b, c, d, e, f, g = IDX.idx:match(';' .. name .. '=(%d+),(%d+),(%d+),(%d+),(%d+),(%d+),(%d+);')
   if a then return { rec = tonumber(a), n = tonumber(b), bytes = tonumber(c), w = tonumber(d), h = tonumber(e), ox = tonumber(f), oy = tonumber(g) } end
 end
@@ -88,11 +97,12 @@ local function reader(name)
 end
 P.reader = reader
 
--- every line of a text file, without its line end; fn returns true to stop
-function P.each(name, fn)
+-- every line of a text file, without its line end; fn returns true to stop. at: the byte to begin at, if the reader will seek
+function P.each(name, fn, at)
   close()
   local ok, r = pcall(reader, name)
   if ok then
+    if at and at > 0 then r:seek(at) end
     while true do
       local l = r:read_line()
       if not l or fn((l:gsub('[\r\n]+$', ''))) then break end
@@ -105,8 +115,7 @@ function P.each(name, fn)
   for l in t:gmatch('([^\r\n]*)\r?\n') do if fn(l) then return end end
 end
 
-local LEN = IDX.stride - 1
-local function good(l, rec) return type(l) == 'string' and #l >= LEN and tonumber(l:sub(1, 5), 16) == rec end
+local function good(l, rec) return type(l) == 'string' and #l >= IDX.stride - 1 and tonumber(l:sub(1, 5), 16) == rec end
 local WAYS = {
   { 'seek', function(name, at, rec, n, out)
     local r = reader(name)
@@ -114,7 +123,7 @@ local WAYS = {
     for k = 0, n - 1 do
       local l = r:read_line()
       if not good(l, rec + k) then error('got ' .. tostring(l):sub(1, 12)) end
-      out[#out + 1] = l:sub(6, LEN)
+      out[#out + 1] = l:sub(6, IDX.stride - 1)
     end
   end },
   { 'scan', function(name, at, rec, n, out)
@@ -124,7 +133,7 @@ local WAYS = {
     for k = 0, n - 1 do
       local l = r:read_line()
       if not good(l, rec + k) then error('got ' .. tostring(l):sub(1, 12)) end
-      out[#out + 1] = l:sub(6, LEN)
+      out[#out + 1] = l:sub(6, IDX.stride - 1)
     end
     close()
   end },
@@ -134,7 +143,7 @@ local WAYS = {
     if type(t) ~= 'string' then error('read ' .. tostring(e)) end
     for k = 0, n - 1 do
       local a = (at + k) * IDX.stride
-      local l = t:sub(a + 1, a + LEN)
+      local l = t:sub(a + 1, a + IDX.stride - 1)
       if not good(l, rec + k) then error('got ' .. l:sub(1, 12)) end
       out[#out + 1] = l:sub(6)
     end

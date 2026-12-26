@@ -162,6 +162,12 @@ end
 
 function H.leave() H.dirty = true; flush() end
 
+-- memory in use, in KB. ctx.gc.count gives bytes on the reader (docs/device-results.md)
+function H.memory()
+  local ok, v = pcall(function() return ctx.gc.count(ctx.gc) end)
+  if not ok or type(v) ~= 'number' then ok, v = pcall(function() return ctx.gc.count() end) end
+  return ok and type(v) == 'number' and v // 1024 or nil
+end
 -- memory and speed, whatever the host is willing to say
 function H.vitals()
   local out = {}
@@ -177,8 +183,7 @@ function H.vitals()
     end
   end
   try('perf', function() return ctx.perf:info() end)
-  try('gc', function() return ctx:gc('count') end)
-  if #out == 0 then try('gc', function() return ctx.gc('count') end) end
+  try('memory KB', H.memory)
   return out
 end
 

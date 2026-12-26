@@ -214,3 +214,25 @@ A bot played Stage 4 three times, as three different people with different trade
 | Everybody was kind, and every page ended neatly | Some are not, and some do not |
 
 172 of the 333 pages changed or are new. The tool also found a fault in 0.4.3: a page that was opened again after a break could run off the paper at the foot. That is mended, and tested for.
+
+## What the reader has room for, and Given Lab 0.6.0 (26 December 2026)
+
+Two photos and a message. 0.6.0 installed over 0.3.9 and opened, with two files of code in it.
+
+| What the Results page said | What it means |
+| --- | --- |
+| Room: 2000 KB or more | It took 2 MB more than it was using and did not close. The test stops there, so there may be more. The 1 MB in our notes was wrong |
+| gc collect() count(), gc count 1126594 | `ctx.gc.count` gives the memory in use, in bytes: 1.1 MB on that page. The Lab now writes it on the Results page, with the most it has seen in a fight |
+| load no, strip no | Code cannot be made out of text, so all of it has to be in the package as code |
+| second file yes | `require('name')` finds `name.lua` in the package. Code can be fetched when it is wanted |
+| globals | utf8 is there. load, dofile, print, io, os, debug and collectgarbage are not |
+
+He could not find Room at first. The message had not said that it is a button at the foot of the Results page.
+
+## Given Lab 0.6.1, as big as the finished game
+
+Made on the PC, and not known yet for the reader. 211,190 words in 2,376 pages, 1,586 pictures, 459 KB of code, 92 files of data and 9.9 MB in all. The words are nonsense, and the pictures are the Lab's own, turned about.
+
+Making it found one real limit. A package holds 128 files of data, and at 30 KB a file the finished game would have needed about 290. Pictures are now 118 KB a file, and scenes up to 120 KB. The reader goes straight to the byte that is wanted, so a page should open as quickly from a large file as from a small one. The page called The full size measures that: it opens 48 pages from all over, one after another by itself, and says how long the words, the picture and the whole page took. Then it fetches 177 KB more code, looks for an answer in a list of 1,300, and writes and reads a save of 11 KB.
+
+What to compare with: a page turn with a new picture took 178 to 200 ms on 24 December, and he called that quick.

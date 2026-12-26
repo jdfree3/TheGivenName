@@ -2,6 +2,13 @@
 
 Newest first. What was decided, why, and what it closes off.
 
+* 2026-12-26. Stage 5 is planned in `06.md`, scene by scene, with no pages. Decided on the way: Act One ends at the top of the Drop and not at Newbottom. The Resolve and the Haul Out may be done in either order, or one of them left out. Good Intent can join in this act, and says nothing in it about the last passenger. The stranger has asked six of nine questions by the end of it, and has brows.
+* 2026-12-26. The lights are a line that tells the sea where to stop. It is the thing the Keepers do not mention, and each one lit is worth a day in Act Three. Nobody ever tells the player that it helped. `lights` counts them.
+* 2026-12-26. The Reeve bought the skin to give it back, and did not know how to ask whose it was. She is never found out as a thief: she is found out as somebody who could not say a thing, again.
+* 2026-12-26. The ship struck in the last hour of the middle watch. It is the captain who has signed for that watch ever since, by relieving the ones who come up. The player is not told so before Act Three.
+* 2026-12-26. The Bailiff of the Shelf shows the player the empty line and the word against it. He says that he was there and did not receive it. That is as near as Act One goes.
+
+* 2026-12-26. Stage 5 pictures. A mask for everybody in it who speaks more than once, and a plate for every place. The marks tell on people a little: Pip has a boat he has never seen float, the Bailiff has no mark, Keir’s rail is empty, Mr Carlyon’s eyes are shut. Nobody has any of the player’s six things. The plate at four in the morning has two people in it who are looking the same way, and no page may say so.
 * 2026-12-26. The cold read. Three readers who knew nothing were each given a different telling as text. What they all tripped on is mended in 0.4.4, and what was decided on the way is in the next six lines.
 * The message can only be given to somebody who answers yes to the name. Jory says so at the gate (RB62), before he meets anybody: it would not go to a scarecrow. So he may now meet the stranger (RB64, RB67), or only see a back (RB37), or be told later (RB66), and nothing in Act Two is used up. Flags `fetched`, `told_jory`, `hid_stranger`, `said_name`. This replaces the old line that Jory never meets the stranger in this build.
 * The player knows the coat (RB63) and may say the name aloud (RB65). The stranger will not take it, in case it is somebody's. The text stops at "you know whose the coat is".

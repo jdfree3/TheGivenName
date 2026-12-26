@@ -1,7 +1,7 @@
 -- The scene player. Scenes are text files made by tools/scenes.py, one page after another, each with a
 -- code such as 0A03 (scene 0A, page 03). A page that is too long for the paper runs on to another leaf.
 local P, U, H, Lk = require('pics'), require('ui'), require('host'), require('look')
-local IDX = require('sceneidx')
+local IDX                                      -- where every scene is: file, and the byte it begins at. Read from the package once
 -- hook: what an app adds. get(k), set(k, v, more) for things that are not flags, go(to) for ways that are not pages,
 -- odds(check) for what is added to a die, extra = { name = { pack, unpack } } for tables kept with the save
 local B = { S = nil, start = '0A01', hook = {}, extra = {} }
@@ -77,11 +77,12 @@ end
 local scene = {}                               -- the open scene: code, title, note, pages = code -> lines
 local function open(code, num)
   if scene.code == code and (scene.pages[num] or not num) then return scene end
-  local f = IDX:match(';' .. code .. '=(%d+);')
-  for part, has in IDX:gmatch(';' .. code .. '%+=(%d+):([^;]*)') do if has:find(' ' .. (num or '-') .. ' ', 1, true) then f = part end end
+  if not IDX then local l = {}; P.each('ixs.txt', function(x) l[#l + 1] = x end); IDX = ';' .. table.concat(l) end
+  local f, at = IDX:match(';' .. code .. '=(%d+),(%d+);')
+  for part, a, has in IDX:gmatch(';' .. code .. '%+=(%d+),(%d+):([^;]*)') do if has:find(' ' .. (num or '-') .. ' ', 1, true) then f, at = part, a end end
   if not f then error('no scene ' .. tostring(code)) end
   local s, page = { pages = {} }, nil
-  P.each(string.format('s%02d.txt', tonumber(f)), function(l)
+  local function line(l)
     local k = l:sub(1, 1)
     if k == '@' then
       if s.code then return true end
@@ -91,7 +92,12 @@ local function open(code, num)
       if k == '#' then page = {}; s.pages[l:match('^#(%w+)')] = page end
       if k == '+' then page[#page] = page[#page] .. ' ' .. l:sub(2) else page[#page + 1] = l end
     end
-  end)
+  end
+  local name = string.format('s%02d.txt', tonumber(f))
+  if not pcall(P.each, name, line, tonumber(at)) or not s.code then      -- a reader that will not seek is read from the top
+    s, page = { pages = {} }, nil
+    P.each(name, line)
+  end
   if not s.code then error('scene ' .. code .. ' not found') end
   scene = s
   return s
