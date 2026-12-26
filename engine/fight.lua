@@ -46,6 +46,16 @@ function F.kind(u) return F.KIND[u.kind] end
 function F.foes(S) local o = {}; for _i, u in ipairs(S.units) do if u.side == 2 and up(u) then o[#o + 1] = u end end return o end
 function F.heroes(S) local o = {}; for _i, u in ipairs(S.units) do if u.side == 1 and up(u) then o[#o + 1] = u end end return o end
 function F.unit(S, id) return S.units[id] end
+-- a turn somebody's calling has taken, or a second trade. Kept with who they are, not with the fight
+function F.has(u, way) local w = F.kind(u).ways; return w and w[way] or false end
+-- those of yours that a foe knows of: not whoever is hiding, and only whoever has shouted at it
+function F.marks(S, f)
+  local c = f and f.cried and S.units[f.cried]
+  if c and up(c) then return { c } end
+  local o = {}
+  for _i, u in ipairs(S.units) do if u.side == 1 and up(u) and not u.hid then o[#o + 1] = u end end
+  return o
+end
 -- every square of the same stuff joined to this one
 local function pool(S, c, r)
   local k, out, seen, todo = ground(S, c, r), {}, {}, { { c, r } }
@@ -76,7 +86,9 @@ local function freed(S, t)
   if t.held then local h = S.units[t.held]; if h then h.holds = nil end t.held = nil; return true end
 end
 F.freed = freed
-function F.swell(S, u, n) if u and u.side == 1 and not u.used then u.swell = min(6, (u.swell or 0) + n) end end
+local function spent(u) return u.used == true or (u.used or 0) >= (F.kind(u).twice and 2 or 1) end   -- true: a fight kept by an older version
+F.spent = spent
+function F.swell(S, u, n) if u and u.side == 1 and not spent(u) then u.swell = min(6, (u.swell or 0) + n) end end
 local function check_over(S)
   if S.over then return end
   local h, f = false, false
@@ -94,6 +106,7 @@ function F.leave(S, u, how)                    -- how: dead, left
   S.ended[#S.ended + 1] = { u.id, how, S.round }
   check_over(S)
 end
+local hurt_
 function F.hurt(S, t, n, from, sort)
   if not up(t) or n <= 0 then return 0 end
   local k = F.kind(t)
@@ -101,6 +114,16 @@ function F.hurt(S, t, n, from, sort)
   if sort == 'fire' and k.oak then n = n + 4 end
   if sort == 'fire' and k.burns then n = n + 1 end
   if t.side == 1 and S.shield and S.shield == S.round then note(S, 'spared', t); return 0 end
+  if t.ward then                               -- a ward takes the first of it
+    local w = min(n, t.ward)
+    t.ward = t.ward > w and t.ward - w or nil
+    n = n - w
+    note(S, 'warded', t, nil, w)
+    if n <= 0 then return 0 end
+  end
+  t.hid = nil
+  local o = t.bond and S.units[t.bond]         -- the same bone
+  if o and up(o) and from ~= t then t.bond = nil; note(S, 'bonded', o, t, hurt_(S, o, n, t)); t.bond = up(o) and o.id or nil end
   t.hp = t.hp - n
   S.harm = S.harm or { 0, 0 }
   if t.side > 0 then S.harm[t.side] = S.harm[t.side] + min(n, n + t.hp) end
@@ -110,6 +133,7 @@ function F.hurt(S, t, n, from, sort)
     let_go(S, t); freed(S, t)
     if t.light then t.light = nil; t.hp = 1; note(S, 'lit', t); return n end
     t.under = 3
+    t.fell = (t.fell or 0) + 1
     S.fell = (S.fell or 0) + 1
     note(S, 'under', t)
     for _i, u in ipairs(F.heroes(S)) do F.swell(S, u, 2) end
@@ -119,14 +143,18 @@ function F.hurt(S, t, n, from, sort)
   return n
 end
 local hurt = F.hurt
+hurt_ = hurt
 function F.heal(S, t, n, wood)
   if t.held then return 0, 'Held' end
   local k = F.kind(t)
   if k.oak and not wood then return 0, 'Oak' end
   if not k.oak and wood then return 0, 'Not oak' end
-  local rose = t.under
+  return F.mend(S, t, n)
+end
+-- life back, whoever they are made of. It gets them up. Fewer checks than F.heal, for craft
+function F.mend(S, t, n)
+  local rose, was = t.under, t.hp
   t.under = nil
-  local was = t.hp
   t.hp = min(t.max, t.hp + n)
   if rose then t.acts = 0; note(S, 'rose', t) end
   return t.hp - was
@@ -135,7 +163,7 @@ end
 ------------------------------------------------------------------ fire and water
 local function burn_unit(S, u)
   if not up(u) or u.side == 0 then return end
-  note(S, 'burned', u, nil, hurt(S, u, 4, nil, 'fire'))
+  note(S, 'burned', u, nil, hurt(S, u, u.side == 2 and S.hot and 6 or 4, nil, 'fire'))
 end
 -- a flame touches a square: oil goes up, brine turns to fog. True if anything came of it
 function F.flame(S, c, r, by)
@@ -159,6 +187,16 @@ end
 local function douse(S, u)                     -- a light that meets the water
   if F.kind(u).link and not u.doused then u.doused = true; note(S, 'doused', u) end
 end
+-- a square is made wet, for so many rounds or for good. Fire goes out, and so does a link
+function F.wet(S, c, r, t)
+  if not on(c, r) then return false end
+  local k, o = ground(S, c, r), at(S, c, r)
+  if o and o.side == 0 then return false end
+  local new = k ~= 'brine'
+  if new then F.lay(S, c, r, 'brine', t) end
+  if o and o.side == 2 and up(o) then douse(S, o) end
+  return new
+end
 local function arrive(S, u)                    -- on a new square
   local k = ground(S, u.c, u.r)
   if k == 'fire' then burn_unit(S, u) elseif k == 'brine' and u.side == 2 then douse(S, u) end
@@ -166,12 +204,22 @@ end
 
 ------------------------------------------------------------------ walking
 -- squares u can stop on: list of { c, r, steps, harm }, the way with the least harm within the steps allowed
+function F.paces(S, u)                         -- how far they walk for an action
+  if u.limp then return 1 end
+  return F.kind(u).move + (u.swim and u.swim >= S.round and 2 or 0) + (u.hare == S.round and 3 or 0) + (S.fair and S.round == 1 and u.side == 1 and 1 or 0)
+end
+local function swims(S, u) return F.kind(u).swims or u.swim and u.swim >= S.round or F.has(u, 'neap') end
+local function passes(S, u) return F.kind(u).flies or u.hare == S.round end
 function F.reach(S, u, steps)
   if u.held or u.trip then return {} end
   local K = F.kind(u)
-  steps = steps or K.move
+  steps = steps or F.paces(S, u)
+  local wades, flies = not swims(S, u) and not K.flies, passes(S, u)
   local W, HH, gr = F.W, F.H, S.ground
   local occ = {}
+  if u.side == 2 then for _i, h in ipairs(S.units) do if h.gate == S.round and up(h) then      -- nobody steps in beside somebody who holds the gate
+    for d = 1, 4 do local c, r = h.c + DIR[d][1], h.r + DIR[d][2]; if on(c, r) then occ[r * W + c + 1] = 3 end end
+  end end end
   for _i, o in ipairs(S.units) do if not o.gone then occ[o.r * W + o.c + 1] = (o.side == u.side and o.side > 0) and 1 or 2 end end
   local start = u.r * W + u.c + 1
   local best, found = { [0] = { [start] = 0 } }, {}
@@ -185,8 +233,8 @@ function F.reach(S, u, steps)
           if j >= 1 and j <= W * HH then
             local o, g = occ[j], gr[j]
             local k = g and g.k
-            if (not o or o == 1 or K.flies) and not (k == 'salt' and K.drowned) then
-              local n = s + ((k == 'brine' and not K.swims and not K.flies) and 2 or 1)
+            if (not o or o == 1 or flies) and o ~= 3 and not (k == 'salt' and K.drowned) then
+              local n = s + ((k == 'brine' and wades) and 2 or 1)
               if n <= steps then
                 local harm = h + ((k == 'fire' and not K.flies) and 4 or 0)
                 local bn = best[n]
@@ -247,8 +295,8 @@ function F.way(S, u, q)
       local x, y = c + (d == 2 and 1 or d == 4 and -1 or 0), r + (d == 3 and 1 or d == 1 and -1 or 0)
       if on(x, y) then
         local o, g = at(S, x, y), ground(S, x, y)
-        if (not o or past and o.side == u.side and o.side > 0 or k.flies) and not (g == 'salt' and k.drowned) then
-          local n = s + ((g == 'brine' and not k.swims and not k.flies) and 2 or 1)
+        if (not o or past and o.side == u.side and o.side > 0 or passes(S, u)) and not (g == 'salt' and k.drowned) then
+          local n = s + ((g == 'brine' and not swims(S, u) and not k.flies) and 2 or 1)
           local hh = h + ((g == 'fire' and not k.flies) and 4 or 0)
           if n <= q.steps and hh <= q.harm then
             l[#l + 1] = { c = x, r = y }
@@ -275,6 +323,8 @@ end
 -- t goes n squares along dc, dr. It stops at anything solid, and both are bruised. Oil carries it one further
 function F.slide(S, t, dc, dr, n, by)
   if F.kind(t).heavy then n = n - 1 end
+  if by and F.has(by, 'rammer') then n = n + 1 end
+  if t.brace == S.round then return 0 end
   local went, slid = 0, false
   while n > 0 do
     local c, r = t.c + dc, t.r + dr
@@ -336,6 +386,7 @@ function F.push(S, u, t)
   if not F.can_push(S, u, t) then return false end
   u.acts = u.acts - 1
   S.again = nil
+  u.hid = nil
   local dc, dr = away(u, t)
   note(S, 'pushed', u, t)
   if t.kind == 'barrel' then F.spill(S, t, dc, dr) else F.slide(S, t, dc, dr, 1, u) end
@@ -345,18 +396,42 @@ end
 ------------------------------------------------------------------ rolling to hit
 function F.adds(u, attr) return (F.kind(u)[attr] or 0) + (F.kind(u).level or 0) // 2 end
 function F.guard(S, t)
-  local g = F.kind(t).guard + (t.stand == S.round and 2 or 0) - (t.cracked or 0)
-  return g
+  local r = S.round
+  return F.kind(t).guard + (t.stand == r and 2 or 0) + (t.brace == r and 2 or 0) + (t.shell == r and 4 or 0) + (t.candle == r and 2 or 0) + (t.splint or 0)
+    - (t.cracked or 0) - (t.rust or 0) - (t.side == 2 and S.shown == r and 3 or 0)
 end
-function F.need(S, u, t, attr) return max(2, min(20, F.guard(S, t) - F.adds(u, attr))) end
-function F.odds(S, u, t, attr) return 21 - F.need(S, u, t, attr) end
+-- what is added besides what they are good at. s: the skill
+function F.extra(S, u, t, s)
+  local n = (S.eager == S.round and 3 or 0) + (t and t.marked and t.marked ~= u.id and 3 or 0)
+  if s then n = n + (s.craft and F.kind(u).craft or 0) - (s.more and t and s.more(t) or 0) end
+  return n
+end
+function F.sure(_S, u, s) return u.hid and s and s.sneak or u.aimed and s and s.attr and s.harm and not s.craft or false end      -- cannot miss
+function F.need(S, u, t, attr, s) return F.sure(S, u, s) and 1 or max(2, min(20, F.guard(S, t) - F.adds(u, attr) - F.extra(S, u, t, s))) end
+function F.odds(S, u, t, attr, s) return 21 - F.need(S, u, t, attr, s) end
+-- what a skill does if it lands, with everything that bears on it
+function F.harm_of(S, u, s, t)
+  local n = s.harm
+  if not n then return 0 end
+  if s.harm_at then n = s.harm_at(S, u, t) end
+  if s.sneak and u.hid then n = n * s.sneak end
+  if u.aimed and not s.craft then n = n + 4 end
+  if u.ox == S.round then n = n + 3 end
+  if u.bear and u.bear >= S.round then n = n + 5 end
+  if t and F.has(u, 'widow') and dist(u, t) >= 3 then n = n + 2 end
+  if t and F.has(u, 'butcher') and t.hp < t.max then n = n + 2 end
+  return n
+end
 -- rolls, and gives the harm: 0 for a miss
-local function roll(S, u, t, attr, harm)
-  local d, a, g = F.d20(S), F.adds(u, attr), F.guard(S, t)
-  local hit = d == 20 or (d > 1 and d + a >= g)
+local function roll(S, u, t, s)
+  local attr, harm = s.attr, F.harm_of(S, u, s, t)
+  local d, a, g = F.d20(S), F.adds(u, attr) + F.extra(S, u, t, s), F.guard(S, t)
+  local sure = F.sure(S, u, s)
+  local hit = sure or d == 20 or (d > 1 and d + a >= g)
+  if t.marked and t.marked ~= u.id then F.swell(S, S.units[t.marked], 1); t.marked = nil end
   local n = 0
   if hit then n = d == 20 and harm * 2 or (d + a >= g + 5 and floor(harm * 1.5) or harm) end
-  S.roll = { d = d, a = a, need = g, hit = hit, n = n, twenty = d == 20 }
+  S.roll = { d = d, a = a, need = g, hit = hit, n = n, twenty = d == 20, sure = sure or nil, bare = not s.harm or nil }
   return n
 end
 
@@ -377,6 +452,8 @@ local function nearer(S, u, t)                 -- the next square on the way fro
 end
 local function drag(S, u, t, n)
   local went = 0
+  if t.brace == S.round then return 0 end
+  if F.has(u, 'lineman') then n = n + 1 end
   for _i = 1, n do
     local c, r = nearer(S, u, t)
     if not c then break end
@@ -394,7 +471,8 @@ F.drag = drag
 function F.would(S, u, name, t, from)
   local m = name == 'push' and { 'shoves', 1 } or K[name] and K[name].moves
   if not m or not t or not t.side then return nil end
-  local n = m[2] - ((F.kind(t).heavy and name ~= 'line') and 1 or 0)
+  if t.brace == S.round then return nil end
+  local n = m[2] - ((F.kind(t).heavy and name ~= 'line') and 1 or 0) + (F.has(u, m[1] == 'shoves' and 'rammer' or 'lineman') and 1 or 0)
   local uc, ur, tc, tr = u.c, u.r, t.c, t.r
   if from then u.c, u.r = from.c, from.r end
   local went, slid = 0, false
@@ -430,12 +508,13 @@ K.pin = { name = 'Pin', cost = 1, reach = 2, on = 'foe', attr = 'grace', harm = 
   if n > 0 and up(t) then t.trip = true; note(S, 'pinned', t) end end }
 K.lamp = { name = 'Lamp', cost = 1, reach = 2, on = 'foe', attr = 'wits', harm = 5, sort = 'fire', after = function(S, u, t, n)
   if n > 0 and not u.dark and ground(S, t.c, t.r) == 'oil' and F.flame(S, t.c, t.r, u) then F.swell(S, u, 1) end end }
-K.flare = { name = 'Set light', lit = true, cost = 1, breath = 1, reach = 4, on = 'square', sub = 'Breath 1', after = function(S, u, q)
+K.flare = { name = 'Set light', craft = 'lamp', lit = true, cost = 1, breath = 1, reach = 4, on = 'square', sub = 'Breath 1', none = 'There is no oil or brine near enough to light.', ask = 'Light which square? Oil burns. Brine turns to fog.',
+  where = function(S, q) local g = ground(S, q.c, q.r) return g == 'oil' or g == 'brine' end, after = function(S, u, q)
   if F.flame(S, q.c, q.r, u) then F.swell(S, u, 2) end end }
-K.leave = { name = 'Night light', fits = function(t) return not t.light end, cost = 1, breath = 2, reach = 3, on = 'friend', sub = 'Breath 2', after = function(S, u, t) t.light = true; F.swell(S, u, 1); note(S, 'light', u, t) end }
+K.leave = { name = 'Night light', craft = 'lamp', less = 'keeper', fits = function(t) return not t.light end, cost = 1, breath = 2, reach = 3, on = 'friend', sub = 'Breath 2', after = function(S, u, t) t.light = true; F.swell(S, u, 1); note(S, 'light', u, t) end }
 K.bell = { name = 'Bell', cost = 1, reach = 1, on = 'foe', attr = 'voice', harm = 5, sort = 'blunt', moves = { 'shoves', 1 }, after = function(S, u, t, n)
   if n > 0 and up(t) then local dc, dr = away(u, t); if F.slide(S, t, dc, dr, 1, u) > 0 then F.swell(S, u, 1) end end end }
-K.toll = { name = 'Toll', cost = 1, breath = 2, on = 'self', sub = 'Breath 2', after = function(S, u)
+K.toll = { name = 'Toll', craft = 'bell', cost = 1, breath = 2, on = 'self', sub = 'Breath 2', after = function(S, u)
   local n = 0
   for _i, t in ipairs(S.units) do
     if up(t) and t.side == 2 and ground(S, t.c, t.r) == 'brine' then t.stun = true; n = n + 1 end
@@ -446,7 +525,7 @@ K.toll = { name = 'Toll', cost = 1, breath = 2, on = 'self', sub = 'Breath 2', a
   if n > 0 then F.swell(S, u, 1) end
   note(S, 'tolled', u, nil, n)
 end }
-K.steady = { name = 'Steady', fits = function(t) return t.under or t.held or t.hp < t.max end, cost = 1, breath = 2, reach = 3, on = 'friend', sub = 'Breath 2', under = true, after = function(S, u, t)
+K.steady = { name = 'Steady', craft = 'bell', fits = function(t) return t.under or t.held or t.hp < t.max end, cost = 1, breath = 2, reach = 3, on = 'friend', sub = 'Breath 2', under = true, after = function(S, u, t)
   freed(S, t)
   local rose, was = t.under, t.hp
   t.under = nil; t.hp = min(t.max, t.hp + 7)
@@ -485,23 +564,30 @@ F.ITEM = {
   end },
 }
 
+-- what it costs this one. Less for somebody whose calling it is
+function F.breath(u, s) return s.breath and s.breath - (s.less and F.has(u, s.less) and 1 or 0) or nil end
+function F.swell_full(u) return (u.swell or 0) >= 6 and not spent(u) end
 -- can u do this to t (a unit, or a square { c, r })? true, or false and a reason
 function F.can(S, u, name, t)
   local s = K[name]
   if not up(u) then return false, 'Gone under' end
   if u.acts < s.cost then return false, 'No actions' end
-  if s.breaker and (u.used or (u.swell or 0) < 6) then return false, 'Swell ' .. (u.swell or 0) .. ' of 6' end
-  if s.breath and (u.breath or 0) < s.breath then return false, 'No Breath' end
+  if s.breaker and not F.swell_full(u) then return false, 'Swell ' .. (u.swell or 0) .. ' of 6' end
+  if s.breath and (u.breath or 0) < F.breath(u, s) then return false, 'No Breath' end
   if s.lit and u.dark then return false, 'Covered' end
-  if s.on == 'self' then return true end
+  if s.once and u.once and u.once[name] then return false, 'Once a fight' end
+  if s.on == 'self' then if s.ok then return s.ok(S, u) end return true end
   if not t then return false, 'Nobody' end
   if s.on == 'foe' and (t.side ~= 2 or not up(t)) then return false, 'Not a foe' end
   if s.on == 'friend' and (t.side ~= 1 or t.gone or (t.under and not s.under)) then return false, 'Not a friend' end
+  if s.on == 'other' and (t.side ~= 1 or t.id == u.id or not up(t)) then return false, 'Not a friend' end
+  if s.on == 'square' and s.where and not s.where(S, t, u) then return false, 'Not there' end
   if s.on == 'any' and (t.id == u.id or t.gone or t.under or not t.side or (t.side == 0 and not F.kind(t).push)) then return false, 'Not that' end
-  if s.fits and not s.fits(t) then return false, 'No need' end
+  if s.fits and not s.fits(t, u, S) then return false, s.unfit or 'No need' end
   if s.reach and dist(u, t) > s.reach then return false, 'Too far' end
   if s.reach and not F.sees(S, u, t) then return false, 'Fog' end
   if s.on == 'any' and dist(u, t) <= 1 then return false, 'Beside you' end
+  if s.ok then return s.ok(S, u, t) end
   return true
 end
 -- u does it. S.roll says how the die fell, the log says the rest
@@ -509,16 +595,21 @@ function F.act(S, u, name, t)
   local s = K[name]
   if not F.can(S, u, name, t) then return false end
   u.acts = u.acts - s.cost
-  if s.breath then u.breath = u.breath - s.breath end
-  if s.breaker then u.used = true; u.swell = 0 end
+  if s.breath then u.breath = u.breath - F.breath(u, s) end
+  if s.breaker then u.used = (u.used or 0) + 1; u.swell = 0 end
+  if s.once then u.once = u.once or {}; u.once[name] = true end
+  if s.deep then u.salt = (u.salt or 0) + 1; note(S, 'salted', u) end
+  if s.before then s.before(S, u, t) end
   S.roll = nil
   local n = 0
   if s.attr then
-    n = roll(S, u, t, s.attr, s.harm)
-    if S.roll.hit then S.roll.n = hurt(S, t, n, u, u.dark and 'blunt' or s.sort); S.again = nil
+    n = roll(S, u, t, s)
+    if S.roll.hit then S.roll.n = n > 0 and hurt(S, t, n, u, u.dark and 'blunt' or s.sort) or 0; S.again = nil
     else S.again = (S.gift or {})[u.id] and { u = u.id, name = name, t = t.id } or nil end
   else S.again = nil end
-  if s.after and (not s.attr or n > 0) then s.after(S, u, t, n) end
+  if s.on == 'foe' then u.hid = nil; if s.harm and not s.craft then u.aimed = nil end end
+  if s.after and (not s.attr or n > 0 or not s.harm and S.roll.hit) then s.after(S, u, t, n) end
+  if s.tried then s.tried(S, u, t) end
   u.done = name
   check_over(S)
   return true
@@ -564,7 +655,7 @@ function F.lines(S, u, t)
   if not t or t.side ~= 2 or not up(t) then return out end
   for i, l in ipairs(F.kind(t).says or {}) do
     if dist(u, t) <= (l.near or 3) and u.acts >= (l.cost or 1) and (not l.when or l.when(S, u, t)) then
-      out[#out + 1] = { n = i, l = l, need = l.attr and max(2, min(20, (type(l.dc) == 'function' and l.dc(S, u, t) or l.dc) + 3 * ((t.heard or {})[i] or 0) - F.adds(u, l.attr))) or nil }
+      out[#out + 1] = { n = i, l = l, need = l.attr and max(2, min(20, (type(l.dc) == 'function' and l.dc(S, u, t) or l.dc) + 3 * ((t.heard or {})[i] or 0) - (t.true_ and 6 or 0) - (S.loud and 2 or 0) - F.adds(u, l.attr))) or nil }
     end
   end
   return out
@@ -578,6 +669,7 @@ end
 function F.speak(S, u, t, line)
   local l = line.l
   if u.acts < (l.cost or 1) then return false end
+  u.hid = nil
   u.acts = u.acts - (l.cost or 1)
   S.again = nil
   local ok = true
@@ -599,8 +691,45 @@ end
 -- { what, t (unit id), n (harm), to (square) }. Kinds give plan(S, f)
 function F.intent(S, f)
   if f.stun then return { what = 'dazed' } end
-  return F.kind(f).plan(S, f)
+  local k = F.kind(f)
+  if f.fooled and not k.deaf then              -- it takes one of its own for one of yours
+    local l = {}
+    for _i, o in ipairs(F.foes(S)) do if o.id ~= f.id then l[#l + 1] = o end end
+    local t = F.nearest(S, f, l)
+    if t then
+      local to, can = F.close_in(S, f, t)
+      return { what = can and 'turns' or 'comes', t = t.id, n = can and max(1, floor(8 * F.DEPTH[S.depth].harm * (S.soft or 1) * (1 + .07 * (S.rank or 0)) + 0.5) - (f.weak or 0)) or nil, to = to }
+    end
+    return { what = 'dazed' }
+  end
+  if f.fear and not k.deaf then return { what = 'flees', to = F.farthest(S, f) } end
+  if S.lure and S.lure.t == S.round and not k.deaf then
+    local to = F.close_in(S, f, S.lure)
+    return { what = 'lured', to = to }
+  end
+  local it = k.plan(S, f)
+  if f.belay and (it.n or F.BLOW[it.what]) then return { what = 'spoiled', to = it.to, t = it.t } end
+  if it.n and f.weak and F.BLOW[it.what] then it.n = max(1, it.n - f.weak) end
+  return it
 end
+-- the square within a walk that is farthest from all of you
+function F.farthest(S, f)
+  local best, bd
+  for _i, q in ipairs(F.reach(S, f)) do
+    if q.harm == 0 then
+      local d = 0
+      for _j, h in ipairs(F.heroes(S)) do d = d + min(5, dist(q, h)) * 10 end
+      d = d - q.steps
+      if not bd or d > bd then best, bd = q, d end
+    end
+  end
+  return best
+end
+-- what any foe can be brought to do, whatever kind it is
+F.DOES = {
+  turns = function(S, f, it, e) local t; e.n, t = F.blow(S, f, S.units[it.t], it.n + (f.weak or 0), 'blunt'); e.t = t.id; e.meant = it.t; f.fooled = nil end,
+  flees = function(_S, f) f.fear = nil end,
+}
 -- the nearest square from which a foe can touch t; or the one that brings it closest
 function F.close_in(S, f, t, n)
   n = n or 1
@@ -619,20 +748,25 @@ function F.close_in(S, f, t, n)
 end
 -- blows meant for somebody beside a hero who stands fall on that hero
 function F.stands_for(S, t)
-  if t.stand == S.round then return t end
-  for _i, h in ipairs(F.heroes(S)) do if h.stand == S.round and h.id ~= t.id and dist(h, t) == 1 then return h end end
+  if t.stand == S.round or t.side ~= 1 then return t end
+  for _i, h in ipairs(F.heroes(S)) do if h.stand == S.round and h.id ~= t.id and dist(h, t) <= (F.has(h, 'seawall') and 2 or 1) then return h end end
   return t
 end
-F.BLOW = { grip = true, grasp = true, attends = true, cuts = true, throws = true, bites = true }   -- what somebody else can take for you
+F.BLOW = { grip = true, grasp = true, attends = true, cuts = true, throws = true, bites = true, turns = true }   -- what somebody else can take for you
 function F.lands_on(S, it)                     -- who an intent will really hurt
   local t = it.t and S.units[it.t]
   return t and F.BLOW[it.what] and F.stands_for(S, t) or t
 end
-function F.atk(S, f) return F.kind(f).atk + F.DEPTH[S.depth].atk - (S.ease or 0) end
+function F.atk(S, f)
+  local n = F.kind(f).atk + F.DEPTH[S.depth].atk + (S.rank or 0) // 2 - (S.ease or 0) - (S.eye == S.round and 3 or 0)
+  if F.kind(f).drowned then for _i, h in ipairs(F.heroes(S)) do if F.has(h, 'sexton') and dist(h, f) <= 3 then return n - 2 end end end
+  return n
+end
 function F.blow(S, f, t, n, sort)              -- a foe strikes. Harm done, who took it, whether it was meant for them
   local w = F.stands_for(S, t)
   local d = F.d20(S)
   local a = F.atk(S, f)
+  n = max(1, n - (f.weak or 0))
   S.thrown = d                                 -- shown beside what came of it
   if F.kind(w).hush and not F.kind(f).person and not w.hushed then w.hushed = true return 0, w, w ~= t end   -- the sea's own think twice, once
   if d == 1 or (d < 20 and d + a < F.guard(S, w)) then return 0, w, w ~= t end
@@ -664,7 +798,7 @@ function F.their_turn(S)
         arrive(S, f)
       end
       if up(f) then
-        local d = F.kind(f)['do_' .. it.what]
+        local d = F.DOES[it.what] or F.kind(f)['do_' .. it.what]
         S.thrown = nil
         if d then d(S, f, it, e) end
         e.d, S.thrown = S.thrown, nil
@@ -672,12 +806,18 @@ function F.their_turn(S)
       e.to = { c = f.c, r = f.r }
       e.more = F.take_log(S)
       if up(f) or f.gone == 'left' or #e.more > 0 then add(e) end
-      f.stun = nil; f.trip = nil
+      f.stun, f.belay, f.fooled, f.fear, f.cried = nil, nil, nil, nil, nil
+      if (f.tied or 0) > 1 then f.tied = f.tied - 1 else f.tied, f.trip = nil, nil end
     end
   end
   -- the ground, and those who are under it
   if not S.over then
     for _i, u in ipairs(S.units) do if up(u) and ground(S, u.c, u.r) == 'fire' then burn_unit(S, u) end end
+    for _i, u in ipairs(S.units) do
+      if up(u) and u.bleed then u.bleed = u.bleed > 1 and u.bleed - 1 or nil; note(S, 'bled', u, nil, hurt(S, u, 3)) end
+      if up(u) and u.wear then note(S, 'worn', u, nil, hurt(S, u, 4)) end
+      if up(u) and u.knit then u.knit = u.knit > 1 and u.knit - 1 or nil; if u.hp < u.max then note(S, 'knits', u, nil, F.mend(S, u, 3)) end end
+    end
     for _i, u in ipairs(S.units) do
       if up(u) and (F.kind(u).drowned or F.kind(u).mends) and ground(S, u.c, u.r) == 'brine' then u.hp = min(u.max, u.hp + 2) end
       if u.side == 1 and u.under and not u.gone then
@@ -706,6 +846,9 @@ function F.their_turn(S)
   return out
 end
 function F.your_turn(S)
+  S.was0 = S.was
+  S.was = {}
+  for i, u in ipairs(S.units) do if u.side == 1 then S.was[i] = u.hp end end
   for _i, u in ipairs(S.units) do if u.side == 1 then u.acts = up(u) and 2 or 0; u.done = nil end end
   S.log = {}; S.roll = nil; S.again = nil
 end
@@ -719,6 +862,7 @@ function F.new(def, depth, seed, party)
     rnd = { seed % 30000 + 1, seed // 7 % 30000 + 1, seed // 49 % 30000 + 1 }, bag = {}, gift = {}, lesson = def.lesson }
   for k, v in pairs(def.bag or {}) do S.bag[k] = v end
   local d = F.DEPTH[S.depth]
+  S.rank = def.rank and def.rank ~= 0 and def.rank or nil             -- how far above level 3 this is meant to be: more life, more harm, and better throws for foes
   S.soft, S.ease, S.all_for = def.soft, def.ease, def.all_for         -- soft: how much of their life and harm foes have here. ease: less on their rolls
   local i = 0
   for _i, q in ipairs(def.units) do
@@ -726,7 +870,7 @@ function F.new(def, depth, seed, party)
     if k and not (party and k.side == 1 and not party[q[1]]) then     -- somebody who is not with you is not there
     i = i + 1
     local life = q.life or k.life or 1
-    if k.side == 2 then life = floor(life * d.life * (S.soft or 1) + 0.5) end
+    if k.side == 2 then life = floor(life * d.life * (S.soft or 1) * (1 + .13 * (S.rank or 0)) + 0.5) end
     S.units[i] = { id = i, kind = q[1], side = k.side or 0, c = q[2], r = q[3], hp = life, max = life, acts = 0, breath = k.breath, swell = k.side == 1 and 0 or nil }
     if k.gift or (k.side == 1 and S.depth == 1) then S.gift[i] = true end
     local p = party and party[q[1]]
@@ -735,7 +879,15 @@ function F.new(def, depth, seed, party)
   end
   for k, l in pairs(def.ground or {}) do for i = 1, #l, 2 do S.ground[key(l[i], l[i + 1])] = { k = k } end end
   for _i = 1, 5 do F.rand(S) end
-  for _i, f in ipairs(S.units) do local s = F.kind(f).start; if s then s(S, f) end end
+  for _i, f in ipairs(S.units) do
+    local s = F.kind(f).start; if s then s(S, f) end
+    if f.side == 1 then
+      if F.has(f, 'arson') then S.hot = true end
+      if F.has(f, 'navigator') then S.fair = true end
+      if F.has(f, 'crier') then S.loud = true end
+      if F.has(f, 'lamper') then S.bag.oil = (S.bag.oil or 0) + 1 end
+    end
+  end
   F.your_turn(S)
   for _i, u in ipairs(S.units) do if u.side == 1 and F.kind(u).quick then u.acts = u.acts + 1 end end
   return S

@@ -15,8 +15,8 @@ Each trade has a first blow, two workings of its own, and a breaker for a full S
 | Lampwright | Wits, Grace | Lamp | Set light, Night light | Broad day |
 | Bellringer | Voice, Nerve | Bell | Toll, Steady | The long peal |
 | Wrecker | Grace, Wits | Knife: 4 harm beside, and three times that from hiding | Hide: foes cannot choose you until you strike or speak. Lie: once each foe, a foe goes for its own side next turn | Lights out: all of you are hidden, and no foe finds anybody |
-| Tidecaller | Wits, Nerve | Douse: 4 harm from 3 squares, and it leaves brine | Flood: brine on five squares. Borrow: 8 life to a friend, and somebody else pays 4 of it | High water: brine everywhere for two rounds, and every foe is swept 2 squares |
-| Bonesetter | Brawn, Wits | Crack: 4 harm, and the foe hits less hard | Set: a friend beside you is whole again, and limps. Ox: a friend’s blows do 3 more until your next turn | Two hundred and six: 10 harm, no roll, and nothing they have works any more |
+| Tidecaller | Wits, Nerve | Douse: 4 harm from 3 squares, and it leaves brine | Flood: brine on five squares. Borrow: 8 life to a friend, and somebody else pays 4 of it | High water: brine everywhere for two rounds, and every foe is swept back |
+| Bonesetter | Brawn, Wits | Crack: 4 harm, and the foe hits less hard | Set: a friend beside you is whole again, and limps. Ox: a friend’s blows do 3 more until your next turn | All the bones: 10 harm, no roll, and nothing they have works any more |
 | Pilot | Wits, Voice | Boathook: 4 harm from 2 squares, and the next friend to try finds it easier | Order: give a friend one of your actions. Belay: spoil what a foe means to do | All hands: one more action each, and easier throws |
 
 ## Callings

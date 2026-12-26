@@ -1,0 +1,77 @@
+-- Puts a fighter together from what they are: a trade, a level, the way their trade turned, a school, a second trade.
+-- The numbers are those of docs/late-rules.md. The Lab builds everybody with it; the game will, when its later acts need it.
+local F = require('fight')
+require('trades')
+local P = {}
+local LEAN = { lead = { 'brawn', 'nerve' }, harpoon = { 'brawn', 'grace' }, wreck = { 'grace', 'wits' }, lamp = { 'wits', 'grace' }, bell = { 'voice', 'nerve' }, tide = { 'wits', 'nerve' }, bone = { 'brawn', 'wits' }, pilot = { 'wits', 'voice' } }
+P.LEAN = LEAN
+local RISE = { 3, 6, 9 }
+-- what they begin with: 2 in everything and 5 to place, 3 on what the trade leans on most and 2 on the other
+function P.start(trade)
+  local l, o = LEAN[trade], { brawn = 2, grace = 2, wits = 2, nerve = 2, voice = 2 }
+  o[l[1]], o[l[2]] = o[l[1]] + 3, o[l[2]] + 2
+  return o
+end
+-- the workings learned by this level, in the order they are learned: two plain ones, then the two deep ones. all: every one there is
+function P.learned(trade, school, level, all)
+  local has, o = {}, {}
+  local t = F.TRADES[trade]
+  for _i, n in ipairs(t.two) do has[n] = true end
+  local s = F.SCHOOLS[school or t.school or '']
+  if not s then return o end
+  for i, n in ipairs(s) do if not has[n] and (all or i <= 6) then o[#o + 1] = n end end
+  if all then return o end
+  local l = {}
+  for i, at in ipairs({ 2, 4 }) do if level >= at and o[i] then l[#l + 1] = o[i] end end
+  for i, at in ipairs({ 7, 8 }) do if level >= at then l[#l + 1] = s[6 + i] end end
+  return l
+end
+-- o: name, title, fig, trade, level, way, school, second, all, salt, armor, attrs, oak, drowned, gift, rest of a KIND
+function P.make(kind, o)
+  local t = F.TRADES[o.trade]
+  local lv, a = o.level or 1, o.attrs or P.start(o.trade)
+  local k = { side = 1, trade = t.name, level = lv }
+  for n, v in pairs(o) do if k[n] == nil and n ~= 'attrs' then k[n] = v end end
+  k.of = o.trade
+  for n, v in pairs(a) do k[n] = v end
+  for i, at in ipairs(RISE) do if lv >= at then local n = LEAN[o.trade][(i - 1) % 2 + 1]; k[n] = math.min(8, k[n] + 1) end end
+  k.life = 10 + 2 * k.brawn + 2 * lv + (o.trade == 'lead' and 4 or 0)
+  k.guard = 9 + k.grace + (o.armor or 2) + (o.trade == 'lead' and 2 or 0)
+  k.move = o.move or 3
+  k.does, k.more, k.breaker, k.ways = { t.blow, t.two[1], t.two[2] }, {}, t.breaker, nil
+  local w = lv >= 3 and F.WAYS[o.way or t.ways[1]]
+  if w then
+    k.ways = { [o.way or t.ways[1]] = true }
+    k.way, k.always = w.name, w.always
+    k.more[1] = w.two[1]
+    if lv >= 6 then k.more[2] = w.two[2] end
+  end
+  local s = F.TRADES[o.second or '']
+  if s and lv >= 5 and s ~= t then k.more[#k.more + 1] = s.blow end
+  local craft = t.school
+  for _i, n in ipairs(P.learned(o.trade, o.school, lv, o.all)) do k.more[#k.more + 1] = n; craft = true end
+  if #k.more == 0 then k.more = nil end
+  if craft or (w and F.SKILL[w.two[1]].craft) then k.breath = 3 + k.nerve + (lv >= 5 and 2 or 0) + (lv >= 8 and 2 or 0) else k.breath = nil end
+  k.lamp = o.trade == 'lamp' or nil
+  k.twice = lv >= 10 or nil
+  local salt = o.salt or 0
+  k.craft = salt >= 8 and 2 or salt >= 4 and 1 or nil
+  k.about = P.about(k)
+  k.rest = k.about:gsub('^.-%. ', '', 1)
+  F.KIND[kind] = k
+  return k
+end
+-- what the panel says of somebody at the start: their three buttons in a line each
+local SAYS = {
+  lead = 'Strike: 5 harm.', stand = 'Stand: take the blows meant for your neighbors.', ram = 'Ram: 3 harm, and they go 2 squares.',
+  throw = 'Throw: 7 harm from 3 squares, and they come one nearer.', haul = 'Haul: drag anybody 2 squares.', pin = 'Pin: 4 harm, and they cannot walk.',
+  lamp = 'Lamp: 5 harm from 2 squares, and it lights oil.', flare = 'Set light: burn a pool, or fog one.', leave = 'Night light: a friend who falls gets up.',
+  bell = 'Bell: 5 harm and a shove.', toll = 'Toll: foes standing in brine lose their turn.', steady = 'Steady: 7 life back, or up from under.',
+  knife = 'Knife: 4 harm, or 12 from hiding.', hide = 'Hide: foes cannot find you until you strike.', lie = 'Lie: a foe goes for one of its own.',
+  douse = 'Douse: 4 harm from 3 squares, and it leaves brine.', flood = 'Flood: brine on five squares.', borrow = 'Borrow: 8 life for a friend, and somebody pays 4.',
+  crack = 'Crack: 4 harm, and they hit less hard.', setit = 'Set: a friend is whole again, and limps.', ox = 'Ox: 3 more harm on a friend’s blows.',
+  hook = 'Boathook: 4 harm, and it is easier for a friend.', order = 'Order: a friend has one more action.', belay = 'Belay: a foe forgets its plan.',
+}
+P.SAYS = SAYS
+function P.about(k) return SAYS[k.does[1]] .. ' ' .. SAYS[k.does[2]] .. ' ' .. SAYS[k.does[3]] end
+return P

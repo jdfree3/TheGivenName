@@ -30,6 +30,7 @@ local function fill(s, S, v)
     local x = v[k]
     return x and W.name(x) or ''
   end)
+  s = s:gsub('([%.%?] )(%l)', function(a, b) return a .. b:upper() end)      -- a name that begins a sentence
   return cap(s)
 end
 W.fill = fill
@@ -75,6 +76,80 @@ local PLAIN = {
   covered = '{A} [cover|covers] the lamp. It is darker than anyone expected.',
   uncovered = '{A} [take|takes] the cover off the lamp.',
   taken = '{A} [have|has] been under too long, and [are|is] out of this fight.',
+  warded = 'The ward takes {n} of it for {A}.',
+  bonded = 'It is the same bone. {A} [take|takes] {n} as well.',
+  bled = 'The barb is still in. {n} harm to {A}.',
+  worn = 'It goes on wearing away: {n} harm to {A}.',
+  knits = '{A} [knit|knits] a little more. {n} life back.',
+  salted = 'It leaves some of itself behind. {A} [have|has] 1 more Salt.',
+  hides = '{A} [are|is] not there any more. Nobody saw anybody go.',
+  fooled = '{A} [have|has] been told something, and now [look|looks] at a friend in a new way.',
+  found_bandage = '{A} also [find|finds] a bandage in there.',
+  found_oil = '{A} also [find|finds] a flask of oil in there.',
+  found_salt = '{A} also [find|finds] a bag of salt in there.',
+  flooded = 'Brine comes up through the ground: {n} squares of it.',
+  borrowed = '{A} [borrow|borrows] {n} life for {B}.',
+  lent = 'It has to come from somewhere. {A} [lose|loses] {n}.',
+  weakened = '{A} [hit|hits] 3 less hard from now on.',
+  set_ = '{A} [set|sets] {B} straight, with a noise. {n} life back, and a limp.',
+  oxed = '{A} [have|has] the shoulders of an ox: 3 more harm until your next turn.',
+  marked = '{A} [have|has] been hooked by the collar. The next friend to try finds it 3 easier.',
+  ordered = '{A} [point|points], and {B} [have|has] another action.',
+  belayed = '{A} [have|has] lost hold of the idea, and will do nothing but walk.',
+  braced = '{A} [are|is] braced: 2 more Guard, and not to be moved.',
+  gated = '{A} [hold|holds] the gate. No foe will step in beside [you|them] until your next turn.',
+  tied = '{A} [are|is] tied, and will not walk for 2 turns.',
+  swept = 'The rope goes round at the height of an ankle. {n} of them sit down.',
+  aims = '{A} [take|takes] a long time over it. The next one will land, for 4 more.',
+  barbed = 'The barb stays in {A}: 3 harm at the end of each of 3 rounds.',
+  greased = 'Three squares of oil, laid quite neatly.',
+  lured = 'There is a light over there now. Anybody would go and look.',
+  switched = '{A} and {B} have changed places, and only one of them meant to.',
+  guarded = 'The next 10 harm will not reach {A}.',
+  homed = 'The light is on, and {A} [come|comes] in to it.',
+  branded = 'The ground under {A} is alight.',
+  kegged = '{A} [set|sets] a barrel down, and [stand|stands] back from it.',
+  woken = '{A} [ring|rings] once, and {B} [get|gets] up. {n} life back.',
+  cried = '{A} [shout|shouts]. {n} of them look round, and have eyes for nobody else.',
+  shouted = '{A} [have|has] been called by [your|the] full name, and [stop|stops].',
+  waved = 'It comes in once, all along the ground, and {n} of them go with it.',
+  ebbed = 'The brine goes. {A} [have|has] {n} life back out of it.',
+  stitched = '{A} [stitch|stitches] {B}. {n} life back.',
+  grafted = '{A} [graft|grafts] a piece on to {B}: 6 more life than there was.',
+  lamed = '{A} [have|has] a bad knee now, and will walk 1 square at a time.',
+  cleft = 'It goes on, and through {A} too. {n} harm.',
+  changed = '{A} and {B} are each where the other was.',
+  watches = '{A} [see|sees] it coming. All their rolls are 3 worse this turn.',
+  pressed = '{A} [get|gets] a blow in at {B}. {n} harm.',
+  volleyed = '{A} [hit|hits] {B}, for {n}.',
+  volley_miss = '{A} [miss|misses].',
+  glared = '{A} [are|is] looking straight into it, and will do nothing this turn.',
+  shows = 'Everything has an edge to it. Every foe is 3 easier to hit this turn.',
+  candled = 'Everybody near the candle has 2 more Guard until your next turn.',
+  warmed = '{A} [warm|warms] {B} through. {n} life back.',
+  truth = 'You can all see exactly what {A} [are|is]: 4 easier to hit, and 6 easier to talk to.',
+  noon = 'It is noon. It is noon everywhere, for as long as it takes to say so. 6 harm to every foe.',
+  hushed_ = '{A} [have|has] been hushed, and [hit|hits] 6 less hard from now on.',
+  hurried = '{B} [have|has] 2 more actions, and [do|does] not stop to ask.',
+  scared = '{A} [remember|remembers] being small, and will get as far away as {A} can.',
+  cleared = 'All clear. Nobody of yours is held, or lame, or bleeding, and the fog has settled.',
+  passed = 'The bell is for {A}, who [listen|listens], and [put|puts] everything down, and [go|goes].',
+  backward = '{A} [ring|rings] it backward. Whatever your side lost since the turn before this one, it has not lost.',
+  swims = '{A} [walk|walks] brine as if it were dry, and 2 squares farther, until the end of your next turn.',
+  fogbank = 'Fog comes up where there was none.',
+  rusted = 'It has got into the joints. {A} [are|is] 3 easier to hit.',
+  wearing = '{A} [have|has] begun to wear away: 4 harm at the end of every round.',
+  slack = 'The tide stands still, and so does everything it sent.',
+  hared = '{A} [have|has] the legs of a hare until your next turn: 3 squares farther, and past anybody.',
+  shelled = '{A} [have|has] a shell until your next turn: 4 more Guard.',
+  knitting = '{A} [have|has] begun to knit: 3 life at the end of each of 3 rounds.',
+  splinted = '{A} [are|is] splinted: straight again, with 2 more Guard for this fight.',
+  bear = '{A} [put|puts] on the bear. 10 more life, and 5 more harm, for 3 rounds.',
+  bond = 'It is the same bone now. What {A} [take|takes], {B} [take|takes].',
+  b_lights = '{A} [put|puts] every light out at once. When you can see again there is nobody of yours to be seen.',
+  b_high = '{A} [call|calls] it in. It comes up to the knee, everywhere, and takes them back with it.',
+  b_bones = '{A} [know|knows] the name of every bone in {B}, and [say|says] them. {n} harm.',
+  b_hands = '“All hands,” {A} [say|says], not loudly. Everybody has another action, and is 3 better at everything.',
   b_no = '{A} [say|says] no. It is not loud. Until your next turn nothing hurts anybody.',
   b_line = '{A} [throw|throws], and [let|lets] out all the line there is, and then [take|takes] it in. {n} harm.',
   b_day = '{A} [take|takes] the shutters off. For a moment it is noon, and everybody has been caught at something.',
@@ -109,12 +184,14 @@ end
 function W.roll(r)
   if not r then return nil end
   local s = r.d .. ' and ' .. r.a .. ' is ' .. (r.d + r.a) .. ', and it needed ' .. r.need .. '.'
-  if r.d == 20 then s = 'A 20.' .. (r.talk and '' or ' Twice the harm.') end
+  if r.d == 20 then s = 'A 20.' .. ((r.talk or r.bare) and '' or ' Twice the harm.') end
+  if r.sure and r.d ~= 20 then return 'It could not miss. ' .. r.n .. ' harm.' end
   if r.talk then return s end
+  if r.bare then return s .. (r.hit and '' or ' It does not take.') end
   return s .. (r.hit and ' ' .. r.n .. ' harm.' or ' A miss.')
 end
 function W.short_roll(r)                       -- when there is more to say than room to say it
-  if r.talk then return (r.d + r.a) .. ', and it needed ' .. r.need .. '.' end
+  if r.talk or r.bare then return (r.d + r.a) .. ', and it needed ' .. r.need .. '.' end
   return r.hit and 'Hit, for ' .. r.n .. '.' or 'A miss.'
 end
 -- one entry of the foes' turn
@@ -123,6 +200,7 @@ function W.event(S, e)
   local f = S.units[e.f]
   local t = e.t and S.units[e.t] or nil
   local key = f.kind .. '.' .. e.what
+  if not (W.has(key) or W.has(key .. '.hit')) then key = 'any.' .. e.what end      -- what can be done to any of them
   if W.has(key .. '.hit') then key = key .. (e.n > 0 and '.hit' or '.miss') end
   local o = { W.pick(S, key, { T = t, F = f }) or '' }
   if e.n > 0 and e.what ~= 'waits' and e.what ~= 'drifts' then o[1] = o[1] .. ' ' .. e.n .. ' harm.' .. (e.held and t and t.held and ' Held.' or '') end
@@ -132,13 +210,14 @@ function W.event(S, e)
 end
 
 ------------------------------------------------------------------ the word over a head, and the same thing said in full
-local SHORT = { squeeze = 'holds', attends = 'pecks', lights = 'fire', cuts = 'cuts', home = 'leaves', drifts = 'dark' }
+local SHORT = { turns = 'at its own', spoiled = 'lost', flees = 'flees', lured = 'looks', squeeze = 'holds', attends = 'pecks', lights = 'fire', cuts = 'cuts', home = 'leaves', drifts = 'dark' }
 function W.label(it)
   local s = SHORT[it.what] or it.what
   if it.n then s = s .. ' ' .. it.n end
   return s
 end
 local MEANS = {
+  turns = 'It believes something about {T}, and means to do something about it, for {n}.', spoiled = 'It has lost hold of what it was going to do.', flees = 'It is going to get away from all of you.', lured = 'It has seen a light, and is going to look.',
   grip = 'It means to take hold of {T}, for {n}.', squeeze = 'It has {T}, and will squeeze for {n}.', grasp = 'It has come for {T}: {n} harm.',
   calls = 'It means to call {T} nearer, for {n}.', attends = 'It means to attend to {T}, for {n}.', cuts = 'He means to cut {T}, for {n}.',
   throws = 'He means to throw fire at {T}, for {n}.', lights = 'He means to light the oil {T} [are|is] standing in.', bites = 'It has seen {T}, and bites for {n}.',
@@ -148,6 +227,7 @@ function W.means(S, f, it)
   local t = it.t and S.units[it.t]
   if it.what == 'waits' then return it.n and 'It is waiting for somebody to be poorly. That is ' .. it.n .. ' of ' .. F.DEPTH[S.depth].waits .. '.' or 'It waits.' end
   if it.what == 'comes' then return t and fill('Coming for {T}, and not there yet.', S, { T = t }) or 'Keeping its distance.' end
+  if not MEANS[it.what] and F.kind(f).means then return F.kind(f).means(S, f, it, fill) end
   local s, other = fill(MEANS[it.what] or '', S, { T = t, n = it.n }), F.lands_on(S, it)
   if other and other ~= t then s = s .. fill(' {A} [are|is] in the way, and will take it.', S, { A = other }):gsub('^ (%l)', function(c) return ' ' .. c:upper() end) end
   return s

@@ -5,7 +5,7 @@ local K = F.KIND
 local dist, up = F.dist, F.up
 -- how hard each of them hits
 local N = { grip = 13, squeeze = 10, grasp = 11, calls = 5, attends = 13, cuts = 11, throws = 8, lights = 4, bites = 17 }
-local function H(S, what) return math.floor(N[what] * F.DEPTH[S.depth].harm * (S.soft or 1) + 0.5) end
+local function H(S, what) return math.floor(N[what] * F.DEPTH[S.depth].harm * (S.soft or 1) * (1 + .07 * (S.rank or 0)) + 0.5) end
 F.force = H
 
 local function find(l, fn) local b, bv; for _i, t in ipairs(l) do local v = fn(t); if v and (not b or v < bv) then b, bv = t, v end end return b end
@@ -22,7 +22,7 @@ K.hull = { side = 0, fig = 21, name = 'An empty barrel', push = true }
 K.bailiff = { side = 2, fig = 5, low = true, name = 'the Bailiff', family = 'bailiffs', life = 42, guard = 15, atk = 9, move = 3, heavy = true,
   plan = function(S, f)
     if f.holds then local t = S.units[f.holds]; if up(t) and dist(f, t) == 1 then return { what = 'squeeze', t = t.id, n = H(S, 'squeeze') } end end
-    local l = F.heroes(S)
+    local l = F.marks(S, f)
     local t = find(l, function(h) return h.stand == S.round and dist(f, h) <= 3 and dist(f, h) end) or F.nearest(S, f, l)
     if not t then return { what = 'waits' } end
     local to, can = F.close_in(S, f, t)
@@ -52,16 +52,19 @@ K.bailiff = { side = 2, fig = 5, low = true, name = 'the Bailiff', family = 'bai
 
 ------------------------------------------------------------------ the drowned, sent ahead: each has come for one person
 local function wanted(S, f)
+  local c = f.cried and S.units[f.cried]
+  if c and up(c) then return c end
   local w = f.want and S.units[f.want]
-  if w and up(w) then return w end
-  w = F.nearest(S, f, F.heroes(S))
+  if w and up(w) and not w.hid then return w end
+  if w and up(w) then return F.nearest(S, f, F.marks(S, f)) end      -- it has lost them for now, and will settle for somebody else
+  w = F.nearest(S, f, F.marks(S, f))
   f.want = w and w.id
   return w
 end
 K.caller = { side = 2, fig = 4, name = 'a Caller', family = 'callers', life = 20, guard = 13, atk = 8, move = 3, swims = true, drowned = true,
   start = function(S, f)                       -- no two for the same person while there are people to go round
     if S.all_for then for _i, u in ipairs(S.units) do if u.kind == S.all_for then f.want = u.id return end end end
-    local l, taken = F.heroes(S), {}
+    local l, taken = F.marks(S, f), {}
     for _i, o in ipairs(S.units) do if o.want then taken[o.want] = true end end
     local free = {}
     for _i, h in ipairs(l) do if not taken[h.id] and not F.kind(h).oak then free[#free + 1] = h end end
@@ -93,10 +96,10 @@ K.caller = { side = 2, fig = 4, name = 'a Caller', family = 'callers', life = 20
 }
 
 ------------------------------------------------------------------ gulls the height of a man: they will not touch the healthy
-local function poorly(S) return find(F.heroes(S), function(h) return h.hp * 2 < h.max and h.hp / h.max end) end
+local function poorly(S, f) return find(F.marks(S, f), function(h) return h.hp * 2 < h.max and h.hp / h.max end) end
 K.curate = { side = 2, fig = 6, name = 'the Curate', family = 'parsons', life = 22, guard = 14, atk = 9, move = 4, flies = true,
   plan = function(S, f)
-    local t = poorly(S)
+    local t = poorly(S, f)
     if not t then return { what = 'waits', n = (f.wait or 0) + 1 } end
     local to, can = F.close_in(S, f, t)
     return { what = can and 'attends' or 'comes', t = t.id, n = can and H(S, 'attends') or nil, to = to }
@@ -128,7 +131,7 @@ local bribe = { text = 'Offer him a better price.', attr = 'voice', dc = price, 
 K.wrecker = { side = 2, fig = 12, name = 'a Wrecker', family = 'wreckers', life = 28, guard = 14, atk = 9, move = 3,
   plan = function(S, f)
     if loss(S, f) then return { what = 'runs' } end
-    local best = find(F.heroes(S), function(h)
+    local best = find(F.marks(S, f), function(h)
       local _q, can = F.close_in(S, f, h)
       return (can and 0 or 100) + dist(f, h) + F.guard(S, h) + h.hp * 0.7
     end)
@@ -149,7 +152,7 @@ K.linkman = { side = 2, fig = 13, name = 'the Linkman', family = 'wreckers', lif
   plan = function(S, f)
     if f.doused then return { what = 'home' } end
     if loss(S, f) then return { what = 'runs' } end
-    local l = F.heroes(S)
+    local l = F.marks(S, f)
     if #l == 0 then return { what = 'waits' } end
     local function seen(a, n) return find(l, function(h) return dist(a, h) <= n and F.sees(S, a, h) and dist(a, h) end) end
     local function oiled(a) return find(l, function(h) return dist(a, h) <= 4 and F.sees(S, a, h) and F.ground(S, h.c, h.r) == 'oil' and F.kind(h).guard end) end
@@ -188,9 +191,9 @@ function F.lit(S, u)
   for _i, d in ipairs({ { 0, 0 }, { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }) do if F.ground(S, u.c + d[1], u.r + d[2]) == 'fire' and F.on(u.c + d[1], u.r + d[2]) then return true end end
   return false
 end
-K.lanternmouth = { side = 2, fig = 14, low = true, name = 'the Lanternmouth', family = 'below', life = 48, guard = 14, atk = 10, move = 3, heavy = true,
+K.lanternmouth = { deaf = true, side = 2, fig = 14, low = true, name = 'the Lanternmouth', family = 'below', life = 48, guard = 14, atk = 10, move = 3, heavy = true,
   plan = function(S, f)
-    local t = find(S.units, function(u) return u.id ~= f.id and F.lit(S, u) and dist(f, u) + (u.side == 2 and 2.5 or 0) + u.hp / 100 end)
+    local t = find(S.units, function(u) return u.id ~= f.id and not u.hid and F.lit(S, u) and dist(f, u) + (u.side == 2 and 2.5 or 0) + u.hp / 100 end)
     if not t then return { what = 'drifts', n = (f.dark or 0) + 1 } end
     local to, can = F.close_in(S, f, t)
     return { what = can and 'bites' or 'comes', t = t.id, n = can and H(S, 'bites') or nil, to = to }

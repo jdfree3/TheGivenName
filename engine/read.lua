@@ -27,9 +27,9 @@ local function terms(o, list, been)
 end
 local function odds_line(S, u, s, t)
   local k, you = F.kind(u), u.kind == 'you'
-  local add = F.adds(u, s.attr)
+  local add = F.adds(u, s.attr) + (s.craft and k.craft or 0)
   local l = W.cap(s.attr) .. ': ' .. (you and 'you add ' or k.title .. ' adds ') .. add .. ' to the die.'
-  if t and t.side == 2 and F.up(t) then l = l .. ' Against ' .. W.name(t) .. ', Guard ' .. F.guard(S, t) .. ', that is ' .. F.odds(S, u, t, s.attr) .. ' in 20.' end
+  if t and t.side == 2 and F.up(t) then l = l .. ' Against ' .. W.name(t) .. ', Guard ' .. F.guard(S, t) .. ', that is ' .. F.odds(S, u, t, s.attr, s) .. ' in 20.' end
   return l
 end
 local MOVES = { bailiff = 'grip,squeeze', caller = 'grasp,calls', curate = 'attends,waits', wrecker = 'cuts,gang,runs', linkman = 'throws,lights,runs,home', lanternmouth = 'bites,drifts' }
@@ -49,13 +49,13 @@ local function page(S, at, t)
     terms(o, q[2], been)
   elseif at.skill then
     local u, s, q = at.u, F.SKILL[at.skill], T['s.' .. at.skill]
-    local cost = plural(s.cost, 'action') .. (s.breath and ' and ' .. s.breath .. ' Breath' or '') .. '. '
+    local cost = plural(s.cost, 'action') .. (s.breath and ' and ' .. F.breath(u, s) .. ' Breath' or '') .. (s.deep and ' and 1 Salt' or '') .. '. '
     o[1] = { nil, cost .. q[3] }
-    if s.breaker then o[2] = { nil, 'Once a fight, with a full Swell. ' .. (u.kind == 'you' and 'You have ' or F.kind(u).title .. ' has ') .. (u.used and 'spent it.' or (u.swell or 0) .. ' of 6.') } end
+    if s.breaker then o[2] = { nil, (F.kind(u).twice and 'Twice' or 'Once') .. ' a fight, with a full Swell. ' .. (u.kind == 'you' and 'You have ' or F.kind(u).title .. ' has ') .. (F.spent(u) and 'spent it.' or (u.swell or 0) .. ' of 6.') } end
     if s.attr then o[#o + 1] = { nil, odds_line(S, u, s, t) } end
     o[#o].rule = true
     local far = F.first_to(S, u, at.skill, t)
-    terms(o, (far and 'walkfirst,' or '') .. q[2], been)
+    terms(o, (far and 'walkfirst,' or '') .. (u.hid and 'hidden,' or '') .. q[2], been)
   elseif at.foe then
     local f = at.foe
     local k, q = F.kind(f), T['f.' .. f.kind]
@@ -76,6 +76,9 @@ local function page(S, at, t)
     if f.stun then by = 'dazed,' .. by end
     if f.trip then by = 'pinned,' .. by end
     if (f.cracked or 0) > 0 then by = 'opened,' .. by end
+    for _i, q in ipairs({ { f.weak, 'weakened' }, { f.limp, 'limps' }, { f.bleed, 'bleeds' }, { f.wear, 'wears' }, { f.rust, 'rusted' }, { f.marked, 'marked' }, { f.fooled, 'fooled' }, { f.belay, 'spoiled' }, { f.fear, 'afraid' } }) do
+      if q[1] then by = q[2] .. ',' .. by end
+    end
     terms(o, by, been)
   end
   return o

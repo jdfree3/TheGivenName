@@ -140,7 +140,7 @@ def play(h, rnd, steps, costs=None):
         if G.S and A.screen() == 'fight' and tuple(G.S.rnd.values()) != rnd_before:      # a die was thrown: is it on the page?
             if G.mode == 'foes':
                 ds = [e.d for e in G.events.values() if e.d]; DICE['theirs'] += len(ds); assert all(1 <= d <= 20 for d in ds)
-            else:
+            elif G.S.roll:                                  # some things choose somebody at random, and throw nothing
                 assert G.die and G.die.say == G.say and G.die.d == G.S.roll.d and 1 <= G.die.d <= 20, (G.mode, G.say); DICE['yours'] += 1
         if costs is not None: costs.append((c, m, 'moved' if G.place().split('.')[2:-1] != was.split('.')[2:-1] else 'still'))
 
@@ -168,7 +168,7 @@ def fights(n):
                 h = PC(BUILD, native=ALL, store=h.store, start=h.now)
                 if h.api.kept() is None: break
                 assert h.api.kept() == before, 'the fight came back different'
-                press(h, 3); h.trouble()                    # under A day out and The new look
+                press(h, 2); h.trouble()                    # under The drill hall
                 assert h.api.screen() == 'fight' and h.api.G.S.look == bone
         ends[h.api.screen()] = ends.get(h.api.screen(), 0) + 1
         h.shot()
@@ -313,6 +313,51 @@ def look():
     print('the new look: %d pages of talk, both hours, both sizes, empty frames only where asked for' % pages)
 
 
+def hall(n):
+    """the drill hall: any trade, any way, any level, played by tapping, put down and picked up, and nothing left behind in the other fights"""
+    costs, pressed, ends, seen = [], set(), {}, 0
+    h = PC(BUILD, native=ALL); A = h.api; F, C = A.F, A.C
+    ways = {k: list(v.ways.values()) for k, v in F.TRADES.items()}
+    was = {k: (C.BEFORE[k].trade, len(C.BEFORE[k].does), C.BEFORE[k].guard) for k in C.BEFORE}
+    for size in ('medium', 'small'):                 # what is said of every one of them fits, wherever it is said
+        A.U.set_size(size)
+        for trade in ways:
+            for i, way in enumerate(ways[trade]):
+                H = A.HALL(); H.trade, H.way, H.school, H.level, H.all, H.friends = trade, way, ('lamp', 'bell', 'brine', 'bone')[len(trade) % 4], (1, 3, 6, 10)[(len(trade) + i) % 4], i == 1, 1 + (len(trade) + i) % 5
+                A.open('hall'); A.H.refresh(True); h.run(1500); h.trouble(); h.shot()
+                A.open('hallwho'); A.H.refresh(True); h.run(1500); h.trouble(); h.shot(); seen += 1
+    for k in range(n):
+        rnd = random.Random(4000 + k); h = PC(BUILD, native=ALL, start=100000 + 7919 * k); A, G = h.api, h.api.G
+        if k % 5 == 4: A.U.set_size('small')
+        H = A.HALL(); H.trade = rnd.choice(sorted(ways)); H.way = rnd.choice(ways[H.trade]); H.school = rnd.choice(('lamp', 'bell', 'brine', 'bone')); H.level = rnd.choice((1, 3, 6, 10)); H.all = rnd.random() < .5
+        H.friends = 1 + k % 5; H.fight = list(A.C.HALLS.values())[k % len(A.C.HALLS)]
+        A.SET.hour = 'dn'[k % 2]; A.open('hall'); A.H.refresh(True); h.run(1500); h.shot(); press(h, -1); assert A.screen() == 'fight'
+        h.shot(); alike(h, G.S)
+        for part in range(30):
+            c = []; play(h, rnd, 10, c); costs += [(x, H.trade) for x, _, _ in c]
+            if A.screen() == 'fight' and G.S and not G.S.over and G.mode == 'act':        # something from the list, by hand
+                u = G.S.units[G.sel]; more = list(A.F.KIND[u.kind].more.values()) if A.F.KIND[u.kind].more else []
+                if more and u.acts > 0:
+                    G.mode = 'craft'; A.H.refresh(True); h.run(1500); h.shot()
+                    l = [q for q in A.U.hits.values() if q[3] == 480 and q[4] < 90 and q[2] > 480]; q = rnd.choice(l)
+                    costs.append((h.cost(lambda: h.tap(200, int(q[2] + q[4] / 2))), 'craft')); h.trouble(); h.shot(); pressed.add(G.mode)
+                    if G.lost: LOST.add((True, G.lost)); G.lost = None
+            if A.screen() == 'help': press(h, -1)
+            if A.screen() == 'fight' and part % 7 == 3 and G.S and not G.S.over:
+                before = G.save(); h.G.on_leave(); h = PC(BUILD, native=ALL, store=h.store, start=h.now); A, G = h.api, h.api.G
+                assert A.kept() == before; A.H.refresh(True); h.run(1500); i = [x for x in h.words().split('\n')]
+                assert A.hall_go(A.kept()) is not False and A.screen() == 'fight'; A.H.refresh(True); h.run(1500); h.shot()
+                H = A.HALL()
+            if A.screen() != 'fight': break
+        ends[A.screen()] = ends.get(A.screen(), 0) + 1; h.shot(); assert h.most <= 6
+        A.open('home'); A.H.refresh(True); h.run(1500)
+        for kk, v in was.items(): assert (A.F.KIND[kk].trade, len(A.F.KIND[kk].does), A.F.KIND[kk].guard) == v, 'somebody came back from the hall changed: ' + kk
+    assert not LOST, LOST
+    costs.sort()
+    print('the hall: %d pages of who does what, %d fights, ended on %s, from the list into %s; dearest tap %d steps (%s)' % (seen, n, ends, ' '.join(sorted(pressed)), costs[-1][0], costs[-1][1]))
+    assert costs[-1][0] <= 480000, costs[-3:]        # the whole board and all the bone drawn again; the fights before it went to 385,000
+
+
 def wild(n, seed, **kw):
     rnd = random.Random(seed)
     h = PC(BUILD, **kw)
@@ -416,7 +461,7 @@ def poses():
 if __name__ == '__main__':
     q = sys.argv[1:] == ['quick']
     t = time.time()
-    words(); terms(); yard(); moved(4 if q else 10); look(); touching(); bases(); poses(); fights(6 if q else 30); print('dice shown: %(yours)d of yours, %(theirs)d of theirs' % DICE, '; read about something %d times' % READ[0])
+    words(); terms(); yard(); moved(4 if q else 10); look(); touching(); bases(); poses(); hall(8 if q else 40); fights(6 if q else 30); print('dice shown: %(yours)d of yours, %(theirs)d of theirs' % DICE, '; read about something %d times' % READ[0])
     for s in range(1 if q else 4): wild(300 if q else 1000, s, native=ALL if s else ())
     wild(200, 9, fail_images=True); wild(200, 10, refuse=['seek'])
     slow(100 if q else 200)

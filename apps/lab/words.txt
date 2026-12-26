@@ -95,6 +95,19 @@ lanternmouth.drifts	It is dark. The Lanternmouth looks at its own lamp, and is n
 lanternmouth.gone	Nothing is lit. The Lanternmouth goes back down to where it is always dark, and better run.
 lanternmouth.dazed	The Lanternmouth hangs where it is, with its lamp going slowly round.
 lanternmouth.dead	The little lamp goes out first. The rest takes longer to believe it.
+# what can be done to any of them
+any.turns.hit	{F} turns round, and hits {T}, for something {T} is supposed to have said.
+any.turns.hit	{F} has thought it over. It was {T} all along.
+any.turns.miss	{F} swings at {T}, who had no idea there was a quarrel.
+any.turns.miss	{F} goes for {T}, thinks better of it halfway, and hits nothing.
+any.spoiled	{F} was about to do something. It was quite important. It has gone.
+any.spoiled	{F} begins, and stops, and begins again somewhere else.
+any.flees	{F} goes as far away as there is.
+any.flees	{F} backs off, and keeps on, and does not look where it is going.
+any.lured	{F} goes to look at the light.
+any.lured	{F} walks toward the light, with its head on one side.
+any.dazed	{F} stands there.
+any.dazed	{F} does nothing, and does not seem to know why.
 # what is said, and what comes of it
 say.bandage	The Bailiff takes the bandage, holds it up to the light, and writes out a receipt.
 say.swell	{U} [hand|hands] over everything that was being saved for later. The Bailiff weighs it, and is fair about the weight.

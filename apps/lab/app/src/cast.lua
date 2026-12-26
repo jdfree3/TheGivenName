@@ -30,4 +30,58 @@ C.fights = {
       { 'rock', 2, 0 }, { 'barrel', 3, 3 }, { 'rock', 5, 4 } },
     ground = { oil = { 2, 2, 2, 3 }, brine = { 3, 4, 4, 4 } }, bag = { bandage = 2, pitch = 1, oil = 1, salt = 1 } },
 }
+
+------------------------------------------------------------------ the drill hall: any trade, any level, with whoever is about
+local P = require('people')
+C.PEOPLE = {
+  you = { fig = 20, name = 'you', title = 'You' },
+  tam = { fig = 1, name = 'Tam', title = 'Tam', trade = 'harpoon', gift = true, way = 'lineman', second = 'pilot', school = 'bone' },
+  tallow = { fig = 2, name = 'Mrs Tallow', title = 'Mrs Tallow', trade = 'lamp', way = 'keeper', second = 'bone', school = 'lamp' },
+  copy = { fig = 3, name = 'Fair Copy', title = 'Fair Copy', trade = 'lead', oak = true, way = 'seawall', second = 'bell', school = 'bell' },
+  loosely = { fig = 23, name = 'Mr Loosely', title = 'Mr Loosely', trade = 'wreck', way = 'cutpurse', second = 'harpoon', school = 'lamp' },
+  spill = { fig = 24, name = 'Spill', title = 'Spill', trade = 'tide', way = 'spring', second = 'lamp', school = 'brine' },
+  tuck = { fig = 25, name = 'Nan Tuck', title = 'Nan Tuck', trade = 'bone', way = 'surgeon', second = 'lead', school = 'bone' },
+  purl = { fig = 26, name = 'Ensign Purl', title = 'Ensign Purl', trade = 'pilot', way = 'navigator', second = 'wreck', school = 'bell' },
+}
+C.FRIENDS = { { 'tam', 'tallow', 'copy' }, { 'loosely', 'spill', 'tuck' }, { 'purl', 'tuck', 'copy' }, { 'spill', 'purl', 'tam' }, { 'loosely', 'tallow', 'purl' } }
+C.TRADES = { 'lead', 'harpoon', 'wreck', 'lamp', 'bell', 'tide', 'bone', 'pilot' }
+C.LEVELS = { 1, 3, 6, 10 }
+C.SCHOOLS = { 'lamp', 'bell', 'brine', 'bone' }
+-- everybody as the hall has them. o: trade, way, school, level, all, friends
+function C.drill(o)
+  local function one(kind, p, me)
+    local q = {}
+    for k, v in pairs(p) do q[k] = v end
+    q.level, q.all = o.level, o.all
+    if me then q.trade, q.way, q.school, q.second = o.trade, o.way, o.school, o.trade == 'bell' and 'harpoon' or 'bell' end
+    return P.make(kind, q)
+  end
+  one('you', C.PEOPLE.you, true)
+  for _i, n in ipairs(C.FRIENDS[o.friends]) do one(n, C.PEOPLE[n]) end
+end
+function C.usual()                             -- everybody as they are in the first two fights, and on the day out
+  for k, v in pairs(C.BEFORE) do K[k] = v end
+end
+C.BEFORE = { you = K.you, tam = K.tam, tallow = K.tallow, copy = K.copy }
+-- a fight with your four in place of whoever it was written for
+function C.hall_fight(id, o)
+  local d, n, at = C.fights[id] or C.halls[id], { 'you' }, 0
+  for _i, f in ipairs(C.FRIENDS[o.friends]) do n[#n + 1] = f end
+  local q = {}
+  for k, v in pairs(d) do q[k] = v end
+  q.units, q.rank = {}, o.level - 3
+  for i, u in ipairs(d.units) do
+    if u[1] == 'you' or C.BEFORE[u[1]] or C.PEOPLE[u[1]] then at = at + 1; q.units[i] = { n[at], u[2], u[3] } else q.units[i] = u end
+  end
+  q.id = 'h_' .. id
+  return q
+end
+C.HALLS = { 'slip', 'low', 'light' }
+function C.title(id) id = id:gsub('^h_', ''); return (C.fights[id] or C.halls[id] or C.fights.low).title end
+C.halls = {
+  slip = { id = 'slip', title = 'The Slipway',
+    units = { { 'you', 0, 2 }, { 'tam', 0, 1 }, { 'tallow', 0, 4 }, { 'copy', 1, 3 }, { 'wrecker', 3, 0 }, { 'caller', 3, 3 }, { 'bailiff', 4, 1 }, { 'curate', 5, 3 },
+      { 'rock', 2, 1 }, { 'barrel', 3, 2 }, { 'rock', 5, 4 } },
+    ground = { brine = { 3, 4, 4, 4, 4, 3, 2, 4 }, oil = { 3, 1 } }, bag = { bandage = 2, pitch = 1, oil = 1, salt = 1 } },
+}
 return C

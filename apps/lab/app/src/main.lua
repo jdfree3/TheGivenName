@@ -8,6 +8,8 @@ local VERSION = '@VERSION@'
 local W0 = 480
 local screen = 'home'
 local SET = { size = 'medium', depth = 2, hour = 'n', clear = 'none' }
+local HALL = { trade = 'wreck', way = 'cutpurse', school = 'brine', level = 3, all = false, friends = 2, fight = 'slip' }      -- the drill hall, as it was left
+local hallfight = false
 local LOG = {}                                 -- finished fights: strings, newest last
 local ANS = {}                                 -- answers
 local kept                                     -- text of a fight that was put down
@@ -225,6 +227,68 @@ local function draw_saw(gg)
   U.para(gg, 20, 566, 440, 'If a shadow stays, a photo of it would help. So would the page of Results.', 'small')
 end
 
+------------------------------------------------------------------ the drill hall: any trade, any way, any level
+local function hall_text() return table.concat({ HALL.trade, HALL.way, HALL.school, HALL.level, HALL.all and 1 or 0, HALL.friends, HALL.fight }, '.') end
+local function hall_read(s)
+  local a, b, c, d, e, f, g = (s or ''):match('^(%l+)%.(%l+)%.(%l+)%.(%d+)%.(%d)%.(%d)%.(%l+)$')
+  if a and F.TRADES[a] and F.WAYS[b] and F.SCHOOLS[c] and C.FRIENDS[tonumber(f)] and (C.fights[g] or C.halls[g]) then
+    HALL = { trade = a, way = b, school = c, level = tonumber(d), all = e == '1', friends = tonumber(f), fight = g }
+  end
+end
+local function hall_in() T.undress(); C.drill(HALL); hallfight, dayfight = true, false end
+local function hall_go(text)                   -- begin one, or go on with one that was put down
+  hall_in()
+  local d = C.hall_fight(HALL.fight, HALL)
+  if text then if not G.resume(d, text) then C.usual(); hallfight = false; return false end
+  else G.begin(d, SET.depth, H.now()); G.S.look = SET.hour; G.changed() end
+  kept = nil; screen = 'fight'
+  return true
+end
+local function draw_hall(gg)
+  U.head(gg, 'The drill hall', 'Eight trades', nil)
+  local b, late, S = U.band('page', 46, 754), {}, 'small'
+  local t = F.TRADES[HALL.trade]
+  local function set(k, v) if HALL[k] == v then return false end HALL[k] = v
+  end
+  for i, n in ipairs(C.TRADES) do
+    U.pick(b, 16 + (i - 1) % 2 * 226, 56 + (i - 1) // 2 * 44, 222, 40, F.TRADES[n].name, HALL.trade == n, function() if HALL.trade == n then return false end HALL.trade, HALL.way = n, F.TRADES[n].ways[1] end)
+  end
+  for i, n in ipairs(t.ways) do U.pick(b, 16 + (i - 1) * 226, 240, 222, 40, F.WAYS[n].name, HALL.way == n, function() return set('way', n) end) end
+  for i, n in ipairs(C.SCHOOLS) do U.pick(b, 16 + (i - 1) * 113, 340, 109, 40, F.SCHOOLS[n].name, HALL.school == n, function() return set('school', n) end) end
+  for i, n in ipairs(C.LEVELS) do U.pick(b, 112 + (i - 1) * 60, 388, 56, 40, tostring(n), HALL.level == n, function() return set('level', n) end) end
+  U.pick(b, 356, 388, 108, 40, 'It all', HALL.all, function() HALL.all = not HALL.all end)
+  for i = 1, 3 do U.pick(b, 112 + (i - 1) * 119, 436, 114, 40, ({ 'Slack', 'Ebb', 'Flood' })[i], SET.depth == i, function() if SET.depth == i then return false end SET.depth = i end) end
+  local names = {}
+  for i, n in ipairs(C.FRIENDS[HALL.friends]) do names[i] = C.PEOPLE[n].title:gsub('^%u%l+ ', '') end
+  local function cycle(l, now) for i, v in ipairs(l) do if v == now then return l[i % #l + 1] end end return l[1] end
+  for i, q in ipairs({ { 'With ' .. table.concat(names, ', '), function() HALL.friends = HALL.friends % #C.FRIENDS + 1 end }, { C.title(HALL.fight), function() HALL.fight = cycle(C.HALLS, HALL.fight) end } }) do
+    local y = 484 + (i - 1) * 42
+    b:rect(16, y, 448, 1); U.hit(0, y, W0, 42, q[2])
+    late[#late + 1] = function() U.line(gg, 20, y + 9, q[1], S); U.right(gg, 460, y + 9, 'Change', S) end
+  end
+  b:rect(16, 568, 448, 1)
+  foot(b, { { 'Home', function() open('home') end }, { 'What it says', function() open('hallwho') end, false, 1.3 }, { 'Fight', function() hall_go() end, true, 1.2 } })
+  b:draw(gg)
+  U.para(gg, 20, 286, 440, HALL.level < 3 and 'It turns this way or that at level 3.' or F.WAYS[HALL.way].always, S)
+  U.line(gg, 20, 398, 'Level', S); U.line(gg, 20, 446, 'Depth', S)
+  for _i, f in ipairs(late) do f() end
+  C.drill(HALL)
+  local k = F.KIND.you
+  local more = {}
+  for i, n in ipairs(k.more or {}) do more[i] = F.SKILL[n].name end
+  local s = k.about .. (#more > 0 and ' Also: ' .. table.concat(more, ', ') .. '.' or '')
+  if #U.wrap(s, 440, S) > 5 then s = 'Also: ' .. table.concat(more, ', ') .. '.' end
+  U.para(gg, 20, 574, 440, s, S)
+  C.usual()
+end
+local function draw_hallwho(gg)
+  C.drill(HALL)
+  local l = { 'you' }
+  for _i, n in ipairs(C.FRIENDS[HALL.friends]) do l[#l + 1] = n end
+  Te.who(gg, l, function() screen = hallfight and 'help' or 'hall' end, function() if hallfight then screen = 'fight' else hall_go() end end)
+  if not hallfight then C.usual() end
+end
+
 ------------------------------------------------------------------ before a fight, and after it
 local pickd                                    -- the fight about to begin
 local ABOUT = { 'For the story. Foes are gentler and slower.', 'The game as meant. Foes press hard.', 'Foes hit harder, last longer and gang up.' }
@@ -238,7 +302,7 @@ local function draw_intro(gg)
   b:write(26, 20, y + 24, 'How deep?')
   for i = 1, 3 do U.pick(b, 20 + (i - 1) * 149, y + 36, 142, 50, ({ 'Slack', 'The Ebb', 'The Flood' })[i], SET.depth == i, function() if SET.depth == i then return false end SET.depth = i end) end
   foot(b, { { 'Back', function() open('home') end }, { 'Begin', function()
-    T.undress(); dayfight = false
+    C.usual(); T.undress(); dayfight = false
     G.begin(d, SET.depth, H.now()); kept = nil
     open('fight')
   end, true, 1.6 } })
@@ -248,13 +312,13 @@ end
 local function finished()                      -- called once, when a fight is decided
   local S = G.S
   if dayfight then log_fight(S, D.fights[S.id].title) return end
-  last = log_fight(S, (C.fights[S.id].title:gsub('^The ', '')) .. (S.look and ' ' .. HOURS[S.look]:lower() or ''))
+  last = log_fight(S, (C.title(S.id):gsub('^The ', '')) .. (hallfight and ' (' .. F.TRADES[HALL.trade].name .. ' ' .. HALL.level .. ')' or S.look and ' ' .. HOURS[S.look]:lower() or ''))
   kept = nil
 end
 G.ended = finished
 local function draw_over(gg)
   local l = last
-  U.head(gg, l.won and 'Won' or 'Lost', C.fights[l.id].title, nil)
+  U.head(gg, l.won and 'Won' or 'Lost', C.title(l.id), nil)
   local key = not l.won and 'lost' or l.dead == 0 and 'won.talked' or l.left == 0 and 'won.killed' or 'won.mixed'
   local y = U.para(gg, 20, 60, 440, W.all(key)[1] or '') + 16
   local lines = { 'Rounds: ' .. l.rounds .. '. Time: ' .. l.secs // 60 .. ' min ' .. l.secs % 60 .. ' s. Taps: ' .. l.taps .. '.', 'Killed: ' .. l.dead .. '. Went home: ' .. l.left .. '. Your people who went under: ' .. l.fell .. '.' }
@@ -264,13 +328,13 @@ local function draw_over(gg)
   b:rect(20, y, 440, 3)
   ask(b, y + 46, 'fun_' .. l.id, { 'Yes', 'Nearly', 'No' })
   ask(b, y + 138, 'long_' .. l.id, { 'Short', 'Right', 'Long' })
-  foot(b, { { 'Home', function() open('home') end }, { 'Again', function() pickd = l.id; open('intro') end, true, 1.4 } })
+  foot(b, { { 'Home', function() open('home') end }, l.id:sub(1, 2) == 'h_' and { 'The hall', function() open('hall') end, true, 1.4 } or { 'Again', function() pickd = l.id; open('intro') end, true, 1.4 } })
   b:draw(gg)
   U.line(gg, 20, y + 12, 'Was it fun?'); U.line(gg, 20, y + 104, 'How long did it feel?')
 end
 
 ------------------------------------------------------------------ under the heading of a fight
-local function draw_who(gg) Te.who(gg, C.party, function() screen = 'help' end, function() screen = 'fight' end) end
+local function draw_who(gg) if hallfight then return draw_hallwho(gg) end Te.who(gg, C.party, function() screen = 'help' end, function() screen = 'fight' end) end
 local function draw_help(gg)
   local h = SET.hour == 'n' and 'd' or 'n'
   Te.help(gg, function()
@@ -282,18 +346,21 @@ end
 
 ------------------------------------------------------------------ home and results
 local function draw_home(gg)
-  U.head(gg, 'Given Lab', 'Stage 3, a whole day', nil)
-  local y0 = U.para(gg, 28, 58, 424, 'A day on the Practice Shore, a yard to learn in, and two fights. Nothing here is in the game.') + 12
+  U.head(gg, 'Given Lab', 'The late rules', nil)
+  local y0 = U.para(gg, 28, 58, 424, 'New: a drill hall, with all eight trades in it. Nothing here is in the game.') + 12
   local b = U.band('page', y0, 800 - y0)
   local l = {}
-  local on = kept and kept:match('id="(%w+)"')
+  local on = kept and kept:match('id="([%w_]+)"')
   if day_on() then
     local over = B.page().kind == 'end'
     l[1] = { over and 'The end' or 'Go on', over and 'The day is done' or T.S.fighting and 'In a fight' or T.cap(T.clock()) .. ', ' .. D.places[T.S.at].name:gsub('^The', 'the'), day_go }
   end
+  l[#l + 1] = { 'The drill hall', F.TRADES[HALL.trade].name .. ', level ' .. HALL.level, function() open('hall') end }
+  if on then l[#l + 1] = { 'Fight on', C.title(on), function()
+    if on:sub(1, 2) == 'h_' then if not hall_go(kept) then kept = nil end return end
+    C.usual(); T.undress(); dayfight = false; if C.fights[on] and G.resume(C.fights[on], kept) then screen = 'fight' else kept = nil end
+  end } end
   l[#l + 1] = { 'A day out', day_on() and 'Begin again' or '20 to 40 minutes', function() sure = false; open('begin') end }
-  l[#l + 1] = { 'The new look', ANS.lk_keep and 'Answered' or 'New: a fight and a talk', function() open('look') end }
-  if on and C.fights[on] then l[#l + 1] = { 'Fight on', C.fights[on].title, function() T.undress(); dayfight = false; if G.resume(C.fights[on], kept) then screen = 'fight' else kept = nil end end } end
   l[#l + 1] = { 'The yard', ANS.yard and 'Done' or 'Five minutes, and first', function() yard_go('1'); screen = 'yard' end }
   for _i, k in ipairs({ 'low', 'light' }) do
     local n = 0
@@ -325,7 +392,7 @@ local function result_lines()
   for i = #LOG, math.max(1, #LOG - 4), -1 do o[#o + 1] = LOG[i] end
   if #LOG == 0 then o[#o + 1] = 'No fights finished yet.' end
   local a = {}
-  for _i, k in ipairs({ 'low', 'light' }) do if ANS['fun_' .. k] or ANS['long_' .. k] then a[#a + 1] = C.fights[k].title .. ': fun ' .. (ANS['fun_' .. k] or '?') .. ', length ' .. (ANS['long_' .. k] or '?') end end
+  for _i, k in ipairs({ 'low', 'light', 'h_slip', 'h_low', 'h_light' }) do if ANS['fun_' .. k] or ANS['long_' .. k] then a[#a + 1] = (k:sub(1, 2) == 'h_' and 'Hall, ' or '') .. C.title(k) .. ': fun ' .. (ANS['fun_' .. k] or '?') .. ', length ' .. (ANS['long_' .. k] or '?') end end
   a[#a + 1] = 'Letters ' .. SET.size
   o[#o + 1] = table.concat(a, '. ')
   local lk = {}
@@ -363,7 +430,7 @@ local function draw_results(gg)
 end
 
 ------------------------------------------------------------------ wiring
-local DRAW = { home = draw_home, look = draw_look, saw = draw_saw, talk = draw_talk, intro = draw_intro, over = draw_over, help = draw_help, who = draw_who, results = draw_results, begin = draw_begin, day = function(gg) if L.screen == 'read' and B.page().kind == 'end' then draw_end(gg) else L.draw(gg) end end, yard = function(gg) Y.draw(gg) end,
+local DRAW = { hall = draw_hall, hallwho = draw_hallwho, home = draw_home, look = draw_look, saw = draw_saw, talk = draw_talk, intro = draw_intro, over = draw_over, help = draw_help, who = draw_who, results = draw_results, begin = draw_begin, day = function(gg) if L.screen == 'read' and B.page().kind == 'end' then draw_end(gg) else L.draw(gg) end end, yard = function(gg) Y.draw(gg) end,
   fight = function(gg) G.draw(gg, function() Te.sure = false; screen = 'help' end) end }
 function open(name)
   if name == 'home' and G.S and (dayfight or not G.S.over) then   -- one from the day counts even if it was put down at the end
@@ -371,7 +438,8 @@ function open(name)
     G.S = nil
   end
   if name == 'home' then L.drop(); L.read() end
-  if name == 'home' or name == 'intro' then G.free() end
+  if name == 'home' or name == 'intro' or name == 'hall' then G.free() end
+  if hallfight and name ~= 'fight' and name ~= 'over' then C.usual(); hallfight = false end
   screen = name
 end
 H.start({
@@ -388,6 +456,7 @@ H.start({
     elseif screen == 'fight' then if not G.back() then Te.sure = false; screen = 'help' end
     elseif screen == 'help' then screen = 'fight'
     elseif screen == 'who' then screen = 'help'
+    elseif screen == 'hallwho' then screen = hallfight and 'help' or 'hall'
     elseif screen == 'talk' or screen == 'saw' then open('look')
     else open('home') end
     return true
@@ -410,7 +479,7 @@ H.start({
       local t = G.S and (dayfight or not G.S.over) and G.save() or nil
       if dayfight then dkept = t else kept = t end
     end
-    local o = { 'v=2', 'size=' .. SET.size, 'depth=' .. SET.depth, 'hour=' .. SET.hour, 'clear=' .. SET.clear }
+    local o = { 'v=2', 'size=' .. SET.size, 'depth=' .. SET.depth, 'hour=' .. SET.hour, 'clear=' .. SET.clear, 'hall=' .. hall_text() }
     for k, v in pairs(ANS) do o[#o + 1] = 'a_' .. k .. '=' .. v end
     for i, s in ipairs(LOG) do o[#o + 1] = 'log' .. i .. '=' .. s end
     kit.write('lab.txt', table.concat(o, '\n') .. '\n')
@@ -427,6 +496,7 @@ function on_load()
       if k.size == 'small' then SET.size = 'small' end
       SET.depth = math.max(1, math.min(3, tonumber(k.depth) or 2))
       if k.hour == 'd' then SET.hour = 'd' end
+      hall_read(k.hall)
       if k.clear == 'white' or k.clear == 'black' then SET.clear = k.clear end
       for a, v in pairs(k) do local n = a:match('^a_([%w_]+)$'); if n then ANS[n] = v end end
       for i = 1, 8 do LOG[#LOG + 1] = k['log' .. i] end
@@ -451,5 +521,6 @@ function on_leave() H.leave() end
 if rawget(_G, '__TEST') then
   __TEST.api = { H = H, P = P, U = U, F = F, W = W, G = G, Rd = require('read'), C = C, ANS = ANS, LOG = LOG, SET = SET, Lk = Lk, TALK = TALK, SAY = SAY, hour = set_hour, B = false, T = T, L = L, D = D, K = B, day = function() screen = 'day' end, open = function(n) open(n) end, screen = function() return screen end,
     intro = function(k) pickd = k; open('intro') end, yard = function(k) yard_go(k); screen = 'yard' end, kept = function() return kept end,
+    HALL = function() return HALL end, hall_go = hall_go,
     step = function() return screen .. (screen == 'fight' and G.place() or screen == 'day' and L.place() or screen == 'talk' and SAY.at or Y.at) end }
 end
