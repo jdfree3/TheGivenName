@@ -15,7 +15,7 @@ They install side by side and keep separate saves. Anything can be broken, photo
 
 ## Stages
 
-The version number of a build matches its stage, so 0.3.7 is the eighth build of Stage 3.
+The version number of a build matches its stage, so 0.3.8 is the ninth build of Stage 3.
 
 | Stage | App | What gets built | What you do | It passes when |
 | --- | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ The version number of a build matches its stage, so 0.3.7 is the eighth build of
 | 8 Acts Three and Four | Game | 50,000 words and eight endings | Finish the game | You reach an ending. Do not tell me which one you wanted |
 | 9 The whole book | Game | Balance, the deepest setting, the lock screen, the second telling. 10,000 words, for 210,000 in all | Your second playthrough, start to finish | Version 1.0 |
 
-**Where things stand (25 December 2026):** Stages 0, 1, 2 and 3 have passed on the reader. What it told us is in [device results](device-results.md). Both fights were fun and the right length, at 7 min 24 s and 6 min 46 s, so the numbers stay as they are. The day out took him 21 minutes in 5 sittings, and he could come back to it each time. Given Lab 0.3.7 answers what he found on the way. The bone look, by day and after dark, is in the Lab and has not been seen on the reader yet. It goes on to other pages only when it has. Stage 4 is next, and is best begun when he has chosen the look, since every page of it will wear it.
+**Where things stand (25 December 2026):** Stages 0, 1, 2 and 3 have passed on the reader. What it told us is in [device results](device-results.md). Both fights were fun and the right length, at 7 min 24 s and 6 min 46 s, so the numbers stay as they are. The day out took him 21 minutes in 5 sittings, and he could come back to it each time. Given Lab 0.3.8 answers what he found on the way. The bone look, by day and after dark, is in the Lab and has not been seen on the reader yet. It goes on to other pages only when it has. Stage 4 is next, and is best begun when he has chosen the look, since every page of it will wear it.
 
 Nothing after Stage 4 is written in full until Stage 4 is good. The sealed folder opens after your first or second playthrough, whenever you say.
 

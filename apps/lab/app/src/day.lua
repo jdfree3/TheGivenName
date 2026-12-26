@@ -94,7 +94,7 @@ D.fights = {
 local L = {}
 D.lessons = L
 D.lesson_order = { 'water', 'place', 'walking', 'odds', 'penny', 'asking', 'shop', 'party', 'tide', 'camp', 'names', 'fights' }
-L.water = { title = 'Water', words = 'water,dram,drams,money,drink,thirst', text = 'Water is what you walk on, and what you pay with. Every hour of walking costs each of you a dram, and so does a night’s sleep.', more = 'If it runs out on the way you still arrive, but everybody loses a life for each dram that you were short.' }
+L.water = { title = 'Water', words = 'water,dram,drams,money,drink,thirst', text = 'Water is what you walk on, and what you pay with. Every hour of walking costs each of you a dram, and so does a night’s sleep.', more = 'The pump gives one fill. After that look for rain, sell something at the stall, or win some. If it runs out on the way you still arrive, but everybody loses a life for each dram that you were short.' }
 L.place = { title = 'Reading a place', words = 'place,picture,number,numbers,look', text = 'The numbers on a picture are the numbers in the list. Tap either.', more = 'Party, Camp and Chart are always at the foot. The heading of any page opens the rest.' }
 L.walking = { title = 'Walking', words = 'walk,walking,chart,map,distance,hour,hours', text = 'Tap a place to see how far it is and what it costs. Nothing is spent until you walk.' }
 L.odds = { title = 'Odds, and the die', words = 'odds,die,dice,roll,throw,check,number,chance', text = 'What you are good at is added to the die, and so is anybody or anything that helps. The black squares are the numbers that will do.', more = 'A failure is never the end of anything. It takes longer, or it costs something, or another door opens.' }
@@ -134,6 +134,15 @@ function D.recap(S)
   elseif S.day == 1 and t and not T.flooded() and noted('sluice') then o[3] = 'The sluice is opened at ' .. T.WORD[t - 12] .. ', and the wreck and the butts go under.'
   elseif T.flooded() then o[3] = 'The wreck and the butts are under water until morning.' end
   return o
+end
+-- said on the chart when there is not enough left for two hours: somebody thinks of the nearest that has not been found
+function D.thirst(S)
+  if S.day > 1 or S.water > 8 or S.depth == 3 then return nil end
+  local n = T.number(S.water)
+  local left = T.cap(S.water == 0 and 'nothing' or n) .. ' left,'
+  if B.value('pumped') == 0 then return '\u{201C}' .. left .. '\u{201D} says Tam, and shakes it to be sure. \u{201C}We never used the pump at the gate.\u{201D}' end
+  if B.value('barrel_done') == 0 and not T.flooded() then return '\u{201C}' .. left .. '\u{201D} says Mrs Tallow, and holds it up to the light. \u{201C}It rained last week. There will be some lying in that wreck.\u{201D}' end
+  if #S.own > 0 then return '\u{201C}' .. left .. '\u{201D} says Tam, and shakes it to be sure. \u{201C}Mrs Nance gives water for things. Half of what they are worth, but water.\u{201D}' end
 end
 T.D = D
 return D

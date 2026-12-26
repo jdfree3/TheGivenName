@@ -38,7 +38,7 @@ Tam gives his. Mrs Tallow gives hers, and her late husband’s. Fair Copy, who i
 “That is four,” says Fair Copy.
 
 “The fifth will find you,” says Miss Crake.
-.lesson Water is what you walk on, and what you pay with. Every hour of walking costs each of you a dram. The number is under the heading of every page.
+.lesson You walk on water, and pay with it. An hour of walking costs each of you a dram. The number is at the top of the page, and there is more to be found.
 .set learn_water 1
 .turn 05 Look about
 
@@ -71,9 +71,9 @@ She looks out at it, and what is on the other side, and straightens the pencil.
 
 .plate lgate
 .page 08
-The pump is on a chain. There is one fill in it for each of you, on the parish, and a notice with the name of the last person who asked for two.
+The pump is on a chain. It gives one fill each, and has the name on it of the last person who asked for two. It was Tam’s aunt.
 
-It was Tam’s aunt.
+FOR MORE, says a notice, SELL SOMETHING TO MRS NANCE, OR FIND THE RAIN.
 
 That is four drams. Tam drinks his at once, and then watches everybody else’s.
 .set water +4 pumped 1

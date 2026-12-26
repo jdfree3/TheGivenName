@@ -11,7 +11,7 @@ crake	watch,time,clock,hour		She tells you the time to the minute. She does not 
 crake	keyhole,mask,mark,outdoors		“My mother put it on,” says Miss Crake, and touches the keyhole. “She said that I always looked at people as if I were looking through one.”
 crake	boy,bees,failed,honey		“He sends a jar every autumn,” says Miss Crake. She looks up at a shelf, which is full. “I have not opened any of them.”
 crake	you,miss crake,crake,yourself		“I am the gate,” says Miss Crake, and thinks. “I mean that I keep it.”
-crake	water,drams,pump		“There is the pump,” says Miss Crake. “Sleep costs a dram each as well. People never believe that until it is dark.”
+crake	water,drams,pump		“There is the pump, once,” says Miss Crake. “After that you sell something, or you find some rain. Sleep costs a dram each as well. People never believe that until it is dark.”
 crake	ledger,book,record,records,remarks,column,list		“That is the ledger,” says Miss Crake, and lays her hand flat on it. “Everybody who has gone out by the far gate is in there. So is everybody who had to come back and do it again.”
 crake	?		“That will be on the board,” says Miss Crake. It is not on the board.
 crake	?		“I could not say,” says Miss Crake. She means that she could, and has thought better of it.
@@ -44,7 +44,8 @@ nance	quill,mr quill,hat,forger,man,signatures	asked_quill:1	“I have not seen 
 nance	houses,house,doors,door,knock,village		“They were going to put backs on,” says Mrs Nance. “Then they saw that nobody went round to look.”
 nance	pell,mr pell,wreck,rescue		“He bought a jug from me, and wept,” says Mrs Nance. “I gave him another one, to make him stop.”
 nance	crake,miss crake,gate		“Pays what it says on the label,” says Mrs Nance, as if it were an illness.
-nance	water,drams,dram,price,prices,money		“Everything is dear,” says Mrs Nance, “and you can always put it back. That is all that there is to know about buying.”
+nance	price,prices,money		“Everything is dear,” says Mrs Nance, “and you can always put it back. That is all that there is to know about buying.”
+nance	water,drams,dram,drink,thirst,thirsty		“I have plenty,” says Mrs Nance, and lets you hear it in the jug. “Bring me something that you do not want, and I will give you half of what it is worth.”
 nance	bailiff,rent,night,fifth		“It took a jug from me once,” says Mrs Nance. “It cried. I did not know that they could.”
 nance	practice,sword,wooden		“That one is called Practice,” says Mrs Nance. “Two drams. I have sold it six times. They will bring it back.”
 nance	rope,line		“Mr Pell likes a rope,” says Mrs Nance. “It makes him feel that somebody has gone to trouble.”
@@ -58,6 +59,7 @@ rudge	daisy,flower,mask,mark		“My girl drew it,” says Rudge. “She was eigh
 rudge	tea,four,cup,kettle	knows_tea:1	“On the dot,” says Rudge. “And hot. I am not a hard man, but I have had it cold.”
 rudge	sandwich,food,lunch,denny		“That is Denny’s,” says Rudge. “He does his own. We do not talk about what is in it.”
 rudge	wreckers,wrecker,wrecking,work,job		“There was no future in it,” says Rudge. “You need ships. We had a lamp, and a rock, and nobody came for six years.”
+rudge	water,drams,dram,drink,thirst,thirsty		“There is a prize, if you beat us,” says Rudge. “Four drams. Nobody ever asks for it, and I am not supposed to say.”
 rudge	parish,paper,pay,paid,money		“Four drams an hour,” says Rudge. “And you get to meet people.”
 rudge	win,lose,lost,beaten		“It is all in how you go down,” says Rudge. “I have been to watch Mr Pell. I took notes.”
 rudge	crake,miss crake,gate		“She set about us with a broom, for her ticket,” says Rudge. “All three of us. She was seventy.”
@@ -80,6 +82,7 @@ toller	moon,mask,mark		“My wife put it on,” says Mr Toller. “She said that
 toller	wife,mrs toller		“She was the one who heard it first,” says Mr Toller. “Down there. She said, that is only somebody who wants their supper.”
 toller	nance,mrs nance,stall		“She tells people things,” says Mr Toller. He does not seem to mind.
 toller	ticket,signature,pen		“I hope that you can read it,” says Mr Toller. “I am out of practice. There was nobody down there to write to.”
+toller	water,drams,dram,drink,thirst,thirsty,rain		“There is always rain in that barrel at the wreck,” says Mr Toller. “I could hear it going in, from down there.”
 toller	?		“I could not tell you,” says Mr Toller. “I have been down a hole.”
 toller	?		He cups a hand to his ear, and then listens to something else.
 all	tam		Tam looks round at his name, and is handed something to hold.

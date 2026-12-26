@@ -307,7 +307,7 @@ local function draw_chart(gg)
   b:write(26, 20, y + 32, p.title or p.name)
   local text, note, late
   if not on or on == S.at then
-    text = X.on and p.here or D.chart_text
+    text = X.on and p.here or D.thirst and D.thirst(S) or D.chart_text
     note = 'Water ' .. S.water
     if due and not X.on then late = teach(b, gg, y + 44); text = nil end
     U.buttons(b, { { D.chart_back or 'Stay here', go_back, true } }, FOOT)

@@ -132,3 +132,16 @@ After Toll he saw the dotted line between Tam and a foe, and took it for a throw
 | What Josh saw | What changed in 0.3.7 |
 | --- | --- |
 | The text on GB05 is a mess | Miss Crake's remarks were notes with nobody in them, such as Knocked. She now reads them out as whole sentences to you. GB06 says what Tam is asking about |
+
+## Water, mended in 0.3.8 (25 December 2026)
+
+He could not find any water after the pump, and came to the end of the day with none. There were six drams in the barrel at the wreck, where he had been, and it was never pointed at: the label said only that it was a barrel, and the slate on it says BRINE. The rest was in the village, where he did not go, or behind a fight that he talked his way out of.
+
+| Where | What says so now |
+| --- | --- |
+| The notice on the pump | Sell something to Mrs Nance, or find the rain |
+| The wreck | Something is dripping under the stern, and Mrs Tallow stops to listen. The label says that the barrel drips |
+| The chart, with 8 drams or less on the first day | Tam or Mrs Tallow names the nearest water that has not been found. Not on the Flood |
+| Asking about water | Miss Crake, Mrs Nance, Rudge and Mr Toller each know of some |
+
+The amounts are the same. The rule for the whole game is in `design.md`, under Water is money.

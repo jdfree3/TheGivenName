@@ -321,6 +321,8 @@ There are 30 named items. None is a plain weapon with bigger numbers. Each has a
 
 Nobody wants coin on a dry sea. The currency is the **dram**, a mouthful of clean water, and you can drink your savings. Walking costs drams, sleeping costs drams, and so does everything on every stall. That puts rest, travel and shopping in one purse, so every purchase is a question about how far you can walk.
 
+**There is always more, and you are told.** Every chapter has at least three ways to come by water besides the first one, on different roads, and one of them costs nothing but looking. The place itself gives it away: something drips, or somebody stops to listen. When there is not enough left for two hours of walking, one of your own people says where to try. Only on the Flood does nobody say.
+
 In Act Three it starts to rain. Water becomes worthless in a week, and salt, which has been underfoot all game, is suddenly worth having. Anyone who hoarded drams is ruined, some shopkeepers included, and there is a quest in that.
 
 ## The party

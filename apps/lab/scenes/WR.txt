@@ -10,11 +10,12 @@ There is a man lying over the rail with one arm hanging down. It is a very good 
 .page 02 kind=hub
 ?!sig_pell “Help,” says the man on the rail, in a voice made for the back row.
 ?sig_pell Mr Pell is sitting up on the rail, eating an egg. He lifts it to you.
+?!barrel_done Something is dripping under the stern. Mrs Tallow has stopped to listen to it.
 
 * The man on the rail | 03 | if !sig_pell | at 283 122
 * Mr Pell, resting | 13 | if sig_pell | at 283 122
 * The hole in her side | 10 | if !hole_done | at 193 195
-* The barrel under the stern | 09 | if !barrel_done | at 388 242
+* The dripping barrel | 09 | if !barrel_done | at 388 242
 
 .face pell Mr Pell
 .page 03
