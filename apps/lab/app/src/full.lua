@@ -7,11 +7,12 @@ function Fu.have()
   if list == nil then
     list = false
     local l = {}
-    if pcall(P.each, 'full.txt', function(s) l[#l + 1] = s end) and #l > 1 then about, list = l[1], { table.unpack(l, 2) } end
+    if pcall(P.each, 'full.txt', function(s) l[#l + 1] = s end) and #l > 0 then list = l end
+    pcall(P.each, 'fullby.txt', function(s) about = s end)
   end
   return list and true or false
 end
-function Fu.about() local w, p, n = about:match('(%d+) (%d+) (%d+)'); return tonumber(w), tonumber(p), tonumber(n) end
+function Fu.about() local w, p, n = (about or ''):match('(%d+) (%d+) (%d+)'); return tonumber(w) or 0, tonumber(p) or 0, tonumber(n) or 0 end
 local at, T, drawn, extra, begun
 local function ms(k, v) local l = T[k]; l[#l + 1] = v end
 local function said(k)
@@ -39,11 +40,22 @@ local function once()
 end
 function Fu.start() at, T, drawn, extra, Fu.on, begun = 1, { words = {}, pics = {}, whole = {} }, 0, nil, true, H.now(); Fu.t0 = H.now() end
 function Fu.stop() Fu.on = false end
+local function tell(done, rest)
+  local w, p, n = Fu.about()
+  done('full', w .. ' words, ' .. p .. ' pages, ' .. n .. ' pictures. ' .. #T.whole .. ' of ' .. #list .. ' opened. Words ' .. said('words') .. ' ms, pictures ' .. said('pics') .. ', all of it ' .. said('whole') .. '. ' .. (P.why and 'Trouble ' .. P.why .. '. ' or '') .. rest)
+  H.dirty = true
+end
+-- the times are written down and saved first, and only then is the rest tried: a fault in it cannot lose them (0.6.1 did)
 local function finish(done)
   Fu.on = false
-  pcall(once)
-  local w, p, n = Fu.about()
-  done('full', w .. ' words, ' .. p .. ' pages, ' .. n .. ' pictures. ' .. #T.whole .. ' opened. Words ' .. said('words') .. ' ms, pictures ' .. said('pics') .. ', all of it ' .. said('whole') .. '. ' .. (P.why and 'Trouble ' .. P.why .. '. ' or '') .. (extra or 'The rest did not run.'))
+  tell(done, 'The rest is not known yet: wait three seconds.')
+  local mine = T
+  H.after(2500, function()
+    if T ~= mine then return end                -- begun again meanwhile
+    local ok, e = pcall(once)
+    tell(done, extra or 'The rest did not run' .. (ok and '.' or ': ' .. tostring(e):sub(1, 60) .. '.'))
+    H.refresh(true)
+  end)
 end
 -- one page of it. done(key, text) is called at the end, with what to write down
 function Fu.draw(gg, done)

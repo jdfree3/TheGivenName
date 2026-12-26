@@ -46,7 +46,7 @@ if os.environ.get('FULL'):                           # as big as the finished ga
     sc = full.add(build, pk, sc)
 scenes.pack(build, sc)
 packer.letters(build, 50, '0123456789A')
-for size in (26, 32, 38):
+for size in (24, 26, 32, 38):
     packer.letters(build, size, packer.LATIN + packer.ACCENTS)
 
 
@@ -54,4 +54,5 @@ n = pk.write(build)
 m = build / 'src/main.lua'
 m.write_text(m.read_text().replace('@VERSION@', json.loads((build / 'manifest.json').read_text())['version']))
 shrink.files(sorted((build / 'src').glob('*.lua')))      # a package holds 512 KB of code at most
+packer.whole(build)
 print('%d pictures in %d records' % (len(pk.idx), n))

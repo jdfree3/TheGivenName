@@ -221,6 +221,10 @@ Four of you fight on a board of up to six squares by five. It is seen from a cor
 
 4. To hit: d20, plus the attribute, plus half your level, against the foe’s Guard. Beat it by 5 for half as much again. A 20 doubles it. Weapons do fixed harm, so there is no second roll.
 
+5. Whoever is to act looks out from the lower left, beside the board. Tap the portrait to read about them. The others wait along the foot of the page, each with a mask and a name.
+
+6. What came of it is said under the name. When that takes more than three small lines it has the whole piece of bone, and a button to go on. Nothing is cut off, and nothing is left out.
+
 ### Their turn: the exchange
 
 This is the signature screen. The enemy turn is not played out move by move, which on this screen would mean eight slow redraws. It arrives as **one plate**, drawn once, with numbers on it and captions beneath, like an engraving in an old account of a battle.

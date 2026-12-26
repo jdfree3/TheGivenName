@@ -3,7 +3,7 @@
 Pictures go into p00.txt, p01.txt and so on: records of one length, 120 to a file, so that no file passes
 30 KB. A record is five hex digits (its number) and 240 of data. Letters go into f<size>.txt, one a line.
 """
-import base64, re, struct, subprocess, sys, zlib
+import base64, collections, re, struct, subprocess, sys, zlib
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -12,6 +12,26 @@ ROOT = Path(__file__).resolve().parent.parent
 SHOP = ROOT / 'sealed/workshop'
 PAY, PER = 240, 480                              # 118 KB a file: a package holds 128 files at most, and the reader seeks
 STRIDE = PAY + 6
+
+
+def kept(raw):
+    """a data file as it will be in the package. When nine lines in ten are of one length the packer (xtpack.py) takes the file for
+    records, and leaves out every line that is not of that length, an empty one, and one that begins with #, quizzes or puzzle"""
+    lines = [l.rstrip(b'\r') for l in raw.split(b'\n')]
+    if lines[-1] == b'':
+        lines.pop()
+    body = [l for l in lines if l and l[:1] != b'#' and not l.lower().startswith((b'quizzes', b'puzzle'))]
+    size = collections.Counter(len(l.decode('utf-8', 'surrogateescape')) for l in body).most_common(1)
+    if size and size[0][1] >= .9 * len(body):
+        lines = [l for l in body if len(l.decode('utf-8', 'surrogateescape')) == size[0][0]]
+    return b'\n'.join(lines) + b'\n'
+
+
+def whole(build):
+    """the last thing a prebuild does: nothing we wrote may be left out of the package"""
+    for p in sorted((Path(build) / 'data').iterdir()):
+        if kept(p.read_bytes()) != p.read_bytes():
+            sys.exit('refused: the packer would leave lines out of ' + p.name)
 
 
 def shop():

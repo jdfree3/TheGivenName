@@ -476,7 +476,7 @@ end
 ------------------------------------------------------------------ home and results
 local function draw_home(gg)
   U.head(gg, 'Given Lab', 'The late rules', nil)
-  local y0 = U.para(gg, 28, 58, 424, Fu.have() and 'New: this Lab is as big as the finished game. Try The full size first. Everything else is as it was, and the day out is back.' or 'New: foes can take their turn one by one. In the drill hall: four fights with a rule of their own, houses, and a fire where you choose who comes.') + 12
+  local y0 = U.para(gg, 28, 58, 424, Fu.have() and 'New: a portrait beside the board, and nothing that is said is cut off. The full size is mended. Please run it once more.' or 'New: foes can take their turn one by one. In the drill hall: four fights with a rule of their own, houses, and a fire where you choose who comes.') + 12
   local b = U.band('page', y0, 800 - y0)
   local l = {}
   local on = kept and kept:match('id="([%w_]+)"')
@@ -548,7 +548,7 @@ local function draw_full(gg)                   -- before it, during it and after
   local w, p, n = Fu.about()
   local function big(x) return (tostring(x):reverse():gsub('(%d%d%d)(%d)', '%1,%2'):reverse()) end
   local y = 58
-  for _i, t in ipairs(ANS.full and { ANS.full, 'That is all of it. The same is on the Results page, to photograph.' } or
+  for _i, t in ipairs(ANS.full and { ANS.full, not ANS.full:find('not known yet', 1, true) and 'That is all of it. The same is on the Results page, to photograph.' or nil } or
     { 'This Lab has been made as big as the finished game: ' .. big(w) .. ' words, ' .. big(p) .. ' pages and ' .. big(n) .. ' pictures. The words are nonsense, shuffled out of the day on the Practice Shore.',
       'Press Begin and put the reader down. It opens 48 pages from all over, one after another, and then says how long they took.' }) do y = U.para(gg, 20, y, 440, t) + 12 end
   local b = U.band('page', 640, 160)
@@ -576,7 +576,7 @@ local function result_lines()
   if ANS.full then o[#o + 1] = 'Full size: ' .. ANS.full end
   if ANS.big then o[#o + 1] = 'Bigger board: ' .. ANS.big .. (ANS.bigsee and '. Told apart: ' .. ANS.bigsee:lower() or '') end
   local used = H.memory()
-  o[#o + 1] = 'Memory: ' .. (used and used .. ' KB in use' or 'not said') .. (ANS.peak and ', most in a fight ' .. ANS.peak or '') .. (ANS.room and ', room for ' .. ANS.room .. ' more' or '') .. '.'
+  o[#o + 1] = 'Memory: ' .. (used and used .. ' KB in use' or 'not said') .. (ANS.peak and ', most in a fight ' .. ANS.peak or '') .. (ANS.room and ', room for another ' .. ANS.room or '') .. '.'
   local a = {}
   for _i, k in ipairs({ 'low', 'light', 'h_slip', 'h_low', 'h_light', 'h_sheet', 'h_under', 'h_stair' }) do if ANS['fun_' .. k] or ANS['long_' .. k] then a[#a + 1] = (k:sub(1, 2) == 'h_' and 'Hall, ' or '') .. C.title(k) .. ': fun ' .. (ANS['fun_' .. k] or '?') .. ', length ' .. (ANS['long_' .. k] or '?') end end
   a[#a + 1] = 'Letters ' .. SET.size

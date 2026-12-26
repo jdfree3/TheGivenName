@@ -469,6 +469,11 @@ def puts_down():
     print('fights put down and picked up, and an old save goes on')
 
 
+def said():
+    h = PC(BUILD, native=ALL); born(h); h.api.T.join(JOIN[0]); show(h, KNOW['fight'][0]); press(h, -1); press(h, -1); h.run(1500)
+    assert h.api.screen() == 'fight'; all_is_said(h)
+
+
 def wild(n, seed):
     rnd = random.Random(seed); h = PC(BUILD, native=ALL); born(h, 1 + seed % 3, PEOPLE[seed % 6], TRADES[seed % 4])
     been = set()
@@ -507,7 +512,7 @@ def slow(n):
 if __name__ == '__main__':
     q = 'quick' in sys.argv
     t = time.time()
-    parish(); who_does_what(); dressed(); poses(); yard(); by_the_hour(); every_page(); every_screen(); asking(); puts_down()
+    parish(); who_does_what(); dressed(); poses(); yard(); by_the_hour(); every_page(); every_screen(); asking(); puts_down(); said()
     tellings(24 if q else 150, 1 if q else 4, 8 if q else 30)
     for s in range(1 if q else 4): wild(300 if q else 1000, s)
     slow(80 if q else 200)

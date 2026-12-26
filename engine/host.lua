@@ -9,8 +9,15 @@ local GUARD, OWED_MAX, KEEP = 400, 3000, 12
 local app = {}
 
 function H.now() return kit.now_ms() or 0 end
-function H.after(ms, fn) return (pcall(function() ctx:after(ms, fn) end)) end
-local function invalidate() pcall(function() ctx:invalidate() end) end
+local invalidate
+-- a fault in something that was put off is written on the page, like any other. Without this the reader closes the app
+function H.after(ms, fn)
+  return (pcall(function() ctx:after(ms, function(...)
+    local ok, e = pcall(fn, ...)
+    if not ok then H.err = tostring(e); invalidate() end
+  end) end))
+end
+function invalidate() pcall(function() ctx:invalidate() end) end
 
 -- app: draw(gg), tap(x, y), pointer(ev) -> true when it took the event, back() -> false to close,
 -- swipe(d), place() -> what the player is looking at, code() -> short name for the log, save()
@@ -65,6 +72,12 @@ function H.too_early()
 end
 
 local blank                                  -- 'white' or 'black': one empty frame before the next page, against shadows
+local function fault(gg, s)                    -- two lines at the foot, for a photo
+  pcall(function()
+    gg:text(12, 748, s:sub(1, 38), { font = kit.font('small') })
+    if #s > 38 then gg:text(12, 772, s:sub(39, 76), { font = kit.font('small') }) end
+  end)
+end
 function H.on_draw(gg)
   if not gg then return end
   if blank then                                -- it does not count as drawn, so the page itself is still owed
@@ -79,10 +92,8 @@ function H.on_draw(gg)
   local ok, e = pcall(app.draw, gg)
   if not ok then
     H.drawerr = tostring(e)
-    pcall(function() gg:text(12, 772, kit.short('draw ' .. H.drawerr, 46), { font = kit.font('small') }) end)
-  elseif H.err then
-    pcall(function() gg:text(12, 748, kit.short('ERR ' .. H.err, 46), { font = kit.font('small') }) end)
-  end
+    fault(gg, 'draw ' .. H.drawerr)
+  elseif H.err then fault(gg, 'ERR ' .. H.err) end
   H.frames = H.frames + 1
   local t2 = H.now()
   if cur and not cur.t2 and owed >= cur.n then cur.t1, cur.t2 = t1, t2; cur.code = app.code and app.code() or ''; cur.look = app.look and app.look() or nil end

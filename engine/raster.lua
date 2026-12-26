@@ -69,6 +69,16 @@ function R.bmp(cv)
   return table.concat(out)
 end
 
+-- h rows of its left edge, w across (between 65 and 96), as a picture of its own
+function R.edge(cv, y0, w, h)
+  local out = { header(w, h, 12 * h) }
+  for y = y0 + h - 1, y0, -1 do
+    local r, at = cv.rows[y], cv.src and cv.at + (cv.h - 1 - y) * cv.rb
+    out[#out + 1] = r and pack('>I3I3I3I3', r[1], r[2], r[3], r[4]) or cv.src:sub(at + 1, at + 12)
+  end
+  return table.concat(out)
+end
+
 ------------------------------------------------------------------ shapes
 local function span(cv, y, x0, x1, white)
   if x0 < 0 then x0 = 0 end

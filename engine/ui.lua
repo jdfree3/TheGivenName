@@ -97,6 +97,8 @@ function B:write(size, x, base, s, align, w, white) op(self, 't', size, x, base,
 function B:stamp(name, x, y) op(self, 's', name, x, y) end
 -- what lies under all of it: stored strips, { name, first row, rows } from the top down
 function B:under(list) self.base = list end
+-- or a picture that was made just now. name: what it is known by
+function B:over(name, bytes) self.raw = bytes; op(self, 'o', name) end
 -- strokes of a pen, d wide; ver: a name for them that changes when they do
 function B:pen(ver, list, d, white) self.pens = self.pens or {}; self.pens[#self.pens + 1] = list; op(self, 'k', ver, #self.pens, d, white and 1 or 0) end
 function B:disc(x, y, d, white) op(self, 'd', x, y, d, white and 1 or 0) end
@@ -118,7 +120,7 @@ local function placed(o)
   if o[6] == 'c' then return o[3] + (o[7] - w) // 2 elseif o[6] == 'r' then return o[3] - w end
   return o[3]
 end
-local PLAIN = { [26] = 'medium', [32] = 'large', [38] = 'large' }
+local PLAIN = { [24] = 'medium', [26] = 'medium', [32] = 'large', [38] = 'large' }
 local function plain_text(gg, o)
   local fname = PLAIN[o[2]] or 'medium'
   local f = kit.font(fname)
@@ -185,7 +187,8 @@ function B:draw(gg)
   local function build()
     if kept[key] then return kept[key] end
     local cv
-    if self.base then
+    if self.raw then cv = R.from(self.raw)
+    elseif self.base then
       local l = {}
       for i, q in ipairs(self.base) do l[i] = { U.strip(q[1]), q[2], q[3] } end
       cv = R.from(R.stack(self.w, l))
@@ -198,11 +201,12 @@ function B:draw(gg)
       elseif k == 'd' then R.disc(cv, o[2] - x0, o[3] - y0, o[4], o[5] == 1)
       elseif k == 'n' then throw(cv, o[2] - x0, o[3] - y0, o[4], o[5] == 1)
       elseif k == 's' then local s, e = P.bytes(o[2]); R.stamp(cv, s, e, o[3] - x0, o[4] - y0)
+      elseif k == 'o' then -- it is there already
       elseif k == 'k' then for _k, p in ipairs(self.pens[o[3]]) do local q = {}; for i = 1, #p, 2 do q[i], q[i + 1] = p[i] - x0, p[i + 1] - y0 end; R.stroke(cv, q, o[4], o[5] == 1) end
       else local x = placed(o); if x then R.write(cv, o[2], x - x0, o[4] - y0, o[5], o[8] == 1) end end
     end
     local b = R.bmp(cv)
-    if self.h <= 130 then
+    if self.h <= 130 and not self.raw then
       kept[key] = b; order[#order + 1] = key
       if #order > 7 then kept[table.remove(order, 1)] = nil end
     end
@@ -218,7 +222,7 @@ function B:draw(gg)
     if k == 'r' then gg:rect(o[2], o[3], o[4], o[5], { fill = true })
     elseif k == 'f' then gg:rect(o[2], o[3], o[4], o[5], { line_width = o[7] > 3 and 4 or 1 })
     elseif k == 'd' then gg:circle(o[2], o[3], o[4] // 2, { fill = true, color = o[5] == 1 and 0 or 1 })
-    elseif k == 's' or k == 'k' then             -- a small picture: nothing is lost without it
+    elseif k == 's' or k == 'k' or k == 'o' then -- a small picture: nothing is lost without it
     elseif self.part and ((k == 'n' and o[3] or o[4]) < y0 or (k == 'n' and o[3] or o[4]) >= y0 + self.h) then      -- the other half has it
     elseif k == 'n' then
       local d = o[5] == 1 and 24 or 31

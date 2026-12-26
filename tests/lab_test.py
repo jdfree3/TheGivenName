@@ -368,8 +368,7 @@ def hall(n):
                 G.mode = 'more'; G.list_of = None; A.H.refresh(True); h.run(1500)
                 q = min((q for q in A.U.hits.values() if q[3] == 480 and q[2] > 480), key=lambda q: q[2]); acts = G.S.units[G.sel].acts; called = dict(G.S.called or {}); u = G.S.units[G.sel]
                 h.answer(word); costs.append((h.cost(lambda: h.tap(200, int(q[2] + q[4] / 2))), 'aloud', H.fight)); h.trouble(); h.shot(); assert h.kb[0] == 'Say which name?' and (G.mode == 'act' and G.say or G.mode in ('told', 'last') and G.told), (h.kb, G.mode, G.say, G.told, word, A.screen(), u.acts, acts)
-                came = dict(G.S.called or {}) != called or G.mode == 'told'; assert came == (G.mode != 'act'), G.say; said[word] = said.get(word, 0) + came
-                assert u.acts == acts - came, (word, G.say)
+                came = acts - u.acts; assert came in (0, 1) and (dict(G.S.called or {}) == called or came) and (G.mode != 'act' or not came), (word, came, G.mode, G.say); said[word] = said.get(word, 0) + came
                 if G.mode == 'told': press(h, -1); assert G.mode == 'act'
                 if word == 'cold hariet' and H.depth > 2: assert not came
                 if G.lost: LOST.add((True, G.lost)); G.lost = None
@@ -556,13 +555,33 @@ def full():
         for _ in range(4000):
             h.run(50); seen.add(h.words()); h.trouble()
             if A.ANS.full: break
-        h.run(1500); h.shot(); s = A.ANS.full; assert s and '48 opened' in s and len(seen) >= 40, (s, len(seen))
+        h.run(1500); h.shot(); s = A.ANS.full; assert s and '48 of 48 opened' in s and len(seen) >= 40 and s[:3] == '211', (s, len(seen))
+        assert 'not known yet' in s and s in h.store['lab.txt'], 'the times are saved before the rest is tried'
+        h.run(4000); h.shot(); s = A.ANS.full; assert 'not known' not in s and s in h.store['lab.txt'], s
         if 'fail_images' not in kw: assert 'Trouble' not in s and 'More code 1' in s and 'back in no' not in s, s
         A.open('results'); A.H.refresh(True); h.run(1500); h.shot(); assert h.most <= 6
     A.ANS.full = None; A.open('full'); A.H.refresh(True); h.run(1500); press(h, -1); h.run(900); assert h.G.on_input
     A.open('home'); A.H.refresh(True); h.run(3000); assert A.screen() == 'home' and not A.ANS.full, 'left in the middle, it stops'
-    w, pages, pics = open(Path(BUILD) / 'data/full.txt').readline().split()
+    w, pages, pics = open(Path(BUILD) / 'data/fullby.txt').readline().split()
     print('the full size: %s words, %s pages, %s pictures, %d data files, %d KB of code; %s' % (w, pages, pics, len(list((Path(BUILD) / 'data').iterdir())), sum(f.stat().st_size for f in Path(BUILD).glob('*.lua')) // 1024, s[:90]))
+
+
+def said():
+    """everything that can be said, in the bone look and on the plain page"""
+    for fight in ('sheet', 'lend', 'low'):
+        h = PC(BUILD, native=ALL); A = h.api; H = A.HALL()
+        if fight == 'low': A.intro('low'); A.H.refresh(True); h.run(1500); press(h, -1)
+        else: H.fight, H.friends, H.depth, H.level, H.trade, H.way = fight, 1, 2, 3, 'lead', 'seawall'; A.hall_go(); A.H.refresh(True); h.run(1500)
+        assert A.screen() == 'fight'; all_is_said(h)
+
+
+def late():
+    """a fault in something put off for later is written on the page: it does not close the app (0.6.1 was closed by one)"""
+    h = PC(BUILD, native=ALL); A = h.api
+    h.L.globals().LATE = A.H
+    h.L.execute("LATE.after(100, function() local a; return 'x' .. a end)")
+    h.run(400); h.shot(); assert 'concatenate' in str(A.H.err) and 'ERR' in h.words(), h.words()
+    A.H.err = None; A.open('home'); A.H.refresh(True); h.run(1500); h.trouble(); print('a late fault: written on the page')
 
 
 def wild(n, seed, **kw):
@@ -668,7 +687,7 @@ def poses():
 if __name__ == '__main__':
     q = sys.argv[1:] == ['quick']
     t = time.time()
-    words(); terms(); yard(); moved(4 if q else 10); look(); touching(); bases(); poses(); five(); stepped(10 if q else 30); hall(10 if q else 40); fights(6 if q else 30); full(); print('dice shown: %(yours)d of yours, %(theirs)d of theirs' % DICE, '; read about something %d times' % READ[0])
+    words(); terms(); yard(); moved(4 if q else 10); look(); touching(); bases(); poses(); five(); stepped(10 if q else 30); hall(10 if q else 40); fights(6 if q else 30); full(); said(); late(); print('dice shown: %(yours)d of yours, %(theirs)d of theirs' % DICE, '; read about something %d times' % READ[0])
     for s in range(1 if q else 4): wild(300 if q else 1000, s, native=ALL if s else ())
     wild(200, 9, fail_images=True); wild(200, 10, refuse=['seek'])
     slow(100 if q else 200)

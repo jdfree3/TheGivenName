@@ -11,10 +11,17 @@ function P.index()
   IDX = { stride = tonumber(s), per = tonumber(p), idx = ';' .. table.concat(l) }
   return IDX
 end
+local found = {}                               -- the list is 47 KB in the finished game: a name is looked for in it only once
 function P.entry(name)
+  local q = found[name]
+  if q ~= nil then return q or nil end
   P.index()
-  local a, b, c, d, e, f, g = IDX.idx:match(';' .. name .. '=(%d+),(%d+),(%d+),(%d+),(%d+),(%d+),(%d+);')
-  if a then return { rec = tonumber(a), n = tonumber(b), bytes = tonumber(c), w = tonumber(d), h = tonumber(e), ox = tonumber(f), oy = tonumber(g) } end
+  local at = IDX.idx:find(';' .. name .. '=', 1, true)
+  local a, b, c, d, e, f, g
+  if at then a, b, c, d, e, f, g = IDX.idx:match('^(%d+),(%d+),(%d+),(%d+),(%d+),(%d+),(%d+);', at + #name + 2) end
+  q = a and { rec = tonumber(a), n = tonumber(b), bytes = tonumber(c), w = tonumber(d), h = tonumber(e), ox = tonumber(f), oy = tonumber(g) } or false
+  found[name] = q
+  return q or nil
 end
 
 ------------------------------------------------------------------ hex to bytes
@@ -176,9 +183,19 @@ function P.text(name)
   end
   return table.concat(out), e
 end
+-- small pieces (a mask, the sign on a button, strokes of a tally) come round with every tap of a fight, so they are kept
+-- unpacked instead of being read from the card again: 80 KB at most, and then all are let go
+local small, held = {}, 0
 function P.bytes(name)
+  local q = small[name]
+  if q then return q, P.entry(name) end
   local s, e = P.text(name)
-  return P.un64(s):sub(1, e.bytes), e
+  q = P.un64(s):sub(1, e.bytes)
+  if #q <= 3000 then
+    if held + #q > 80000 then small, held = {}, 0 end
+    small[name] = q; held = held + #q
+  end
+  return q, e
 end
 
 ------------------------------------------------------------------ slots

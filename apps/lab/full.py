@@ -95,6 +95,7 @@ def add(build, pk, sc):
     pages = [p['code'] for s in made.values() for p in s['pages'].values()]
     pick = [(pages[len(pages) * i // 48], 'zw%03d' % (WIDE * i // 48)) for i in range(48)]
     rnd.shuffle(pick)
-    (Path(build) / 'data/full.txt').write_text('%d %d %d\n' % (scenes.count(sc) + scenes.count(made), len(pages) + sum(len(s['pages']) for s in sc.values()), len(pk.idx))
-                                             + '\n'.join('%s %s' % q for q in pick) + '\n')
+    # (the numbers have a file to themselves: among lines all of one length the packer drops the one that is not)
+    (Path(build) / 'data/full.txt').write_text('\n'.join('%s %s' % q for q in pick) + '\n')
+    (Path(build) / 'data/fullby.txt').write_text('%d %d %d\n' % (scenes.count(sc) + scenes.count(made), len(pages) + sum(len(s['pages']) for s in sc.values()), len(pk.idx)))
     return {**sc, **made}

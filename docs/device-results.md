@@ -237,6 +237,35 @@ Making it found one real limit. A package holds 128 files of data, and at 30 KB 
 
 What to compare with: a page turn with a new picture took 178 to 200 ms on 24 December, and he called that quick.
 
-Josh was playing 0.6.1 at 11:25 on 26 December. So a package of 9.9 MB installs and opens. The times from The full size are still to come.
+Josh was playing 0.6.1 at 11:25 on 26 December. So a package of 9.9 MB installs and opens.
 
 He asked for a way to step through the foes' turn. It is in Given Lab 0.6.3 and The Given Name 0.4.5: see Their turn: the exchange, in the [design](design.md). On the PC the dearest step costs 325,000 Lua steps, less than the dearest tap of his own turn.
+
+## Three photos of Given Lab 0.6.1, and Given Lab 0.6.4 (26 December 2026, 13:41 to 13:53)
+
+**The full size closed the app at the end.** The box said: index.lua:3076: attempt to concatenate a nil value (local 'u'). XT Licorice 26122601, Given Lab 0.6.1. The fault was ours, and the same message now comes on the PC when the old build is run the way the reader ran it.
+
+| Question | Answer |
+| --- | --- |
+| What went wrong | The packer (`xtpack.py`) takes a file for records when nine lines in ten have one length, and leaves out every line that has another. `full.txt` was 48 such lines under a first line with three numbers in it. The numbers never reached the reader, and the page that adds them up at the end fell over |
+| Why the PC did not see it | The tests read the files as we wrote them. They now read them as the packer leaves them (`packer.kept`), and a build stops if a line would be lost (`packer.whole`) |
+| Was anything else hurt | No. Every other file in both apps was compared with what is in its package, and all are whole |
+| What we learned all the same | 47 pages from all over a 9.9 MB package opened one after another. It opened 47 and not 48, for the same reason |
+| What was lost | The times. They were only kept in memory. 0.6.4 writes them down before it tries anything else |
+| What a fault in a timer does | It closes the app. Now it is caught and written at the foot of the page, as faults elsewhere always were (`H.after` in `engine/host.lua`) |
+
+**What was said in a fight was cut off after three lines.** Two faults in one: a long line lost its end, and when there was more than one thing to say the last ones were left out without a word. Everything that can be said is now said by a test, with the longest names, in three sizes of letters. What does not fit under a name gets the whole piece of bone under the board, with one button, and a second leaf if it needs one. That is about one action in twenty.
+
+**He asked for two things on the fight screen.** The portrait of whoever is to act now stands at the lower left, over the water, and can be tapped to read about them. The names of the others are in the letters of the book, 24 px. In the same photo "No actions" ran over the edge of its button, so 27 of the small lines on the buttons have a shorter form for when the reader's letters make them too wide.
+
+**He finished 0.6.1 at 14:06 and sent the Results page.**
+
+| What it said | What it means |
+| --- | --- |
+| Under the Sheet, Tidecaller level 3, Ebb: won in 7 rounds, 11 min 22 s, 106 taps, 5 things said, nobody under. Fun, and the right length | The first of the late fights passes. It is twice as long as the others, and he did not find it too long |
+| The Low Landing, 7 rounds, 5 min 7 s. The False Light, 5 rounds, 4 min 4 s, two went under. Fun, and the right length | Both are quicker than the first time (7 min 24 s and 6 min 46 s). He knows them now |
+| Memory: 1965 KB in use, 3129 at most in a fight, room for 2000 KB more | The finished game has room. The reader has given more than 5 MB in all |
+| Plain fight 248 ms as a rule, 953 at worst | In the small Lab it was 294 and 826. So the size of the package does not slow the reader |
+| Fight on bone by day 485 ms, 1747 at worst. After dark, one page only, 1618 | The bone look is what costs time. The worst is the first page of a fight |
+
+Half of what a change of person cost on bone was the card: 17 small pieces read again at every tap, each looked up in a list of 47 KB. From 0.6.4 a name is looked up once, and small pieces are kept in memory, 80 KB at most. On the PC a change of person now reads nothing from the card after the first time. The reader has still to say what that is worth. The first page of a fight opens 14 files, and is the next thing to look at if it still feels slow.

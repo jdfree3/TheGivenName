@@ -424,5 +424,5 @@ function on_input(_c, ev) return H.on_input(ev) end
 function on_leave() H.leave() end
 
 if rawget(_G, '__TEST') then
-  __TEST.api = { Lk = Lk, H = H, P = P, R = R, U = U, B = B, K = K, M = M, F = F, G = G, T = T, L = L, D = D, Te = Te, Q = Q, to = to, set_screen = function(x) screen = x end, screen = function() return screen end, begin = begin, step = nil }
+  __TEST.api = { W = require('words'), Lk = Lk, H = H, P = P, R = R, U = U, B = B, K = K, M = M, F = F, G = G, T = T, L = L, D = D, Te = Te, Q = Q, to = to, set_screen = function(x) screen = x end, screen = function() return screen end, begin = begin, step = nil }
 end

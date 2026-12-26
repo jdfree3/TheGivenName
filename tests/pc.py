@@ -12,6 +12,9 @@ from io import BytesIO
 from lupa import lua55
 from PIL import Image, ImageDraw, ImageFont, ImageStat
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'tools'))
+import packer
+PACKED = {}
 SERIF = '/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf'
 PX = {20: 19, 24: 23, 30: 28}
 CTX = r'''
@@ -118,12 +121,17 @@ class PC:
 
     def _path(self, name): return os.path.join(self.build, 'data', name)
 
+    def _packed(self, name):                             # as the packer leaves it, which is not always as we wrote it (Given Lab 0.6.1)
+        p = self._path(name); k = (p, os.path.getmtime(p))
+        if k not in PACKED: PACKED[k] = packer.kept(open(p, 'rb').read())
+        return PACKED[k]
+
     def _open(self, _self, name, opts=None):
         if 'open' in self.refuse or not os.path.exists(self._path(name)):
             return None
         self.readers += 1
         assert self.readers <= 1, 'two readers open'
-        data = open(self._path(name), 'rb').read()
+        data = self._packed(name)
         lim = opts['max_line_bytes'] if opts is not None else 512
         st = {'p': 0, 'open': True}
         def read_line(*a):
@@ -142,7 +150,7 @@ class PC:
         return t
 
     def _read_text(self, _self, name):
-        return None if 'text' in self.refuse else open(self._path(name), 'rb').read().decode('latin-1')
+        return None if 'text' in self.refuse else self._packed(name).decode('latin-1')
 
     # ---- time passing
     def frame(self):
@@ -234,6 +242,8 @@ class PC:
         H = self.api.H
         assert not H.err, H.err
         assert not H.drawerr, H.drawerr
+        G = self.api.G
+        assert not (G and G.long), 'too wide for its bone: %s' % G.long
         wrong = YOU.search(self.words())
         assert not wrong, 'the player with somebody else\'s verb: ' + wrong.group(0)
 
@@ -325,3 +335,36 @@ def press(h, i, wait=1500):
     l = list(h.api.U.hits.values())
     r = l[i - 1 if i > 0 else i]
     h.tap(int(r[1] + r[3] / 2), int(r[2] + r[4] / 2), wait)
+
+
+def all_is_said(h):
+    """in the fight that is on: every line there is, with the longest names in it, with a die and without, said to the end. His photo
+    of 26 December 2026 had one that was cut off in the middle, because nothing here had ever said it"""
+    A = h.api; G, F, W, U = A.G, A.F, A.W, A.U
+    L = h.L; fill = L.eval('function(W, s, S, u, t) return W.fill(s, S, { T = t, U = u, F = t, A = u, n = 19, s = "" }) end')
+    finish = L.eval('function(G, l, r) G.finish(l, r) end')
+    clean = lambda s: re.sub(r'\s+', ' ', s).strip()
+    up = [u for u in G.S.units.values() if u.side and u.side > 0 and not u.gone]
+    mine = max([u for u in up if u.side == 1 and u.kind != 'you'], key=lambda u: len(W.name(u)))
+    foe = max([u for u in up if u.side == 2] or up, key=lambda u: len(W.name(u)))
+    texts = sorted({fill(W, t, G.S, mine, foe) for k, q in W.bank.items() for t in q.values() if k.split('.')[0] in ('say', 'aloud', 'truth')})
+    long, most, look = 0, 1, G.S.look
+    for size in ('small', 'medium', 'large'):
+        U.set_size(size)
+        for k, t in enumerate(texts):              # only its number is ever printed: the game's lines are sealed
+            for roll in (None, L.table(d=11, a=7, need=14, hit=True, talk=True)):
+                l = L.table(*(['11 and 7 is 18, and it needed 14.'] if roll else []), t); G.S.roll = roll
+                G.sel = mine.id if F.up(mine) else G.sel
+                finish(G, l, roll); G.lost = None
+                want = clean(((W.roll(roll) + ' ' if roll else '') + t).encode('latin-1').decode('utf-8'))
+                if G.mode != 'told': A.H.refresh(True); h.run(1500); h.trouble(); assert not G.lost, ('cut off', size, k); assert want in clean(h.words()) or roll and want.replace('11 and 7 is ', '') in clean(h.words()), ('not all there', size, k); continue
+                long += 1; got = []
+                for part in range(1, 9):
+                    A.H.refresh(True); h.run(1500); h.shot(); h.trouble()
+                    got.append(' '.join(op[3] for op in h.panel if op[0] == 'text' and 454 <= op[2] < 708).encode('latin-1').decode('utf-8'))
+                    b = list(U.hits.values())[-1]; h.tap(240, 600)
+                    if G.mode == 'act': break
+                most = max(most, part); assert clean(' '.join(got)).endswith(want), ('not all there', size, k)
+    U.set_size('medium'); G.S.roll = None
+    G.finish(L.table(), None)
+    print('all that can be said in a fight: %d lines, %d times the bone was needed for it, on %d leaves at most, and nothing cut off' % (len(texts), long, most))

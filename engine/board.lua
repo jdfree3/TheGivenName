@@ -66,6 +66,8 @@ end
 local TILE = { salt = 3, fog = 2, brine = 0, oil = 1, fire = 1 }      -- 4: the foot of a stair
 local LAYERS = { 'salt', 'fog', 'brine', 'oil' }
 local ground, ground_key
+local corner                                  -- the lower left of the board as it was last made, for the portrait to stand on
+local PX, PW, PH = 1, 80, 87
 -- what lies on each square, one character a square. Fire is drawn on the oil it burns, so it changes nothing here
 local function ground_of(S)
   local o = {}
@@ -128,6 +130,7 @@ end
 local function labels(S)
   if memo.labels then return memo.labels end
   local out, people, f = {}, bodies(S), kit.font('small')
+  if U.look then people[#people + 1] = { 0, G.BOTTOM - PH, PW, G.BOTTOM } end
   local foes = F.foes(S)
   for _i, u in ipairs(S.units) do if F.up(u) and (u.hid or u.side == 3) then foes[#foes + 1] = u end end      -- and yours who cannot be seen, and whoever is standing in for one of you
   table.sort(foes, function(a, b) return depth(a) < depth(b) end)
@@ -237,6 +240,7 @@ local function build(S)
       R.stamp(cv, b, e, x - 45, y - (u.fire and 82 or u.fog and 44 or 75))
     end
   end
+  corner = U.look and R.edge(cv, BH - PH, PW, PH) or nil
   return R.bmp(cv)
 end
 G.build, G.shape = build, shape
@@ -247,10 +251,19 @@ local function stamp_of(S)                     -- what the picture depends on
   memo.s = table.concat(k, '.')
   return memo.s
 end
--- o: labels (the words over the foes), discs = { { x, y, n } }
+-- whoever is to act, looking out from behind the bone at the lower left. Nothing of the board lies there but water
+local function portrait(gg, S, u)
+  if not U.look or not corner then return end
+  local b = U.band('me', G.BOTTOM - PH, PH, 0, PW)
+  b:over(stamp_of(S), corner)
+  Lk.small(b, u.kind, PX, G.BOTTOM - PH)
+  b:draw(gg)
+end
+-- o: labels (the words over the foes), discs = { { x, y, n } }, me: whose portrait stands at the lower left
 function G.picture(gg, S, o)
   o = o or {}
   if P.show(gg, 'plate', 'B' .. stamp_of(S), 0, BY, function() return build(S) end) then
+    if o.me then portrait(gg, S, o.me) end       -- before the bars: one may reach a little way over it
     for _i, u in ipairs(S.units) do
       if F.up(u) and u.side == 1 then            -- a foe's life is under its word
         local x, y = centre(u.c, u.r)
@@ -274,7 +287,7 @@ function G.picture(gg, S, o)
   end
   return false
 end
-function G.free() spr, nspr = {}, 0; ground, ground_key = nil, nil; Rd.drop(); changed() end
+function G.free() spr, nspr = {}, 0; ground, ground_key, corner = nil, nil, nil; Rd.drop(); changed() end
 
 ------------------------------------------------------------------ marks drawn on top, by the host
 -- a thick ring lying on the square, with white round it. It moves over a little when somebody's head is in the way
@@ -439,18 +452,20 @@ local function finish_action(lines, r)
   changed()
   for _i, l in ipairs(W.notes(S, F.take_log(S))) do lines[#lines + 1] = l end
   if S.again then lines[#lines + 1] = 'That roll may be thrown again, once a fight.' end
-  G.say, G.told = nil, nil
-  if #lines > 0 then                           -- three small lines is all the room there is
+  G.say, G.told, G.all, G.part = nil, nil, nil, 1
+  if #lines > 0 then                           -- there are three small lines of room under a name. More than that gets the whole piece of bone
     local w = S.look and (r and 358 or 431) or r and 374 or 448      -- the bone is a little narrower than the page
     local function long() return #U.wrap(table.concat(lines, ' '), w, 'small') > 3 end
+    local whole = lines[1]
     if r and S.look and long() then lines[1] = lines[1]:gsub('^%d+ and %d+ is (%d+), and', '%1, and') end      -- the die beside it says the rest
     if r and long() then lines[1] = W.short_roll(S.roll) end
-    while long() and #lines > 1 do table.remove(lines, #lines) end
-    G.say = table.concat(lines, ' ')
+    if long() then lines[1] = whole end        -- there is room for the sum as well, then
+    G.all = table.concat(lines, ' ')
+    if long() then G.told = G.all else G.say = G.all end
   end
-  G.die = r and { d = r.d, say = G.say } or nil
+  G.die = r and { d = r.d, say = G.say, told = G.told } or nil
   G.sure = false
-  G.mode = 'act'
+  G.mode = G.told and 'told' or 'act'
   if S.over then
     G.mode = 'last'                             -- the board as it ended, and what ended it
     if G.ended then G.ended() end
@@ -462,6 +477,7 @@ local function finish_action(lines, r)
   end
   aim()
 end
+G.finish = finish_action                       -- the tests say everything that can be said
 local function did(name, t)                    -- a skill, at t
   local S, u = G.S, sel()
   F.take_log(S)
@@ -525,7 +541,7 @@ local function press(name)                     -- a skill button
   local _ok, why = F.can(S, u, name, t)
   G.say = why .. '.'
 end
-local function under_button(name, room)        -- the small line on a skill button
+local function under_button(name, room)        -- the small line on a skill button, however long it is
   local S, u, s, t = G.S, sel(), F.SKILL[name], tgt()
   local function first(l)                      -- the fullest of them that there is room for
     for i = 1, #l - 1 do if kit.width(kit.font('small'), l[i]) <= room then return l[i] end end
@@ -552,6 +568,18 @@ local function under_button(name, room)        -- the small line on a skill butt
   end
   if F.first_to(S, u, name, t) then return G.plan and G.plan.name == name and 'Tap again' or 'Walk first' end
   return why
+end
+-- what is said instead when the reader's letters make it too wide for the bone. His photo of 26 December 2026 had one over the edge
+local LESS = { ['No actions'] = 'Next turn', ['Cannot miss'] = 'Sure hit', ['No Breath'] = 'Winded', ['Out of reach'] = 'Too far', ['No friend by it'] = 'No friend', ['Not a friend'] = 'No friend',
+  ['None in brine'] = 'No brine', ['Not in brine'] = 'No brine', ['No way there'] = 'No way', ['Nothing on it'] = 'Nothing', ['Nobody near'] = 'Nobody', ['On your side'] = 'A friend', ['Once a fight'] = 'Just once',
+  ['Not this one'] = 'Not them', ['Two actions'] = 'Needs two', ['Both actions'] = 'Needs two', ['Gone under'] = 'Under', ['Beside you'] = 'Too near', ['The next one lands'] = 'Next hits', ['Guard 2, unmoved'] = 'Guard 2',
+  ['You and a friend'] = 'With a friend', ['Foes roll 3 worse'] = 'Foes 3 worse', ['Keeps foes off'] = 'Bars foes', ['Three squares'] = '3 squares', ['Gives an action'] = '1 action',
+  ['Shoves, no roll'] = 'Shoves', ['Drags, no roll'] = 'Drags' }
+local function under(name, room)
+  local s = under_button(name, room)
+  if kit.width(kit.font('small'), s) > room then s = LESS[s] or s:find(', 1 Salt', 1, true) and (room > 120 and s:gsub('1 Salt', 'Salt') or 'Costs Salt') or s end
+  if kit.width(kit.font('small'), s) > room + 4 then G.long = s end      -- the tests look at this
+  return s
 end
 local function describe(t)                     -- what is known of the one you are looking at
   local S, k = G.S, F.kind(t)
@@ -641,12 +669,20 @@ end
 
 ------------------------------------------------------------------ the panels
 local TOP = BY + BH                            -- 454
+-- nothing is ever cut off: what does not fit even in small letters ends in a word that can be tapped, and is then told in full
 local function fit(gg, x, y, w, h, s)          -- body text at your size, or smaller if it must
   local size = U.size
   local l = U.wrap(s, w, size)
   if #l * U.pitch(size) > h then size = 'small'; l = U.wrap(s, w, size) end
   local pitch = #l * U.pitch(size) > h and 22 or U.pitch(size)
-  if #l * pitch > h then G.lost = s end          -- the tests look at this: nothing that is said may be cut off
+  if #l * pitch > h then
+    G.lost = s                                   -- the tests look at this
+    local n, f = h // pitch, kit.font(size)
+    l = { table.unpack(l, 1, n) }                -- the wrapped lines are kept, so not in place
+    while l[n]:find(' ') and kit.width(f, l[n] .. ' \u{2026} more') > w do l[n] = l[n]:gsub(' [^ ]*$', '') end
+    l[n] = l[n] .. ' \u{2026} more'
+    U.hit(x, y, w, h, function() tick(); G.told, G.part, G.mode = s, 1, 'told' end)
+  end
   for i, t in ipairs(l) do if i * pitch <= h then gg:text(x, y + (pitch - kit.line_h(size)) // 2, t, { font = kit.font(size) }) end y = y + pitch end
 end
 local function panel(gg, h)
@@ -662,7 +698,7 @@ local function skill_buttons(S, u, t)
   local k, names, holds = F.kind(u), {}, {}
   for i, n in ipairs(k.does) do
     local title = F.SKILL[n].name
-    names[i] = { title, function() return press(n) end, G.plan and G.plan.name == n, 1, under_button(n, not U.look and 138 or (R.width(26, title) or 90) <= 100 and 104 or 146), n }
+    names[i] = { title, function() return press(n) end, G.plan and G.plan.name == n, 1, under(n, not U.look and 138 or (R.width(26, title) or 90) <= 100 and 100 or 146), n }
   end
   if S.again and S.again.u == u.id then
     names[1] = { 'Roll again', function() tick(); F.take_log(S); F.again(S); finish_action({ W.roll(S.roll) }, S.roll) end, true, 1, 'Once a fight', k.does[1] }
@@ -703,6 +739,7 @@ local function bone_act(gg, S, u, t, others, turn_to)
   gg:circle(ask, TOP + 31, 12, { line_width = 2 })
   gg:text(ask - kit.width(kit.font(SM), '?') // 2, TOP + 21, '?', { font = kit.font(SM) })
   U.hit(ask - 26, TOP + 8, 52, 42, function() return about(u) end)
+  U.hit(0, TOP - PH, PW, PH, function() return about(u) end)      -- and so does the portrait
   for i = 1, 2 do Lk.bead(gg, 426 + (i - 1) * 23, TOP + 31, 9, i <= u.acts) end
   local hp = tostring(floor(u.hp))             -- as much of it as there is room for
   for _i, l in ipairs({ hp .. (u.breath and ', Breath ' .. u.breath or '') .. (u.held and ', held' or ''), hp .. (u.held and ', held' or ''), hp }) do
@@ -737,13 +774,16 @@ local function bone_act(gg, S, u, t, others, turn_to)
   -- the others, by their masks
   b = U.band('party', TOP + 248, 98)
   b:under({ Lk.s(#others < 3 and 'pty' .. math.max(1, #others) or 'pty', 0, 98) })
-  for i, o in ipairs(others) do Lk.small(b, o.kind, 157 * (i - 1) - 2, 713); U.hit(157 * (i - 1), 702, 157, 98, function() return turn_to(o) end) end
+  for i, o in ipairs(others) do
+    local name = F.kind(o).title                -- in the letters of the book; a long one leaves off its Mrs
+    if (R.width(24, name) or 0) > 82 then name = name:gsub('^%u%l+ ', '') end
+    if (R.width(24, name) or 0) > 82 then G.long = name end
+    b:write(24, 157 * (i - 1) + 73, 757, name)
+    Lk.small(b, o.kind, 157 * (i - 1) - 2, 713); U.hit(157 * (i - 1), 702, 157, 98, function() return turn_to(o) end)
+  end
   b:draw(gg)
   for i, o in ipairs(others) do
     local at = 157 * (i - 1)
-    local name = F.kind(o).title
-    if kit.width(kit.font(SM), name) > 82 then name = name:gsub('^%u%l+ ', '') end
-    U.line(gg, at + 74, 739, name, SM)
     U.line(gg, at + 74, 763, o.under and 'Under, ' .. o.under or floor(o.hp) .. ' of ' .. o.max, SM)
     for q = 1, 2 do Lk.bead(gg, at + 118 + q * 18, 724, 7, q <= o.acts, night) end
   end
@@ -897,8 +937,8 @@ local function draw_more(gg)
       if name and key ~= 'aloud.again' and G.heard then G.heard(name) end
       local came = key and (name and key ~= 'aloud.again' or key:sub(1, 6) == 'truth.')
       finish_action({ line })
-      G.told = line
-      if came then G.say = nil; if G.mode == 'act' then G.mode = 'told' end end      -- it has the page to itself for a moment
+      G.told = G.all                           -- a name that was answered has the page to itself for a moment, with all that came of it
+      if came then G.say = nil; if G.mode == 'act' then G.mode = 'told' end end
     end
     add('Say a name aloud', ok and 'You type it' or why, ok and function() tick(); G.type('Say which name?', say) end or nil, 's.aloud')
     for _i, q in ipairs(Al.NAMES) do
@@ -1069,16 +1109,34 @@ local function draw_foes(gg)
 end
 
 -- the fight is decided by something of yours: the board as it is now, the die, and a button. Or somebody has been called, and has come
+-- what was said, when it is too long for the few lines under a name, or when the fight is over. As many leaves as it takes
 local function draw_last(gg)
   local told = G.mode == 'told' or not G.say and G.told
+  local s = told and G.told or G.say or ''
+  local die = G.die and (not told or G.die.told == s) and G.die.d
+  local x, y, h = U.look and 28 or 16, TOP + (U.look and 28 or 18), U.look and 232 or 204
+  local side = die and 76 or 0
+  local w = (U.look and 424 or 448) - side
+  local size = U.size
+  if #U.wrap(s, w, size) * U.pitch(size) > h then size = 'small' end
+  local l, pitch = U.wrap(s, w, size), U.pitch(size)
+  local per = h // pitch
+  local n = math.max(1, (#l + per - 1) // per)
+  local part = math.min(G.part or 1, n)
   local b = panel(gg)
-  local x, w = U.look and 28 or 16, U.look and 424 or 448
-  if G.die and not told then b:die(x, TOP + (U.look and 28 or 18), G.die.d) end
-  local out = { { G.mode == 'told' and 'Go on' or 'So that is that', function() tick(); G.mode = G.mode == 'told' and 'act' or 'over' end, true } }
+  if die then b:die(x, y, die) end
+  local function on()
+    tick()
+    if part < n then G.part = part + 1 else G.part = 1; G.mode = G.mode == 'told' and 'act' or 'over' end
+  end
+  local out = { { part < n and 'Go on, ' .. part .. ' of ' .. n or G.mode == 'told' and 'Go on' or 'So that is that', on, true } }
   if U.look then Lk.foot(b, out) else U.buttons(b, out, U.FOOT) end
   b:draw(gg)
-  local side = G.die and not told and 76 or 0
-  fit(gg, x + side, TOP + (U.look and 28 or 18), w - side, 200, told and G.told or G.say or '')
+  for i = 1, per do
+    local t = l[(part - 1) * per + i]
+    if t then gg:text(x + side, y + (i - 1) * pitch + (pitch - kit.line_h(size)) // 2, t, { font = kit.font(size) }) end
+  end
+  U.hit(0, TOP, 480, U.FOOT - TOP, on)
 end
 -- the whole page. menu: what the heading does
 function G.draw(gg, menu)
@@ -1090,7 +1148,8 @@ function G.draw(gg, menu)
   else U.head(gg, G.def.title, 'Round ' .. (foes and S.round - 1 or S.round) .. (of and ', ' .. of or foes and ', their turn' or ', your turn'), menu) end
   local discs = {}
   if foes and not of then for _i, e in ipairs(G.events) do if e.x then discs[#discs + 1] = { e.x, e.y, e.n } end end end
-  local words = G.picture(gg, foes and shown() or S, { discs = discs }) and not foes and G.mode ~= 'last'
+  local yours = not foes and G.mode ~= 'last'
+  local words = G.picture(gg, foes and shown() or S, { discs = discs, me = yours and sel() and F.up(sel()) and sel() or nil }) and yours
   if foes then draw_foes(gg) elseif G.mode == 'more' then draw_more(gg) elseif G.mode == 'craft' then draw_craft(gg) elseif G.mode == 'speak' then draw_speak(gg) elseif G.mode == 'pick' then draw_pick(gg) elseif G.mode == 'last' or G.mode == 'told' then draw_last(gg) else draw_act(gg) end
   if words then draw_labels(gg, S) end         -- last, so that no ring lies across a word
 end
@@ -1102,6 +1161,6 @@ function G.place()
   local S = G.S
   if not S then return '' end
   if G.mode == 'read' then return 'read' .. S.round .. '.' .. Rd.place() end
-  return (G.mode or '') .. S.round .. '.' .. (G.leaf or 0) .. (G.step and 's' .. G.step or '') .. '.' .. (G.mode == 'act' and stamp_of(S) .. G.sel .. (G.plan and G.plan.name or '') or '')
+  return (G.mode or '') .. S.round .. '.' .. (G.leaf or 0) .. (G.part or 1) .. (G.step and 's' .. G.step or '') .. '.' .. (G.mode == 'act' and stamp_of(S) .. G.sel .. (G.plan and G.plan.name or '') or '')
 end
 return G
