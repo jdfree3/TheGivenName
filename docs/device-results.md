@@ -269,3 +269,24 @@ He asked for a way to step through the foes' turn. It is in Given Lab 0.6.3 and 
 | Fight on bone by day 485 ms, 1747 at worst. After dark, one page only, 1618 | The bone look is what costs time. The worst is the first page of a fight |
 
 Half of what a change of person cost on bone was the card: 17 small pieces read again at every tap, each looked up in a list of 47 KB. From 0.6.4 a name is looked up once, and small pieces are kept in memory, 80 KB at most. On the PC a change of person now reads nothing from the card after the first time. The reader has still to say what that is worth. The first page of a fight opens 14 files, and is the next thing to look at if it still feels slow.
+
+## Three photos of Given Lab 0.6.4, and Given Lab 0.6.5 (26 December 2026, 14:41)
+
+0.6.4 is 10.3 MB, and it installed. The full size ran to its end.
+
+| What it said | What it means |
+| --- | --- |
+| 48 of 48 pages opened. All of a page 377 ms as a rule, 673 at worst: words 115 to 141, picture 203 to 352 | Every one of these is a page from a scene that was not open, with a picture that was not there, which is the worst case. In a real scene the words are there already |
+| More code: 179 KB in 661 ms | Once, when an act begins. That can be hidden behind a title page |
+| Memory 1265 KB, then 1918 | The second code file costs 650 KB. This is how much the finished game holds before a fight |
+| An answer out of 1,300 in 362 ms | Good enough. It is asked for by typing, and nobody is waiting on the beat |
+| A save of 11 KB in 69 ms, and back in 24 | No trouble |
+| Most in a fight 3996 KB. Trouble: 578;124;0;ud not enough memory | **A panel of a fight was not drawn, once, for want of memory.** See below |
+| The Stone Guests, Pilot level 6, Ebb: won in 6 rounds, 3 min 33 s, 69 taps, 1 killed, 3 left, nobody under | His answers about it were not on the page: the page only knew of the first six fights. Mended in 0.6.5, and they are still in his save |
+| "From the top" ran over its button | Now "Page 1". Every label is measured by the tests |
+
+**Memory has a ceiling after all, near 4 MB.** The finished game itself needs about half of that. The rest was waste: Lua lets what is no longer wanted grow to about twice what is wanted before it clears it. And a long string, which every picture is made of, is refused at the ceiling without anything being cleared first. With a ceiling set, the PC loses a panel in the same way, with the same words.
+
+From 0.6.5 and The Given Name 0.4.7 the host clears up by itself (`H.tidy` in `engine/host.lua`): when a page is out and is being read, before a picture is made when little is left, and once more, with a second try, if there was still not enough. On the PC, in fights at the size of the finished game with all its code, the most ever held went from 6,014 KB to about 3,000, and nothing is lost with a ceiling of 3,000. (The PC counts about a fifth higher than the reader.) Clearing now happens while he reads and not while a page is drawn, so fights may also feel quicker. The Results page says how often it was done and how long it took at most.
+
+**What is slow now is reading the card.** A picture of 24 KB takes about 200 ms, in lines of 245 letters. The first page of a fight reads 700 such lines. The page called Room in 0.6.5 (Results, then Room) times other ways of reading, and finds the ceiling.

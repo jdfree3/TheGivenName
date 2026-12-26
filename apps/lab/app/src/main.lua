@@ -1,7 +1,7 @@
 -- Given Lab, Stage 3: a day on the Practice Shore, a yard to learn in, and two fights. Nothing here is from the story.
 -- The reader tests of Stage 0 are in the history at 0.0.1; their answers are in docs/device-results.md.
 local H, P, U, F, W, G, C = require('host'), require('pics'), require('ui'), require('fight'), require('words'), require('board'), require('cast')
-local Te, Fu = require('teach'), require('full')
+local Te, Fu, Card = require('teach'), require('full'), require('card')
 local B, T, L, D, Lk = require('book'), require('trip'), require('land'), require('day'), require('look')
 B.start = 'GA01'
 local VERSION = '@VERSION@'
@@ -476,7 +476,7 @@ end
 ------------------------------------------------------------------ home and results
 local function draw_home(gg)
   U.head(gg, 'Given Lab', 'The late rules', nil)
-  local y0 = U.para(gg, 28, 58, 424, Fu.have() and 'New: a portrait beside the board, and nothing that is said is cut off. The full size is mended. Please run it once more.' or 'New: foes can take their turn one by one. In the drill hall: four fights with a rule of their own, houses, and a fire where you choose who comes.') + 12
+  local y0 = U.para(gg, 28, 58, 424, Fu.have() and 'New: memory is cleared while you read, so that no fight runs out of it. Please open Results, press Room, and then Begin.' or 'New: foes can take their turn one by one. In the drill hall: four fights with a rule of their own, houses, and a fire where you choose who comes.') + 12
   local b = U.band('page', y0, 800 - y0)
   local l = {}
   local on = kept and kept:match('id="([%w_]+)"')
@@ -505,12 +505,20 @@ local function draw_home(gg)
   b:draw(gg); late(gg)
   U.right(gg, 464, 772, VERSION, 'small')
 end
--- how much more could be held: four kilobytes at a time, until it says no, and then all of it is let go
-local function room()
-  local t, n = {}, 0
-  local ok = pcall(function() for i = 1, 500 do t[i] = string.rep(string.char(i % 200 + 32), 4096 - 32) .. i; n = i end end)
-  t = nil
-  ANS.room = n * 4 .. ' KB' .. (ok and ', or a good deal,' or '')
+-- how much memory there is, and how the card is best read
+local function draw_room(gg)
+  U.head(gg, 'Room', 'Ten seconds', nil)
+  local y = 58
+  for _i, t in ipairs(ANS.room and { 'Memory: the ceiling is ' .. ANS.room .. '.', ANS.card and 'Reading: ' .. ANS.card .. '.', 'The same is on the Results page, to photograph.' } or
+    { 'Two questions for the reader. How much memory is there before it says no, and which way of reading the card is the quickest?', 'Press Begin and wait for the answer. If it closes the app, nothing is lost: please tell me that it did.' }) do y = U.para(gg, 20, y, 440, t, ANS.room and 'small' or nil) + 12 end
+  local b = U.band('page', 640, 160)
+  foot(b, { { 'Results', function() open('results') end }, { ANS.room and 'Again' or 'Begin', function()
+    ANS.room, ANS.card = nil, nil
+    H.dirty = true; H.flush()                   -- written down first
+    if Fu.have() then ANS.card = Card.ways() end
+    ANS.room = Card.room()
+  end, true, 1.4 } })
+  b:draw(gg)
 end
 -- a board of eight squares by six, to try with a finger. It is one picture, and nothing on it moves
 local BW = ',2.1,3.1,4.3,5.3,5.4,0.4,1.4,'              -- the houses on it
@@ -576,9 +584,12 @@ local function result_lines()
   if ANS.full then o[#o + 1] = 'Full size: ' .. ANS.full end
   if ANS.big then o[#o + 1] = 'Bigger board: ' .. ANS.big .. (ANS.bigsee and '. Told apart: ' .. ANS.bigsee:lower() or '') end
   local used = H.memory()
-  o[#o + 1] = 'Memory: ' .. (used and used .. ' KB in use' or 'not said') .. (ANS.peak and ', most in a fight ' .. ANS.peak or '') .. (ANS.room and ', room for another ' .. ANS.room or '') .. '.'
+  o[#o + 1] = 'Memory: ' .. (used and used .. ' KB in use' or 'not said') .. (ANS.peak and ', most in a fight ' .. ANS.peak or '') .. (ANS.room and ', the ceiling ' .. ANS.room or '') .. '. Cleared ' .. H.cleared .. (H.cleared == 1 and ' time' or ' times') .. ', ' .. math.floor(H.clear_ms) .. ' ms at most' .. (P.again and ', tried again ' .. P.again or '') .. '.'
+  if ANS.card then o[#o + 1] = 'Reading: ' .. ANS.card .. '.' end
   local a = {}
-  for _i, k in ipairs({ 'low', 'light', 'h_slip', 'h_low', 'h_light', 'h_sheet', 'h_under', 'h_stair' }) do if ANS['fun_' .. k] or ANS['long_' .. k] then a[#a + 1] = (k:sub(1, 2) == 'h_' and 'Hall, ' or '') .. C.title(k) .. ': fun ' .. (ANS['fun_' .. k] or '?') .. ', length ' .. (ANS['long_' .. k] or '?') end end
+  local asked = { 'low', 'light' }
+  for _i, k in ipairs(C.HALLS) do asked[#asked + 1] = 'h_' .. k end
+  for _i, k in ipairs(asked) do if ANS['fun_' .. k] or ANS['long_' .. k] then a[#a + 1] = (k:sub(1, 2) == 'h_' and 'Hall, ' or '') .. C.title(k) .. ': fun ' .. (ANS['fun_' .. k] or '?') .. ', length ' .. (ANS['long_' .. k] or '?') end end
   a[#a + 1] = 'Letters ' .. SET.size
   o[#o + 1] = table.concat(a, '. ')
   local lk = {}
@@ -588,9 +599,8 @@ local function result_lines()
       if n then lk[#lk + 1] = k .. (w == 'f' and ' fight ' or ' talk ') .. tonumber(sum) // tonumber(n) .. ' to ' .. worst end
     end
   end
-  if #lk > 0 or ANS.lk_keep then
-    o[#o + 1] = 'New look, ms, usual to worst: ' .. (#lk > 0 and table.concat(lk, ', ') or 'none') .. '. Shadows: day ' .. (ANS.lk_day or '?') .. ', dark ' .. (ANS.lk_dark or '?') .. ', clearing ' .. (ANS.lk_clear or '?') .. ' (now ' .. SET.clear .. '), taps ' .. (ANS.lk_quick or '?') .. ', keep ' .. (ANS.lk_keep or '?')
-  end
+  if #lk > 0 then o[#o + 1] = 'Fights and talk in this version, ms, usual to worst: ' .. table.concat(lk, ', ') .. '. First page of a fight ' .. (ANS.first or 'none yet') end
+  if ANS.lk_keep then o[#o + 1] = 'New look. Shadows: day ' .. (ANS.lk_day or '?') .. ', dark ' .. (ANS.lk_dark or '?') .. ', clearing ' .. (ANS.lk_clear or '?') .. ' (now ' .. SET.clear .. '), taps ' .. (ANS.lk_quick or '?') .. ', keep ' .. ANS.lk_keep end
   local t, n, sum, worst = {}, 0, 0, 0
   for _i, q in ipairs(H.turns) do if q.code == 'fight' then n = n + 1; sum = sum + q.draw; worst = math.max(worst, q.draw); t[#t + 1] = math.floor(q.wait + q.draw) end end
   o[#o + 1] = 'Board, ms: ' .. (n > 0 and table.concat(t, ' ') .. ', worst ' .. math.floor(worst) or 'none yet')
@@ -607,16 +617,16 @@ local function draw_results(gg)
     for _k, t in ipairs(l) do if n == rleaf then gg:text(14, y, t, { font = f }) end y = y + 23 end
     y = y + 5
   end
-  local b, k = U.band('page', 700, 100), { { 'Back', function() rleaf = 1; open('home') end }, { 'Room', function() room() end } }
+  local b, k = U.band('page', 700, 100), { { 'Back', function() rleaf = 1; open('home') end }, { 'Room', function() open('room') end } }
   if rleaf > n then rleaf = 1 end
-  if n > 1 then k[3] = { rleaf < n and 'The rest' or 'From the top', function() rleaf = rleaf % n + 1 end, rleaf < n } end
+  if n > 1 then k[3] = { rleaf < n and 'The rest' or 'Page 1', function() rleaf = rleaf % n + 1 end, rleaf < n } end
   foot(b, k)
   b:draw(gg)
   U.mid(gg, 0, 772, W0, n > 1 and 'A photo of each page, please. ' .. rleaf .. ' of ' .. n or 'Take a photo of this page, please.', 'small')
 end
 
 ------------------------------------------------------------------ wiring
-local DRAW = { big = draw_big, fire = draw_fire, speak = draw_speak, full = draw_full, hall = draw_hall, hall2 = draw_hall2, hallwho = draw_hallwho, salt = draw_salt, walk = draw_walk, home = draw_home, look = draw_look, saw = draw_saw, talk = draw_talk, intro = draw_intro, over = draw_over, help = draw_help, who = draw_who, results = draw_results, begin = draw_begin, day = function(gg) if L.screen == 'read' and B.page().kind == 'end' then draw_end(gg) else L.draw(gg) end end, yard = function(gg) Y.draw(gg) end,
+local DRAW = { room = draw_room, big = draw_big, fire = draw_fire, speak = draw_speak, full = draw_full, hall = draw_hall, hall2 = draw_hall2, hallwho = draw_hallwho, salt = draw_salt, walk = draw_walk, home = draw_home, look = draw_look, saw = draw_saw, talk = draw_talk, intro = draw_intro, over = draw_over, help = draw_help, who = draw_who, results = draw_results, begin = draw_begin, day = function(gg) if L.screen == 'read' and B.page().kind == 'end' then draw_end(gg) else L.draw(gg) end end, yard = function(gg) Y.draw(gg) end,
   fight = function(gg) G.draw(gg, function() Te.sure = false; screen = 'help' end) end }
 function open(name)
   if name == 'home' and G.S and (dayfight or not G.S.over) then   -- one from the day counts even if it was put down at the end
@@ -648,6 +658,7 @@ H.start({
     elseif screen == 'hall2' or screen == 'salt' then open('hall')
     elseif screen == 'walk' or screen == 'fire' then open('hall2')
     elseif screen == 'speak' then screen = 'fire'
+    elseif screen == 'room' then open('results')
     elseif screen == 'talk' or screen == 'saw' then open('look')
     else open('home') end
     return true
@@ -660,6 +671,9 @@ H.start({
   noted = function(l)
     if l.code == 'fight' then local m = H.memory(); if m and m > (tonumber(ANS.peak) or 0) then ANS.peak = m end end
     if l.code ~= 'fight' and l.code ~= 'talk' then return end
+    if G.fresh and l.code == 'fight' then       -- the first page of a fight is made of everything at once: it is counted by itself
+      G.fresh = nil; ANS.first = (ANS.first and ANS.first .. ' ' or ''):sub(-24) .. math.floor(l.wait + l.draw) return
+    end
     local k = 'ms_' .. (l.look == 'n' and 'dark' or l.look == 'd' and 'day' or 'plain') .. l.code:sub(1, 1)
     local n, sum, worst = (ANS[k] or ''):match('^(%d+)/(%d+)/(%d+)$')
     local ms = math.floor(l.wait + l.draw)
@@ -692,8 +706,13 @@ function on_load()
       hall_read(k.hall, k)
       if k.clear == 'white' or k.clear == 'black' then SET.clear = k.clear end
       for a, v in pairs(k) do local n = a:match('^a_([%w_]+)$'); if n then ANS[n] = v end end
+      if ANS.ver ~= VERSION then               -- times and memory are of one version only
+        for a in pairs(ANS) do if a:sub(1, 3) == 'ms_' then ANS[a] = nil end end
+        ANS.peak, ANS.first, ANS.room, ANS.card = nil, nil, nil, nil
+      end
       for i = 1, 8 do LOG[#LOG + 1] = k['log' .. i] end
     end
+    ANS.ver = VERSION
     U.set_size(SET.size); B.set.size = SET.size
     W.load('words.txt')
     local t = kit.read('fight.txt')

@@ -411,7 +411,7 @@ function G.begin(def, depth, seed, party)
   changed()
   G.def, G.mode, G.say, G.sure, G.events = def, 'act', nil, false, nil
   G.plan = nil
-  G.time, G.since, G.taps = 0, H.now(), 0
+  G.time, G.since, G.taps, G.fresh = 0, H.now(), 0, true
   G.sel = first_ready(G.S).id
   G.tgt = nil
   aim()
@@ -432,7 +432,7 @@ function G.resume(def, text)
   changed()
   G.plan = nil
   G.S, G.def, G.mode, G.say, G.sure, G.events = S, def, S.over and 'over' or 'act', nil, false, nil
-  G.time, G.since, G.taps = S.time or 0, H.now(), S.taps or 0
+  G.time, G.since, G.taps, G.fresh = S.time or 0, H.now(), S.taps or 0, true
   local u = S.sel and S.units[S.sel]
   G.sel = u and F.up(u) and u.id or (first_ready(S) or S.units[1]).id
   G.tgt = nil

@@ -273,6 +273,7 @@ function U.buttons(b, list, y, h, x, w, gap)
     local bw = right - at
     if k[3] then b:frame(at, y, bw, h, 2, 5) else b:frame(at, y, bw, h, 1, 3) end
     b:write(26, at, y + h // 2 + (k[5] and -3 or 9), k[1], 'c', bw)
+    if (R.width(26, k[1]) or 0) > bw - 10 then U.long = k[1] end      -- the tests look at this
     if k[5] then subs[#subs + 1] = { at, y + h // 2 + 1, bw, k[5] } end
     U.hit(at, y, bw, h, k[2])
     at = right + gap

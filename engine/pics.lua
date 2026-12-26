@@ -237,7 +237,14 @@ function P.show(gg, slot, key, x, y, build)
     pcall(function() ctx.budget:extend() end)
     drop(slot)                               -- it was drawn in an earlier frame, so its memory can go first
     room()
-    local ok, img = pcall(function() return P.decode(build()) end)
+    if P.tidy then P.tidy() end
+    local function make() return P.decode(build()) end
+    local ok, img = pcall(make)
+    if not ok and P.relief and tostring(img):find('not enough memory', 1, true) then      -- not enough room: let go of what can be, and again
+      small, held = {}, 0
+      P.relief(); P.again = (P.again or 0) + 1
+      ok, img = pcall(make)
+    end
     if not ok then
       P.fails = P.fails + 1
       P.why = tostring(key):sub(1, 12) .. ' ' .. tostring(img):gsub('^.-:%d+: ', '')

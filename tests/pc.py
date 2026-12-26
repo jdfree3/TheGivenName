@@ -31,7 +31,7 @@ ctx = {
   input = { text = function(_, o, fn) pykeyboard(o.title, o.text, fn) end },
   budget = { extend = function() end },
   perf = { info = function() return { heap_used = 412345, heap_free = 611000, fps = 2 } end },
-  package = {}, gc = { count = function() return GCC and GCC('count') * 1024 or 1126594 end, collect = function() end },
+  package = {}, gc = { count = function() return pycount() end, collect = function() pycollect() end },
 }
 collectgarbage = nil
 utf8 = nil
@@ -44,14 +44,16 @@ __TEST = {}
 YOU = re.compile(r'\bYou (has|is|was|does|goes|gets|takes|adds|gives|puts|keeps|carries|needs|wears|stands|falls|comes|says|misses|holds|throws)\b.{0,30}')
 
 class PC:
-    def __init__(self, build, native=(), quotes=True, fail_images=False, refuse=(), store=None, start=100000, lose=False, busy=0):
+    def __init__(self, build, native=(), quotes=True, fail_images=False, refuse=(), store=None, start=100000, lose=False, busy=0, room=0):
         self.build, self.fail_images, self.refuse = build, fail_images, set(refuse)
         self.now, self.timers, self.store = start, [], store if store is not None else {}
         self.want, self.until, self.lose, self.busy = False, 0, lose, busy
         self.frames, self.lost, self.writes, self.kb, self.quotes = 0, 0, 0, None, quotes
         self.ops, self.imgs, self.alive, self.most, self.readers, self.kbd_answer = [], {}, set(), 0, 0, None
         self.most_ops = 0
-        self.L = L = lua55.LuaRuntime(unpack_returned_tuples=True, encoding='latin-1')
+        # room: KB the app may have before it is told there is not enough. The reader's own ceiling is near 4 MB (26 December 2026)
+        self.L = L = lua55.LuaRuntime(unpack_returned_tuples=True, encoding='latin-1', max_memory=room * 1024 or 1 << 30)
+        self.collects, self.peak = 0, 0
         g = self.G = L.globals()
         self.fonts = {k: ImageFont.truetype(SERIF, v) for k, v in PX.items()}
         self.fonts2 = {k: ImageFont.truetype(SERIF, v * 2) for k, v in PX.items()}
@@ -59,6 +61,8 @@ class PC:
         g.rec = lambda *a: self.ops.append(a)
         g.pymeasure, g.pyinv, g.pyafter, g.pynow = self._measure, self._inv, self._after, lambda: self.now
         g.pyrequire, g.pystore, g.pyload, g.pydecode, g.pykeyboard = self._require, self._write, lambda n: self.store.get(n), self._decode, self._keyboard
+        def collect(): self.collects += 1; L.gccollect()
+        g.pycount, g.pycollect = L.get_memory_used, collect
         L.execute(CTX)
         c = L.eval('ctx')
         c.package.open_text, c.package.read_text = self._open, self._read_text
@@ -156,6 +160,7 @@ class PC:
     def frame(self):
         del self.ops[:]
         self.G.on_draw(self.G.ctx, self.G.gg)
+        self.peak = max(self.peak, self.L.get_memory_used() // 1024)
         for op in self.ops:
             if op[0] == 'image':
                 assert int(op[1]['id']) in self.alive, 'a released picture was drawn'
@@ -244,6 +249,7 @@ class PC:
         assert not H.drawerr, H.drawerr
         G = self.api.G
         assert not (G and G.long), 'too wide for its bone: %s' % G.long
+        assert not self.api.U.long, 'too wide for its button: %s' % self.api.U.long
         wrong = YOU.search(self.words())
         assert not wrong, 'the player with somebody else\'s verb: ' + wrong.group(0)
 

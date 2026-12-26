@@ -98,4 +98,8 @@ def add(build, pk, sc):
     # (the numbers have a file to themselves: among lines all of one length the packer drops the one that is not)
     (Path(build) / 'data/full.txt').write_text('\n'.join('%s %s' % q for q in pick) + '\n')
     (Path(build) / 'data/fullby.txt').write_text('%d %d %d\n' % (scenes.count(sc) + scenes.count(made), len(pages) + sum(len(s['pages']) for s in sc.values()), len(pk.idx)))
+    # the same 24 KB in longer lines, to see whether it is the lines or the letters that take the time (app/src/card.lua)
+    letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
+    for n, wide, rows in ((2, 2000, 12), (8, 8000, 3)):
+        (Path(build) / ('data/zl%d.txt' % n)).write_text(''.join(''.join(rnd.choices(letters, k=wide)) + '\n' for _ in range(rows)))
     return {**sc, **made}

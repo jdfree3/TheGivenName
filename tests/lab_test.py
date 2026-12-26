@@ -109,7 +109,7 @@ DICE = {'yours': 0, 'theirs': 0}
 
 
 READ, LOST = [0], set()
-def bare(h, S): return re.sub(r'(time|taps|sel)=[\d.]+', '', h.api.F.pack(S))     # a fight, but for the clock
+def bare(h, S): return re.sub(r'(time|taps|sel)=[\d.]+;?', '', h.api.F.pack(S))     # a fight, but for the clock
 
 
 def play(h, rnd, steps, costs=None):
@@ -122,7 +122,7 @@ def play(h, rnd, steps, costs=None):
         if m in ('act', 'more') and len(A.U.holds) and rnd.random() < .06:    # reads about something. The fight waits
             q = rnd.choice(list(A.U.holds.values())); was = bare(h, G.S)
             h.hold(int(q[1] + rnd.random() * q[3]), int(q[2] + rnd.random() * q[4]), says=rnd.random() < .7)
-            if G.mode == 'read': READ[0] += 1; assert bare(h, G.S) == was, 'reading changed something'
+            if G.mode == 'read': READ[0] += 1; now = bare(h, G.S); assert now == was, 'reading changed something: ' + next((was[max(0, i - 60):i + 60] + ' -> ' + now[max(0, i - 60):i + 60] for i in range(min(len(was), len(now))) if was[i] != now[i]), 'length')
             continue
         if m == 'act':
             r = rnd.random()
@@ -309,7 +309,7 @@ def look():
     h.tap(100, 20); q = [q for q in A.U.hits.values() if 640 < q[2] < 700]; assert len(q) == 2
     for size in ('small', 'medium'):                # the page under the heading clears its own buttons
         A.U.set_size(size); A.H.refresh(True); h.run(1500); assert max(op[2] for op in h.panel if op[0] == 'text' and op[2] < 700) < 626
-    A.open('results'); A.H.refresh(True); h.run(1500); h.shot(); assert 'New look' in h.words(), h.words()
+    A.open('results'); A.H.refresh(True); h.run(1500); h.shot(); assert 'Fights and talk' in h.words(), h.words()
     A.open('home'); A.H.refresh(True); h.run(1500)
     A.G.S = None; A.intro('low'); A.H.refresh(True); h.run(1500); press(h, -1); assert G.S.look is None and ink(h.shot()) < 90, 'the other fights stay plain'
     print('the new look: %d pages of talk, both hours, both sizes, empty frames only where asked for' % pages)
@@ -575,6 +575,28 @@ def said():
         assert A.screen() == 'fight'; all_is_said(h)
 
 
+def room():
+    """the ceiling, met in a fight on purpose: at the size of the finished game, with all its code, nothing may be lost in two thirds of
+    what the reader has. And the page that measures the ceiling and the card"""
+    for cap in (0, 4000, 3300, 3000):
+        h = PC(BUILD, native=ALL, room=cap); A = h.api; rnd = random.Random(cap); H = A.HALL()
+        if (Path(BUILD) / 'ballast.lua').exists(): h.L.execute("BALLAST = pyrequire('ballast')")
+        for f in ('guests', 'stair', 'lend'):
+            H.fight, H.friends, H.depth, H.level, H.trade, H.way = f, 2, 2, 6, 'pilot', 'chart'
+            A.hour(rnd.choice('dn')); A.hall_go(); A.H.refresh(True); h.run(1500)
+            for _ in range(3): play(h, rnd, 10); h.trouble(); assert not A.P.why, (cap, A.P.why)
+            A.G.S = None; A.open('home'); A.H.refresh(True); h.run(1500)
+        assert h.peak < 3700, h.peak
+        print('room for %s KB: %d at most, cleared %d times, tried again %s' % (cap or 'any', h.peak, h.collects, A.P.again or 0))
+    h = PC(BUILD, native=ALL, room=6000); A = h.api
+    A.open('results'); A.H.refresh(True); h.run(1500); press(h, 2); assert A.screen() == 'room'; h.shot(); press(h, -1); h.run(1500); h.trouble(); h.shot()
+    near = int(re.search(r'near (\d+) KB', A.ANS.room)[1]); assert 5500 < near <= 6000, A.ANS.room
+    if A.ANS.card: assert 'as now 0 ms for 23 KB' in A.ANS.card and '8 KB lines 0 ms for 23 KB' in A.ANS.card, A.ANS.card
+    A.open('results'); A.H.refresh(True); h.run(1500); h.trouble(); h.shot(); assert 'the ceiling near' in h.words()
+    store = dict(h.store); store['lab.txt'] = store['lab.txt'].replace('a_ver=', 'a_ver=0').replace('a_room=', 'a_peak=9\na_room=')
+    h = PC(BUILD, native=ALL, store=store); assert not h.api.ANS.peak and not h.api.ANS.room, 'numbers of another version are dropped'
+
+
 def late():
     """a fault in something put off for later is written on the page: it does not close the app (0.6.1 was closed by one)"""
     h = PC(BUILD, native=ALL); A = h.api
@@ -687,7 +709,7 @@ def poses():
 if __name__ == '__main__':
     q = sys.argv[1:] == ['quick']
     t = time.time()
-    words(); terms(); yard(); moved(4 if q else 10); look(); touching(); bases(); poses(); five(); stepped(10 if q else 30); hall(10 if q else 40); fights(6 if q else 30); full(); said(); late(); print('dice shown: %(yours)d of yours, %(theirs)d of theirs' % DICE, '; read about something %d times' % READ[0])
+    words(); terms(); yard(); moved(4 if q else 10); look(); touching(); bases(); poses(); five(); stepped(10 if q else 30); hall(10 if q else 40); fights(6 if q else 30); full(); said(); room(); late(); print('dice shown: %(yours)d of yours, %(theirs)d of theirs' % DICE, '; read about something %d times' % READ[0])
     for s in range(1 if q else 4): wild(300 if q else 1000, s, native=ALL if s else ())
     wild(200, 9, fail_images=True); wild(200, 10, refuse=['seek'])
     slow(100 if q else 200)
