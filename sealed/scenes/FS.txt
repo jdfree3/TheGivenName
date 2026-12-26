@@ -93,7 +93,7 @@ Merrin has found everybody somewhere to sit. It has taken some doing, because th
 * “Do you know the name Sorrel Hythe?” | 10 | if !read_log
 * “Where is your father now?” | 11 | if !asked_father
 * “What do you do for water, up here?” | 12 | if !dew
-* Wait for dusk with her, and see it lit. | 14 | if !late | set hour 18
+* Wait for dusk with her, and see it lit. | 14 | if !late | set till 18
 * “Is it time to light the lamp?” | 14 | if late
 .covered
 
@@ -355,7 +355,7 @@ At the foot of the ladder she stops, with one shoe on the salt.
 
 “It is very flat,” says Merrin Lisk.
 .set join_merrin 1 sow_done 1 level +1 note_merrin 1
-.item Everybody is a little better at this than they were | Level 2. Two more life each, and a surer hand.
+.item Level 2 | Two more life for each of you, and a surer hand.
 .turn 40 Give her a minute
 
 .plate lantern

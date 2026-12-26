@@ -161,6 +161,8 @@ def check(scenes, pics=None, start=('0A01',), known=()):
             plain = t.split('\t')[0] if k in 'c' else t
             if re.search('[\u2013\u2014]|(?<=\\w)-(?=\\w)| - ', plain):
                 bad.append((p['code'], 'dash'))
+            if k == 'i' and len(plain.split('\t')[0]) > 30:
+                bad.append((p['code'], 'long name for a thing'))
             if '!' in plain and k in 'plic=':
                 bad.append((p['code'], 'exclamation mark'))
             if re.search('["\']', plain) and k in 'plic=?':

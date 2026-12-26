@@ -310,7 +310,7 @@ def telling(k, seen, real=False, first_time=False):
             new = [p for p in ok if not S.seen[p]]
             if L.about().on and first(T.can_walk(L.about().on)): r = foot[-1]
             elif ok:
-                p = T.D.places[rnd.choice(new or ok)]
+                p = T.D.places[rnd.choice(new) if new else ok[-1] if rnd.random() < .5 else rnd.choice(ok)]      # sooner or later they go on
                 h.tap(int(p.x), int(p.y) + 46); taps += 1; continue
             else: h.key('back', 1500); h.trouble(); taps += 1; done -= {x for x in done if x[1] == 'chart'}; continue
         elif at in ('read', 'roll'): r = foot[-1] if foot and rnd.random() < .8 else rnd.choice(foot or hits)

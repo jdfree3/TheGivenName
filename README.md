@@ -4,7 +4,7 @@ A fantasy CRPG for the Xteink X4 Pro, played as an illustrated book. The sea has
 
 ![Title page](docs/images/title-page-a-ship-aground.png)
 
-**Status:** Stages 0 and 1 passed on the reader on 24 December 2026, and Stage 2, the first fights, on 25 December. Stage 3, a whole invented day, is in Given Lab 0.3.8 and has passed, with a new look for the pages on trial beside it. See the [build process](docs/build-process.md).
+**Status:** Stages 0 and 1 passed on the reader on 24 December 2026, and Stage 2, the first fights, on 25 December. Stage 3, a whole invented day, is in Given Lab 0.3.8 and has passed, with a new look for the pages on trial beside it. Stage 4, the real first ninety minutes, is in The Given Name 0.4.0 and is waiting to be played. See the [build process](docs/build-process.md).
 
 ## Josh: what is safe to open
 

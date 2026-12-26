@@ -338,7 +338,7 @@ A thin man puts down a tray of buttons that he was selling. A little girl lets g
 ?jory_cold Jory looks at you. He is supposed to have a cold.
 ?!jory_cold&!p_drowned “It is only until the morning,” says Jory. “I do not sleep much, anyhow. I lie there.”
 ?!jory_cold&p_drowned “That is us,” says Jory, and picks up your bag as well as his own.
-.set hour 21
+.set till 21
 * Go out, and sit on the other side of the gate with him. | 41 | set sat_out 1 re_jory +2
 * Hide in the loft, under the pepper sacks. | 42 | check grace sneak 11 43 | set hid_jory 1
 * “We will see you in the morning.” | 44 | if !p_drowned | set shut_out 1
@@ -347,7 +347,7 @@ A thin man puts down a tray of buttons that he was selling. A little girl lets g
 It is long past the bell. Through the gate you can see a bench on the other side, with a good many people on it, in the dark. The tallest of them is Jory. He puts up a hand.
 
 He is not cross. He is only showing you where he is.
-.set hour 21
+.set till 21
 * Go out, and sit there with him. | 41 | set sat_out 1 re_jory +2
 * Bring him in, and hide in the loft, under the pepper sacks. | 42 | check grace sneak 11 43 | set hid_jory 1
 * Wave good night. | 45 | if !p_drowned | set shut_out 1

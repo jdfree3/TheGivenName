@@ -231,6 +231,7 @@ B.hook.set = function(k, v, more)
   local S = T.S
   if not S then return false end
   if k == 'level' then T.rise(v) return true end
+  if k == 'till' then S.hour = max(S.hour, v) return true end      -- it takes until then, unless it is later already
   if PLAIN[k] then
     S[k] = max(0, more and S[k] + v or v)
     if k == 'pennies' then S.pennies = min(3, S.pennies) end

@@ -203,12 +203,14 @@ She talks about the price of rope for the whole of the way down. She has never b
 .turn 22
 
 .page 22
+It has got late. Every ring has a long shadow, with a hole in it.
+
 The book is lying open on the desk. It is not about rings. It is the other book, the big one. “Given,” it says, at the top of the page, and there is a line for every year, with what each of them had on them when they came.
 
 “A comb. A pipe, lit. Two letters, not sent. A bird, let go. A loaf.” It goes on like that for four hundred and nine lines. Everybody took something.
 
 The last line has a date, and a good, black, ruled space. There is nothing in it.
-.set note_blank 1 saw_blank 1
+.set note_blank 1 saw_blank 1 till 17
 .turn 23
 
 .page 23

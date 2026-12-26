@@ -37,10 +37,12 @@ local function read() back = nil; to('read') end
 L.read = read
 
 ------------------------------------------------------------------ typing
+local function short(s, n) while #R.letters(s) > n do s = kit.drop_last(s) end return s end    -- a long word would leave the paper
 local function ask(title, fn)
   local ok, e = pcall(function()
     ctx.input:text({ title = title, text = '' }, function(_c, s)
-      s = tostring(s or ''):gsub('[%c|{}=]', ' '):gsub('^ +', ''):gsub(' +$', ''):gsub('  +', ' '):sub(1, 40)
+      s = tostring(s or ''):gsub('[%c|{}=]', ' '):gsub('^ +', ''):gsub(' +$', ''):gsub('  +', ' ')
+      s = short(s:sub(1, 160), 40)
       if s ~= '' then
         fn(s)
         B.forget(); H.dirty = true; H.refresh(true)
@@ -90,7 +92,7 @@ local function say_name(id)
     for _i, q in ipairs(T.D.says[id]) do
       if q[1] == '*' or T.hears(s, q[1], T.S.depth == 3) then
         L.heard('said ' .. T.plain(s))
-        T.S.told = T.S.told or {}; T.S.told[id], T.S.said = s, s      -- {said} on the page
+        T.S.told = T.S.told or {}; T.S.said = short(s, 16); T.S.told[id] = T.S.said      -- {said} on the page
         if not T.D.first then B.S.mark = s end
         B.go(q[2]); read()
         return
@@ -633,7 +635,7 @@ local function draw_lesson(gg)
   local l = X.id and T.D.lessons[X.id]
   U.head(gg, l and l.title or 'How it is done', '', nil)
   local y = TOP + 16
-  y = U.para(gg, 20, y, 440, l and l.text or 'There is nothing under \u{201C}' .. X.said .. '\u{201D}. Try one of the words from the list, or a smaller one.') + 14
+  y = U.para(gg, 20, y, 440, l and l.text or 'There is nothing under \u{201C}' .. short(X.said, 16) .. '\u{201D}. Try one of the words from the list, or a smaller one.') + 14
   if l and l.more then U.para(gg, 20, y, 440, l.more) end
   local b = U.band('page', 700, 100)
   U.buttons(b, { { 'Back', function() if X.said then to('lessons') else go_back() end end } }, FOOT)
@@ -642,7 +644,7 @@ end
 
 ------------------------------------------------------------------ an answer to something you asked
 local function draw_answer(gg)
-  U.head(gg, X.name, 'Asked: ' .. (#X.said > 16 and X.said:sub(1, 15) .. '\u{2026}' or X.said), nil)
+  U.head(gg, X.name, 'Asked: ' .. (#R.letters(X.said) > 16 and short(X.said, 15) .. '\u{2026}' or X.said), nil)
   if X.face then P.pic(gg, 'face', X.face, 14, TOP + 10) end
   local y, pitch = TOP + 20, U.pitch()
   local by = X.face and math.ceil((TOP + 224 - y) / pitch) or 0

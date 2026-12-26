@@ -5,6 +5,8 @@
 * `03.md` the script: house style, the opening, samples, one ending
 * `04.md` the first build plan, with plot in it. `docs/build-process.md` replaces its milestones. Its table of lessons from earlier apps, scene file format and content counts still stand
 * `scenes/` the pages of the game as they are played, one file a scene, named by scene code. The format is in `engine/README.md`
+* `05.md` the plan for Stage 4, scene by scene, and what hurts on a second reading
+* `data/` what the game is made of besides its pages: `1.lua` who goes and the fights, `2.lua` places, goods, roads, camp, lessons and what the recap says, `3.lua` the yard, `asks.txt` what people know, `journal.txt`, `pics.txt` which picture is which, `test.txt` what the open tests must not say themselves
 * `terms.txt` words that must not appear outside this folder, read by `tools/check_seal.py`
 * `decisions.md` plot decisions made without Josh, with reasons
 * pictures used by these files are in `workshop/images` once the archive is open
@@ -15,6 +17,7 @@
 * `art/` C ray marcher (`eng.h`) that prints true one bit wood engravings. `cast.c` masks, `plates.c` places, `spr.c` board figures, `title.c`, `board.py` and `yard.py` battle boards, `map.py`, `initials.py`, `sheet.py` for contact sheets. Build with `gcc -O3 -march=native -ffast-math -fopenmp cast.c -o cast -lm`, run as `K=0 ./cast out.pgm 3`
 * `art/iso.py` draws the fighting board, the ground on it, and every figure turned both ways
 * `art/lab.c`, `art/things.c` and `art/labart.py` draw the Practice Shore for Given Lab. Nothing in them is plot
+* `art/shelf.c`, `art/folk.h` and `art/shelf.py` draw the plates of Stage 4. Its four new masks are K 19 to 22 in `cast.c`
 * `canvas/` `mk.py` and `ink.py` write every mockup into `canvas/project`. `prev.py NAME` draws one, `play.py` runs one with real clicks
 * `img/` finished pictures. `out/d/*.json` are the maps that bend a drawing onto a tilted mask (`GRID=file ./cast x`)
 * `canvas/ids.txt` picture names and their ids on the live canvas

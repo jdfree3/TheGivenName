@@ -16,6 +16,7 @@ Shared by both apps. `apps/*/prebuild.py` copies these modules into the build, s
 | `gear.lua` | What a thing in the hand, on the back or on the cord does in a fight |
 | `fight.lua` | The rules of a fight. No drawing and no words, so bots can play it. A fight is a plain table that can be saved as it stands |
 | `foes.lua` | What each kind of foe means to do, does, and can be told |
+| `teach.lua` | The yard where fighting is learned, and the pages behind the heading of a fight. The words of the yard come from the app |
 | `words.lua` | What happened, as sentences. The foes' own lines come from a `words.txt` |
 | `board.lua` | The board, your turn, and theirs as a numbered plate |
 | `look.lua` | The bone look, on trial in the Lab. `U.look` is `'d'`, `'n'` or nil for the plain page. A fight keeps its own in `S.look` |
@@ -25,7 +26,8 @@ Shared by both apps. `apps/*/prebuild.py` copies these modules into the build, s
 
 ## Scene files
 
-The game's live in `sealed/scenes` and are packed at build time, so none of its text is in the open part of the repo.
+The game's live in `sealed/scenes`, and its people, places and goods in `sealed/data`. All of it is packed at build time, so none of its text is in
+the open part of the repo.
 The Lab's invented day is in `apps/lab/scenes`.
 
 ```
@@ -56,17 +58,23 @@ With `trip.lua` a scene can do more:
 * The barrel | 09 | if !barrel_done | at 388 242          the number is put on the picture as well
 * Carry him. | 04 | check brawn haul 15 05 | help tam.rope    attribute, knack, number, page for failing.
                                What is added is worked out on the day. help: people, things, or flags
-.set water +4 hour +1 own_rope 1 note_pell 1 life_tam -4    not flags, but the real thing. See trip.lua
+.set water +4 hour +1 own_rope 1 note_pell 1 life_tam -4    not flags, but the real thing. `till 17` waits for an hour that has not come yet. See trip.lua
 ```
 
 Ways on that are not pages: `ON` (whatever is due next, or the place itself), `chart`, `camp`, `ask:who`, `say:where`,
 `shop:whose`, `fight:which`. Conditions can use `water>7`, `hour>17`, `late`, `flooded`, `poorly`, `own_rope`, `at_gate`,
-`been_wreck` and `heard_name`. `.covered` says that the conditions on a page's choices leave nobody out.
+`been_wreck`, `with_who` and `heard_name`. A page may have several `.set` lines, and all of them count. `.covered` says that the conditions on a page's choices leave nobody out.
 
-An app gives `T.D`: places, legs, goods, shops, fights and lessons, as in `apps/lab/app/src/day.lua`. What people know is in
+An app gives `T.D`: places, legs, goods, shops, fights and lessons, as in `apps/lab/app/src/day.lua`. It may also give `first` (who is there at
+the start; the rest come with `.set join_who 1`), `make(S)` (builds the people from the save and the level), `cycle` (days come round), `parched`
+(life lost for each hour without water), and functions for `road`, `camp` and `night`. A place may have `when` (a condition for being on the chart)
+and `roof` (no camp there). What people know is in
 `asks.txt` (who, words, what it sets, text), and the journal is in `journal.txt`.
 
-`{name}` and `{mark}` are filled in. Pages with `kind=` are drawn by code and take their words from `.tag` lines.
+A picture that was on the page before gives way to the words when there is not room for both, so a scene shows its plate once and then reads
+as text. `B.hook.plate` can swap a plate for one that is still true.
+
+`{name}` and `{mark}` are filled in, and so is `{said}`, the last thing typed at a `say:`. Pages with `kind=` are drawn by code and take their words from `.tag` lines.
 A page code is the scene and the page together: `9Z01`. Codes never change once a build has shipped, because
 saves and notes point at them.
 
@@ -91,6 +99,8 @@ step ahead, `good` uses everything, `talker` never strikes, `random` is random. 
 `python3 tests/given_test.py`, `python3 tests/lab_test.py` and `python3 tests/day_test.py` run on `tests/pc.py`, a pretend reader with the
 device's font sizes, one reader at a time, at most eight pictures, and a panel that can be slow and lose redraws.
 Text that leaves the paper, lies on other text or lies under a picture stops the test.
+`python3 tests/shelf_test.py` does the same for the game from the first morning on, and plays whole tellings. `python3 tests/shelf_fights.py 200` plays
+bots through its fights with whoever would be there by then. Both print codes and numbers only.
 `python3 tests/previews.py` makes the preview pictures from safe screens only.
 
 ## Building

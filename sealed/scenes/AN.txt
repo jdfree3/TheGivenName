@@ -10,7 +10,7 @@ Every ship that ever sheltered here, and had to leave in a hurry, left something
 Merrin has stopped at the first one. She rubs the rust with her thumb until there are some letters.
 
 “Perseverance,” says Merrin. “She used to blink at me. Two long and one short.” She looks along the row. “I have done most of these,” she says. “I never knew what they were sitting on.”
-.set hour 18
+.set till 18
 .turn 02
 
 .page 02
