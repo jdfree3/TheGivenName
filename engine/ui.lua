@@ -9,10 +9,20 @@ U.size = BODY
 local PITCH = { small = 26, medium = 31, large = 37 }
 function U.pitch(f) return PITCH[f or U.size] or 26 end
 function U.set_size(s) if U.size ~= s then U.size = s; U.reset() end end
+-- where words go: l, r their left and right edges, w between them, y the top of what is under the heading, low the last row.
+-- On bone (look 'd' by day, 'n' after dark, nil for the plain page) all of it is a little narrower. U.Lk is look.lua
+function U.set_look(v)
+  U.look = v
+  if v then U.l, U.w, U.r, U.y, U.low = 28, 424, 452, 62, 716 else U.l, U.w, U.r, U.y, U.low = 20, 440, 460, 46, 712 end
+end
+U.set_look(nil)
 
 ------------------------------------------------------------------ taps
-function U.begin(gg) gg:clear(0); if not U.look then U.forget_strips() end; U.hits, U.holds = {}, {}; P.begin() end
-function U.finish() P.sweep(); P.rest() end
+-- on bone the words wait until what lies under them has been drawn: U.wait holds them
+function U.begin(gg) U.wait = nil; gg:clear(0); if not U.look then U.forget_strips() end; U.hits, U.holds = {}, {}; P.begin() end
+local function flush() local l = U.wait; U.wait = nil; for _i, f in ipairs(l or {}) do f() end end
+function U.finish() flush(); P.sweep(); P.rest() end
+function U.later(fn) if U.wait then U.wait[#U.wait + 1] = fn else fn() end end
 function U.hit(x, y, w, h, fn) local l = U.hits; l[#l + 1] = { x, y, w, h, fn } end
 -- a finger that stays down: something to read about whatever is under it
 function U.held(x, y, w, h, fn) local l = U.holds; l[#l + 1] = { x, y, w, h, fn } end
@@ -64,6 +74,7 @@ end
 -- the reader's line box is 20 px for small; centre it in our pitch
 function U.line(gg, x, y, s, fname)
   fname = fname or U.size
+  if U.wait then U.wait[#U.wait + 1] = function() U.line(gg, x, y, s, fname) end return end
   gg:text(x, y + (U.pitch(fname) - kit.line_h(fname)) // 2, s, { font = kit.font(fname) })
 end
 function U.right(gg, x, y, s, fname) U.line(gg, x - kit.width(kit.font(fname or U.size), U.q(s)), y, U.q(s), fname) end
@@ -86,6 +97,8 @@ function B:write(size, x, base, s, align, w, white) op(self, 't', size, x, base,
 function B:stamp(name, x, y) op(self, 's', name, x, y) end
 -- what lies under all of it: stored strips, { name, first row, rows } from the top down
 function B:under(list) self.base = list end
+-- strokes of a pen, d wide; ver: a name for them that changes when they do
+function B:pen(ver, list, d, white) self.pens = self.pens or {}; self.pens[#self.pens + 1] = list; op(self, 'k', ver, #self.pens, d, white and 1 or 0) end
 function B:disc(x, y, d, white) op(self, 'd', x, y, d, white and 1 or 0) end
 -- a small die with a number on it: white and 62 across for one of yours, black and 48 across for one of theirs
 function B:die(x, y, n, theirs) op(self, 'n', x, y, n, theirs and 1 or 0) end
@@ -114,20 +127,56 @@ local function plain_text(gg, o)
   if o[6] == 'c' then x = x + (o[7] - w) // 2 elseif o[6] == 'r' then x = x - w end
   gg:text(x, o[4] - kit.line_h(fname) * 4 // 5, o[5], { font = f })
 end
--- small bands that come back often (one a hero in a fight) are kept as bytes, ten at most: about 60 KB
+-- small bands that come back often (one a hero in a fight) are kept as bytes, seven at most: about 45 KB
 local kept, order = {}, {}
-local strips, nstrips = {}, {}                -- the last few stored strips, unpacked: about 40 KB, and only while the bone look is on
-function U.forget_strips() if #nstrips > 0 then strips, nstrips = {}, {} end end
-function U.forget_bands() kept, order = {}, {}; strips, nstrips = {}, {} end
+local strips, nstrips, heavy = {}, {}, 0      -- the last few stored strips, unpacked: 32 KB at most, and only while the bone look is on
+function U.forget_strips() if #nstrips > 0 then strips, nstrips, heavy = {}, {}, 0 end end
+function U.forget_bands() kept, order = {}, {}; strips, nstrips, heavy = {}, {}, 0 end
 function U.strip(name)
   local b = strips[name]
   if b then return b end
   b = P.bytes(name)
-  strips[name] = b; nstrips[#nstrips + 1] = name
-  if #nstrips > 6 then strips[table.remove(nstrips, 1)] = nil end
+  strips[name] = b; nstrips[#nstrips + 1] = name; heavy = heavy + #b
+  while heavy > 32000 and #nstrips > 1 do local n = table.remove(nstrips, 1); heavy = heavy - #strips[n]; strips[n] = nil end
   return b
 end
+-- a tall piece of bone is made in two halves, one after the other, so that never more than half of it is open in memory.
+-- Each half has only what touches it, so a change in one leaves the other as it was
+local function reach(o)                        -- the rows something covers
+  local k = o[1]
+  if k == 'r' or k == 'f' then return o[3], o[3] + o[5] elseif k == 't' then return o[4] - o[2], o[4] + o[2] // 2
+  elseif k == 'd' then return o[3] - o[4], o[3] + o[4] elseif k == 'n' then return o[3], o[3] + 64
+  elseif k == 's' then local e = P.entry(o[2]); if e then return o[4] + e.oy, o[4] + e.oy + e.h end end
+  return 0, H
+end
+local function halves(self, gg)
+  local ok, cut = true, self.h // 2
+  for part = 1, 2 do
+    local from, n = part == 1 and 0 or cut, part == 1 and cut or self.h - cut
+    local b = U.band(self.slot .. (part == 1 and '' or '2'), self.y + from, n)
+    local list, at = {}, 0
+    for _i, q in ipairs(self.base) do          -- the strips that lie in this half
+      local a, z = math.max(at, from), math.min(at + q[3], from + n)
+      if z > a then list[#list + 1] = { q[1], q[2] + a - at, z - a } end
+      at = at + q[3]
+    end
+    if at ~= self.h then error('strips of ' .. at .. ' rows for ' .. self.h) end
+    b.base, b.pens, b.part = list, self.pens, true
+    for _i, o in ipairs(self.ops) do
+      local y0, y1 = reach(o)
+      if y1 >= b.y and y0 <= b.y + n then b.ops[#b.ops + 1] = o end
+    end
+    if not b:draw(gg) then ok = false end
+  end
+  return ok
+end
 function B:draw(gg)
+  if self.bone then self.base = U.Lk.sheet(self.top, self.feet) end
+  if self.base and self.h > 420 and not self.part then
+    local ok = halves(self, gg)
+    if self.bone then flush() end
+    return ok
+  end
   local parts, x0 = { self.y, self.h, self.x }, self.x
   for _i, o in ipairs(self.base or {}) do parts[#parts + 1] = 'u' .. table.concat(o, ',') end
   for _i, o in ipairs(self.ops) do parts[#parts + 1] = table.concat(o, ',') end
@@ -149,17 +198,19 @@ function B:draw(gg)
       elseif k == 'd' then R.disc(cv, o[2] - x0, o[3] - y0, o[4], o[5] == 1)
       elseif k == 'n' then throw(cv, o[2] - x0, o[3] - y0, o[4], o[5] == 1)
       elseif k == 's' then local s, e = P.bytes(o[2]); R.stamp(cv, s, e, o[3] - x0, o[4] - y0)
+      elseif k == 'k' then for _k, p in ipairs(self.pens[o[3]]) do local q = {}; for i = 1, #p, 2 do q[i], q[i + 1] = p[i] - x0, p[i + 1] - y0 end; R.stroke(cv, q, o[4], o[5] == 1) end
       else local x = placed(o); if x then R.write(cv, o[2], x - x0, o[4] - y0, o[5], o[8] == 1) end end
     end
     local b = R.bmp(cv)
     if self.h <= 130 then
       kept[key] = b; order[#order + 1] = key
-      if #order > 10 then kept[table.remove(order, 1)] = nil end
+      if #order > 7 then kept[table.remove(order, 1)] = nil end
     end
     return b
   end
   if P.show(gg, self.slot, key, x0, y0, build) then
-    for _i, o in ipairs(self.ops) do if o[1] == 't' and not placed(o) then plain_text(gg, o) end end
+    for _i, o in ipairs(self.ops) do if o[1] == 't' and not placed(o) and o[4] >= y0 and o[4] < y0 + self.h then plain_text(gg, o) end end
+    if self.bone then flush() end
     return true
   end
   for _i, o in ipairs(self.ops) do
@@ -167,20 +218,31 @@ function B:draw(gg)
     if k == 'r' then gg:rect(o[2], o[3], o[4], o[5], { fill = true })
     elseif k == 'f' then gg:rect(o[2], o[3], o[4], o[5], { line_width = o[7] > 3 and 4 or 1 })
     elseif k == 'd' then gg:circle(o[2], o[3], o[4] // 2, { fill = true, color = o[5] == 1 and 0 or 1 })
-    elseif k == 's' then                         -- a small picture: nothing is lost without it
+    elseif k == 's' or k == 'k' then             -- a small picture: nothing is lost without it
+    elseif self.part and ((k == 'n' and o[3] or o[4]) < y0 or (k == 'n' and o[3] or o[4]) >= y0 + self.h) then      -- the other half has it
     elseif k == 'n' then
       local d = o[5] == 1 and 24 or 31
       gg:circle(o[2] + d, o[3] + d, d, { line_width = o[5] == 1 and 5 or 2 })
       gg:text(o[2] + d - 6 * #tostring(o[4]), o[3] + d - 11, tostring(o[4]), { font = kit.font('small') })
     else plain_text(gg, o) end
   end
+  if self.bone then flush() end
   return false
+end
+-- all that is under a heading, or under the picture that ends at `top`: a sheet of bone. On the plain page only from y down.
+-- It goes down before any picture or circle that lies on it
+function U.sheet(y, top)
+  if not U.look then return U.band('page', y, H - y) end
+  local b = U.band('page', top or U.TOP, H - (top or U.TOP))
+  b.bone, b.top, b.feet = true, top or U.TOP, 0
+  return b
 end
 
 ------------------------------------------------------------------ parts of a page
 U.TOP = 46                                    -- first row under the heading
 U.FOOT = 712                                  -- top of the buttons at the bottom
 function U.head(gg, title, note, menu)
+  if U.look then U.Lk.head(gg, title, note or '', menu); U.wait = {} return end
   local b = U.band('head', 0, U.TOP)
   b:rect(0, 40, W, 3); b:rect(0, 44, W, 1)
   b:write(26, 16, 29, title)
@@ -191,6 +253,10 @@ function U.head(gg, title, note, menu)
 end
 -- buttons in a row: { { label, fn, heavy, grow, sub }, .. }
 function U.buttons(b, list, y, h, x, w, gap)
+  if U.look and b.bone then
+    if y >= U.FOOT - 2 then b.feet = #list; U.Lk.foot(b, list) return {} end
+    x, w = x or U.l, w or U.w
+  end
   x, w, gap, h = x or 16, w or 448, gap or 12, h or 54
   local grow, room = 0, w - gap * (#list - 1)
   for _i, k in ipairs(list) do grow = grow + (k[4] or 1) end
@@ -221,7 +287,7 @@ end
 function U.note_h(s, w) return 28 + #U.wrap(s, w - 17) * U.pitch() end
 function U.note(b, gg, x, y, w, s, title)
   local h = U.note_h(s, w)
-  b:rect(x, y, 5, h + 2)
+  if U.look then b:rect(x, y + 1, 5, h - 2); b:rect(x + 1, y - 1, 3, h + 2) else b:rect(x, y, 5, h + 2) end
   b:write(26, x + 17, y + 20, title or 'How it is done')
   return function() U.para(gg, x + 17, y + 27, w - 17, s) end, h
 end

@@ -18,10 +18,11 @@ for src, name in (('1', 'cast'), ('2', 'day'), ('3', 'yard')):
 cast, day = (SEALED / '1.lua').read_text(), (SEALED / '2.lua').read_text()
 pk = packer.Pack(build)
 packer.fight_art(pk, both=(0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 13, 14, 17, 20), one=(16, 19, 21, 22))
+called = dict(l.split() for l in (SEALED / 'pics.txt').read_text().split('\n') if l and l[0] != '#')
+packer.look_art(pk, sorted(n[1:] for n in called), sorted(set(re.findall(r"(\w+) = 'f", re.search(r'D\.faces = (.*)', day)[1]))) + ['you%d' % i for i in range(4)])
 packer.words(build, ROOT / 'apps/lab/words.txt')
 packer.terms(build)
 sc = scenes.load()
-called = dict(l.split() for l in (SEALED / 'pics.txt').read_text().split('\n') if l and l[0] != '#')
 want = {'title', 'dieb'} | {k + str(i) for k in ('mf', 'ml', 'mu', 'md') for i in range(4)}
 want |= set(re.findall(r"(?:pic =|return) '([a-z]\w+)'", day)) | set(re.findall(r"'(f\w+)'", re.search(r'D\.faces = (.*)', day)[1])) | set(re.findall(r"D\.chart.* = '(\w+)', '(\w+)'", day)[0])
 for s in sc.values():
@@ -39,6 +40,8 @@ for n in sorted(want):
     if n == 'title':
         assert a[544:].all()
         a = a[:544]
+    if n == 'card1':                                     # so narrow that it fits on bone
+        a = a[:, 40:440]
     if n == 'lantern' and a.shape[0] > 300:              # drawn taller for the design: the top of it is only sky
         a = a[60:]
     if n[0] != 'f' and n not in ('title', 'dieb', 'chart') and n[:2] not in ('mf', 'ml', 'mu', 'md') and a.shape[1] == 480:

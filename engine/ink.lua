@@ -95,20 +95,26 @@ end
 
 ------------------------------------------------------------------ pictures with ink on them
 -- slot, picture, tilt, strokes and their version number. Falls back to the bare picture
+-- strokes as they lie on a portrait of 180 by 210. zoom: for a smaller one
+function K.bent(who, tilt, list, zoom)
+  local g, bent, far = map(who, tilt), {}, zoom and 25 or 9
+  for i, s in ipairs(list) do
+    local q, o = smooth(s.p), {}
+    local n, m = 0, #q
+    for k = 1, m, 2 do                         -- at this size points nearer than 3 px say nothing
+      local u, v = bend(g, q[k], q[k + 1])
+      if n == 0 or k == m - 1 or (u - o[n - 1]) ^ 2 + (v - o[n]) ^ 2 >= far then o[n + 1] = u; o[n + 2] = v; n = n + 2 end
+    end
+    if zoom then for k = 1, n do o[k] = o[k] * zoom end end
+    bent[i] = o
+  end
+  return bent
+end
 function K.portrait(gg, slot, who, pic, tilt, x, y, list, ver)
   if #list == 0 then return P.pic(gg, slot, pic, x, y) end
   return P.show(gg, slot, pic .. tilt .. ver, x, y, function()
-    local cv, g = R.from((P.bytes(pic))), map(who, tilt)
-    local bent = {}
-    for i, s in ipairs(list) do
-      local q, o = smooth(s.p), {}
-      local n, m = 0, #q
-      for k = 1, m, 2 do                       -- at this size points nearer than 3 px say nothing
-        local u, v = bend(g, q[k], q[k + 1])
-        if n == 0 or k == m - 1 or (u - o[n - 1]) ^ 2 + (v - o[n]) ^ 2 >= 9 then o[n + 1] = u; o[n + 2] = v; n = n + 2 end
-      end
-      bent[i] = o
-    end
+    local cv = R.from((P.bytes(pic)))
+    local bent = K.bent(who, tilt, list)
     for i, s in ipairs(list) do R.stroke(cv, bent[i], K.THIN[s.w] + 3, true) end
     for i, s in ipairs(list) do R.stroke(cv, bent[i], K.THIN[s.w]) end
     return R.bmp(cv)

@@ -377,7 +377,7 @@ end
 H.start({
   draw = function(gg)
     if screen == 'fight' and G.mode == 'over' then if dayfight then day_after() else screen = 'over' end end
-    U.look = screen == 'fight' and G.S and G.S.look or screen == 'talk' and SET.hour or nil
+    U.set_look(screen == 'fight' and G.S and G.S.look or screen == 'talk' and SET.hour or nil)
     U.begin(gg); DRAW[screen](gg); U.finish()
   end,
   tap = U.tap, hold = U.hold,

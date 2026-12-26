@@ -382,7 +382,7 @@ The look is **wood engraving**: white lines cut out of black, in the line of ear
 
 ### Rules for the page
 
-1. **The picture sits at the top, the page below it is white.** Outdoor scenes end in white salt that runs off the bottom of the plate and becomes the page. Black lives only in the picture, so ghosting stays there.
+1. **The picture sits at the top, and the words are on bone.** Everything that is touched or read is cut from whalebone and lashed with rope: the page, the buttons, the answers and the tag in the heading. Josh chose this look on 25 December 2026. By day there is pale sand round it, with a sun in the heading. After six in the evening there is black water, with a moon. The plain white page is kept as a setting, in case of shadows.
 
 2. **Pictures stay while text turns.** A scene changes its plate two or three times. Between those, only the words are redrawn.
 
@@ -390,7 +390,7 @@ The look is **wood engraving**: white lines cut out of black, in the line of ear
 
 4. **Body text is the reader’s own serif,** which draws at once. Titles, cut initials and numerals are pictures in one display face, Almendra Bold.
 
-5. **Every choice is a full width row** at least 48 px tall, with the reason or the chance in brackets.
+5. **Every choice is a full width piece of bone** at least 46 px tall, hanging from the one above, with the reason or the chance in brackets. In a place the choices are a numbered list.
 
 6. **One heavy button a screen,** always on the right or alone. Side buttons turn pages. Back never loses anything.
 

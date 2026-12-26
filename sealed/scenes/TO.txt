@@ -155,9 +155,9 @@ Mrs Pask sits Jory down on the stool under the window. She puts her thumb in the
 .turn 18
 
 .page 18
-She stops you in the passage, when the others have gone out. She has hold of your sleeve, and she looks at that and not at you.
+She stops you in the passage when the others have gone out. She has you by the sleeve, and looks at that and not at you.
 
-“He went out on a Thursday,” says Mrs Pask. “I laid a place for him, Thursdays. I did it for years after there was any sense in it. Bram never said a word.” She does your cuff up, though it was done up. “Would you ask him not to come on Thursdays?”
+“He went out on a Thursday,” says Mrs Pask. “I laid a place for him, Thursdays, for years after there was any sense in it. Bram never said a word.” She does your cuff up, though it was done up. “Would you ask him not to come on Thursdays?”
 .set pask_done 1 met_pask 1
 * “I will ask him.” | 28 | set thursdays 1
 * “I think you should tell him that.” | 29 | set thursdays 2

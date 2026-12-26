@@ -66,10 +66,11 @@ def flags_of():
     return sorted(a for a in asked if not re.match(r'(water|hour|day|depth|late|poorly|wounded|dry)$|(bag|own|heard|at|been|with)_', a))
 
 
+LOOKS = (('medium', False), ('small', False), ('medium', True))      # size of letter, and whether it is the plain page
 def every_page():
     dear, fl = [], flags_of()
-    for size in ('medium', 'small'):
-        h = PC(BUILD, native=ALL)
+    for size, plain in LOOKS:
+        h = PC(BUILD, native=ALL); h.api.B.set.plain = plain
         h.api.U.set_size(size); h.api.B.set.size = size
         more, hubs, crowd = set(), set(), set()
         for n in range(8):
@@ -91,7 +92,7 @@ def every_page():
                 L_ = lambda: len(list(B.laid.leaves.values()))
                 if KIND[c] == 'camp':                # all of it is drawn in one piece: the words must end above the first name
                     t = ' '.join(i[2] for i in B.page()['items'].values())
-                    assert len(list(B.page().choices.values())) <= 3 + 1 and 354 + len(list(h.api.U.wrap(t, 440).values())) * h.api.U.pitch() + 6 <= 522, (c, n)
+                    assert len(list(B.page().choices.values())) <= 3 + 1 and (plain and 354 + len(list(h.api.U.wrap(t, 440).values())) * h.api.U.pitch() + 6 <= 522 or not plain and 372 + len(list(h.api.U.wrap(t, 424).values())) * h.api.U.pitch() + 3 <= 660 - 42 * len(list(B.page().choices.values())) + 2), (c, n)
                 while B.laid and KIND[c] == '' and i < L_():
                     i += 1; show(h, c, i); h.shot(); more.add(c)
                 if KIND[c] == '' and L_() > 2: crowd.add(c)
@@ -99,10 +100,11 @@ def every_page():
                 try: h.shot()
                 except AssertionError as e: raise AssertionError('%s: %s' % (c, e))
                 dear.append((cost, c, size))
-        print('pages %d, %s: run to a second leaf %d: %s. To a third: %s. Places that do not fit: %s' % (len(CODES), size, len(more), ' '.join(sorted(more)) if size == 'medium' else '', ' '.join(sorted(crowd)) or 'none', ' '.join(sorted(hubs)) or 'none'))
-        assert not hubs and not crowd
+        print('pages %d, %s%s: run to a second leaf %d: %s. To a third: %s. Places that do not fit: %s' % (len(CODES), size, ', plain' if plain else '', len(more), ' '.join(sorted(more)) if size == 'medium' else '', ' '.join(sorted(crowd)) or 'none', ' '.join(sorted(hubs)) or 'none'))
+        assert not hubs and not crowd and (plain or not more)       # on bone every page is one leaf
     dear.sort(reverse=True)
     print('dearest pages:', ', '.join('%s %s %d' % (c, s, n) for n, c, s in dear[:4]))
+    assert dear[0][0] <= 150000
 
 
 def parish():
@@ -142,15 +144,15 @@ def who_does_what():
         for size in ('medium', 'small'):
             A.U.set_size(size); A.set_screen('who'); A.H.refresh(True); h.run(1500); h.trouble(); h.shot()
             low = max(float(o[2]) for o in h.panel if o[0] == 'text')
-            assert low <= 688, (p, t, low)
+            assert low <= 700, (p, t, low)
     print('who does what: 24 parties fit')
 
 
 def every_screen():
     dear = []
-    for size in ('medium', 'small'):
+    for size, plain in LOOKS:
         for full in (False, True):
-            h = PC(BUILD, native=ALL)
+            h = PC(BUILD, native=ALL); h.api.B.set.plain = plain
             A = h.api; A.U.set_size(size); A.B.set.size = size
             born(h, 2, 'hermit' if full else 'coast', 'lamp'); T, L = A.T, A.L
             tab = h.L.table
@@ -195,6 +197,46 @@ def every_screen():
     seen = {}
     for n, c, s in dear: seen.setdefault(c, n)
     print('screens, dearest of each:', ', '.join('%s %d' % x for x in seen.items()))
+    assert dear[0][0] <= 150000
+
+
+def by_the_hour():
+    """day by day and dark after dark, everywhere at once; the plain page and the empty frames when they are asked for"""
+    h = PC(BUILD, native=ALL); A = h.api
+    ink = lambda im: 100 - ImageStat.Stat(im.crop((2, 2, 482, 48))).mean[0] / 2.55       # how dark the heading is
+    assert A.U.look == 'n' and ink(h.shot()) > 50, 'the title page is not dark'
+    born(h); T = A.T; T.join(JOIN[0])
+    def is_(want):
+        A.H.refresh(True); h.run(1500); h.trouble(); im = h.shot()
+        assert A.U.look == want and (ink(im) > 40) == (want == 'n'), (A.screen(), A.L.screen, A.U.look, want, ink(im))
+        return im
+    for hour in range(5, 24):
+        T.S.hour = hour; want = 'n' if hour >= T.D.dusk else 'd'
+        show(h, KNOW['hub'][0]); is_(want)
+        for s in ('chart', 'party', 'journal', 'menu', 'recap'): A.L.to(s); is_(want)
+    for k, v in T.D.sky.items():
+        assert v in 'dn' and any(c.startswith(k) for c in PAGES), k
+        for c in CODES:
+            if c.startswith(k) and len(k) == 4 or c[:2] == k and c not in T.D.sky: show(h, c); is_(v)
+    T.S.hour = 11; show(h, KNOW['fight'][0]); press(h, -1); assert A.screen() == 'fight'; is_('d'); assert A.G.S.look == 'd'
+    T.S.hour = 20; is_('n'); assert A.G.S.look == 'n'
+    A.B.set.plain = True; is_(None); assert A.G.S.look is None
+    A.B.set.plain = False; is_('n')
+    # what you drew is on your small mask as well, when somebody else is to act
+    A.G.sel = 2; A.G.changed(); a = is_('n').crop((2, 710, 80, 800))
+    A.B.S.ink = h.L.eval('function(K) return K.encode(K.mark(5)) end')(A.K); b = is_('n').crop((2, 710, 80, 800))
+    assert a.tobytes() != b.tobytes(), 'no mark on the small mask'
+    A.G.S = None; A.T.S.fighting = None; show(h, KNOW['hub'][0])
+    # the two settings, and that they are kept
+    A.to('settings'); is_('n'); n = len(list(A.U.hits.values())); blank = lambda: int(A.H.blanks or 0)
+    assert blank() == 0
+    press(h, 7); assert A.B.set.clear == 'white'; press(h, 7); assert A.B.set.clear == 'black'
+    press(h, -1); was = blank(); assert was >= 1, 'no empty frame'
+    A.to('settings'); A.H.refresh(True); h.run(1500); press(h, 6); assert A.B.set.plain and A.U.look is None
+    h.G.on_leave(); h = PC(BUILD, native=ALL, store=h.store, start=h.now); A = h.api
+    assert A.B.set.plain and A.B.set.clear == 'black' and A.U.look is None; h.shot()
+    A.to('report'); A.H.refresh(True); h.run(1500); h.trouble(); h.shot(); assert 'day' in h.words() and 'dark' in h.words(), h.words()
+    print('by the hour: day, dark and plain, on pages, screens and in fights; settings kept')
 
 
 def asking():
@@ -406,7 +448,7 @@ def slow(n):
 if __name__ == '__main__':
     q = 'quick' in sys.argv
     t = time.time()
-    parish(); who_does_what(); every_page(); every_screen(); asking(); puts_down()
+    parish(); who_does_what(); by_the_hour(); every_page(); every_screen(); asking(); puts_down()
     tellings(24 if q else 150, 1 if q else 4, 8 if q else 30)
     for s in range(1 if q else 4): wild(300 if q else 1000, s)
     slow(80 if q else 200)

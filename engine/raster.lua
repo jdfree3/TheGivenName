@@ -218,13 +218,15 @@ local function glyph(f, c)
     if not raw then f.made[c] = false; return false end
     local x, y, n, h, hex = raw:match('^(%-?%d+)\t(%-?%d+)\t(%d+)\t(%d+)\t(%x*)$')
     g = { x = tonumber(x), y = tonumber(y), n = tonumber(n), h = tonumber(h) }
-    if g.h > 0 then for i = 1, #hex // 6 do g[i] = tonumber(hex:sub(i * 6 - 5, i * 6), 16) end end
+    g.all = 0                                  -- every bit that is used in some row, to know when half of a letter is empty
+    if g.h > 0 then for i = 1, #hex // 6 do local v = tonumber(hex:sub(i * 6 - 5, i * 6), 16); g[i] = v; g.all = g.all | v end end
     f.made[c] = g
   end
   return g
 end
 -- the letters of a string as numbers, without asking the host for a utf8 library
 local function letters(s)
+  if not s:find('[\128-\255]') then return { s:byte(1, -1) } end
   local o = {}
   for c in s:gmatch('[\0-\127\194-\244][\128-\191]*') do
     local a, b, d, e = c:byte(1, 4)
@@ -246,27 +248,43 @@ function R.width(size, s)
   end
   return (w + 15) // 16
 end
--- black letters (or white ones, on black) with their left edge at x and their feet on base
+-- black letters (or white ones, on black) with their left edge at x and their feet on base. Most letters are no wider
+-- than one group: those go down a column at a time, which is where nearly all the time of a page used to go
 function R.write(cv, size, x, base, s, white)
   local f, pen = face(size), x * 16
+  local rows, H, G = cv.rows, cv.h, cv.G
   for _p, c in ipairs(letters(s)) do
     local g = glyph(f, c)
     if g and g.h > 0 then
       local gx = pen // 16 + g.x
-      local at, sh = gx // 24, gx % 24
-      local up, n, i, y = 24 - sh, g.n, 1, base + g.y
-      for k = 0, g.h - 1 do
-        local r = row(cv, y + k)
-        for q = 1, n do
-          local v = g[i]; i = i + 1
-          if r and v ~= 0 then
-            local a = at + q
-            if white then
-              if r[a] then r[a] = r[a] | (v >> sh) end
-              if sh > 0 and r[a + 1] then r[a + 1] = r[a + 1] | ((v << up) & WHITE) end
-            else
-              if r[a] then r[a] = r[a] & (WHITE ~ (v >> sh)) end
-              if sh > 0 and r[a + 1] then r[a + 1] = r[a + 1] & (WHITE ~ ((v << up) & WHITE)) end
+      local a, sh = gx // 24 + 1, gx % 24
+      local up, n, y, h = 24 - sh, g.n, base + g.y, g.h
+      if n == 1 and y >= 0 and y + h <= H and a >= 1 and a <= G then
+        local b, k = a + 1, 1
+        for q = y, y + h - 1 do if not rows[q] then row(cv, q) end end
+        if sh == 0 or b > G or (g.all << up) & WHITE == 0 then
+          if white then for q = y, y + h - 1 do local r = rows[q]; r[a] = r[a] | (g[k] >> sh); k = k + 1 end
+          else for q = y, y + h - 1 do local r = rows[q]; r[a] = r[a] & (WHITE ~ (g[k] >> sh)); k = k + 1 end end
+        elseif white then
+          for q = y, y + h - 1 do local r, v = rows[q], g[k]; r[a] = r[a] | (v >> sh); r[b] = r[b] | ((v << up) & WHITE); k = k + 1 end
+        else
+          for q = y, y + h - 1 do local r, v = rows[q], g[k]; r[a] = r[a] & (WHITE ~ (v >> sh)); r[b] = r[b] & (WHITE ~ ((v << up) & WHITE)); k = k + 1 end
+        end
+      else
+        local i, at = 1, a - 1
+        for k = 0, h - 1 do
+          local r = row(cv, y + k)
+          for q = 1, n do
+            local v = g[i]; i = i + 1
+            if r and v ~= 0 then
+              local e = at + q
+              if white then
+                if r[e] then r[e] = r[e] | (v >> sh) end
+                if sh > 0 and r[e + 1] then r[e + 1] = r[e + 1] | ((v << up) & WHITE) end
+              else
+                if r[e] then r[e] = r[e] & (WHITE ~ (v >> sh)) end
+                if sh > 0 and r[e + 1] then r[e + 1] = r[e + 1] & (WHITE ~ ((v << up) & WHITE)) end
+              end
             end
           end
         end

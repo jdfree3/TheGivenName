@@ -1,5 +1,6 @@
 -- The Given Name. The pages come from data files; nothing here knows what is in them.
 local H, P, R, U, B, K, M = require('host'), require('pics'), require('raster'), require('ui'), require('book'), require('ink'), require('maker')
+local Lk = require('look')
 local F, W, G, T, L, D, Te, Q = require('fight'), require('words'), require('board'), require('trip'), require('land'), require('day'), require('teach'), require('parish')
 local VERSION = '@VERSION@'
 local WIDE = 480
@@ -20,6 +21,19 @@ local function resume()
   if T.S then resume_day() end
 end
 
+------------------------------------------------------------------ bone by day and after dark, or the plain page
+-- before the first morning nobody keeps the time, so the pages say it themselves (D.sky), and the title page is always dark
+local function hour()
+  if B.set.plain then return nil end
+  if screen == 'title' or not B.S then return 'n' end
+  local code = B.S.at:sub(1, 2)
+  return D.sky[B.S.at] or D.sky[code] or T.S and (T.late() and 'n' or 'd') or 'd'
+end
+local function see()
+  local v = hour()
+  U.set_look(v)
+  if screen == 'fight' and G.S and G.S.look ~= v then G.S.look = v; G.changed() end
+end
 ------------------------------------------------------------------ from the first morning on there are days, and fights
 function resume_day()                          -- into it, by way of the page that says where you were
   L.drop()
@@ -79,6 +93,11 @@ B.hook.set = function(k, v, more)
   return set_more(k, v, more)
 end
 function L.face(gg, n, x, y) if n == 'you' then M.face(gg, 'mask', 'level', x, y) return true end end
+-- the small masks under a fight: yours has what you drew on it
+Lk.small = function(b, who, x, y)
+  b:stamp('mk' .. (who == 'you' and 'you' .. B.S.eyes - 1 or who), x, y)
+  if who == 'you' then M.small(b, x, y) end
+end
 
 ------------------------------------------------------------------ typing
 local function ask(title, text, max, fn)
@@ -103,29 +122,22 @@ local function draw_check(gg)
   local want = math.max(1, ck.need - ck.plus)
   local title = c.text:gsub(' *%(.-%)$', ''):gsub('%.$', '')
   U.head(gg, title, 'Fair, ' .. ck.need, nil)
-  U.line(gg, 20, 62, ck.skill:sub(1, 1):upper() .. ck.skill:sub(2) .. ' ' .. ck.plus, 'small')
-  U.right(gg, 460, 62, 'You are ten', 'small')
-  U.line(gg, 20, 102, 'You need ' .. want .. ' or better. That is ' .. (21 - want) .. ' in 20.', 'small')
+  local up, bone = U.y - 46, U.look
+  U.line(gg, U.l, 62 + up, ck.skill:sub(1, 1):upper() .. ck.skill:sub(2) .. ' ' .. ck.plus, 'small')
+  U.right(gg, U.r, 62 + up, 'You are ten', 'small')
+  U.line(gg, U.l, 102 + up, 'You need ' .. want .. ' or better. That is ' .. (21 - want) .. ' in 20.', 'small')
   local got = roll.got
   local pic = got and ('die' .. got) or 'die'
-  P.show(gg, 'plate', pic, 72, 178, function()
-    local cv = R.from((P.bytes('dieb')))
-    if got then
-      local s = tostring(got)
-      R.write(cv, 50, 168 - R.width(50, s) // 2, 135, s)
-    end
-    return R.bmp(cv)
-  end)
-  local b = U.band('page', 134, 34)
+  local b, step = bone and U.sheet(134) or U.band('page', 134, 34), bone and 21 or 22
   for i = 1, 20 do
-    if i >= want then b:rect(20 + (i - 1) * 22, 138, 19, 20) else b:frame(20 + (i - 1) * 22, 138, 19, 20, 2, 2) end
+    if i >= want then b:rect(U.l + (i - 1) * step, 138 + up, 19, 20) else b:frame(U.l + (i - 1) * step, 138 + up, 19, 20, 2, 2) end
   end
-  b:draw(gg)
-  local f = U.band('low', 414, 386)
+  if not bone then b:draw(gg) end
+  local f = bone and b or U.band('low', 414, 386)
   local late
   if got then
-    f:write(38, 0, 446, got .. ' and ' .. ck.plus .. ' is ' .. (got + ck.plus), 'c', WIDE)
-    f:rect(20, 468, 440, 3)
+    f:write(38, 0, 446 + up, got .. ' and ' .. ck.plus .. ' is ' .. (got + ck.plus), 'c', WIDE)
+    f:rect(U.l, 468 + up, U.w, 3)
     U.buttons(f, { { 'Turn the page', function()
       local win = got + ck.plus >= ck.need
       B.S.roll, B.S.plus, B.S.need = got, ck.plus, ck.need
@@ -133,12 +145,20 @@ local function draw_check(gg)
       roll = nil; to('read')
     end } }, U.FOOT)
   else
-    if B.set.lessons then late = (U.note(f, gg, 20, 440, 440, 'When a thing might not come off, a die is thrown for it. The black squares are the numbers that will do. What you are good at is added on. You always see the odds before you commit to it.')) end
+    if B.set.lessons then late = (U.note(f, gg, U.l, 440 + up, U.w, 'When a thing might not come off, a die is thrown for it. The black squares are the numbers that will do. What you are good at is added on. You always see the odds before you commit to it.')) end
     U.buttons(f, { { 'Think again', function() roll = nil; to('read') end }, { 'Throw', function() roll.got = B.d20() end, true, 1.4 } }, U.FOOT)
   end
   f:draw(gg)
+  P.show(gg, 'plate', pic, 72, 178 + up, function()
+    local cv = R.from((P.bytes('dieb')))
+    if got then
+      local s = tostring(got)
+      R.write(cv, 50, 168 - R.width(50, s) // 2, 135, s)
+    end
+    return R.bmp(cv)
+  end)
   if late then late() end
-  if got then U.mid(gg, 0, 482, WIDE, got + ck.plus >= ck.need and 'That will do.' or 'That will not do.', 'small') end
+  if got then U.mid(gg, 0, 482 + up, WIDE, got + ck.plus >= ck.need and 'That will do.' or 'That will not do.', 'small') end
   B.foot(gg)
 end
 
@@ -153,23 +173,23 @@ local ACTS = {
   go = function(where) B.go(where) end,
 }
 local function draw_card(gg, p)
-  P.pic(gg, 'plate', p.tag.art, 0, 180)
+  U.head(gg, '', '', ACTS.menu)
   local l = U.wrap(p.tag.line, 380)
   for i, s in ipairs(l) do U.mid(gg, 0, 372 + (i - 1) * U.pitch(), WIDE, s) end
-  local b = U.band('page', 700, 100)
+  local b = U.sheet(700)
   U.buttons(b, { { p.turn.label, function() B.go(p.turn.go) end, true } }, U.FOOT)
   b:draw(gg)
-  U.hit(0, 0, WIDE, 60, ACTS.menu)
+  P.pic(gg, 'plate', p.tag.art, 40, 180)
   B.foot(gg)
 end
 local function row(b, gg, y, h, label, sub, fn, last)
-  b:write(32, 28, y + h // 2 + 11, label)
+  b:write(32, U.look and 32 or 28, y + h // 2 + 11, label)
   if not last then b:rect(28, y + h - 1, 424, 1) end
   U.hit(0, y, WIDE, h, fn)
-  return function() if sub then U.right(gg, 452, y + h // 2 - 12, sub, 'small') end end
+  return function() if sub then U.right(gg, U.look and 448 or 452, y + h // 2 - 12, sub, 'small') end end
 end
-local function rows(gg, slot, y0, h, list)
-  local b, late = U.band(slot, y0, 800 - y0), {}
+local function rows(gg, y0, h, list, top)
+  local b, late = U.sheet(y0, top), {}
   for i, r in ipairs(list) do late[i] = row(b, gg, y0 + (i - 1) * h, h, r[1], r[2], r[3], i == #list) end
   return b, function() for _i, f in ipairs(late) do f() end end
 end
@@ -179,13 +199,13 @@ local function draw_stop(gg)
   U.head(gg, 'The end of this build', '', ACTS.menu)
   local S, f = T.S, B.S.flags
   local m = math.floor(B.S.secs / 60)
-  local y = U.para(gg, 20, 56, 440, 'That is as far as version ' .. VERSION .. ' goes. It took ' .. m .. ' minutes' .. (S and S.sat > 1 and ', in ' .. S.sat .. ' sittings' or '') .. '. Your place is kept, and the next build goes on from here.') + 8
-  local b, late = U.band('page', y, 800 - y), {}
-  b:rect(20, y, 440, 3)
+  local y = U.para(gg, U.l, U.y + 10, U.w, 'That is as far as version ' .. VERSION .. ' goes. It took ' .. m .. ' minutes' .. (S and S.sat > 1 and ', in ' .. S.sat .. ' sittings' or '') .. '. Your place is kept, and the next build goes on from here.') + 8
+  local b, late = U.sheet(y), {}
+  b:rect(U.l, y, U.w, 3)
   for i, q in ipairs(ASKS) do
     local yy = y + 10 + (i - 1) * 96
-    late[i] = function() U.line(gg, 20, yy, q[1]) end
-    for k, a in ipairs(q[3]) do U.pick(b, 20 + (k - 1) * 149, yy + 34, 142, 46, a, f[q[2]] == k, function() if f[q[2]] == k then return false end f[q[2]] = k end) end
+    late[i] = function() U.line(gg, U.l, yy, q[1]) end
+    for k, a in ipairs(q[3]) do U.pick(b, U.l + (k - 1) * (U.w + 7) // 3, yy + 34, U.w // 3 - 4, 46, a, f[q[2]] == k, function() if f[q[2]] == k then return false end f[q[2]] = k end) end
   end
   U.buttons(b, { { 'Title page', function() L.leave() end }, { 'Report', function() back_to = 'read'; to('report') end, true, 1.4 } }, U.FOOT)
   b:draw(gg)
@@ -211,29 +231,28 @@ end
 
 ------------------------------------------------------------------ title, menu, settings
 local function draw_title(gg)
-  if not P.pic(gg, 'plate', 'title', 0, 0) then
-    gg:text(90, 240, 'The Given Name', { font = kit.font('large') })
-  end
-  local l = {}
+  local l, up = {}, U.look and 24 or 0
+  if up > 0 then U.wait = {} end
   if B.S then l[#l + 1] = { 'Go on', 'Page ' .. B.S.at, resume } end
   l[#l + 1] = { 'Begin', 'A new telling', function() if B.S and B.S.at ~= '0A01' then to('sure') else begin() end end }
   l[#l + 1] = { 'Settings', nil, function() back_to = 'title'; to('settings') end }
   l[#l + 1] = { 'Report', 'Numbers, for a photo', function() back_to = 'title'; to('report') end }
-  local b, late = rows(gg, 'page', 544, 55, l)
+  local b, late = rows(gg, 544 + up, up > 0 and 51 or 55, l, 544)
   b:draw(gg); late()
-  U.right(gg, 464, 772, VERSION, 'small')
+  if not P.pic(gg, 'plate', 'title', 0, 0) then gg:text(90, 240, 'The Given Name', { font = kit.font('large') }) end
+  U.right(gg, up > 0 and 448 or 464, up > 0 and 764 or 772, VERSION, 'small')
 end
 local function draw_sure(gg)
   U.head(gg, 'Begin again', '', nil)
   U.para(gg, 28, 80, 424, 'You are on page ' .. B.S.at .. ' of the telling you have. This version keeps one at a time, so beginning again ends that one.')
-  local b = U.band('page', 700, 100)
+  local b = U.sheet(700)
   U.buttons(b, { { 'Keep it', function() to('title') end }, { 'Begin again', begin, true, 1.4 } }, U.FOOT)
   b:draw(gg)
 end
 local function draw_menu(gg)
   U.head(gg, 'The book is closed on your thumb', '', nil)
   local s = B.S
-  local b, late = rows(gg, 'page', 80, 62, {
+  local b, late = rows(gg, 80, 62, {
     { 'Go on reading', 'Page ' .. s.at, resume },
     { 'Settings', nil, function() back_to = 'menu'; to('settings') end },
     { 'Report', 'Numbers, for a photo', function() back_to = 'menu'; to('report') end },
@@ -249,25 +268,37 @@ local SETS = {
   { 'Ink', function() return B.set.live and 'Follows the finger' or 'When the finger lifts' end, function() B.set.live = not B.set.live; K.live = B.set.live end },
   { 'Quotes', function() return U.straight and 'Plain' or 'Curly' end, function() U.straight = not U.straight; B.set.quotes = U.straight and 'plain' or 'curly'; U.reset() end },
   { 'Page codes', function() return B.set.codes and 'Shown' or 'Hidden' end, function() B.set.codes = not B.set.codes end },
+  { 'Pages', function() return B.set.plain and 'Plain' or 'Bone' end, function() B.set.plain = not B.set.plain end },
+  { 'Between pages', function() return ({ none = 'Nothing', white = 'A white one', black = 'A black one' })[B.set.clear] end, function() B.set.clear = ({ none = 'white', white = 'black', black = 'none' })[B.set.clear] end },
 }
 local function draw_settings(gg)
   U.head(gg, 'Settings', 'Tap to change', nil)
   local l = {}
   for i, s in ipairs(SETS) do l[i] = { s[1], s[2](), function() s[3](); B.forget(); B.save_set() end } end
-  local b, late = rows(gg, 'page', 60, 60, l)
+  local b, late = rows(gg, U.y + 8, 46, l)
   U.buttons(b, { { 'Back', function() to(back_to or 'title') end } }, U.FOOT)
   b:draw(gg); late()
-  local y = 384
+  local y = U.y + 344
   U.line(gg, 28, y, '\u{201C}These are curly,\u{201D} says the cat.'); U.line(gg, 28, y + U.pitch(), '"These are plain," says the cat.')
   U.para(gg, 28, y + 2 * U.pitch() + 12, 424, U.q('The lots are kept in a biscuit tin. There was a silver box once, and they sold it the winter the herring failed.'))
 end
 
 ------------------------------------------------------------------ the report
+-- from tap to page, in ms: how many, all of them together, and the worst, for each look. Kept with the settings of the reader
+local MS = {}
+local function times()
+  local o = {}
+  for _i, k in ipairs({ { 'd', 'day' }, { 'n', 'dark' }, { 'p', 'plain' } }) do local m = MS[k[1]]; if m then o[#o + 1] = k[2] .. ' ' .. m[2] // m[1] .. ' to ' .. m[3] end end
+  return 'Tap to page, usual to worst: ' .. (#o > 0 and table.concat(o, ', ') or 'none yet') .. (H.blanks and ', empty frames ' .. H.blanks or '')
+end
 local function draw_report(gg)
   U.head(gg, 'Report', 'The Given Name ' .. VERSION, nil)
   local f = kit.font('small')
-  local y = 56
-  local function line(s) for _i, l in ipairs(U.wrap(s, 448, 'small')) do gg:text(16, y, l, { font = f }); y = y + 23 end end
+  local x0, y, pitch = U.look and 26 or 16, U.y + 10, 23
+  local b = U.sheet(700)
+  U.buttons(b, { { 'Back', function() to(back_to or 'title') end } }, U.FOOT)
+  b:draw(gg)
+  local function line(s) for _i, l in ipairs(U.wrap(s, 464 - 2 * x0 + 16, 'small')) do gg:text(x0, y, l, { font = f }); y = y + pitch end end
   local s = B.S
   if s then
     line('Page ' .. s.at .. ' leaf ' .. s.leaf .. ', read for ' .. math.floor(s.secs // 60) .. ' min ' .. math.floor(s.secs % 60) .. ' s')
@@ -298,11 +329,11 @@ local function draw_report(gg)
   line('Turns in ms: wait, draw, then free')
   local t = H.turns
   for i = math.max(1, #t - (T.S and 5 or 9)), #t do
-    gg:text(16, y, t[i].code, { font = f })
+    gg:text(x0, y, t[i].code, { font = f })
     for k, v in ipairs({ t[i].wait, t[i].draw, t[i].free }) do gg:text(110 + (k - 1) * 90, y, tostring(math.floor(v)), { font = f }) end
-    y = y + 23
+    y = y + pitch
   end
-  y = y + 6
+  line(times())
   line('Taps ' .. H.taps .. ', too early ' .. H.ignored .. ', frames ' .. H.frames)
   line('Pictures ' .. P.made .. ' by ' .. P.way .. ' and ' .. P.hexway .. (P.why and ', trouble: ' .. P.why or ', no trouble'))
   line('Quote widths ' .. (U.qwidths or ''))
@@ -310,9 +341,6 @@ local function draw_report(gg)
   for i = 1, math.min(8, #v) do o[i] = v[i][1] .. ' ' .. v[i][2] end
   line('Host: ' .. (#o > 0 and table.concat(o, ', ') or 'says nothing'))
   if H.drawerr then line('Draw error: ' .. H.drawerr) end
-  local b = U.band('page', 700, 100)
-  U.buttons(b, { { 'Back', function() to(back_to or 'title') end } }, U.FOOT)
-  b:draw(gg)
 end
 
 ------------------------------------------------------------------ wiring
@@ -322,7 +350,7 @@ local DRAW = { title = draw_title, sure = draw_sure, read = draw_read, check = d
 H.start({
   draw = function(gg)
     if screen == 'fight' and G.mode == 'over' then after_fight() end
-    U.begin(gg); DRAW[screen](gg); U.finish()
+    see(); U.begin(gg); DRAW[screen](gg); U.finish()
   end,
   tap = U.tap, hold = U.hold,
   pointer = function(ev) if screen == 'read' and B.S and B.page().kind == 'draw' then return M.pointer(ev) end return false end,
@@ -351,10 +379,22 @@ H.start({
     local s = B.S
     return screen .. (screen == 'fight' and G.place() or '') .. (screen == 'yard' and Te.Y.at or '') .. (screen == 'read' and T.S and L.place() or s and s.at .. '/' .. s.leaf or '') .. (roll and roll.got and 'got' or '')
   end,
+  look = function() return U.look end,
+  -- a page of another kind than the one before, and what to show for a moment in between
+  scene = function() return screen .. (screen == 'fight' and G.mode or screen == 'read' and (T.S and L.screen or '') .. (B.S and B.S.at or '') or '') end,
+  clear = function() return B.set.clear ~= 'none' and B.set.clear or nil end,
+  noted = function(l)
+    local k, ms = l.look or 'p', math.floor(l.wait + l.draw)
+    local m = MS[k] or { 0, 0, 0 }
+    MS[k] = { m[1] + 1, m[2] + ms, math.max(m[3], ms) }
+  end,
   code = function() return screen == 'read' and (T.S and L.screen ~= 'read' and L.screen or B.S and B.S.at) or screen end,
   save = function()
     if (screen == 'fight' or screen == 'help' or screen == 'who') and G.S then dkept = G.save() end
     kit.write('fight.txt', dkept or 'none')
+    local o = {}
+    for k, m in pairs(MS) do o[#o + 1] = k .. '=' .. table.concat(m, ',') end
+    kit.write('times.txt', table.concat(o, '\n') .. '\n')
     if B.S then B.save() end
   end,
 })
@@ -366,6 +406,7 @@ function on_load()
     local can = U.find_quotes()
     U.straight = B.set.quotes == 'plain' or (B.set.quotes == 'auto' and not can)
     W.load('words.txt')
+    for k, v in pairs(kit.kv(kit.read('times.txt'))) do local a, b, c = v:match('^(%d+),(%d+),(%d+)$'); if a then MS[k] = { tonumber(a), tonumber(b), tonumber(c) } end end
     local t = kit.read('fight.txt')
     if t and t:sub(1, 1) == '{' and F.unpack(t) then dkept = t end
     B.load()
@@ -381,5 +422,5 @@ function on_input(_c, ev) return H.on_input(ev) end
 function on_leave() H.leave() end
 
 if rawget(_G, '__TEST') then
-  __TEST.api = { H = H, P = P, R = R, U = U, B = B, K = K, M = M, F = F, G = G, T = T, L = L, D = D, Te = Te, Q = Q, to = to, set_screen = function(x) screen = x end, screen = function() return screen end, begin = begin, step = nil }
+  __TEST.api = { Lk = Lk, H = H, P = P, R = R, U = U, B = B, K = K, M = M, F = F, G = G, T = T, L = L, D = D, Te = Te, Q = Q, to = to, set_screen = function(x) screen = x end, screen = function() return screen end, begin = begin, step = nil }
 end

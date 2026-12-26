@@ -188,11 +188,12 @@ def fight_art(pk, both, one):
             pk.figure('g%d%02d' % (kind, shape), a, m)
 
 
-STRIPS = ('head slab who skl pty ptop stop mid foot1 foot2 foot3 talk wide wbot rtop0 rtop1 rmid rbot0 rbot1 deep').split()
+STRIPS = ('head hea0 hea1 hea2 slab who skl pty pty1 pty2 ptop stop mid foot1 foot2 foot3 talk wide wbot rtop0 rtop1 rmid rbot0 rbot1 deep').split()
 
 
-def look_art(pk, faces=()):
-    """the bone look, by day (d) and after dark (n): strips as wide as the page, and small pieces to stamp on them"""
+def look_art(pk, faces=(), small=None):
+    """the bone look, by day (d) and after dark (n): strips as wide as the page, and small pieces to stamp on them.
+    faces: who can be talked to; small: whose masks stand under a fight (the same people, unless it says otherwise)"""
     for h in 'dn':
         for s in STRIPS:
             a = pic('lk_%s%s' % (h, s))
@@ -218,8 +219,9 @@ def look_art(pk, faces=()):
         a, m = (x, y) if a is None else (np.where(y, x, a), m | y)
         if i > 1:
             pk.figure('tn%d' % i, a, m)
-    for f in faces:
+    for f in faces if small is None else small:
         piece('mk' + f, 'lk_m_' + f)
+    for f in faces:
         piece('fc' + f, 'lk_f_' + f)
 
 

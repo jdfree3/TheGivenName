@@ -187,6 +187,15 @@ function P.keep(slot) if slots[slot] then slots[slot].frame = frame end end
 function P.alive() local n = 0; for _k in pairs(slots) do n = n + 1 end return n end
 function P.has(slot, key) return slots[slot] and slots[slot].key == key end
 
+-- never more than six open: something from the page before goes first, its picture of a place last
+local function room()
+  while P.alive() >= 6 do
+    local go
+    for slot, p in pairs(slots) do if p.frame ~= frame and (not go or go == 'plate' or slot ~= 'plate' and slot < go) then go = slot end end
+    if not go then return end
+    drop(go)
+  end
+end
 function P.decode(b)
   local img, e = ctx.image:decode(b)
   if type(img) ~= 'table' and type(img) ~= 'userdata' then error('not taken ' .. tostring(img) .. ' ' .. tostring(e)) end
@@ -201,6 +210,7 @@ function P.show(gg, slot, key, x, y, build)
     if (bad[key] or 0) >= 3 then return false end
     pcall(function() ctx.budget:extend() end)
     drop(slot)                               -- it was drawn in an earlier frame, so its memory can go first
+    room()
     local ok, img = pcall(function() return P.decode(build()) end)
     if not ok then
       P.fails = P.fails + 1

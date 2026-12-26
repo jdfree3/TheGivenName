@@ -49,7 +49,7 @@ Then she turns the book round, so that it is the right way up for you. There are
 .page 06 kind=points
 .tag head What are you good at?
 .tag a “Say it yourself,” says the Reeve. “Otherwise I shall only put what I think.”
-.turn 07 That is about right
+.turn 07 About right
 
 .page 07 kind=knack
 .tag head And what else?

@@ -1,6 +1,6 @@
 -- What is taught about fighting: a yard to learn in, eight pages long, and the pages behind the heading of a fight.
 -- The rules and the pictures are here. What is said in the yard belongs to the app.
-local U, F, G = require('ui'), require('fight'), require('board')
+local U, F, G, Lk = require('ui'), require('fight'), require('board'), require('look')
 local W = 480
 local Te = { Y = { at = '1' }, sure = false }
 local Y, YARD, leave = Te.Y, nil, nil
@@ -47,47 +47,50 @@ function Y.draw(gg)
   local top = G.BOTTOM
   -- your size of letter if it fits, small if not
   local size, pitch
-  local FOOT = 736
-  local floor_y = q.o and 800 - 8 - 46 * #q.o or FOOT - 4
-  for _i, s in ipairs({ { U.size, U.pitch() }, { U.size, U.pitch() - (U.size == 'medium' and 3 or 0) }, { 'small', 26 } }) do
+  local bone = U.look
+  local FOOT = bone and U.low + 4 or 736
+  local X, WW = bone and U.l or 16, bone and U.w or 448
+  local first = top + (bone and 24 or 8)
+  local floor_y = q.o and (bone and 784 or 792) - 46 * #q.o or FOOT - 4
+  for _i, s in ipairs({ { U.size, U.pitch() }, { U.size, U.pitch() - (U.size == 'medium' and 3 or 0) }, { 'small', 26 }, { 'small', 23 } }) do
     size, pitch = s[1], s[2]
-    local h = 8
-    for k, p in ipairs(q.p or {}) do h = h + math.max(q.die and k == 1 and 66 or 0, #U.wrap(p, 448, size, q.die and k == 1 and 74 or nil, q.die and math.ceil(66 / pitch) or nil) * pitch) + 6 end
-    for _k, p in ipairs(q.nums or {}) do h = h + #U.wrap(p, 416, size) * pitch + 4 end
-    if q.l then h = h + 26 + #U.wrap(q.l, 431, size) * pitch end
+    local h = first - top
+    for k, p in ipairs(q.p or {}) do h = h + math.max(q.die and k == 1 and 66 or 0, #U.wrap(p, WW, size, q.die and k == 1 and 74 or nil, q.die and math.ceil(66 / pitch) or nil) * pitch) + 6 end
+    for _k, p in ipairs(q.nums or {}) do h = h + #U.wrap(p, WW - 32, size) * pitch + 4 end
+    if q.l then h = h + 26 + #U.wrap(q.l, WW - 17, size) * pitch end
     if top + h <= floor_y then break end
   end
-  local b = U.band('panel', top, 800 - top)
-  b:rect(0, top, W, 3)
-  local late, y = {}, top + 8
+  local b = bone and U.sheet(top, top) or U.band('panel', top, 800 - top)
+  if not bone then b:rect(0, top, W, 3) end
+  local late, y = {}, first
   local function para(x, w, s) for _k, t in ipairs(U.wrap(s, w, size)) do local yy = y; late[#late + 1] = function() gg:text(x, yy + (pitch - kit.line_h(size)) // 2, t, { font = kit.font(size) }) end; y = y + pitch end end
-  for i, p in ipairs(q.nums or {}) do b:write(26, 18, y + pitch // 2 + 9, tostring(i)); para(48, 416, p); y = y + 4 end
+  for i, p in ipairs(q.nums or {}) do b:write(26, X + 2, y + pitch // 2 + 9, tostring(i)); para(X + 32, WW - 32, p); y = y + 4 end
   for i, p in ipairs(q.p or {}) do
     if q.die and i == 1 then                   -- a throw: the die stands beside the first lines
       local n, y1 = math.ceil(66 / pitch), y
-      b:die(16, y + 2, q.die)
-      for k, t in ipairs(U.wrap(p, 448, size, 74, n)) do local yy = y; late[#late + 1] = function() gg:text(k <= n and 90 or 16, yy + (pitch - kit.line_h(size)) // 2, t, { font = kit.font(size) }) end; y = y + pitch end
+      b:die(X, y + 2, q.die)
+      for k, t in ipairs(U.wrap(p, WW, size, 74, n)) do local yy = y; late[#late + 1] = function() gg:text(k <= n and X + 74 or X, yy + (pitch - kit.line_h(size)) // 2, t, { font = kit.font(size) }) end; y = y + pitch end
       y = math.max(y, y1 + 66)
-    else para(16, 448, p) end
+    else para(X, WW, p) end
     y = y + 6
   end
   if q.l then
-    local h = 26 + #U.wrap(q.l, 431, size) * pitch
-    b:rect(16, y, 5, h); b:write(26, 33, y + 20, 'How it is done')
-    y = y + 26; para(33, 431, q.l)
+    local h = 26 + #U.wrap(q.l, WW - 17, size) * pitch
+    b:rect(X, y, 5, h); b:write(26, X + 17, y + 20, 'How it is done')
+    y = y + 26; para(X + 17, WW - 17, q.l)
   end
   local subs
   if q.o then
     for i, o in ipairs(q.o) do
       local yy = floor_y + 4 + (i - 1) * 46
-      b:write(26, 22, yy + 31, tostring(i)); b:rect(20, yy, 440, 1)
-      late[#late + 1] = function() U.line(gg, 56, yy + 10, o[1], 'small') end
+      b:write(26, X + 4, yy + 31, tostring(i)); b:rect(U.l, yy, U.w, 1)
+      late[#late + 1] = function() U.line(gg, X + 40, yy + 10, o[1], 'small') end
       U.hit(0, yy, W, 46, function() yard_go(o[2]) end)
     end
   else
     local l = {}
     for i, o in ipairs(q.b) do l[i] = { o[1], function() yard_go(o[2]) end, i == #q.b, 1, o[3] } end
-    subs = U.buttons(b, l, FOOT, 56)
+    if bone then Lk.feet(b, l, gg) else subs = U.buttons(b, l, FOOT, 56) end
   end
   b:draw(gg)
   for _i, f in ipairs(late) do f() end
@@ -109,43 +112,45 @@ local HELP = {
 -- what each of them can do
 function Te.who(gg, party, back, on)
   U.head(gg, 'Who does what', '', nil)
-  local b = U.band('page', 46, 754)
+  local b = U.sheet(46)
+  local X, WW = U.look and U.l or 16, U.look and U.w or 448
   foot(b, { { 'Back', back }, { 'Fight on', on, true, 1.2 } })
-  local late, y, pitch, gap = {}, 54, 24, 12
+  local late, y, pitch, gap = {}, U.y + 8, 24, 12
   local text, lines = {}, 0
   for i, n in ipairs(party) do
     local k = F.KIND[n]
     local br = F.SKILL[k.breaker]
     text[i] = k.about .. ' With a full Swell, ' .. br.name .. ': ' .. br.gives .. '.' .. (k.gives and ' ' .. k.gives or '')
-    lines = lines + #U.wrap(text[i], 448, 'small')
+    lines = lines + #U.wrap(text[i], WW, 'small')
   end
-  if #party * 44 + lines * pitch > 646 then pitch, gap = 21, 6 end        -- four people, and one of them with a good deal to say
+  if #party * 44 + lines * pitch > U.low - U.y - 20 then pitch, gap = 21, 6 end        -- four people, and one of them with a good deal to say
   for i, n in ipairs(party) do
     local k = F.KIND[n]
-    b:write(26, 16, y + 24, k.title .. ', ' .. k.trade)
+    b:write(26, X, y + 24, k.title .. ', ' .. k.trade)
     local t, y1 = text[i], y + 31
-    late[#late + 1] = function() local q = y1; for _k, l in ipairs(U.wrap(t, 448, 'small')) do gg:text(16, q + 1, l, { font = kit.font('small') }); q = q + pitch end end
-    y = y1 + #U.wrap(t, 448, 'small') * pitch + gap
+    late[#late + 1] = function() local q = y1; for _k, l in ipairs(U.wrap(t, WW, 'small')) do gg:text(X, q + 1, l, { font = kit.font('small') }); q = q + pitch end end
+    y = y1 + #U.wrap(t, WW, 'small') * pitch + gap
   end
   b:draw(gg)
   for _i, f in ipairs(late) do f() end
 end
 function Te.help(gg, give_up, put_down, on, who, extra)
   U.head(gg, 'How it is done', '', nil)
-  local y, size, pitch, gap = 56, 'small', 26, 10
+  local X, WW = U.look and U.l or 16, U.look and U.w or 448
+  local y, size, pitch, gap = U.y + 10, 'small', 26, 10
   local n = 0
-  for _i, s in ipairs(HELP) do n = n + #U.wrap(s, 448, U.size) end
-  if U.size == 'medium' and n * 28 + #HELP * 6 <= 590 then size, pitch, gap = 'medium', 28, 6 end
-  local b = U.band('page', 640, 160)
+  for _i, s in ipairs(HELP) do n = n + #U.wrap(s, WW, U.size) end
+  if U.size == 'medium' and n * 28 + #HELP * 6 <= (U.look and 584 or 590) then size, pitch, gap = 'medium', 28, 6 end
+  local b = U.sheet(640)
   foot(b, { { Te.sure and 'Sure?' or 'Give up', function()
     if not Te.sure then Te.sure = true return end
     Te.sure = false
     return give_up()
-  end }, { 'Put it down', put_down, false, 1.2 }, { 'Fight on', on, true, 1.2 } })
-  U.buttons(b, { { 'Who does what', who }, extra }, 650, 50)
+  end }, { U.look and 'Put down' or 'Put it down', put_down, false, 1.2 }, { 'Fight on', on, true, 1.2 } })
+  U.buttons(b, { { 'Who does what', who }, extra }, U.look and 666 or 650, U.look and 46 or 50)
   b:draw(gg)
   for _i, s in ipairs(HELP) do
-    for _k, l in ipairs(U.wrap(s, 448, size)) do gg:text(16, y + (pitch - kit.line_h(size)) // 2, l, { font = kit.font(size) }); y = y + pitch end
+    for _k, l in ipairs(U.wrap(s, WW, size)) do gg:text(X, y + (pitch - kit.line_h(size)) // 2, l, { font = kit.font(size) }); y = y + pitch end
     y = y + gap
   end
 end

@@ -666,8 +666,8 @@ local function bone_act(gg, S, u, t, others, turn_to)
   for i, q in ipairs(names) do local at = 10 + (i - 1) * 155; if (R.width(26, q[1]) or 90) <= 100 then U.mid(gg, at + 44, 616, 102, q[5], SM) else U.mid(gg, at, 616, 150, q[5], SM) end end
   -- the others, by their masks
   b = U.band('party', TOP + 248, 98)
-  b:under({ Lk.s('pty', 0, 98) })
-  for i, o in ipairs(others) do b:stamp('mk' .. o.kind, 157 * (i - 1) - 2, 713); U.hit(157 * (i - 1), 702, 157, 98, function() return turn_to(o) end) end
+  b:under({ Lk.s(#others < 3 and 'pty' .. math.max(1, #others) or 'pty', 0, 98) })
+  for i, o in ipairs(others) do Lk.small(b, o.kind, 157 * (i - 1) - 2, 713); U.hit(157 * (i - 1), 702, 157, 98, function() return turn_to(o) end) end
   b:draw(gg)
   for i, o in ipairs(others) do
     local at = 157 * (i - 1)
@@ -932,8 +932,9 @@ function G.draw(gg, menu)
   else U.head(gg, G.def.title, 'Round ' .. (foes and S.round - 1 or S.round) .. (foes and ', their turn' or ', your turn'), menu) end
   local discs = {}
   if foes then for _i, e in ipairs(G.events) do if e.x then discs[#discs + 1] = { e.x, e.y, e.n } end end end
-  G.picture(gg, S, { labels = not foes and G.mode ~= 'last', discs = discs })
+  local words = G.picture(gg, S, { discs = discs }) and not foes and G.mode ~= 'last'
   if foes then draw_foes(gg) elseif G.mode == 'more' then draw_more(gg) elseif G.mode == 'speak' then draw_speak(gg) elseif G.mode == 'pick' then draw_pick(gg) elseif G.mode == 'last' then draw_last(gg) else draw_act(gg) end
+  if words then draw_labels(gg, S) end         -- last, so that no ring lies across a word
 end
 function G.back()
   if G.mode == 'read' then read_on() elseif G.mode == 'speak' then G.mode = 'more' elseif G.mode == 'more' or G.mode == 'pick' then G.mode = 'act' else return false end

@@ -19,7 +19,7 @@ Shared by both apps. `apps/*/prebuild.py` copies these modules into the build, s
 | `teach.lua` | The yard where fighting is learned, and the pages behind the heading of a fight. The words of the yard come from the app |
 | `words.lua` | What happened, as sentences. The foes' own lines come from a `words.txt` |
 | `board.lua` | The board, your turn, and theirs as a numbered plate |
-| `look.lua` | The bone look, on trial in the Lab. `U.look` is `'d'`, `'n'` or nil for the plain page. A fight keeps its own in `S.look` |
+| `look.lua` | The bone look: headings with a tag as wide as its note, sheets, answers, feet, tally marks. `U.set_look('d')`, `'n'` or `nil` for the plain page is called before every draw and sets where words go (`U.l`, `U.r`, `U.w`, `U.y`, `U.low`). `U.sheet(y, top)` gives the band under a page in either look. A fight keeps its own in `S.look`. `L.long` is set when something is too long for its piece, and the tests stop on it |
 | `read.lua` | Reading about a skill, a foe or a term in the middle of a fight. The words are in `terms.txt`, and a test holds their numbers against the rules |
 
 `tools/packer.py` packs pictures and letters, `tools/scenes.py` packs and checks the scenes.

@@ -145,3 +145,24 @@ He could not find any water after the pump, and came to the end of the day with 
 | Asking about water | Miss Crake, Mrs Nance, Rudge and Mr Toller each know of some |
 
 The amounts are the same. The rule for the whole game is in `design.md`, under Water is money.
+
+## The bone look, chosen (25 December 2026)
+
+After trying it in the Lab he wrote: “I like the bone look. Add it in.” He did not say anything about shadows of the page before, so whether there are any is still open.
+
+| In The Given Name 0.4.1 | How |
+| --- | --- |
+| Where | Everywhere: pages, conversations, answers, places, camp, the chart, the stall, the party, the journal, your own mask, the parish book, the yard, the fights and the title page |
+| Day and dark | By the hour of the telling, dark from six in the evening. Pages from before the first morning say for themselves which they are. The title page is always dark |
+| Answers | Each one hangs from the bone above it, with the water under the last. A place keeps its list on one piece |
+| Life | Tally marks in the party and at the mending too, not only in fights |
+| Your own mask | The small one under a fight has the mark that he drew |
+| The code of a page | At the right end of the lowest piece of bone |
+| If shadows bother him | Settings has two new lines. Between pages puts an empty white or black frame before each new page. Pages goes back to the plain look |
+| Times | The page called Report gives tap to page, usual to worst, for day, dark and plain apart |
+
+Made on the PC, and so not known yet for the reader: how long a whole page of bone takes to draw, and what shadows it leaves. A plain fight took 294 ms as a rule and 826 at worst, which is what to compare with.
+
+* Drawing letters takes half the steps it did, so every screen is quicker on the PC than in 0.4.0, bone and all. The stall was 157,900 steps and is 121,500. The dearest page is 141,300.
+* A tall piece of bone is made in two halves, so that less is open in memory at once. On the PC the most that is held at one time is 1,262 KB, against 1,249 KB for the Lab he played without trouble.
+* A page that is a line or two over is set a little closer. All 282 pages from the first morning on now fit on one leaf at both sizes of letter. A few words were cut on ten of them.

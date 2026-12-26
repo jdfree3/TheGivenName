@@ -9,7 +9,7 @@ import re
 import base64, os, sys, zlib
 from io import BytesIO
 from lupa import lua55
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageStat
 
 SERIF = '/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf'
 PX = {20: 19, 24: 23, 30: 28}
@@ -156,6 +156,16 @@ class PC:
                 x, y, w, h = int(op[2]), int(op[3]), op[1]['width'], op[1]['height']
                 for a, b, c, d, t in written:
                     assert c <= x or a >= x + w or d <= y or b >= y + h, 'covered by a picture: %s' % t
+        # and neither may a circle or a line
+        marks = []
+        for op in self.ops:
+            if op[0] == 'circle': marks.append((float(op[1]), float(op[2])))
+            elif op[0] == 'rect' and float(op[3]) < 480: marks.append((float(op[1]) + float(op[3]) / 2, float(op[2]) + float(op[4]) / 2))
+            elif op[0] == 'image':
+                x, y, w, h = int(op[2]), int(op[3]), op[1]['width'], op[1]['height']
+                for a, b in marks: assert not (x < a < x + w and y < b < y + h), 'a mark at %d, %d is covered by a picture' % (a, b)
+        L_ = getattr(self.api, 'Lk', None)
+        if L_ and L_.long: t, L_.long = L_.long, None; raise AssertionError('too long for its piece of bone: ' + t)
         for i, (a, b, c, d, t) in enumerate(written):
             assert d <= 798, 'below the paper: %s' % t
             for a2, b2, c2, d2, t2 in written[:i]:
@@ -266,6 +276,10 @@ class PC:
             elif k == 'text':
                 x, y, s = a[:3]; f = og(a[3] if len(a) > 3 else None, 'font'); lh = int(f['line_height']) if f is not None else 24
                 assert float(x) >= 0 and float(x) + self._measure(s, lh) <= 481, 'text off the paper: %s at %s' % (s, x)
+                if s.strip():                        # what lies under a line of words is white: on bone they may not run over its edge
+                    b = im.crop((int(float(x) * ss), int((float(y) + lh * .2) * ss), int((float(x) + self._measure(s, lh)) * ss), int((float(y) + lh * .8) * ss)))
+                    dark = 1 - ImageStat.Stat(b).mean[0] / 255
+                    assert dark < .09, 'words on the dark, or off the bone: %s, %d in 100' % (s, dark * 100)
                 d.text((float(x) * ss, float(y) * ss - 2 * ss), s.encode('latin-1').decode('utf-8'), fill=0, font=self.fonts2[lh] if ss == 2 else self.fonts[lh])
         im = im.resize((480, 800), Image.LANCZOS)
         if frame:

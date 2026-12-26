@@ -67,7 +67,7 @@ She lets go of the table. She seems to find that this makes it fair. She thinks 
 
 He has been standing by the door, on a cloth that she put down for him. There are limpets on his mask that were not there this morning.
 
-“I came in by it,” he says. “You cannot tell which way you are going, down there. And then there was... You know when you have been sent to bed, and they leave the door open at the top of the stairs?” He looks up at the lamp. “We all did. We would have gone right by, else.”
+“I came in by it,” he says. “You cannot tell which way you are going, down there. And then there was... You know when you have been sent to bed, and they leave the door open at the top of the stairs?” He looks up at the lamp. “We all did.”
 
 Merrin puts the kettle down, carefully, on nothing.
 .turn 08
@@ -156,13 +156,13 @@ Merrin looks up. The glass goes round over all your heads, eight feet high, and 
 .turn 16
 
 .page 16
-“Good evening, Miss Lisk,” calls the one in front. He has a lantern on a long pole, and he does not come too near the ladder. “It is about the glass. We did say.”
+“Good evening, Miss Lisk,” calls the one in front. He has a lantern on a pole, and keeps well back from the ladder. “It is about the glass. We did say.”
 
-“And I did say no,” says Merrin. It comes out higher than she would like.
+“And I did say no,” says Merrin, higher than she would like.
 
 “Only, there are no ships, miss,” says the Linkman, quite kindly. He looks round at the whole of the sea floor, as if he might have missed one. “There is nobody it is for.”
 
-Behind him are two more, with a cart, and a good deal of straw.
+Behind him are two more, with a cart and a good deal of straw.
 * “She has said no. Go home.” | 17 | check nerve menace 13 18 | help hedra
 * “Who is it that wants to buy it?” | 19 | check wits notice 11 20
 * “Jory. Tell them who it is for.” | 21 | if lamp_true
@@ -299,9 +299,9 @@ In the morning Merrin puts the kettle on. Then she takes it off, and sits down.
 
 “They will be back,” she says. “If it is not them it will be somebody else with a cart.” She is looking at her hands. “It would have been four thousand, in three weeks. I was going to have a cake.”
 
-You say that you are going to the Ribs, and why. She listens to it with her head on one side.
+You say that you are going to the Ribs, and why. She listens with her head on one side.
 
-“They write everybody down there,” says Merrin. “Coming and going. I never thought. He would have had to go through there, in his slippers.”
+“They write everybody down there,” says Merrin, “coming and going. He would have had to go through it, in his slippers.”
 .set sleep 1 hour 8
 .turn 27
 
@@ -346,7 +346,7 @@ She writes it in the book. It is the first new word in there for eleven years. �
 .turn 34
 
 .page 34
-?lied_merrin “I will come as far as the Ribs,” says Merrin. “But I should like you not to be kind to me. I would sooner have it straight. You need not be nasty about it.”
+?lied_merrin “I will come as far as the Ribs,” says Merrin. “But I should like you not to be kind to me. I would sooner have it straight.”
 ?!lied_merrin “I will come as far as the Ribs,” says Merrin. “I ought to say that I am not used to people. If I start trimming things, just move them.”
 
 She packs in four minutes. There has been a bag under the bed for eleven years. It has two of everything in it, and one of the two is a man’s.

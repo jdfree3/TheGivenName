@@ -16,7 +16,7 @@ In the jaw there is a gate, and at the gate is a woman with a book.
 .face grice Mrs Grice
 .page 02
 ?!p_drowned “I am,” says Jory, and puts his hand up.
-?p_drowned “I am,” says Jory, and puts his hand up. You put yours up as well. It is always a nuisance, this.
+?p_drowned “I am,” says Jory, and puts his hand up. You put yours up as well.
 
 ?!late “You can come in until the bell,” says Mrs Grice, “and then you will have to go out. It is not me. It is the damp. It gets in the pepper.” She writes it down. “A dram a head. Two for him.”
 ?late “Then you will have to stop outside,” says Mrs Grice. “It has gone sundown. It is not me. It is the damp. It gets in the pepper.” She writes it down. “A dram a head, for the rest. One for him, for the wall.”
@@ -395,8 +395,8 @@ It is dry in the loft, and there are blankets. You have never been so comfortabl
 
 “I do not know where people go,” says the stranger, “when it gets to this part.” You say that they go home, mostly.
 
-?!p_hermit They nod. Then they put a hand flat on their own head, and move it across, level, until it is over yours. It is just about the same.
-?p_hermit They nod. Then they slide down the wall, until they are lying nearly flat, and their head is level with yours. They look to see if that is right.
+?!p_hermit They nod. Then they put a hand flat on their head, and move it across to yours. It is about the same.
+?p_hermit They nod. Then they slide down the wall until their head is level with yours, and look at you to see.
 
 “Am I older than you?” says the stranger.
 
@@ -445,9 +445,9 @@ The lanterns come back. It takes much too long.
 .page 50
 There are three of them, up in the ribs. They are black and white, and the height of a man, with their wings folded behind them, like curates at a bedside.
 
-“They come for whoever is doing worst,” says Merrin. She turns her lamp on Hedra, and on you, and on Jory, who ought not to be in here. The gate is standing open. There are wet footprints on the boards, a good many, and most of them are not his.
+“They come for whoever is doing worst,” says Merrin. She turns her lamp on Hedra, and on you, and on Jory, who ought not to be in here. The gate is standing open. There are a good many wet footprints on the boards, and most of them are not his.
 
-But the gulls are not looking at any of you. They have their heads bent. They are looking at the floor.
+But the gulls are not looking at any of you. They have their heads bent, to look at the floor.
 * “There is a queue. You will have to wait to be called.” | 51 | check voice persuade 13 52 | help jory
 * Ask the choir to sing. | 53 | if choir_met
 * Get between them and the floor. | fight:rafters

@@ -6,6 +6,8 @@ D.party = { 'you', 'hedra' }
 D.first = { 'you', 'hedra' }                   -- others join as they are met
 D.faces = { hedra = 'fhedra', jory = 'fjory', merrin = 'fmerrin' }     -- yours is drawn by hand: L.face
 D.hour, D.dusk, D.dark, D.at = 10, 18, 21, 'town'
+-- the look of pages that do not go by the hour: d by day, n after dark. A whole scene, or a page of one
+D.sky = { ['0A'] = 'n', ['0A15'] = 'd', ['0A16'] = 'd', ['0B'] = 'd', ['1A'] = 'n', NI = 'n', ['1Z'] = 'n', ['1Z02'] = 'd', ['1Z03'] = 'd' }
 D.cycle, D.bare, D.parched = true, true, 2
 D.water = { 20, 14, 8 }
 D.tide = { false, false, false }

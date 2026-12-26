@@ -134,8 +134,8 @@ function Rd.draw(gg, S, t, back)
   if at.leaf > #l.leaves then at.leaf = 1 end
   local leaf = l.leaves[at.leaf]
   local foot = { { 'Back', function() if at.from then Rd.at = at.from; Rd.laid = nil else back() end end } }
-  if not at.all then foot[#foot + 1] = { 'Every word', function() Rd.open({ all = true, from = at }) end, false, 1.4 } end
-  if #l.leaves > 1 then foot[#foot + 1] = { at.leaf < #l.leaves and 'Go on' or 'From the top', function() at.leaf = at.leaf % #l.leaves + 1 end, at.leaf < #l.leaves, 1.4 } end
+  if not at.all then foot[#foot + 1] = { U.look and 'All words' or 'Every word', function() Rd.open({ all = true, from = at }) end, false, 1.4 } end
+  if #l.leaves > 1 then foot[#foot + 1] = { at.leaf < #l.leaves and 'Go on' or #foot > 1 and U.look and 'The start' or 'From the top', function() at.leaf = at.leaf % #l.leaves + 1 end, at.leaf < #l.leaves, 1.4 } end
   local b = U.look and Lk.big('page', U.TOP, #foot) or U.band('page', U.TOP, 800 - U.TOP)
   if at.skill then
     for i, n in ipairs({ k.does[1], k.does[2], k.does[3], k.breaker }) do

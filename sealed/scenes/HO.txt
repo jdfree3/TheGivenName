@@ -54,11 +54,11 @@ Jory makes a small sound. It takes you a moment to see that he is proud of her.
 .page 07
 “A thing may be had back,” says the Bailiff, “upon payment. I do not take water. What would I do with water?” It dips its pen. “I take something that you were given, and never used.”
 
-It waits. It gives you the feeling that it has waited for people before, and that some of them are still around here somewhere.
+It waits. You have the feeling that it has waited for people before, and that some of them are still about.
 * “My mother gave me some advice.” | 08 | if advice
 * “I have a hat, at home, on a peg.” | 09 | if seen_pegs
 * Let Jory answer. | 10
-* “Seven years, and nobody claimed it. It is not yours to sell.” | 11 | check wits lore 15 12
+* “Nobody claimed it. It is not yours to sell.” | 11 | check wits lore 15 12
 * Snatch it, and run. | fight:hollow
 * “Then we will leave it where it is.” | 13
 
@@ -105,7 +105,7 @@ It opens a book. It shuts it, and opens a bigger one. You see it go down the pag
 .page 12
 “Seven years and a day,” says the Bailiff, “and it goes to the finder.” It has the page open before you have shut your mouth. It has a second page, for people who bring up the first one.
 
-By the end of the third page you have agreed that you owe it for the consultation. It takes three drams of water, which it does not want. It pours them out on the salt in front of you, one after another, to be exact.
+By the third page you have agreed that you owe it for the consultation. It takes three drams of water, which it does not want, and pours them out on the salt in front of you, one after another, to be exact.
 
 “Now,” says the Bailiff. “Something that you were given, and never used.”
 .set water -3 argued 1

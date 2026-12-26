@@ -1,17 +1,18 @@
 -- The scene player. Scenes are text files made by tools/scenes.py, one page after another, each with a
 -- code such as 0A03 (scene 0A, page 03). A page that is too long for the paper runs on to another leaf.
-local P, U, H = require('pics'), require('ui'), require('host')
+local P, U, H, Lk = require('pics'), require('ui'), require('host'), require('look')
 local IDX = require('sceneidx')
 -- hook: what an app adds. get(k), set(k, v, more) for things that are not flags, go(to) for ways that are not pages,
 -- odds(check) for what is added to a die, extra = { name = { pack, unpack } } for tables kept with the save
 local B = { S = nil, start = '0A01', hook = {}, extra = {} }
-local W, LEFT, WIDE = 480, 20, 440
+local W = 480
 
 ------------------------------------------------------------------ the telling: everything that is saved
 function B.fresh()
   return { at = B.start, leaf = 1, name = '', mark = '', eyes = 4, ink = '', flags = {}, hist = {}, trail = {}, secs = 0, times = {}, roll = 0, plus = 0, need = 0 }
 end
-B.set = { lessons = true, codes = true, live = false, size = 'medium', quotes = 'auto' }
+-- plain: no bone. clear: an empty white or black frame before a new page, against shadows of the last one
+B.set = { lessons = true, codes = true, live = false, size = 'medium', quotes = 'auto', plain = false, clear = 'none' }
 
 local function words(t) local o = {}; for k, v in pairs(t) do o[#o + 1] = k .. ':' .. tostring(v) end table.sort(o); return table.concat(o, ',') end
 local function clean(s) return (tostring(s or ''):gsub('[%c]', ' ')) end
@@ -62,12 +63,13 @@ function B.load()
 end
 function B.save_set()
   local s = B.set
-  kit.write('settings.txt', table.concat({ 'lessons=' .. (s.lessons and 1 or 0), 'codes=' .. (s.codes and 1 or 0), 'live=' .. (s.live and 1 or 0), 'size=' .. s.size, 'quotes=' .. s.quotes }, '\n') .. '\n')
+  kit.write('settings.txt', table.concat({ 'lessons=' .. (s.lessons and 1 or 0), 'codes=' .. (s.codes and 1 or 0), 'live=' .. (s.live and 1 or 0), 'plain=' .. (s.plain and 1 or 0), 'clear=' .. s.clear, 'size=' .. s.size, 'quotes=' .. s.quotes }, '\n') .. '\n')
 end
 function B.load_set()
   local k, s = kit.kv(kit.read('settings.txt')), B.set
-  for _i, n in ipairs({ 'lessons', 'codes', 'live' }) do if k[n] then s[n] = k[n] == '1' end end
+  for _i, n in ipairs({ 'lessons', 'codes', 'live', 'plain' }) do if k[n] then s[n] = k[n] == '1' end end
   if k.size == 'medium' or k.size == 'small' then s.size = k.size end
+  if k.clear == 'white' or k.clear == 'black' then s.clear = k.clear end
   if k.quotes == 'curly' or k.quotes == 'plain' then s.quotes = k.quotes end
 end
 
@@ -226,37 +228,46 @@ function B.d20()
 end
 
 ------------------------------------------------------------------ laying a page out on leaves
-local GAP = 12
-local function choice_rows(p)
+-- on bone each answer is a piece of its own, but for the list of a place. The last one keeps room for the code of the page
+local function choice_rows(p, hub, pitch)
   local rows, h = {}, 0
-  local pitch = U.pitch()
+  local hung = U.look and not hub
+  local code = U.look and B.set.codes and kit.width(kit.font('small'), p.code .. 'b') + 6 or 0
   for i, c in ipairs(p.choices) do
-    local l = U.wrap(c.text, WIDE - 36)
-    local rh = math.max(48, #l * pitch + 10)
-    rows[i] = { lines = l, h = rh, c = c }
-    h = h + rh
+    local l = U.wrap(c.text, U.look and 386 - (i == #p.choices and code or 0) or U.w - 36)
+    local rh = hung and math.max(46, #l * pitch + 12) or hub and U.look and math.max(45, #l * pitch + 8) or math.max(48, #l * pitch + 10)
+    rows[i] = { lines = l, h = rh, c = c, pitch = pitch }
+    h = h + rh + (hung and 10 or 0)
   end
   return rows, h
 end
 -- a picture that was on the page before gives way, when there is not room for it and the words
-function B.layout(p)
-  local key = p.code .. U.size .. (B.set.lessons and 1 or 0) .. (U.straight and 1 or 0) .. B.name()
-  if B.laid and B.laid.key == key and not (p.gave and not B.laid.gave) then return B.laid end
-  local pitch = U.pitch()
-  local top = p.plate ~= '' and U.TOP + 300 + 12 or U.TOP + 14
+local function lay(p, bone, pitch, GAP)
+  local LEFT, WIDE, under = U.l, U.w, bone and 26 or 14
+  local top = p.plate ~= '' and U.TOP + 300 + under - (bone and 0 or 2) or U.TOP + under
   local hub = p.kind == 'hub'
   -- a face is 180 by 210 at the left; the name and the first lines stand beside it
-  local FACE_B = p.face and U.TOP + 10 + 214 or 0
+  local FACE_B, side = p.face and U.TOP + 10 + 214 or 0, 190
   if p.face then top = U.TOP + 46 end
-  local rows, ch = choice_rows(p)
-  local floor_turn, floor_choice = U.FOOT - 8, (hub and U.FOOT - 6 or 766) - ch
+  if p.face and bone then FACE_B, side, top = 264, 180, 154 end        -- on bone the words begin lower, on a piece that stands out to the right
+  local rows, ch = choice_rows(p, hub, pitch)
+  local floor_turn, floor_choice = bone and (p.plate == '' and 724 or U.low) or U.FOOT - 8, (hub and U.low - (bone and 0 or 6) or bone and 802 or 766) - ch
   local leaves, leaf, y = {}, nil, top
-  local function new() if leaf and p.face then top = U.TOP + 14; FACE_B = 0 end leaf = { top = top }; leaves[#leaves + 1] = leaf; y = top end
+  local bare = false                           -- on bone the picture is on the first leaf only
+  local function new()
+    if leaf then
+      leaf.bottom = y
+      if p.face then top = U.TOP + under; FACE_B = 0 end
+      if bone and not hub and p.plate ~= '' then top, floor_turn, bare = U.TOP + under, 724, true end
+    end
+    leaf = { top = top, bare = bare }; leaves[#leaves + 1] = leaf; y = top
+  end
   new()
   for n, it in ipairs(p.items) do
     local kind = it[1]
     if y > top then y = y + GAP end
     if kind ~= 'p' and y < FACE_B then y = FACE_B end
+    if bone and FACE_B > 0 and y < 274 and y + pitch // 2 >= 262 then y = 274 end        -- too low to stand beside
     if kind == 'p' then
       local cap = n == 1 and p.cap ~= '' and p.cap or nil
       local text = it[2]
@@ -264,12 +275,13 @@ function B.layout(p)
       -- a cut initial is 66 px and stands beside as many lines as it covers
       local beside = cap and math.ceil(72 / pitch) or 0
       local by = y < FACE_B and math.ceil((FACE_B - y) / pitch) or 0
-      local lines = cap and U.wrap(text, WIDE, nil, 76, beside) or by > 0 and U.wrap(text, WIDE, nil, 190, by) or U.wrap(text, WIDE)
+      local lines = cap and U.wrap(text, WIDE, nil, 76, beside) or by > 0 and U.wrap(text, WIDE, nil, bone and 178 or side, by) or U.wrap(text, WIDE)
       if cap then leaf[#leaf + 1] = { 'cap', LEFT, y + 4, cap } end
       local y0 = y
       for i, l in ipairs(lines) do
         if y + pitch > floor_turn then new() end
-        leaf[#leaf + 1] = { 'line', (cap and i <= beside) and LEFT + 76 or i <= by and LEFT + 190 or LEFT, y, l }
+        if bone and by > 0 and i == by + 1 and y < 274 then y = 274 end
+        leaf[#leaf + 1] = { 'line', (cap and i <= beside) and LEFT + 76 or i <= by and LEFT + side or LEFT, y, l }
         y = y + pitch
       end
       if cap and y < y0 + 74 then y = y0 + 74 end
@@ -280,7 +292,7 @@ function B.layout(p)
       local l = U.wrap(it[2], WIDE - 28)
       local h = 40 + #l * pitch + 10
       if y + h > floor_turn then new() end
-      leaf[#leaf + 1] = { 'item', LEFT, y, h, it[3], l }; y = y + h
+      leaf[#leaf + 1] = { 'item', LEFT, y, h, it[3], l, pitch }; y = y + h
     elseif kind == 'l' then
       local h = U.note_h(it[2], WIDE)
       if y + h > floor_turn then new() end
@@ -291,9 +303,25 @@ function B.layout(p)
   if #rows > 0 then
     if y + 6 > floor_choice then new() end
     local cy = math.min(y + 8, floor_choice)
+    if bone and not hub then                   -- where the words end, and the first answer hangs
+      leaf.foot = math.max(math.min(y + 8, 800 - ch), p.plate ~= '' and not bare and U.TOP + 300 + 80 or 326)
+      cy = leaf.foot + 6
+    end
     leaf.rows, leaf.rows_y, y = rows, cy, cy + ch
   end
   leaf.bottom = y
+  return leaves
+end
+-- a page that is over by a line or two is set a little closer, so that it stays on one leaf
+function B.layout(p)
+  local bone = U.look and true or false
+  local key = p.code .. (bone and 'b' or '') .. (B.set.codes and 'c' or '') .. U.size .. (B.set.lessons and 1 or 0) .. (U.straight and 1 or 0) .. B.name()
+  if B.laid and B.laid.key == key and not (p.gave and not B.laid.gave) then return B.laid end
+  local pitch, leaves = U.pitch(), nil
+  for i = 0, U.size == 'medium' and 3 or 0 do
+    local l = lay(p, bone, pitch - i, 12 - 2 * i)
+    if i == 0 or #l == 1 then leaves = l; if #l == 1 then break end end
+  end
   B.laid = { key = key, leaves = leaves, gave = p.gave }
   if #leaves > 1 and p.plate ~= '' and p.plate ~= 'blank' and p.where == B.shown and not hub then
     p.plate, p.gave = '', p.plate
@@ -303,6 +331,82 @@ function B.layout(p)
 end
 
 ------------------------------------------------------------------ drawing a page
+local function numbers(p, rows, late, gg, o)  -- the same number on the picture
+  for i, r in ipairs(rows) do
+    if r.c.x then
+      local x, yy = r.c.x, U.TOP + r.c.y
+      late[#late + 1] = function()
+        gg:circle(x, yy, 14, { fill = true, color = 0 }); gg:circle(x, yy, 13, { line_width = 3 })
+        U.mid(gg, x - 12, yy - 13, 24, tostring(i), 'small')
+      end
+      U.hit(x - 26, yy - 26, 52, 52, function() return o.pick(r.c, i) end)
+    end
+  end
+end
+-- the page on bone: one piece for the words, the answers hanging from it, or a button
+local function draw_bone(gg, o, p, l, leaf, n)
+  local plate = p.plate ~= '' and not leaf.bare
+  local LEFT, WIDE, top, hub = U.l, U.w, plate and U.TOP + 300 or U.TOP, p.kind == 'hub'
+  local face, rows, more = p.face and n == 1, leaf.rows, n < #l.leaves
+  Lk.head(gg, p.title, p.note, o.menu)
+  local b, late, ys = U.band('page', top, 800 - top), {}, nil
+  local label = not rows and ((more or not p.turn) and 'Turn the page' or p.turn.label)
+  local base
+  if hub then
+    base = Lk.sheet(top, #o.feet(p))
+  elseif rows then
+    local hs = {}
+    for i, r in ipairs(rows) do hs[i] = r.h end
+    base, ys = Lk.story(top, face, leaf.foot, hs)
+  elseif top == U.TOP then                   -- as long as the words are, and the water under it
+    base = Lk.story(top, face, math.max(326, math.min(728, leaf.bottom + 8)), {}, true)
+    Lk.go(b, label, function() return B.turn(1, o) end)
+  else
+    base = Lk.sheet(top, 1)
+    Lk.foot(b, { { label, function() return B.turn(1, o) end } })
+  end
+  b:under(base)
+  if face then Lk.face(b, p.face:sub(2)); b:write(26, LEFT + 180, 147, p.who) end
+  for _i, q in ipairs(leaf) do
+    local k = q[1]
+    if k == 'item' then Lk.mark(b, q[2] - 6, q[3] - 4, WIDE + 12, q[4] + 6); b:write(26, q[2] + 14, q[3] + 30, q[5])
+    elseif k == 'note' then late[#late + 1] = (U.note(b, gg, q[2], q[3], WIDE, q[4]))
+    elseif k == 'field' then
+      b:write(38, q[2] + 4, q[3] + 42, B.name()); b:rect(q[2], q[3] + 55, WIDE, 3)
+      U.hit(q[2], q[3] - 6, WIDE, 72, o.field)
+    end
+  end
+  local y = leaf.rows_y
+  for i, r in ipairs(rows or {}) do
+    r.y = ys and ys[i] or y
+    b:write(26, 32, r.y + r.h // 2 + 9, tostring(i))
+    if hub and i < #rows then b:rect(LEFT, y + r.h - 1, WIDE, 1) end
+    if hub then U.hit(0, y, W, r.h, function() return o.pick(r.c, i) end) else U.hit(0, r.y - 4, W, r.h + 10, function() return o.pick(r.c, i) end) end
+    y = y + r.h
+    if i == #rows then Lk.spare = { x = 450, y = r.y + r.h // 2, w = 90 } end
+  end
+  if hub then
+    local spare = Lk.spare
+    Lk.foot(b, o.feet(p))
+    Lk.spare = spare or Lk.spare
+  end
+  b:draw(gg)
+  if plate and p.plate == 'blank' then gg:rect(0, U.TOP + 214, W, 1, { fill = true })
+  elseif plate and not P.pic(gg, 'plate', p.plate, 0, U.TOP) then gg:rect(20, U.TOP + 20, W - 40, 260, { line_width = 1 }) end
+  if rows and n == 1 and plate then numbers(p, rows, late, gg, o) end
+  for _i, q in ipairs(leaf) do
+    local k = q[1]
+    if k == 'line' then U.line(gg, q[2], q[3], q[4])
+    elseif k == 'cap' then if not P.pic(gg, 'cap', 'init' .. q[4], q[2], q[3]) then gg:text(q[2] + 18, q[3] + 16, q[4], { font = kit.font('large') }) end
+    elseif k == 'item' then for i, t in ipairs(q[6]) do U.line(gg, q[2] + 14, q[3] + 36 + (i - 1) * q[7], t) end end
+  end
+  for _i, f in ipairs(late) do f() end
+  for _i, r in ipairs(rows or {}) do
+    local yy = r.y + (r.h - #r.lines * r.pitch) // 2
+    for i, t in ipairs(r.lines) do U.line(gg, 62, yy + (i - 1) * r.pitch, t) end
+  end
+  B.foot(gg, #l.leaves > 1 and n or nil)
+end
 -- o: menu(), turn(), pick(choice, n), field()
 function B.draw(gg, o)
   local p = B.page()
@@ -310,6 +414,8 @@ function B.draw(gg, o)
   local n = math.max(1, math.min(B.S.leaf, #l.leaves))
   B.S.leaf = n
   local leaf = l.leaves[n]
+  if U.look then return draw_bone(gg, o, p, l, leaf, n) end
+  local LEFT, WIDE = U.l, U.w
   U.head(gg, p.title, p.note, o.menu)
   if p.plate == 'blank' then gg:rect(0, U.TOP + 214, W, 1, { fill = true })
   elseif p.plate ~= '' then
@@ -343,16 +449,9 @@ function B.draw(gg, o)
       b:write(26, LEFT + 2, y + r.h // 2 + 9, tostring(i))
       if i < #leaf.rows then b:rect(LEFT, y + r.h - 1, WIDE, 1) end
       U.hit(0, y, W, r.h, function() return o.pick(r.c, i) end)
-      if r.c.x and n == 1 and p.plate ~= '' then   -- the same number on the picture
-        local x, yy = r.c.x, U.TOP + r.c.y
-        late[#late + 1] = function()
-          gg:circle(x, yy, 14, { fill = true, color = 0 }); gg:circle(x, yy, 13, { line_width = 3 })
-          U.mid(gg, x - 12, yy - 13, 24, tostring(i), 'small')
-        end
-        U.hit(x - 26, yy - 26, 52, 52, function() return o.pick(r.c, i) end)
-      end
       y = y + r.h
     end
+    if n == 1 and p.plate ~= '' then numbers(p, leaf.rows, late, gg, o) end
   end
   if p.kind == 'hub' and o.feet then subs = U.buttons(b, o.feet(p), U.FOOT)
   elseif not leaf.rows then
@@ -364,19 +463,20 @@ function B.draw(gg, o)
     local k = q[1]
     if k == 'line' then U.line(gg, q[2], q[3], q[4])
     elseif k == 'cap' then if not P.pic(gg, 'cap', 'init' .. q[4], q[2], q[3]) then gg:text(q[2] + 18, q[3] + 16, q[4], { font = kit.font('large') }) end
-    elseif k == 'item' then for i, t in ipairs(q[6]) do U.line(gg, q[2] + 14, q[3] + 36 + (i - 1) * U.pitch(), t) end end
+    elseif k == 'item' then for i, t in ipairs(q[6]) do U.line(gg, q[2] + 14, q[3] + 36 + (i - 1) * q[7], t) end end
   end
   for _i, f in ipairs(late) do f() end
   if leaf.rows then
     for _i, r in ipairs(leaf.rows) do
-      local y = r.y + (r.h - #r.lines * U.pitch()) // 2
-      for i, t in ipairs(r.lines) do U.line(gg, LEFT + 36, y + (i - 1) * U.pitch(), t) end
+      local y = r.y + (r.h - #r.lines * r.pitch) // 2
+      for i, t in ipairs(r.lines) do U.line(gg, LEFT + 36, y + (i - 1) * r.pitch, t) end
     end
   end
   B.foot(gg, #l.leaves > 1 and n or nil)
 end
 function B.foot(gg, leaf)
-  if B.set.codes and B.S then U.right(gg, 464, 772, B.S.at .. (leaf and ' ' .. leaf or ''), 'small') end
+  if not B.set.codes or not B.S then return end
+  if U.look then Lk.code(gg, B.S.at .. (leaf and leaf > 1 and ({ 'b', 'c', 'd' })[leaf - 1] or '')) else U.right(gg, 464, 772, B.S.at .. (leaf and ' ' .. leaf or ''), 'small') end
 end
 -- d: 1 onward, -1 back a leaf. False when there is nowhere to go
 function B.turn(d, o)

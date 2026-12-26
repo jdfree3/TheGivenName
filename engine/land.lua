@@ -1,6 +1,6 @@
 -- The screens of a day's walking: pages, the die, the chart, people and what they carry, the stall, camp,
 -- the journal, and where you were when you put the reader down. The rules are in trip.lua.
-local H, P, R, U, B, T, F = require('host'), require('pics'), require('raster'), require('ui'), require('book'), require('trip'), require('fight')
+local H, P, R, U, B, T, F, Lk = require('host'), require('pics'), require('raster'), require('ui'), require('book'), require('trip'), require('fight'), require('look')
 local L = { screen = 'read' }
 local W, TOP, FOOT = 480, U.TOP, U.FOOT
 local SM = 'small'
@@ -126,24 +126,27 @@ local function rows(b, y0, h, list, right)     -- a label in our letters, a smal
   local late = {}
   for i, r in ipairs(list) do
     local y = y0 + (i - 1) * h
-    b:write(26, 24, y + h // 2 + 9, r[1])
-    if i < #list then b:rect(20, y + h - 1, 440, 1) end
+    b:write(26, U.l + 4, y + h // 2 + 9, r[1])
+    if i < #list then b:rect(U.l, y + h - 1, U.w, 1) end
     if r[3] then U.hit(0, y, W, h, r[3]) end
-    late[i] = function(gg) if r[2] then U.right(gg, right or 456, y + (h - 26) // 2, r[2], SM) end end
+    late[i] = function(gg) if r[2] then U.right(gg, right or U.r - 4, y + (h - 26) // 2, r[2], SM) end end
   end
   return function(gg) for _i, f in ipairs(late) do f(gg) end end
 end
-local function life_bar(gg, x, y, w, n)
+local function life_bar(b, late, gg, y, n)      -- on bone it is tally marks in fives
   local S = T.S
-  gg:rect(x, y, w, 12, { line_width = 1 })
-  gg:rect(x, y, max(1, floor(w * S.hp[n] / F.KIND[n].life + .5)), 12, { fill = true })
+  if U.look then Lk.tally(b, U.l, y - 5, S.hp[n], T.max(n)) return end
+  late[#late + 1] = function()
+    gg:rect(U.l, y, U.w, 12, { line_width = 1 })
+    gg:rect(U.l, y, max(1, floor(U.w * S.hp[n] / F.KIND[n].life + .5)), 12, { fill = true })
+  end
 end
 local function life_words(n) return (floor(T.S.hp[n]) .. ' of ' .. T.max(n) .. (T.S.wound[n] and ', a wound' or '')) end
 -- a lesson at the foot of a screen that has room for it; returns what to draw afterwards
 local function teach(b, gg, y)
   if not due then return nil end
   local l = T.D.lessons[due]
-  return U.note(b, gg, 20, y, 440, l.text, l.title), U.note_h(l.text, 440)
+  return U.note(b, gg, U.l, y, U.w, l.text, l.title), U.note_h(l.text, U.w)
 end
 local function drops(n) return n .. (n == 1 and ' dram' or ' drams') end
 
@@ -161,20 +164,20 @@ end
 local function draw_camp(gg, p)
   local S = T.S
   U.head(gg, p.title, 'Water ' .. S.water, function() aside('menu') end)
-  P.pic(gg, 'plate', p.plate, 0, TOP)
-  local y = TOP + 308
-  local b = U.band('page', TOP + 300, 800 - TOP - 300)
+  local bone = U.look
+  local y = TOP + (bone and 326 or 308)
+  local b = U.sheet(TOP + 300, TOP + 300)
   local late = {}
   local words = {}
   for _i, it in ipairs(p.items) do if it[1] == 'p' then words[#words + 1] = it[2] end end
-  local lines = U.wrap(table.concat(words, ' '), 440)
-  local ry = min(y + #lines * U.pitch() + 6, 520)
+  local lines = U.wrap(table.concat(words, ' '), U.w)
+  local ry = min(y + #lines * U.pitch() + (bone and 3 or 6), bone and 660 - 42 * #p.choices or 520)
   for i, c in ipairs(p.choices) do
     local who, what = c.text:match('^(.-): (.*)$')
     local yy = ry + (i - 1) * 42
-    b:rect(20, yy, 440, 1)
-    b:write(26, 24, yy + 30, who or c.text)
-    late[#late + 1] = function() if what then U.right(gg, 456, yy + 8, what, SM) end end
+    b:rect(U.l, yy, U.w, 1)
+    b:write(26, U.l + 4, yy + 30, who or c.text)
+    late[#late + 1] = function() if what then U.right(gg, U.r - 4, yy + 8, what, SM) end end
     U.hit(0, yy, W, 42, function() return pick(c, i) end)
   end
   local can = T.can_sleep()
@@ -185,10 +188,11 @@ local function draw_camp(gg, p)
       return
     end
     B.go(T.page(T.D.night))
-  end, can, 1.6 }, { 'Mend', function() aside('mend') end } }, 654, 50)
+  end, can, 1.6 }, { 'Mend', function() aside('mend') end } }, bone and 666 or 654, bone and 48 or 50)
   U.buttons(b, { { 'Journal', function() aside('journal') end }, { 'Party', function() aside('party') end }, { 'Up', function() T.onward() end, not can } }, 712, 50)
   b:draw(gg)
-  for i, l in ipairs(lines) do U.line(gg, 20, y + (i - 1) * U.pitch(), l) end
+  P.pic(gg, 'plate', p.plate, 0, TOP)
+  for i, l in ipairs(lines) do U.line(gg, U.l, y + (i - 1) * U.pitch(), l) end
   for _i, f in ipairs(late) do f() end
   B.foot(gg)
 end
@@ -213,25 +217,21 @@ local function draw_roll(gg)
   local win = got and got + X.plus >= ck.need
   local sum = {}
   for i, q in ipairs(X.parts) do sum[i] = q[1] .. (q[2] < 0 and ' less ' .. -q[2] or ' ' .. q[2]) end
-  local y = U.para(gg, 20, 56, 440, c.label) + 4
-  for _i, l in ipairs(U.wrap(table.concat(sum, ', ') .. '. You need ' .. want .. ' or better, which is ' .. min(20, 21 - want) .. ' in 20.', 440)) do U.line(gg, 20, y, l); y = y + U.pitch() end
-  y = max(y + 4, 176)
-  P.show(gg, 'plate', 'die' .. (got or ''), 75, y + 32, function()
-    local cv = R.from((P.bytes('dieb')))
-    if got then local s = tostring(got); R.write(cv, 50, 168 - R.width(50, s) // 2, 135, s) end
-    return R.bmp(cv)
-  end)
-  local b = U.band('page', y, 28)
+  local y = U.para(gg, U.l, U.y + 10, U.w, c.label) + 4
+  for _i, l in ipairs(U.wrap(table.concat(sum, ', ') .. '. You need ' .. want .. ' or better, which is ' .. min(20, 21 - want) .. ' in 20.', U.w)) do U.line(gg, U.l, y, l); y = y + U.pitch() end
+  y = max(y + 4, U.look and 186 or 176)
+  local bone = U.look
+  local b, step = bone and U.sheet(y) or U.band('page', y, 28), bone and 21 or 22
   for i = 1, 20 do
-    if i >= want then b:rect(20 + (i - 1) * 22, y + 4, 19, 20) else b:frame(20 + (i - 1) * 22, y + 4, 19, 20, 2, 2) end
+    if i >= want then b:rect(U.l + (i - 1) * step, y + 4, 19, 20) else b:frame(U.l + (i - 1) * step, y + 4, 19, 20, 2, 2) end
   end
-  b:draw(gg)
-  local fy = y + 262
-  local f = U.band('low', fy, 800 - fy)
+  if not bone then b:draw(gg) end
+  local fy, die_y = y + 262, y
+  local f = bone and b or U.band('low', fy, 800 - fy)
   local late, note
   if got then
     f:write(38, 0, fy + 40, got .. ' and ' .. X.plus .. ' is ' .. (got + X.plus), 'c', W)
-    f:rect(20, fy + 62, 440, 3)
+    f:rect(U.l, fy + 62, U.w, 3)
     note = win and 'That will do.' or 'That will not do.'
     local list = {}
     local function again() X.got = B.d20() end
@@ -257,6 +257,11 @@ local function draw_roll(gg)
     U.buttons(f, { { 'Think again', read }, { 'Throw', function() X.got = B.d20() end, true, 1.4 } }, FOOT)
   end
   f:draw(gg)
+  P.show(gg, 'plate', 'die' .. (got or ''), 75, die_y + 32, function()
+    local cv = R.from((P.bytes('dieb')))
+    if got then local s = tostring(got); R.write(cv, 50, 168 - R.width(50, s) // 2, 135, s) end
+    return R.bmp(cv)
+  end)
   if late then late() end
   if note then
     local l = U.wrap(note, 420)
@@ -313,14 +318,14 @@ local function draw_chart(gg)
     gg:circle(bx, by, 17, { line_width = 4 })
   end
   local y = TOP + CH
-  local b = U.band('page', y, 800 - y)
-  b:rect(0, y, W, 3)
-  b:write(26, 20, y + 32, p.title or p.name)
+  local b, down = U.sheet(y, y), U.look and 14 or 0
+  if down == 0 then b:rect(0, y, W, 3) end
+  b:write(26, U.l, y + 32 + down, p.title or p.name)
   local text, note, late
   if not on or on == S.at then
     text = X.on and p.here or D.thirst and D.thirst(S) or D.chart_text
     note = 'Water ' .. S.water
-    if due and not X.on then late = teach(b, gg, y + 44); text = nil end
+    if due and not X.on then late = teach(b, gg, y + 44 + down - down // 7); text = nil end
     U.buttons(b, { { D.chart_back or 'Stay here', go_back, true } }, FOOT)
   else
     local h, w = T.leg(S.at, on)
@@ -335,9 +340,9 @@ local function draw_chart(gg)
     end, ok, 1.8 } }, FOOT)
   end
   b:draw(gg)
-  U.right(gg, 460, y + 11, note, SM)
+  U.right(gg, U.r, y + 11 + down, note, SM)
   if late then late() end
-  if text then for i, l in ipairs(U.wrap(text, 440)) do U.line(gg, 20, y + 42 + (i - 1) * U.pitch(), l) end end
+  if text then for i, l in ipairs(U.wrap(text, U.w)) do U.line(gg, U.l, y + 42 + down + (i - 1) * U.pitch(), l) end end
 end
 
 ------------------------------------------------------------------ people
@@ -350,34 +355,34 @@ function L.party_title() return ({ 'You', 'The two of you', 'The three of you' }
 local function draw_party(gg)
   local S = T.S
   U.head(gg, L.party_title(), 'Water ' .. S.water, nil)
-  local b = U.band('page', TOP, 800 - TOP)
+  local b = U.sheet(TOP)
   local late = {}
   for i, n in ipairs(T.D.party) do
-    local y = TOP + 6 + (i - 1) * 92
-    b:write(26, 20, y + 28, T.name(n))
-    b:rect(20, y + 90, 440, 1)
+    local y = U.y + 6 + (i - 1) * 92
+    b:write(26, U.l, y + 28, T.name(n))
+    b:rect(U.l, y + 90, U.w, 1)
+    life_bar(b, late, gg, y + 40, n)
     U.hit(0, y, W, 92, function() aside('who', { n = n }) end)
     late[#late + 1] = function()
-      U.right(gg, 460, y + 6, life_words(n), SM)
-      life_bar(gg, 20, y + 40, 440, n)
-      U.line(gg, 20, y + 58, kit_line(n), SM)
+      U.right(gg, U.r, y + 6, life_words(n), SM)
+      U.line(gg, U.l, y + 58, kit_line(n), SM)
     end
   end
-  local y = TOP + 6 + 4 * 92 + 8
+  local y = U.y + 6 + 4 * 92 + 8
   local tail = teach(b, gg, y)
   if tail then late[#late + 1] = tail
   else
-    b:write(26, 20, y + 24, 'In the bag')
+    b:write(26, U.l, y + 24, 'In the bag')
     local o = {}
     for _i, k in ipairs({ 'bandage', 'pitch', 'oil', 'salt' }) do local c = S.bag[k] or 0; if c > 0 then o[#o + 1] = T.D.bagged[k][c == 1 and 1 or 2]:gsub('%%', T.number(c)) end end
     o[#o + 1] = S.pennies == 0 and 'no pennies' or S.pennies == 1 and 'one penny' or T.number(S.pennies) .. ' pennies'
     local s = T.cap(table.concat(o, ', ')) .. '.'
-    late[#late + 1] = function() U.para(gg, 20, y + 34, 440, s, SM) end
-    local yy = y + 34 + #U.wrap(s, 440, SM) * 26 + 8
-    local x, line = 20, 0
+    late[#late + 1] = function() U.para(gg, U.l, y + 34, U.w, s, SM) end
+    local yy = y + 34 + #U.wrap(s, U.w, SM) * 26 + 8
+    local x, line = U.l, 0
     for _i, id in ipairs(S.own) do             -- loose things, as small buttons
       local w = (R.width(26, T.good(id).name) or 80) + 24
-      if x + w > 460 then x = 20; line = line + 1 end
+      if x + w > U.r then x = U.l; line = line + 1 end
       if line < 2 then b:frame(x, yy + line * 46, w, 40, 1, 1); b:write(26, x, yy + line * 46 + 29, T.good(id).name, 'c', w); U.hit(x, yy + line * 46, w, 44, function() aside('thing', { id = id }) end) end
       x = x + w + 8
     end
@@ -391,39 +396,39 @@ local SLOT = { arm = 'In hand', worn = 'Worn', cord = 'On the cord' }
 local function draw_who(gg)
   local n, S = X.n, T.S
   local k = F.KIND[n]
-  U.head(gg, T.name(n), k.trade .. (S.wound[n] and ', with a wound' or ', level ' .. k.level), nil)
-  if not (L.face and L.face(gg, n, 14, TOP + 10)) then P.pic(gg, 'face', T.D.faces[n], 14, TOP + 10) end
-  local late = {}
+  U.head(gg, T.name(n), k.trade .. (S.wound[n] and ', wounded' or ', level ' .. k.level), nil)
+  local late, up, fx = {}, U.y, U.look and 24 or 14
   for i, a in ipairs(ATTR) do
-    local y = TOP + 14 + (i - 1) * 30
+    local y = up + 14 + (i - 1) * 30
     U.line(gg, 212, y, T.cap(a), SM)
-    for q = 1, 8 do gg:circle(300 + q * 19, y + 13, 7, q <= k[a] and { fill = true } or { line_width = 2 }) end
+    U.later(function() for q = 1, 8 do gg:circle((U.look and 290 or 300) + q * 19, y + 13, 7, q <= k[a] and { fill = true } or { line_width = 2 }) end end)
   end
-  U.line(gg, 212, TOP + 170, 'Life ' .. floor(S.hp[n]) .. ' of ' .. T.max(n) .. ', Guard ' .. k.guard, SM)
-  U.line(gg, 212, TOP + 194, 'Moves ' .. k.move .. (S.breath[n] and ', Breath ' .. S.breath[n] or ''), SM)
-  local y0 = TOP + 226
-  local b = U.band('page', y0, 800 - y0)
-  b:rect(20, y0, 440, 3)
+  U.line(gg, 212, up + 170, 'Life ' .. floor(S.hp[n]) .. ' of ' .. T.max(n) .. ', Guard ' .. k.guard, SM)
+  U.line(gg, 212, up + 194, 'Moves ' .. k.move .. (S.breath[n] and ', Breath ' .. S.breath[n] or ''), SM)
+  local y0 = up + 226
+  local b = U.sheet(y0)
+  b:rect(U.l, y0, U.w, 3)
   local y = y0 + 6
   for _i, s in ipairs(T.SLOTS) do
     local g = S.kit[n][s] and T.good(S.kit[n][s])
-    b:write(26, 24, y + 27, SLOT[s])
-    b:rect(20, y + 82, 440, 1)
+    b:write(26, U.l + 4, y + 27, SLOT[s])
+    b:rect(U.l, y + 82, U.w, 1)
     local yy = y
     late[#late + 1] = function()
-      U.right(gg, 456, yy + 6, g and g.name or 'Nothing', SM)
-      U.line(gg, 24, yy + 42, g and g.short or 'Tap to put something there.', SM)
+      U.right(gg, U.r - 4, yy + 6, g and g.name or 'Nothing', SM)
+      U.line(gg, U.l + 4, yy + 42, g and g.short or 'Tap to put something there.', SM)
     end
     U.hit(0, y, W, 83, function() aside('swap', { n = n, slot = s }) end)
     y = y + 83
   end
-  local l = U.wrap(k.about, 440, SM)
-  for i, t in ipairs(l) do if y + 8 + i * 26 < FOOT then local yy = y + 8 + (i - 1) * 26; late[#late + 1] = function() U.line(gg, 20, yy, t, SM) end end end
+  local l = U.wrap(k.about, U.w, SM)
+  for i, t in ipairs(l) do if y + 8 + i * 26 < U.low + 4 then local yy = y + 8 + (i - 1) * 26; late[#late + 1] = function() U.line(gg, U.l, yy, t, SM) end end end
   local at = 1
   for i, m in ipairs(T.D.party) do if m == n then at = i end end
   local nx = T.D.party[at % #T.D.party + 1]
   U.buttons(b, #T.D.party > 1 and { { 'Back', go_back }, { T.name(nx), function() X = { n = nx } end, false, 1.4 } } or { { 'Back', go_back } }, FOOT)
   b:draw(gg)
+  if not (L.face and L.face(gg, n, fx, up + 10)) then P.pic(gg, 'face', T.D.faces[n], fx, up + 10) end
   for _i, f in ipairs(late) do f() end
 end
 local function draw_swap(gg)
@@ -436,59 +441,61 @@ local function draw_swap(gg)
     local g = T.good(q.id)
     list[#list + 1] = { g.name, q.with and T.does(q.with, 'have', 'has') .. ' it' or 'In the bag', function() T.wear(n, s, q.id); go_back() end }
   end
-  local b = U.band('page', TOP, 800 - TOP)
-  local late = rows(b, TOP + 6, 60, list)
+  local b = U.sheet(TOP)
+  local late = rows(b, U.y + 6, 60, list)
   U.buttons(b, { { 'Back', go_back } }, FOOT)
   b:draw(gg); late(gg)
-  local y = TOP + 6 + #list * 60 + 20
-  U.para(gg, 20, y, 440, #list > (now and 1 or 0) and (now and 'Tap one to change over. If somebody else has it, they take this one.' or 'Tap one.') or 'There is nothing else that would go there. Perhaps somebody sells one.')
+  local y = U.y + 6 + #list * 60 + 20
+  U.para(gg, U.l, y, U.w, #list > (now and 1 or 0) and (now and 'Tap one to change over. If somebody else has it, they take this one.' or 'Tap one.') or 'There is nothing else that would go there. Perhaps somebody sells one.')
 end
 local function draw_mend(gg)
   local S = T.S
   local bn, pn = S.bag.bandage or 0, S.bag.pitch or 0
   U.head(gg, 'Mending', 'Water ' .. S.water, nil)
-  local b = U.band('page', TOP, 800 - TOP)
+  local b = U.sheet(TOP)
   local late = {}
   for i, n in ipairs(T.D.party) do
-    local y = TOP + 6 + (i - 1) * 84
-    b:write(26, 20, y + 28, T.name(n)); b:rect(20, y + 82, 440, 1)
+    local y = U.y + 6 + (i - 1) * 84
+    b:write(26, U.l, y + 28, T.name(n)); b:rect(U.l, y + 82, U.w, 1)
+    life_bar(b, late, gg, y + 36, n)
     local need = S.hp[n] < T.max(n) or S.wound[n]
     local k = T.mends(n)
     late[#late + 1] = function()
-      U.right(gg, 460, y + 6, life_words(n), SM); life_bar(gg, 20, y + 36, 440, n)
-      U.line(gg, 20, y + 52, not need and 'Quite well' or (S.bag[k] or 0) < 1 and 'Nothing left for it' or k == 'pitch' and 'Tap to see to it with nails and pitch' or 'Tap to bandage', SM)
+      U.right(gg, U.r, y + 6, life_words(n), SM)
+      U.line(gg, U.l, y + 52, not need and 'Quite well' or (S.bag[k] or 0) < 1 and 'Nothing left for it' or k == 'pitch' and 'Tap to see to it with nails and pitch' or 'Tap to bandage', SM)
     end
     U.hit(0, y, W, 84, function() if not T.mend(n) then return false end end)
   end
-  local y = TOP + 6 + 4 * 84 + 14
+  local y = U.y + 6 + 4 * 84 + 14
   U.buttons(b, { { 'Back', go_back, true } }, FOOT)
   b:draw(gg)
   for _i, f in ipairs(late) do f() end
-  U.para(gg, 20, y, 440, 'Bandages ' .. bn .. ', 9 life each. Nails and pitch ' .. pn .. ', 12 life each, for anybody made of oak. Either one closes a wound.')
+  U.para(gg, U.l, y, U.w, 'Bandages ' .. bn .. ', 9 life each. Nails and pitch ' .. pn .. ', 12 life each, for anybody made of oak. Either one closes a wound.')
 end
 
 ------------------------------------------------------------------ a thing, and the stall
 local function draw_thing(gg)
   local g = T.good(X.id)
   U.head(gg, g.name, g.kind, nil)
-  local y = TOP + 8
-  if g.pic and P.pic(gg, 'plate', g.pic, 20, TOP + 8) then y = TOP + 166 end
-  local b = U.band('page', y, 800 - y)
-  b:rect(20, y, 440, 3)
+  local y = U.y + 8
+  local bone = U.look
+  if g.pic and (bone or P.pic(gg, 'plate', g.pic, 20, TOP + 8)) then y = U.y + 166 end      -- on bone the picture goes on last
+  local b = U.sheet(y)
+  b:rect(U.l, y, U.w, 3)
   local late = {}
   if g.facts then
-    local w = 440 // #g.facts
+    local w = U.w // #g.facts
     local fy = y + 8
-    for i, s in ipairs(g.facts) do local x = 20 + (i - 1) * w; late[#late + 1] = function() U.line(gg, x, fy, s, SM) end end
-    b:rect(20, y + 40, 440, 1)
+    for i, s in ipairs(g.facts) do local x = U.l + (i - 1) * w; late[#late + 1] = function() U.line(gg, x, fy, s, SM) end end
+    b:rect(U.l, y + 40, U.w, 1)
     y = y + 40
   end
   y = y + 12
-  for _i, s in ipairs(g.text) do local yy = y; late[#late + 1] = function() U.para(gg, 20, yy, 440, s) end; y = y + #U.wrap(s, 440) * U.pitch() + 12 end
+  for _i, s in ipairs(g.text) do local yy = y; late[#late + 1] = function() U.para(gg, U.l, yy, U.w, s) end; y = y + #U.wrap(s, U.w) * U.pitch() + 12 end
   local S = T.S
   if X.buy then
     local can = S.water >= g.price
-    late[#late + 1] = function() U.line(gg, 20, max(y + 4, 640), can and 'You have ' .. drops(S.water) .. '. It would leave ' .. (S.water - g.price) .. '.' or 'You have ' .. drops(S.water) .. '.', SM) end
+    late[#late + 1] = function() U.line(gg, U.l, max(y + 4, 640), can and 'You have ' .. drops(S.water) .. '. It would leave ' .. (S.water - g.price) .. '.' or 'You have ' .. drops(S.water) .. '.', SM) end
     U.buttons(b, { { 'Put it back', go_back }, { 'Buy, ' .. drops(g.price), function()
       if not can then return false end
       S.water = S.water - g.price
@@ -507,6 +514,7 @@ local function draw_thing(gg)
     U.buttons(b, list, FOOT)
   end
   b:draw(gg)
+  if bone and g.pic then P.pic(gg, 'plate', g.pic, 20, U.y + 8) end
   for _i, f in ipairs(late) do f() end
 end
 local function draw_hand(gg)
@@ -517,8 +525,8 @@ local function draw_hand(gg)
     local old = T.S.kit[n][g.slot]
     list[i] = { T.name(n), old and 'Instead of ' .. T.good(old).low or 'Nothing there now', function() T.wear(n, g.slot, id); go_back() end }
   end
-  local b = U.band('page', TOP, 800 - TOP)
-  local late = rows(b, TOP + 6, 66, list)
+  local b = U.sheet(TOP)
+  local late = rows(b, U.y + 6, 66, list)
   U.buttons(b, { { 'Nobody', go_back } }, FOOT)
   b:draw(gg); late(gg)
 end
@@ -537,14 +545,14 @@ local function draw_shop(gg)
     end
   end
   local text = X.selling and (#list > 0 and shop.buys or shop.nothing) or shop.says
-  local b = U.band('page', TOP, 800 - TOP)
+  local b = U.sheet(TOP)
   local late, h, n = {}, 8, 0
-  local tail, th = teach(b, gg, TOP + 10)
+  local tail, th = teach(b, gg, U.y + 10)
   if tail then late[1] = tail; h = th + 18
-  else late[1] = function() U.para(gg, 20, TOP + 8, 440, text) end; h = #U.wrap(text, 440) * U.pitch() + 16 end
-  local pitch = min(52, (FOOT - 10 - TOP - h) // max(1, #list))
-  b:rect(20, TOP + h, 440, 3)
-  late[2] = rows(b, TOP + h + 4, pitch, list); n = 2
+  else late[1] = function() U.para(gg, U.l, U.y + 8, U.w, text) end; h = #U.wrap(text, U.w) * U.pitch() + 16 end
+  local pitch = min(52, (U.low - 10 - U.y - h) // max(1, #list))
+  b:rect(U.l, U.y + h, U.w, 3)
+  late[2] = rows(b, U.y + h + 4, pitch, list); n = 2
   U.buttons(b, { { 'Back', go_back }, { X.selling and 'Buy' or 'Sell', function() X.selling = not X.selling or nil end } }, FOOT)
   b:draw(gg)
   late[1](); if n == 2 then late[2](gg) end
@@ -562,13 +570,13 @@ local function journal_leaves()
   local S = T.S
   local all = {}
   for i = #S.log, 1, -1 do all[#all + 1] = S.log[i] end
-  local leaves, y = { {} }, TOP + 10
+  local leaves, y = { {} }, U.y + 10
   local head = T.D.journal(S)
-  y = y + #U.wrap(head, 440) * U.pitch() + 14
+  y = y + #U.wrap(head, U.w) * U.pitch() + 14
   for _i, l in ipairs(all) do
     local e = entry(l.id)
-    local h = 34 + #U.wrap(e[2], 440, SM) * 26 + 14
-    if y + h > FOOT - 6 then leaves[#leaves + 1] = {}; y = TOP + 10 end
+    local h = 34 + #U.wrap(e[2], U.w, SM) * 26 + 14
+    if y + h > U.low - 6 then leaves[#leaves + 1] = {}; y = U.y + 10 end
     local q = leaves[#leaves]
     q[#q + 1] = { y, e, l }
     y = y + h
@@ -580,15 +588,15 @@ local function draw_journal(gg)
   local leaves, head = journal_leaves()
   X.leaf = min(X.leaf or 1, #leaves)
   U.head(gg, T.D.cycle and 'Day ' .. T.number(S.day) or S.day == 1 and 'The first day' or 'The second day', #leaves > 1 and X.leaf .. ' of ' .. #leaves or T.cap(T.clock()), nil)
-  local b = U.band('page', TOP, 800 - TOP)
+  local b = U.sheet(TOP)
   local late = {}
-  if X.leaf == 1 then late[1] = function() U.para(gg, 20, TOP + 10, 440, head) end end
+  if X.leaf == 1 then late[1] = function() U.para(gg, U.l, U.y + 10, U.w, head) end end
   for _i, q in ipairs(leaves[X.leaf]) do
-    b:rect(20, q[1] - 6, 440, 1)
-    b:write(26, 20, q[1] + 22, q[2][1])
+    if _i > 1 or X.leaf == 1 then b:rect(U.l, q[1] - 6, U.w, 1) end
+    b:write(26, U.l, q[1] + 22, q[2][1])
     late[#late + 1] = function()
-      U.right(gg, 460, q[1] + 1, (q[3].day == 1 and '' or 'Day ' .. q[3].day .. ', ') .. T.clock(q[3].hour):gsub(' in the.*$', ''):gsub(' at night$', ''), SM)
-      U.para(gg, 20, q[1] + 32, 440, q[2][2], SM)
+      U.right(gg, U.r, q[1] + 1, (q[3].day == 1 and '' or 'Day ' .. q[3].day .. ', ') .. T.clock(q[3].hour):gsub(' in the.*$', ''):gsub(' at night$', ''), SM)
+      U.para(gg, U.l, q[1] + 32, U.w, q[2][2], SM)
     end
   end
   U.buttons(b, { { 'Back', go_back }, { 'How to', function() aside('lessons') end }, #leaves > 1 and { X.leaf < #leaves and 'Earlier' or 'Latest', function() X.leaf = X.leaf % #leaves + 1 end } or { 'Names', function() aside('names') end } }, FOOT)
@@ -600,11 +608,11 @@ local function draw_names(gg)
   local o = {}
   for id in pairs(T.S.heard) do o[#o + 1] = id end
   table.sort(o)
-  local y = TOP + 12
-  if T.S.depth == 3 then U.para(gg, 20, y, 440, T.D.names_not)
-  elseif #o == 0 then U.para(gg, 20, y, 440, T.D.names_none)
-  else for _i, id in ipairs(o) do y = U.para(gg, 20, y, 440, T.D.names[id]) + 10 end end
-  local b = U.band('page', 700, 100)
+  local y = U.y + 12
+  if T.S.depth == 3 then U.para(gg, U.l, y, U.w, T.D.names_not)
+  elseif #o == 0 then U.para(gg, U.l, y, U.w, T.D.names_none)
+  else for _i, id in ipairs(o) do y = U.para(gg, U.l, y, U.w, T.D.names[id]) + 10 end end
+  local b = U.sheet(700)
   U.buttons(b, { { 'Back', go_back } }, FOOT)
   b:draw(gg)
 end
@@ -613,13 +621,13 @@ local function draw_lessons(gg)
   local n = 0
   for _i, id in ipairs(D.lesson_order) do if S.learned[id] then n = n + 1 end end
   U.head(gg, 'How it is done', n .. ' of ' .. #D.lesson_order, nil)
-  local b = U.band('page', TOP, 800 - TOP)
+  local b = U.sheet(TOP)
   local late = {}
   for i, id in ipairs(D.lesson_order) do
-    local y = TOP + 4 + (i - 1) * 46
+    local y = U.y + 4 + (i - 1) * 46
     local l = D.lessons[id]
-    b:write(26, 48, y + 31, l.title); b:rect(20, y + 45, 440, 1)
-    late[#late + 1] = function() gg:circle(30, y + 23, 6, S.learned[id] and { fill = true } or { line_width = 2 }); U.right(gg, 456, y + 10, S.learned[id] and '' or 'Not yet', SM) end
+    b:write(26, U.l + 28, y + 31, l.title); b:rect(U.l, y + 45, U.w, 1)
+    late[#late + 1] = function() gg:circle(U.l + 10, y + 23, 6, S.learned[id] and { fill = true } or { line_width = 2 }); U.right(gg, U.r - 4, y + 10, S.learned[id] and '' or 'Not yet', SM) end
     U.hit(0, y, W, 46, function() aside('lesson', { id = id }) end)
   end
   U.buttons(b, { { 'Back', go_back }, { 'Ask about a word', function()
@@ -634,33 +642,37 @@ end
 local function draw_lesson(gg)
   local l = X.id and T.D.lessons[X.id]
   U.head(gg, l and l.title or 'How it is done', '', nil)
-  local y = TOP + 16
-  y = U.para(gg, 20, y, 440, l and l.text or 'There is nothing under \u{201C}' .. short(X.said, 16) .. '\u{201D}. Try one of the words from the list, or a smaller one.') + 14
-  if l and l.more then U.para(gg, 20, y, 440, l.more) end
-  local b = U.band('page', 700, 100)
+  local y = U.y + 16
+  y = U.para(gg, U.l, y, U.w, l and l.text or 'There is nothing under \u{201C}' .. short(X.said, 16) .. '\u{201D}. Try one of the words from the list, or a smaller one.') + 14
+  if l and l.more then U.para(gg, U.l, y, U.w, l.more) end
+  local b = U.sheet(700)
   U.buttons(b, { { 'Back', function() if X.said then to('lessons') else go_back() end end } }, FOOT)
   b:draw(gg)
 end
 
 ------------------------------------------------------------------ an answer to something you asked
 local function draw_answer(gg)
+  local buttons = { { 'Enough', read }, { 'Ask again', function()
+    ask('Ask about what?', function(s) X.said, X.text = s, '' ; X.text, X.known = answer(X.who, s) end)
+  end, true, 1.3 } }
+  if U.look and X.face then                    -- a conversation like any other
+    return Lk.talk(gg, { title = B.page().title, tag = 'Asked: ' .. X.said, face = X.face:sub(2), who = X.name, text = { X.text }, rows = { { 'Ask about something else.', buttons[2][2] }, { 'Say no more about it.', read } } })
+  end
   U.head(gg, X.name, 'Asked: ' .. (#R.letters(X.said) > 16 and short(X.said, 15) .. '\u{2026}' or X.said), nil)
   if X.face then P.pic(gg, 'face', X.face, 14, TOP + 10) end
-  local y, pitch = TOP + 20, U.pitch()
+  local y, pitch = U.y + 20, U.pitch()
   local by = X.face and math.ceil((TOP + 224 - y) / pitch) or 0
-  for i, l in ipairs(U.wrap(X.text, 440, nil, by > 0 and 190 or nil, by)) do U.line(gg, i <= by and 210 or 20, y, l); y = y + pitch end
-  local b = U.band('page', 700, 100)
-  U.buttons(b, { { 'Enough', read }, { 'Ask again', function()
-    ask('Ask about what?', function(s) X.said, X.text = s, '' ; X.text, X.known = answer(X.who, s) end)
-  end, true, 1.3 } }, FOOT)
+  for i, l in ipairs(U.wrap(X.text, U.w, nil, by > 0 and 190 or nil, by)) do U.line(gg, i <= by and 210 or U.l, y, l); y = y + pitch end
+  local b = U.sheet(700)
+  U.buttons(b, buttons, FOOT)
   b:draw(gg)
 end
 
 ------------------------------------------------------------------ putting it down, and coming back to it
 local function draw_menu(gg)
   U.head(gg, 'Put a finger in the page', '', nil)
-  local b = U.band('page', TOP, 800 - TOP)
-  local late = rows(b, TOP + 10, 62, {
+  local b = U.sheet(TOP)
+  local late = rows(b, U.y + 10, 62, {
     { 'Go on', 'Page ' .. B.S.at, go_back },
     { 'Where you are', T.cap(T.clock()), function() aside('recap', { here = true }) end },
     { L.party_title(), nil, function() aside('party') end },
@@ -673,29 +685,29 @@ local function draw_menu(gg)
 end
 local function draw_depth(gg)
   U.head(gg, 'How deep?', 'From now on', nil)
-  local b = U.band('page', TOP, 800 - TOP)
+  local b = U.sheet(TOP)
   local list = {}
   for i = 1, 3 do list[i] = { F.DEPTH[i].name, T.S.depth == i and 'Now' or '', function() if T.S.depth == i then return false end T.S.depth = i; B.forget() end } end
-  local late = rows(b, TOP + 6, 60, list)
+  local late = rows(b, U.y + 6, 60, list)
   U.buttons(b, { { 'Back', go_back } }, FOOT)
   b:draw(gg); late(gg)
-  U.para(gg, 20, TOP + 206, 440, T.D.depths[T.S.depth])
+  U.para(gg, U.l, U.y + 206, U.w, T.D.depths[T.S.depth])
 end
 -- the page that makes a second sitting possible: what o'clock, where, what for, what last, what next
 local function draw_recap(gg)
   local S, D = T.S, T.D
-  U.head(gg, 'Where you were', T.cap(T.clock()), nil)
+  U.head(gg, 'Where you were', D.cycle and 'Day ' .. T.number(S.day) or T.cap(T.clock()), nil)
   local pic = D.places[S.at].pic
-  P.pic(gg, 'plate', pic, 0, TOP)
-  local b = U.band('page', TOP + 300, 800 - TOP - 300)
+  local b = U.sheet(TOP + 300, TOP + 300)
   U.buttons(b, X.here and { { 'Back', go_back } } or { { 'Journal', function() aside('journal') end }, { 'Go on', function() L.resume() end, true, 1.6 } }, FOOT)
   b:draw(gg)
-  local y = TOP + 308
+  P.pic(gg, 'plate', pic, 0, TOP)
+  local y = TOP + (U.look and 324 or 308)
   local size = U.size
   local list = D.recap(S)
-  local function high(z) local h = 0; for _i, s in ipairs(list) do h = h + #U.wrap(s, 440, z) * U.pitch(z) + 8 end return h end
-  if y + high(size) > FOOT then size = SM end
-  for _i, s in ipairs(list) do y = U.para(gg, 20, y, 440, s, size) + 8 end
+  local function high(z) local h = 0; for _i, s in ipairs(list) do h = h + #U.wrap(s, U.w, z) * U.pitch(z) + 8 end return h end
+  if y + high(size) > U.low + 6 then size = SM end
+  for _i, s in ipairs(list) do y = U.para(gg, U.l, y, U.w, s, size) + 8 end
 end
 
 ------------------------------------------------------------------ wiring

@@ -31,7 +31,7 @@ local function person(id, q, level)
   local t, p = C.TRADE[q.trade], C.PEOPLE[q.people or 'coast']
   local k = { side = 1, fig = q.fig or p.fig, name = q.name, title = q.title, trade = t.trade, level = level, move = 3, does = copy(t.does), breaker = t.breaker, rest = t.rest, about = t.rest, lamp = t.lamp }
   for i, a in ipairs(ATTR) do k[a] = q.a[i] end
-  if id == 'you' then k.gives = p.gives end
+  if id == 'you' then k.gives = p.gives:gsub(' You also have.*$', '') end
   k.life = 10 + 2 * k.brawn + 2 * level + (t.life or 0) + (p.life or 0)
   k.guard = 9 + k.grace + (p.guard or 0)
   k.breath = t.craft and 3 + k.nerve or nil
