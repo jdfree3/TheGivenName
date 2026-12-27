@@ -1,4 +1,4 @@
-# Given Lab: a day on the Practice Shore. Nothing here is from the story of A Given Name.
+# Given Lab: a day on the Practice Shore. Nothing here is from the story of A Name Given.
 .scene GA The gate
 .plate lgate
 

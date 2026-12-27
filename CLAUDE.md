@@ -1,4 +1,4 @@
-# Building A Given Name
+# Building A Name Given
 
 A fantasy CRPG for the Xteink X4 Pro. Read `docs/design.md`, `docs/world.md`, `docs/house-style.md` and `docs/build-process.md`, then `sealed/index.md`. Tools, harness, device notes and process come from https://github.com/jdfree3/XteinkStuff: read its `CLAUDE.md` and `docs/device-notes.md` before writing app code.
 
@@ -17,7 +17,7 @@ Josh does not know the plot and wants it kept from him until he has finished one
 
 ## Process
 
-* Two apps: `apps/lab` (Given Lab, `app_id` `givenlab`, nothing from the plot) and `apps/given` (A Given Name, `app_id` `givenname`; it was called The Given Name until 27 December 2026, and Josh chose the new title). Never change an `app_id`.
+* Two apps: `apps/lab` (Given Lab, `app_id` `givenlab`, nothing from the plot) and `apps/given` (A Name Given, `app_id` `givenname`; it was called The Given Name until 27 December 2026, and A Given Name for an afternoon. Josh chose the new title. The word for it in the code is the `display_name` in the manifest). Never change an `app_id`.
 * Follow the stages in `docs/build-process.md` in order. New rules go through the Lab first. Josh asked for Stage 5 on 27 December 2026. Do not write past Stage 5 until he has played it. The table of milestones in `docs/design.md` says where each stage stands: keep it true. A stage of the story is sent when it can be played from end to end.
 * Every build: Lua 5.5 compile check, harness screens looked at, click fuzzer, checker, bots, at most 150,000 Lua steps a tap, a scene read in parts of 30 KB or less, one text reader and one art reader open at most, the `refresh` and `too_early` guard from Rim Runner.
 * Deliver the `.xtapp` and a preview PNG, named with display name and version. Say what was tested only on the PC.

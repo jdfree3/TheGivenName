@@ -1,6 +1,6 @@
 # What the reader told us
 
-The game was called The Given Name until 27 December 2026, when Josh changed it to A Given Name. Builds before 0.6.1 have the old name here.
+The game was called The Given Name until 27 December 2026. Josh changed it to A Given Name in 0.6.1, and to A Name Given in 0.6.2. Builds have the name here that they had then.
 
 Josh's X4 Pro, 24 December 2026, Given Lab 0.0.1 and The Given Name 0.1.0. Times in ms.
 

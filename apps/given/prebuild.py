@@ -90,7 +90,8 @@ packer.letters(build, 50, '0123456789A')
 packer.bends(build, ['you'], packer.ready_marks())
 n = pk.write(build)
 m = build / 'src/main.lua'
-m.write_text(m.read_text().replace('@VERSION@', json.loads((build / 'manifest.json').read_text())['version']))
+about = json.loads((build / 'manifest.json').read_text())
+m.write_text(m.read_text().replace('@VERSION@', about['version']).replace('@TITLE@', about['display_name']))
 shrink.files(sorted((build / 'src').glob('*.lua')))      # a package holds 512 KB of code at most
 packer.whole(build)
 print('%d pictures in %d records, %d scenes, %d words' % (len(pk.idx), n, len(sc), scenes.count(sc)))

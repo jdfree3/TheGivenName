@@ -1,4 +1,4 @@
--- A Given Name. The pages come from data files; nothing here knows what is in them.
+-- A Name Given. The pages come from data files; nothing here knows what is in them.
 local H, P, R, U, B, K, M = require('host'), require('pics'), require('raster'), require('ui'), require('book'), require('ink'), require('maker')
 local Lk, Fa = require('look'), require('fate')
 local F, W, G, T, L, D, Te, Q, C = require('fight'), require('words'), require('board'), require('trip'), require('land'), require('day'), require('teach'), require('parish'), require('cast')
@@ -269,7 +269,7 @@ local function draw_title(gg)
   l[#l + 1] = { 'Report', 'Numbers, for a photo', function() back_to = 'title'; to('report') end }
   local b, late = rows(gg, 544 + up, up > 0 and 51 or 55, l, 544)
   b:draw(gg); late()
-  if not P.pic(gg, 'plate', 'title', 0, 0) then gg:text(90, 240, 'A Given Name', { font = kit.font('large') }) end
+  if not P.pic(gg, 'plate', 'title', 0, 0) then gg:text(90, 240, '@TITLE@', { font = kit.font('large') }) end
   U.right(gg, up > 0 and 448 or 464, up > 0 and 764 or 772, VERSION, 'small')
 end
 -- three tellings can be kept. Tapping one opens it, and the buttons are about that one
@@ -360,7 +360,7 @@ local function times()
   return 'Tap to page, usual to worst: ' .. (#o > 0 and table.concat(o, ', ') or 'none yet') .. (H.blanks and ', empty frames ' .. H.blanks or '')
 end
 local function draw_report(gg)
-  U.head(gg, 'Report', 'A Given Name ' .. VERSION, nil)
+  U.head(gg, 'Report', '@TITLE@ ' .. VERSION, nil)
   local f = kit.font('small')
   local x0, y, pitch = U.look and 26 or 16, U.y + 10, 23
   local b = U.sheet(700)

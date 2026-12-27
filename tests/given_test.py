@@ -1,4 +1,4 @@
-"""The first evening of A Given Name on the pretend reader, up to the first morning (shelf_test.py goes on from there): every page, both letter sizes, saves, broken hosts, a wild finger, a slow panel.
+"""The first evening of A Name Given on the pretend reader, up to the first morning (shelf_test.py goes on from there): every page, both letter sizes, saves, broken hosts, a wild finger, a slow panel.
 
     python3 tests/given_test.py [quick]      prints page codes and numbers only
 """

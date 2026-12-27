@@ -1,4 +1,4 @@
-# A Given Name: design
+# A Name Given: design
 
 > Safe to read before playing.
 
@@ -489,7 +489,7 @@ Each stage is a build that Josh plays before the next one is finished. How the w
 | 1, First pages | The opening and the mask | Passed 24 December |
 | 2, Fights | The yard, and two invented fights | Passed 25 December. Fun, and the right length |
 | 3, Practice Shore | A whole invented day | Passed 25 December. He stopped five times and was never lost |
-| 4, The first ninety minutes | The true start of the game | A Given Name 0.6.1. He began on 26 December. On the 27th he asked for the next stage, which is taken as passed |
+| 4, The first ninety minutes | The true start of the game | A Name Given 0.6.2. He began on 26 December. On the 27th he asked for the next stage, which is taken as passed |
 | 6, Late rules | Everything the later acts need, in Given Lab | Built early, because none of it needs the story. Given Lab 0.8.0. Still wanted: a few sessions in the drill hall on the reader |
 | **5, Act One** | The rest of the act. 45,000 words, levels 2 to 4, nine fights, eleven new scenes, about three and a half hours | **Being built since 27 December.** Two of eleven scenes and one of nine fights are written and tested on the PC, about 9,000 words, and so is choosing who comes. It is sent when the act can be played from end to end, so that nobody reads half of a scene |
 | 7, Act Two | 85,000 words | Not begun |

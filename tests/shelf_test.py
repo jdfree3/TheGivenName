@@ -1,4 +1,4 @@
-"""A Given Name from the first morning on, on the pretend reader: every page and screen in both sizes, every word that can
+"""A Name Given from the first morning on, on the pretend reader: every page and screen in both sizes, every word that can
 be asked about, whole tellings by bots that tap, fights put down, a wild finger and a slow panel. Prints codes and numbers only.
 
     python3 tests/shelf_test.py [quick]
