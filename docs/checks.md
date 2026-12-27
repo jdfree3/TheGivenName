@@ -1,0 +1,64 @@
+# Faults we keep finding, and how each build is checked for them
+
+> Safe to read before playing.
+
+Written on 27 December 2026, because the same kinds of fault came back. Every one of these has happened at least once. After a build:
+
+```
+python3 tests/after_build.py            both apps: every check below that a script can do, one after the other
+python3 tests/after_build.py given      one app only
+python3 tests/after_build.py quick      the short checks, without the long tests
+```
+
+Then go down the last table by eye. When Josh finds something that no check caught, it gets a line here, and a check if a script can do one.
+
+## What a script looks for
+
+| Fault | When it happened | What finds it now |
+| --- | --- | --- |
+| Words left out of a page, because a line with a condition took the plain line under it with it | HO01 and HO33, 0.4.0 to 0.5.0 | `tools/scenes.py check` wants an empty line after a condition |
+| A cut letter that does not belong to the words beside it | HO01, 0A01, FS10 | The letter comes from the words that are shown. `shelf_test.py` compares the two on every page, with eight sets of flags |
+| A way that leads nowhere, a page nobody can reach, a choice that is never open | While writing | `tools/scenes.py check` |
+| A straight quote, a dash, an exclamation mark | While writing | The same |
+| “You has it”: the verb of somebody else | Lab 0.3.5 | Every page a test looks at is read for it |
+| Text cut off at the end of a panel | Lab 0.6.1 | `all_is_said` says every line there is, with the longest names |
+| A word too wide for its button, or over the edge of the bone | 0.4.1, Lab 0.6.1 | Every shot measures it. A shorter form goes in `LESS` in `engine/board.lua` |
+| Words on the dark, on other words, or under a picture | 0.4.1 | Every shot |
+| A page that runs on to a second leaf, or off the paper when it is opened again after a break | 0.4.3 | `shelf_test.py`, at both sizes of letter, new and reopened |
+| Two people in the same pose | 0.4.2 | `poses` in both tests, and `poses.py` in the workshop |
+| The board says one thing and the rules do another: who is moved, where to, who is hurt, how hard | Lab 0.3.6 | `moved` and `asks` in `lab_test.py` hold what is shown against what happens |
+| A number in a text that the rules no longer agree with | When harm began to be thrown | Texts name the skill and not the number, and `terms` works out every one of them |
+| Two functions with the same name in one file. The second quietly takes the place of the first | Lab 0.8.0, before it was sent: nothing could be aimed at any more | `after_build.py` |
+| One class far better or worse than the rest | 0.5.0 | `tourney.py`, after any change to what a skill does |
+| A tap that costs too much, so that the page comes late | Lab 0.7.0, before it was sent | Every test counts steps. 150,000 for a tap inside a screen |
+| A second tap that lands on a screen he has not seen yet | From Rim Runner | A slow panel that loses redraws, in every test |
+| Lines dropped from a data file by the packer, and a crash much later | Lab 0.6.1 | `packer.whole` stops the build |
+| Memory runs out in the middle of a fight, and a picture is missing | Lab 0.6.4 | `room` plays fights under a lower ceiling than the reader has |
+| The first page of a fight opens a dozen files | Lab 0.6.5 | `ahead` |
+| Too much code, too many files, a package too large | Lab 0.6.1 | `after_build.py` |
+| A telling begun in the last version that does not open in this one | Has not happened yet | `after_build.py` builds the last version he has, and opens its saves in the new one: on a page, on the road and in a fight |
+| A name from the plot outside the sealed folder | Has not happened yet | `tools/check_seal.py`, on the files and on the message |
+
+## What only an eye finds
+
+| Look for | Because |
+| --- | --- |
+| A picture that could be taken for one that did not load | 0A15 was a line across a white page |
+| Somebody's head through a tent, a ring behind a head, fog behind the people in it | Lab 0.2.1 and 0.3.2 |
+| As many people in the picture as there are in the party, and the right hour in it | A lamp was lit at noon |
+| A line that could mean two things, or a remark nobody could follow | BU04 and GB05. Rules 11 and 12 of the [house style](house-style.md) |
+| A page that remembers something this player has not done, or speaks of a trade or people that this player is not | The cold read before 0.4.4 |
+| The same words on every visit to a place | The same |
+| A thing the player needs and was never pointed at | Water, in Lab 0.3.5 |
+| A button that he cannot find. Say in the message where it is | Room, in Lab 0.6.0 |
+| The new screens in both looks, by day and after dark, at both sizes of letter | Most faults of layout were in the look that was not being looked at |
+
+## What only the reader can say
+
+Ask for a photo of the page called Report in the game, or Results in the Lab, after anything that changes one of these.
+
+* How long the first page of a fight takes, and a page with a new picture.
+* The most memory held in a fight, and whether anything was drawn a second time.
+* Shadows of the page before, on bone and on the plain page.
+* Whether a square, a button or a small letter can be hit with a finger.
+* Whether it is fun, and the right length.

@@ -246,9 +246,13 @@ Four of you fight on a board of up to six squares by five. It is seen from a cor
 
 4. To hit: d20, plus the attribute, plus half your level, against the foe’s Guard. Beat it by 5 for half as much again. How much it does is thrown as well, in a range that is shown before you commit to it. A 20 is a critical hit: twice the harm and 1 Swell. If there was no harm in it to double, the action comes back. A 1 is a critical miss, and whoever threw it is off balance, 3 easier to hit until the other side has had its turn. The same goes for the foes, except that their 20 is half as much again. Some skills are critical sooner: a Knife on an 18, or on a 15 with a friend beside the foe, and a Haymaker on a 17.
 
-5. Whoever is to act looks out from the lower left, beside the board. Tap the portrait to read about them. The others wait along the foot of the page, each with a mask and a name.
+5. **Some hits ask a question.** When a Throw or a Crack lands, the page stops on the die, says what there is to choose between, and has a button for each. Nothing else can be done until it is answered, and it is still there if you put the reader down.
 
-6. What came of it is said under the name. When that takes more than three small lines it has the whole piece of bone, and a button to go on. Nothing is cut off, and nothing is left out.
+6. The corner of the board says what is known about the round: the next die, if a Pilot is with you, and the tide, if a Tidecaller is.
+
+7. Whoever is to act looks out from the lower left, beside the board. Tap the portrait to read about them. The others wait along the foot of the page, each with a mask and a name.
+
+8. What came of it is said under the name. When that takes more than three small lines it has the whole piece of bone, and a button to go on. Nothing is cut off, and nothing is left out.
 
 ### Their turn: the exchange
 
@@ -469,11 +473,56 @@ A picture that is meant to be empty still has to be a picture. A line across a w
 
 ### Screen list
 
-Title, depth, people, opening, mask, trade, yard, chart, place, talk, check, battle, exchange, speak a name, character, gear, shop, camp, marking somebody else, journal, how it is done, walk home, act card, ending, settings, lock screen. Twenty one of these are mocked up on the Screens page of [the canvas](https://claude.ai/artifact/MrcYhErgGz1Ruwq8GBZWNs), with the late game on a page of its own, and the cast and their masks on a third.
+Title, depth, people, opening, mask, trade, yard, chart, place, talk, check, battle, exchange, speak a name, character, gear, shop, camp, marking somebody else, journal, how it is done, walk home, act card, ending, settings, lock screen. Since then: tellings, report, reading about a skill, a hit that asks, the points with their ranges. Twenty one of these are mocked up on the Screens page of [the canvas](https://claude.ai/artifact/MrcYhErgGz1Ruwq8GBZWNs), with the late game on a page of its own, and the cast and their masks on a third.
 
 ### The lock screen
 
 It is optional. It shows the time, the tide table, and one line about what your companions are doing while you are away. The reader holds one lock screen app at a time, so choosing it replaces Word of the Day.
+
+## Milestones
+
+Each stage is a build that Josh plays before the next one is finished. How the work is done and tested is in the [build process](build-process.md). A stage passes when he says so.
+
+| Stage | What | Where it stands |
+|---|---|---|
+| 0, Probe | Speed, the keyboard, drawing with a finger | Passed 24 December 2026 |
+| 1, First pages | The opening and the mask | Passed 24 December |
+| 2, Fights | The yard, and two invented fights | Passed 25 December. Fun, and the right length |
+| 3, Practice Shore | A whole invented day | Passed 25 December. He stopped five times and was never lost |
+| 4, The first ninety minutes | The true start of the game | The Given Name 0.6.0. He began on 26 December. On the 27th he asked for the next stage, which is taken as passed |
+| 6, Late rules | Everything the later acts need, in Given Lab | Built early, because none of it needs the story. Given Lab 0.8.0. Still wanted: a few sessions in the drill hall on the reader |
+| **5, Act One** | The rest of the act. 45,000 words, levels 2 to 4, nine fights, eleven new scenes, about three and a half hours | **Being built since 27 December.** The plan and the pictures were ready. It is sent when the act can be played from end to end, so that nobody reads half of a scene |
+| 7, Act Two | 85,000 words | Not begun |
+| 8, Acts Three and Four | 50,000 words and eight endings | Not begun |
+| 9, The whole book | Balance, the deepest setting, the lock screen, the second telling | Not begun |
+
+Stage 5 in order, with the game kept playable after each step:
+
+1. What the act needs from the game: a bigger chart, levels 3 and 4, callings that somebody gives you, choosing who comes, and fights with a rule of their own.
+2. Eleven scenes, the hardest first, each with its fight. A cold read after the first large one, to see whether the tone holds.
+3. Camp and the road last, when it is known who has said what.
+4. The checker over every path, bots through nine fights at three depths, three cold readers, and every screen looked at.
+
+### What playing has changed
+
+The first plan was written on 24 December 2026. These came out of playing it.
+
+| Asked for, or found | What it became |
+|---|---|
+| Faces like masks | No face is ever drawn |
+| A board seen from a corner, a little turned | The slab, with bases underfoot in white, black and gray |
+| A die on the page for every throw | White for yours, black for theirs, and a line of its own for every 20 and every 1 in the story |
+| A look with more atmosphere | Whalebone and rope, tally marks, sun and moon |
+| Clues for lines that could mean two things, and an award standard | Rules 11 to 16 of the [house style](house-style.md), and a read of everything before he gets it |
+| Nobody in the same pose | A pose for everybody, counted by a test |
+| Props for the player's mask | Six, and nobody else may have one |
+| Reading the foes' turn one by one | A setting |
+| Houses, and boards of other shapes | Built. Bigger boards are parked |
+| Two more trades, criticals, and balance | Ten trades, a 20 and a 1 that count, and tournaments between them |
+| Trades less alike, numbers that are thrown, attributes that count | One thing that only each trade can do, ranges that move with every point, and hits that ask a question |
+| An app has 5 MB of memory and a package may be 10 MB | Memory is cleared while you read, and what the next page needs is fetched early |
+
+What goes wrong again and again, and how each build is checked for it, is in [checks](checks.md).
 
 ## Parking lot
 
