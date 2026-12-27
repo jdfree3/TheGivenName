@@ -4,11 +4,12 @@
     python3 tools/scenes.py check          every scene: codes and numbers only, nothing from the pages
     python3 tools/scenes.py codes 0A 0B    the page codes of some scenes
 """
-import re, sys
+import os, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'sealed/scenes'
+NEXT = ROOT / 'sealed/next' if os.environ.get('NEXT') else None      # the stage that is being written. Only a build made with NEXT=1 has it
 SPECIAL = re.compile(r'(ON|chart|camp|(ask|say|shop|fight):\w+)$')   # ways on that are not pages
 LINE, PART, FILE = 400, 30720, 122880            # a line, as much of one scene as is read at once, and a file
 SHOW = False                                   # names of flags may give things away, so only the Lab prints them
@@ -153,6 +154,12 @@ def load(src=SRC):
             if s['code'] in out:
                 raise Bad('scene %s twice' % s['code'])
             out[s['code']] = s
+    for p in sorted(NEXT.glob('*.txt')) if NEXT and Path(src) == SRC else []:
+        for s in parse(p):                          # pages that are there already are written over: the end of the last stage goes on
+            if s['code'] in out:
+                out[s['code']]['pages'].update(s['pages'])
+            else:
+                out[s['code']] = s
     return out
 
 
@@ -192,7 +199,7 @@ def check(scenes, pics=None, start=('0A01',), known=()):
             if re.search('["\']', plain) and k in 'plic=?':
                 bad.append((p['code'], 'straight quote'))
             for v in re.findall(r'\{(\w*)\}', t):
-                if v not in ('name', 'mark', 'roll', 'plus', 'need', 'total', 'water', 'clock', 'said'):
+                if v not in ('name', 'mark', 'roll', 'plus', 'need', 'total', 'water', 'clock', 'said', 'left'):
                     bad.append((p['code'], 'unknown {}'))
             if k == '?':
                 asked |= set(re.findall(r'[a-z_]\w*', t.split('\t')[0]))
@@ -221,8 +228,7 @@ def check(scenes, pics=None, start=('0A01',), known=()):
 def starts():
     """the pages that the game's own tables send people to: places, roads, camp, the ends of fights"""
     out = ['0A01', '1B02', '1B03']
-    for n in ('1', '2'):
-        p = ROOT / 'sealed/data' / (n + '.lua')
+    for p in [ROOT / 'sealed/data/1.lua', ROOT / 'sealed/data/2.lua'] + ([NEXT / 'data/act.lua'] if NEXT else []):
         if p.exists():
             out += re.findall(r"'([0-9A-Z][0-9A-Z]\d\d)'", p.read_text())
     return out

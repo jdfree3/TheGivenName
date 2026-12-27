@@ -3,7 +3,7 @@
   "display_name": "Given Lab",
   "version": "0.8.0",
   "author": "Josh",
-  "description": "Where the rules of The Given Name are tried first. Stage 3: a whole invented day, with a chart, water, people, gear and a night out.",
+  "description": "Where the rules of A Given Name are tried first. Stage 3: a whole invented day, with a chart, water, people, gear and a night out.",
   "entry": "index.lua",
   "api": "2.26",
   "permissions": []

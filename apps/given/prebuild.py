@@ -4,31 +4,58 @@ Everything that would give the plot away is in sealed/: the pages in scenes/, an
 what is sold there (1.lua and 2.lua), what is said in the yard (3.lua), what people know (asks.txt), the journal
 (journal.txt) and which picture is which (pics.txt).
 """
-import json, re, sys
+import json, os, re, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 import packer, scenes, shrink
 
 build, SEALED = Path(sys.argv[1]), ROOT / 'sealed/data'
+NEXT = scenes.NEXT and scenes.NEXT / 'data'          # NEXT=1: with the stage that is being written, which nobody is sent
 (build / 'data').mkdir(exist_ok=True)
 packer.engine(build)
-for p in ('people.lua', 'boss.lua'):                 # the later rules, still in the Lab. They come in with Stage 5
+for p in ('people.lua',) if NEXT else ('people.lua', 'boss.lua'):      # the later rules, still in the Lab. They come in with Stage 5
     (build / 'src' / p).unlink()
+
+
+def table(name, tail='.txt'):
+    """one of the lists of the game, with what the next stage adds to it"""
+    p = SEALED / (name + tail)
+    if not (NEXT and (NEXT / (name + tail)).exists()):
+        return p
+    both = build / (name + tail)
+    both.write_text(p.read_text().rstrip('\n') + '\n' + (NEXT / (name + tail)).read_text())
+    return both
+
+
 for src, name in (('1', 'cast'), ('2', 'day'), ('3', 'yard')):
     (build / 'src' / (name + '.lua')).write_text((SEALED / (src + '.lua')).read_text())
 cast, day = (SEALED / '1.lua').read_text(), (SEALED / '2.lua').read_text()
+if NEXT:                                             # it adds its places, people and fights to those of the stage before
+    act = (NEXT / 'act.lua').read_text()
+    (build / 'src/act.lua').write_text(act)
+    assert day.rstrip().endswith('return D')
+    (build / 'src/day.lua').write_text(day.rstrip()[:-len('return D')] + "require('act')(D, C)\nreturn D\n")
+    faces = sorted(set(re.findall(r"^D\.faces\.(\w+) = 'f", act, re.M)))
+    day += act
+else:
+    faces = []
 pk = packer.Pack(build, ours=(1, 2, 8, 20))
-packer.fight_art(pk, both=(0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 13, 14, 17, 20), one=(16, 19, 21, 22))
-called = dict(l.split() for l in (SEALED / 'pics.txt').read_text().split('\n') if l and l[0] != '#')
-packer.look_art(pk, sorted(n[1:] for n in called), sorted(set(re.findall(r"(\w+) = 'f", re.search(r'D\.faces = (.*)', day)[1]))) + ['you%d' % i for i in range(4)])
+packer.fight_art(pk, both=(0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 13, 14, 17, 20) + ((11, 30) if NEXT else ()), one=(16, 19, 21, 22))
+if NEXT:
+    packer.boards(pk, sorted(set(re.findall(r"slab = '(\w+)'", act))))
+called = dict(l.split() for l in table('pics').read_text().split('\n') if l and l[0] != '#')
+packer.look_art(pk, sorted(n[1:] for n in called if n[0] == 'f'), sorted(set(re.findall(r"(\w+) = 'f", re.search(r'D\.faces = (.*)', day)[1]))) + [f for f in faces if (ROOT / 'sealed/workshop/img' / ('lk_m_%sa.png' % f)).exists()] + ['you%d' % i for i in range(4)])
 packer.mask_props(pk)
-packer.words(build, ROOT / 'apps/lab/words.txt')
-packer.terms(build)
-fated = packer.fate(build, SEALED / 'fate.txt')
+if NEXT:                                             # what is said in fights: the Lab's lines, and those of the game's own
+    lab = re.compile(r'(hall|porter|lend|treasurer|guest|understudy|clock|sheeted)\.')
+    (build / 'said.txt').write_text('\n'.join(l for l in (ROOT / 'apps/lab/words.txt').read_text().split('\n') if l and not lab.match(l)) + '\n' + (NEXT / 'words.txt').read_text())
+packer.words(build, build / 'said.txt' if NEXT else ROOT / 'apps/lab/words.txt')
+packer.terms(build, NEXT / 'terms.txt' if NEXT else None)
+fated = packer.fate(build, table('fate'))
 sc = scenes.load()
 want = {'title', 'dieb'} | {k + str(i) for k in ('mf', 'ml', 'mu', 'md') for i in range(4)}
-want |= set(re.findall(r"(?:pic =|return) '([a-z]\w+)'", day)) | set(re.findall(r"'(f\w+)'", re.search(r'D\.faces = (.*)', day)[1])) | set(re.findall(r"D\.chart.* = '(\w+)', '(\w+)'", day)[0])
+want |= set(re.findall(r"(?:pic =|return) '([a-z]\w+)'", day)) | set(re.findall(r"'(f\w+)'", re.search(r'D\.faces = (.*)', day)[1])) | {'f' + f for f in faces} | set(re.findall(r"D\.chart.* = '(\w+)', '(\w+)'", day)[0])
 for s in sc.values():
     for p in s['pages'].values():
         if p['plate']:
@@ -50,8 +77,8 @@ for n in packer.met(want, sc):
     if n[0] != 'f' and n not in ('title', 'dieb', 'chart') and n[:2] not in ('mf', 'ml', 'mu', 'md') and a.shape[1] == 480:
         assert a.shape[0] in (300, 478) or n == 'card1', (n, a.shape)
     pk.picture(n, a)
-asked = packer.table(build, SEALED / 'asks.txt', 4)
-packer.table(build, SEALED / 'journal.txt', 3)
+asked = packer.table(build, table('asks'), 4)
+packer.table(build, table('journal'), 3)
 known = {x.split(':')[0] for l in asked for x in l[2].split(',')} | {'jory_mask', 'button'}
 bad = scenes.check(sc, want, scenes.starts(), known)
 if bad:

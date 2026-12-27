@@ -189,17 +189,25 @@ function D.aim(S)                              -- what for, in a line
   if S.seen.ribs then return 'You are asking after Sorrel Hythe at the Ribs, where everybody is written down.' end
   return 'You are on your way to the Ribs, to look in the toll book for Sorrel Hythe.'
 end
+local TENS = { 'ten', 'twenty', 'thirty', 'forty' }
+function D.left(S)                             -- days to the longest night, in words
+  local n = 41 - S.day
+  if n <= 12 then return T.number(math.max(0, n)) end
+  local TEENS = { 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen' }
+  if n < 20 then return TEENS[n - 12] end
+  return TENS[n // 10] .. (n % 10 > 0 and ' ' .. T.WORD[n % 10] or '')
+end
 function D.journal(S) return 'Kept by you, in pencil. ' .. D.aim(S) .. (S.seen.town and ' It is ' or '') .. (not S.seen.town and '' or S.day == 1 and 'forty' or tostring(41 - S.day)) .. (S.seen.town and ' days to the longest night.' or '') end
-local AT = { town = 'in Tolcarrow', hollow = 'at the Hollow', sow = 'at Farther Sow', anchors = 'at the Anchors', ribs = 'at the Ribs' }
+D.within = { town = 'in Tolcarrow', hollow = 'at the Hollow', sow = 'at Farther Sow', anchors = 'at the Anchors', ribs = 'at the Ribs' }
 function D.recap(S)
   local o, p = {}, B.page()
   local with = {}
   for i = 2, #D.party do with[#with + 1] = T.name(D.party[i]) end
-  local s = 'It is ' .. T.clock() .. ' on day ' .. T.number(select(2, T.now())) .. ', and you are ' .. (p.kind == 'camp' and 'camped ' or '') .. AT[S.at] .. ' with ' .. (#with > 1 and table.concat(with, ', ', 1, #with - 1) .. ' and ' or '') .. with[#with] .. '.'
+  local s = 'It is ' .. T.clock() .. ' on day ' .. T.number(select(2, T.now())) .. ', and you are ' .. (p.kind == 'camp' and 'camped ' or '') .. D.within[S.at] .. ' with ' .. (#with > 1 and table.concat(with, ', ', 1, #with - 1) .. ' and ' or '') .. with[#with] .. '.'
   if p.who then s = s .. ' You were talking to ' .. p.who .. '.' end
   o[1] = s
   o[2] = T.cap(D.aim(S))
-  o[3] = 'You have ' .. T.number(S.water) .. (S.water == 1 and ' dram' or ' drams') .. ' of water.' .. (T.late() and S.at ~= 'town' and S.at ~= 'ribs' and ' It is dark enough to sleep, once you have camped.' or '')
+  o[3] = 'You have ' .. T.number(S.water) .. (S.water == 1 and ' dram' or ' drams') .. ' of water.' .. (T.late() and not D.places[S.at].roof and ' It is dark enough to sleep, once you have camped.' or '')
   return o
 end
 -- said on the chart when there is not enough left for two hours: one of your own thinks of the nearest that has not been found
@@ -218,8 +226,8 @@ function D.thirst(S)
   elseif S.at == 'anchors' then
     if v('an_water') == 0 then return left .. 'Jory, with his head on one side. “I can hear some.”' end
   end
-  if S.at ~= 'town' and S.at ~= 'ribs' then return left .. 'Hedra, and holds the jar up. “If we sleep here there will be some in the blankets by morning. There always is, lately.”' end
-  if #S.own > 0 then return left .. 'Hedra. “There is always somebody who will take a thing off your hands.”' end
+  if not D.places[S.at].roof then return left .. 'Hedra, and holds the jar up. “If we sleep here there will be some in the blankets by morning. There always is, lately.”' end
+  if #S.own > 0 then return left .. 'Hedra. “There is always somebody who will buy a thing, if we sell it.”' end
 end
 T.D = D
 return D

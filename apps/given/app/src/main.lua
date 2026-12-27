@@ -1,4 +1,4 @@
--- The Given Name. The pages come from data files; nothing here knows what is in them.
+-- A Given Name. The pages come from data files; nothing here knows what is in them.
 local H, P, R, U, B, K, M = require('host'), require('pics'), require('raster'), require('ui'), require('book'), require('ink'), require('maker')
 local Lk, Fa = require('look'), require('fate')
 local F, W, G, T, L, D, Te, Q, C = require('fight'), require('words'), require('board'), require('trip'), require('land'), require('day'), require('teach'), require('parish'), require('cast')
@@ -30,7 +30,7 @@ local function open_kept()                     -- whatever is in the slot that s
   B.load()
   if B.S and B.S.trip then T.wake() end
   if B.S and not pcall(B.page) then            -- a page that this version no longer has
-    B.S.at, B.S.leaf = T.S and T.D.places[T.S.at].hub or '0A01', 1; B.forget()
+    B.S.at, B.S.leaf = T.S and T.page(T.D.places[T.S.at].hub) or '0A01', 1; B.forget()
   end
 end
 local function turn_to(slot)
@@ -74,11 +74,13 @@ function L.resume()
 end
 B.hook.fight = function(id) return D.fights[id] and G.needs(D.fights[id], U.look or 'd') end
 function L.leave() M.leave(); L.read(); to('title') end
-function L.fight(id)
+function L.fight(id, sure)
   if id == 'yard' then Te.go('1'); screen = 'yard' return end
+  if #D.party > T.FOUR and not sure then L.aside('fire', { id = id }) return end
+  L.read()
   T.dress()
   T.S.fighting, dkept = id, nil
-  G.begin(D.fights[id], T.S.depth, H.now(), T.fighters())
+  G.begin(T.cast(D.fights[id]), T.S.depth, H.now(), T.fighters())
   for k, v in pairs(T.S.bag) do G.S.bag[k] = v end
   screen = 'fight'
 end
@@ -104,7 +106,8 @@ local function after_fight(gave_up)
   T.after(S)
   T.S.fighting, dkept = nil, nil
   G.S = nil; G.free()
-  B.go(not won and f.lost or dead == 0 and f.talked or f.won)
+  if f.after then f.after(S) end               -- what was said there, for the pages
+  B.go(not won and f.lost or dead == 0 and T.page(f.talked) or f.won)
   screen = 'read'; L.read()
 end
 Te.yard(require('yard'), function(k) B.go(k == 'done' and '1B02' or '1B03'); screen = 'read'; L.read() end)
@@ -266,7 +269,7 @@ local function draw_title(gg)
   l[#l + 1] = { 'Report', 'Numbers, for a photo', function() back_to = 'title'; to('report') end }
   local b, late = rows(gg, 544 + up, up > 0 and 51 or 55, l, 544)
   b:draw(gg); late()
-  if not P.pic(gg, 'plate', 'title', 0, 0) then gg:text(90, 240, 'The Given Name', { font = kit.font('large') }) end
+  if not P.pic(gg, 'plate', 'title', 0, 0) then gg:text(90, 240, 'A Given Name', { font = kit.font('large') }) end
   U.right(gg, up > 0 and 448 or 464, up > 0 and 764 or 772, VERSION, 'small')
 end
 -- three tellings can be kept. Tapping one opens it, and the buttons are about that one
@@ -357,7 +360,7 @@ local function times()
   return 'Tap to page, usual to worst: ' .. (#o > 0 and table.concat(o, ', ') or 'none yet') .. (H.blanks and ', empty frames ' .. H.blanks or '')
 end
 local function draw_report(gg)
-  U.head(gg, 'Report', 'The Given Name ' .. VERSION, nil)
+  U.head(gg, 'Report', 'A Given Name ' .. VERSION, nil)
   local f = kit.font('small')
   local x0, y, pitch = U.look and 26 or 16, U.y + 10, 23
   local b = U.sheet(700)
@@ -410,7 +413,7 @@ end
 
 ------------------------------------------------------------------ wiring
 local DRAW = { title = draw_title, tellings = draw_tellings, sure = draw_sure, read = draw_read, check = draw_check, menu = draw_menu, settings = draw_settings, report = draw_report,
-  yard = function(gg) Te.Y.draw(gg) end, help = draw_help, who = function(gg) Te.who(gg, T.D.party, function() screen = 'help' end, function() screen = 'fight' end) end,
+  yard = function(gg) Te.Y.draw(gg) end, help = draw_help, who = function(gg) Te.who(gg, T.comers(), function() screen = 'help' end, function() screen = 'fight' end) end,
   fight = function(gg) G.draw(gg, function() Te.sure = false; screen = 'help' end) end }
 H.start({
   draw = function(gg)

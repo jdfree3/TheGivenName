@@ -1,0 +1,36 @@
+# the middle watch
+hand.relieves	{F} takes {T} by the elbow, and turns {T} toward the hatch. It is a wet hand, and a kind one. {T} [go|goes].
+hand.relieves	“My watch,” says {F}, and stands where {T} stood. {T} [find|finds] that {T} [have|has] gone below.
+hand.misses	{F} holds the hatch open for {T}. {T} [do|does] not go through it.
+hand.misses	{F} says that it is time. {T} [say|says] that it is not, and {F} goes and looks at the sandglass.
+hand.comes	{F} comes along the deck toward {T}, with its feet apart, as you walk at sea.
+hand.comes	{F} comes for {T}, and leaves a wet foot, and then another wet foot.
+hand.signs	{F} signs the watch bill with its thumb. It dries white.
+hand.waits	{F} has come for {T}, and {T} [are|is] below already. It waits, with its hands behind it.
+hand.helps	{F} has the watch, for now, and tells {T} to get off its deck. It hurts.
+hand.idles	{F} looks out over the rail, first the one way and then the other. All is well.
+hand.dazed	{F} is listening to something a long way down.
+hand.dead	{T} lies down on the deck, with its arms at its sides, and is water.
+bosun.relieves	The Bosun puts a hand on {Ts} shoulder. “You have had it long enough,” he says. {T} [go|goes] below like a lamb.
+bosun.relieves	“Relief,” says the Bosun, and stands where {T} stood. You can hear the deck take his weight.
+bosun.misses	The Bosun reaches for {T}, politely. {T} [are|is] not ready to be relieved.
+bosun.misses	“Relief,” says the Bosun. “Not yet,” [say|says] {T}. He looks as if he used to say that himself.
+bosun.comes	The Bosun walks toward {T}, piping something under his breath, and there is water in it.
+bosun.comes	The Bosun comes on toward {T}. He goes round the captain, and touches his hat to him.
+bosun.signs	The Bosun signs the watch bill, in full, with a flourish. It runs.
+bosun.waits	The Bosun has come for {T}. He looks at the hatch, and waits.
+bosun.helps	The Bosun has the watch. He tells {T} so, in a voice that used to reach the top of a mast. It hurts.
+bosun.idles	The Bosun looks up at the sails. There are none, and he seems to find them all in order.
+bosun.dazed	The Bosun has stopped, to pour the sea out of his whistle.
+bosun.dead	The Bosun lies down at attention. The whistle goes on for a little, by itself, and stops.
+say.r_line	{U} [report|reports] that the line has not moved. {F} looks for itself, for some time, and nods, and goes back over the side.
+say.r_hurt	{U} [report|reports] that somebody is hurt. {F} is very sorry to hear it. It writes that down, and goes back over the side.
+say.r_below	{U} [report|reports] that somebody has gone below. {F} says that they will be glad of the sleep, and goes back over the side.
+say.r_sunday	{U} [report|reports] that one Sunday it was somebody else. {F} draws the shape of an egg in the air, to ask. {U} [nod|nods]. It goes over the side quite fast, to tell the others.
+say.untrue_w	“Is it?” says {F}, and looks out at the line. All is not well, and they both know it. The next time there will be no getting out of it.
+say.look1	{U} [look|looks] at the captain, and [say|says] nothing. He moves his feet, in his slippers.
+say.look2	{U} [look|looks] at him as well. “It is a fine clear night,” says Captain Tull, to nobody. The Bosun has begun to look where everybody else is looking.
+say.look3	{U} [look|looks] at him too. He opens his mouth for a storm, and has not got one.
+say.looked	{U} [look|looks] at him, and [do|does] not look away. It goes on for longer than anybody could bear, and the captain is the one who cannot bear it.
+say.struck	{U} [say|says] it, out loud. Nobody moves. The Bosun asks to have it again, slowly, so that he can get it down.
+say.more	“I can see that,” says the Bosun. “I have been under it. What else?” He is not looking at the line. He is looking at the man at the wheel.

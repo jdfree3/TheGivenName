@@ -61,6 +61,7 @@ local function person(id, q, level)
   for _i, f in ipairs({ 'gift', 'swims', 'mends', 'oak', 'drowned', 'hush', 'deep' }) do if p[f] and (f ~= 'gift' or id == 'you') then k[f] = p[f] end end
   K[id] = k
 end
+C.person = person
 function C.make(me, level)
   person('you', { name = 'you', title = 'You', trade = me.trade, people = me.people, a = me.a }, level)
   person('hedra', { name = 'Hedra', title = 'Hedra', trade = 'harpoon', fig = 1, a = { 5, 3, 3, 3, 2 } }, level)

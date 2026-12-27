@@ -75,10 +75,11 @@ function B.relief(k)
     means = function(S, f, it, fill)
       local T = it.t and S.units[it.t]
       if it.what == 'covers' then return fill('Standing in for {T}, on your side, until the end of their next turn.', S, { T = T }) end
-      if it.what == 'signs' then return 'Signing the book. It will do nothing else this turn.' end
-      if it.what == 'waits' then return fill('It has come for {T}, and will wait.', S, { T = T }) end
-      if it.what == 'comes' then return fill('It has come to relieve {T}, and nobody else.', S, { T = T }) end
-      return fill(f.knows and 'It is going to relieve {T}, and will not miss.' or 'It is going to relieve {T}. No harm is meant.', S, { T = T })
+      local it_ = k.he and 'He' or 'It'
+      if it.what == 'signs' then return 'Signing the book. ' .. it_ .. ' will do nothing else this turn.' end
+      if it.what == 'waits' then return fill(it_ .. ' has come for {T}, and will wait.', S, { T = T }) end
+      if it.what == 'comes' then return fill(it_ .. ' has come to relieve {T}, and nobody else.', S, { T = T }) end
+      return fill(it_ .. (f.knows and ' is going to relieve {T}, and will not miss.' or ' is going to relieve {T}. No harm is meant.'), S, { T = T })
     end })
 end
 -- a thing to be reported. It has to be true, and it is only news once. said: what goes into the book; is(S, u, t): whether it is so

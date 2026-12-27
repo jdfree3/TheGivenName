@@ -1,4 +1,4 @@
--- The bone look (on trial in Given Lab 0.3.5, everywhere in The Given Name from 0.4.1): everything that is touched is cut
+-- The bone look (on trial in Given Lab 0.3.5, everywhere in the game from 0.4.1): everything that is touched is cut
 -- from whalebone and lashed with rope. U.look is 'd' by day, 'n' after dark, or nil for the plain page. What lies under the
 -- words is stored as strips as wide as the page (tools/packer.py look_art, sealed/workshop/art/look.py) and is laid down
 -- without opening a row.

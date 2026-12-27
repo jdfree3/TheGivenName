@@ -1,0 +1,7 @@
+# the middle watch
+f.hand	A Hand	theirs,drowned	Drowned, out of some other ship. It has come to relieve one of you, and nobody else, and it does you no harm. If that one tells it something true about tonight, it goes back over the side.
+f.bosun	The Bosun	theirs,drowned	He has come to relieve you. There is something about this ship that was never reported, and he will not go until it is. Any of you can see to that, from 3 squares away, and it need not be done in words.
+f.captain	Captain Tull		He is at the wheel, in his dressing gown. He cannot bear it when nobody is talking.
+m.relieves	Relieves	standin	A touch, and no harm. Whoever it came for goes below, and it stands in their square on your side until the end of the next turn. If all of you are below at once you have lost.
+m.signs	Signs		When it changes back it signs the watch bill, and does nothing else that turn.
+t.standin	Standing in		On your side for a turn. It does 8 harm, with no roll, to a foe within 3 squares. Then whoever it relieved comes back with 4 more life.

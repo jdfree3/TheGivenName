@@ -1,8 +1,8 @@
 """Bots play the game's own fights on the rules alone, with whoever would be there by then. Prints codes and numbers only.
 
-    python3 tests/shelf_fights.py [games] [people=oak] [trade=lamp]
+    python3 tests/shelf_fights.py [games] [people=oak] [trade=lamp] [only=4]
 """
-import collections, sys
+import collections, os, sys
 from pathlib import Path
 from lupa import lua55
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,8 +36,12 @@ def main():
     o = dict(x.split('=') for x in sys.argv[1:] if '=' in x)
     n = int(a[0]) if a else 200
     L = load()
-    know = {l.split()[0]: l.split()[1:] for l in (ROOT / 'sealed/data/test.txt').read_text().split('\n') if l and l[0] != '#'}
+    know = collections.defaultdict(list)
+    for q in (ROOT / 'sealed/data/test.txt', *([ROOT / 'sealed/next/data/test.txt'] if os.environ.get('NEXT') else [])):
+        for l in q.read_text().split('\n'):
+            if l and l[0] != '#': know[l.split()[0]] += l.split()[1:]
     for i, row in enumerate(know['fights'], 1):
+        if o.get('only') and int(o['only']) != i: continue
         fight, level, *who = row.split('/')
         for depth in (1, 2, 3):
             for style in ('good', 'plain', 'novice') + (('talker',) if depth == 2 else ()):

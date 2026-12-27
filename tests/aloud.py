@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pc, shelf_test as shelf
 ROOT = Path(__file__).resolve().parent.parent
-ALT = dict(l.split(None, 1) for l in (ROOT / 'sealed/data/alt.txt').read_text().strip().split('\n') if l[0] != '#')
+ALT = dict(l.split(None, 1) for l in shelf.told('alt.txt').strip().split('\n') if l and l[0] != '#')
 LOG = []
 FACE = {}
 
@@ -69,7 +69,7 @@ def start(people, trade, rnd):
         hits = [r for r in A.U.hits.values() if r[2] > 330]
         if kind == 'people' or kind == 'trade':
             want = ('p_' if kind == 'people' else 't_') + (people if kind == 'people' else trade)
-            for r in [r for r in A.U.hits.values() if 46 < r[2] < 700 and r[4] == 50]:
+            for r in [r for r in A.U.hits.values() if 46 < r[2] < 700 and r[4] < 60]:
                 if B.S.flags[want] == 1: break
                 h.tap(int(r[1] + r[3] / 2), int(r[2] + r[4] / 2))
             assert B.S.flags[want] == 1, want

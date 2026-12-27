@@ -1,0 +1,8 @@
+# what the tests need to know about what Stage 5 adds. Joined on to the lines of the same name
+place 2A=ribs RS=resolve
+full know_line
+heard rook
+walk tull
+fights watch/2/jory/merrin
+end RS93 RS88
+ends RS63/knows_hour=1/say:6:2/RS74 RS63//all:6:1/RS72 RS63//lost/RS73 RS63//dead/RS70 RS83/knows_hour=1,re_tull=3/press:20/RS85 RS83/knows_hour=1,re_tull=3/press:1/RS86 RS83/knows_hour=1,re_tull=2/press:20/RS86 RS83/re_tull=5/press:20/RS86

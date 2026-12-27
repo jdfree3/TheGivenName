@@ -1,4 +1,4 @@
-"""The Given Name from the first morning on, on the pretend reader: every page and screen in both sizes, every word that can
+"""A Given Name from the first morning on, on the pretend reader: every page and screen in both sizes, every word that can
 be asked about, whole tellings by bots that tap, fights put down, a wild finger and a slow panel. Prints codes and numbers only.
 
     python3 tests/shelf_test.py [quick]
@@ -17,13 +17,18 @@ PAGES = {p['code']: p for s in SC.values() for p in s['pages'].values()}
 CODES = [c for c in PAGES if c[:2] not in ('0A', '0B', '1A')]
 KIND = {c: p['kind'] for c, p in PAGES.items()}
 WORDS = {c: sum(len(t.split()) for k, t in p['lines'] if k in 'pil?') + sum(len(t.split('\t')[0].split()) for k, t in p['lines'] if k == 'c') for c, p in PAGES.items()}
-KNOW = {l.split()[0]: l.split()[1:] for l in (ROOT / 'sealed/data/test.txt').read_text().split('\n') if l and l[0] != '#'}
+KNOW = collections.defaultdict(list)
+for q in [ROOT / 'sealed/data/test.txt'] + ([scenes.NEXT / 'data/test.txt'] if scenes.NEXT else []):      # NEXT=1: with the stage that is being written
+    for l in q.read_text().split('\n'):
+        if l and l[0] != '#': KNOW[l.split()[0]] += l.split()[1:]
 PLACE = dict(x.split('=') for x in KNOW['place'])
 JOIN, SAID = KNOW['join'], KNOW['said'][0]
 PEOPLE, TRADES, KNACKS = ('coast', 'selk', 'oak', 'drowned', 'benthe', 'hermit'), ('lead', 'harpoon', 'fist', 'bone', 'wreck', 'pilot', 'lamp', 'bell', 'tide', 'rain'), ('haul', 'menace', 'sneak', 'tinker', 'notice', 'lore', 'endure', 'handle', 'persuade', 'deceive')
 
 
-ENDS = {m[1]: re.findall(r"(?:won|talked|lost) = '(\w+)'", m[2]) for m in re.finditer(r'C\.fights\.(\w+) = \{(.*?\n.*?\n)', (ROOT / 'sealed/data/1.lua').read_text())}
+def told(name):                                  # one of the lists of the game, with what the next stage adds to it
+    return '\n'.join(q.read_text() for q in (ROOT / 'sealed/data' / name, *([scenes.NEXT / 'data' / name] if scenes.NEXT else [])) if q.exists())
+ENDS = {m[1]: re.findall(r"'([0-9A-Z]{2}\d\d)'", m[2]) for m in re.finditer(r'C\.fights\.(\w+) = \{(.*?\n.*?\n)', told('1.lua') + told('act.lua'))}
 def pictured():
     """pages that may be the first to show their picture: some way to them comes from a page with another one"""
     come = collections.defaultdict(set)
@@ -174,6 +179,7 @@ def falls(h, see, q, i):
             assert said and S.pennies == (min(3, have + 1) if d == 20 else have) and S.hp.you == (5 if d == 20 else 3), (to, d, have, S.pennies, S.hp.you, said)
             assert fated.setdefault(A.B.S.at[:2] + to, said[:44]) == said[:44]
             see('roll', c=q, n=i, got=d, fell=said)
+            deep, S.depth, S.free = S.depth, 1, ''; see('roll', c=q, n=i, got=d, fell=said); S.depth = deep      # where one throw a scene is free, and the page says so (RB50, 0.6.0)
     assert Fa.line(q.go, k.attr, True) != Fa.line('none', k.attr, True) and Fa.line(k.fail, k.attr, False) != Fa.line('none', k.attr, False), (A.B.S.at, q.go, 'has no line of its own')
     S.hp.you = 1; Fa.falls(T, 1, k.fail, k.attr); assert S.hp.you == 1, 'a die killed somebody'
     S.pennies, S.hp.you = pennies, hp
@@ -192,14 +198,14 @@ def every_screen():
             tab = h.L.table
             T.S.seen.town = True
             if full:
-                T.join(JOIN[0]); T.join(JOIN[1])
+                for n in JOIN + KNOW['walk']: T.join(n)
                 for k in KNOW['full']: A.B.S.flags[k] = 1
                 for g in KNOW['give']: T.give(g)
-                for l in (ROOT / 'sealed/data/journal.txt').read_text().split('\n'):
-                    if l: T.note(l.split('\t')[0])
+                for l in told('journal.txt').split('\n'):
+                    if l and l[0] != '#': T.note(l.split('\t')[0])
                 T.S.hour, T.S.water, T.S.pennies, T.S.day = 18, 3, 3, 3
                 for n in T.D.party.values(): T.S.wound[n] = True; T.S.hp[n] = 3
-                T.S.heard[KNOW['heard'][0]] = True
+                for n in KNOW['heard']: T.S.heard[n] = True
                 for k in T.D.lessons: T.learn(k)
             show(h, KNOW['hub'][0])
             def see(name, **x):
@@ -329,7 +335,7 @@ def by_the_hour():
 
 def asking():
     h = PC(BUILD, native=ALL); born(h); T = h.api.T; T.join(JOIN[0]); T.join(JOIN[1])
-    rows = [l.split('\t') for l in (ROOT / 'sealed/data/asks.txt').read_text().split('\n') if l and l[0] != '#']
+    rows = [l.split('\t') for l in told('asks.txt').split('\n') if l and l[0] != '#']
     who_at = {}
     for c, p in PAGES.items():
         for q in p['choices']:
@@ -385,7 +391,7 @@ def telling(k, seen, real=False, first_time=False, h=None):
     done, rnd = set(), random.Random(k)
     if not h:
         h = PC(BUILD, native=ALL, start=100000 + 7919 * k)
-        born(h, 2 if first_time else 1 + k % 3, PEOPLE[k % 6], TRADES[(k + k // 10) % 10], rnd.sample(KNACKS, 2))
+        born(h, 2 if first_time else 1 + k % 3, PEOPLE[k % 6], TRADES[(k + k // 10) % 10], rnd.sample(KNACKS, 2), button=k % 4 != 3)
     A = h.api; T, B, L = A.T, A.B, A.L
     words = taps = fights = dry = 0
     log, low, scared = [], 99, 0
@@ -407,7 +413,7 @@ def telling(k, seen, real=False, first_time=False, h=None):
         if at == 'read':
             if not log or log[-1] != code: words += sum(len(i[2].split()) for i in B.page()['items'].values() if i[1] in 'pi') + sum(len(c.text.split()) for c in B.page().choices.values()); log.append(code); dry += code == KNOW['dry'][0]
             seen[code] += 1
-            if KIND[code] == 'stop': break
+            if KIND[code] == 'stop' or code in KNOW['end']: break
         S = T.S
         low = min(low, S.water)
         scared = max(scared, sum(S.hp[n] * 2 < T.max(n) for n in T.D.party.values()))
@@ -531,6 +537,55 @@ def every_blow():
     print('every blow: %d buttons pressed in the hands of ten trades' % n)
 
 
+def who_comes():
+    """five walk and four fight: each of them is asked for in turn, and those who stay do something at the camp"""
+    if not KNOW['walk']: return
+    fight = next(x.split('/')[0] for x in KNOW['fights'] if 'jory' in x and 'merrin' not in x)
+    for size, plain in LOOKS:
+        h = PC(BUILD, native=ALL); A = h.api; A.B.set.plain = plain; A.U.set_size(size); born(h, 2, trade='lamp'); T, L = A.T, A.L
+        for n in JOIN + KNOW['walk']: T.join(n)
+        rest = [n for n in T.D.party.values() if n != 'you']
+        show(h, KNOW['hub'][0]); L.fight(fight); A.H.refresh(True); h.run(1500); h.trouble(); h.shot()
+        assert L.screen == 'fire' and [n for n in rest if T.comes(n)] == rest[:3]
+        for i, n in enumerate(rest + rest[::-1]):
+            k = rest.index(n)
+            press(h, k + 1); h.shot(); assert T.comes(n) and sum(bool(T.comes(m)) for m in rest) == 3, n
+        came = set(T.comers().values())
+        press(h, -1); assert A.screen() == 'fight', A.screen(); h.shot()
+        assert {u.kind for u in A.G.S.units.values() if u.side == 1} == came, came
+        A.set_screen('who'); A.H.refresh(True); h.run(1500); h.trouble(); h.shot()
+        decide(h, random.Random(1)) if A.set_screen('fight') is None else None; assert A.screen() == 'read'
+    print('who comes: %d to choose from, three taken, and the fight has the right ones' % len(rest))
+
+
+def ends():
+    """where a fight or a throw leads that bots seldom come to. test.txt says which: a page, what has happened, what is done there, and the page after it"""
+    for row in KNOW['ends']:
+        code, flags, what, want = row.split('/')
+        h = PC(BUILD, native=ALL); A = h.api; born(h, 2); T, F, G = A.T, A.F, A.G
+        for n in JOIN: T.join(n)
+        T.S.level = 2
+        for f in filter(None, flags.split(',')): k, v = f.split('='); A.B.S.flags[k] = int(v)
+        show(h, code); what, *n = what.split(':')
+        if what == 'press':
+            A.B.force = int(n[0]); press(h, -1)
+            if A.L.screen == 'roll': press(h, -1); press(h, -1)
+        else:
+            press(h, -1); S = G.S; mine = [u for u in S.units.values() if u.side == 1]
+            assert A.screen() == 'fight', code
+            for i in range(4):
+                if S.over: break
+                if what == 'dead': [F.leave(S, u, 'dead') for u in S.units.values() if u.side == 2]
+                elif what == 'lost': [F.leave(S, u, 'off') for u in mine]
+                else:
+                    t, u = S.units[int(n[0])], mine[i % 4]; t.c, t.r, u.acts = 3, 2, 2
+                    line = next(l for l in F.lines(S, u, t).values() if l.n == int(n[1])); F.speak(S, u, t, line); S.round += 1
+            assert S.over, (code, what)
+            G.mode = 'over'; A.H.refresh(True); h.run(1500); h.trouble()
+        assert A.B.S.at == want, (row, A.B.S.at); h.shot()
+    if KNOW['ends']: print('ends: %d ways out of a page or a fight, each where it should be' % len(KNOW['ends']))
+
+
 def puts_down():
     for close in (False, True):
         h = PC(BUILD, native=ALL); born(h); h.api.T.join(JOIN[0]); show(h, KNOW['fight'][0]); press(h, -1); A = h.api
@@ -611,7 +666,7 @@ def slow(n):
 if __name__ == '__main__':
     q = 'quick' in sys.argv
     t = time.time()
-    parish(); who_does_what(); dressed(); poses(); yard(); by_the_hour(); every_page(); every_screen(); asking(); every_blow(); three_tellings(); puts_down(); ahead(); said()
+    parish(); who_does_what(); dressed(); poses(); yard(); by_the_hour(); every_page(); every_screen(); asking(); every_blow(); three_tellings(); who_comes(); ends(); puts_down(); ahead(); said()
     tellings(24 if q else 150, 1 if q else 4, 8 if q else 30)
     for s in range(1 if q else 4): wild(300 if q else 1000, s)
     slow(80 if q else 200)

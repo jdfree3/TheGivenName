@@ -106,7 +106,7 @@ end
 B.hook.go = function(where, why)
   if not T.S then return false end
   local full = where:match('^%d%d$') and B.S.at:sub(1, 2) .. where or where
-  if where == 'ON' or (full == T.D.places[T.S.at].hub and T.under(T.S.at)) then T.onward(); return true end
+  if where == 'ON' or (full == T.page(T.D.places[T.S.at].hub) and T.under(T.S.at)) then T.onward(); return true end
   local s = B.S
   if why and (where:find(':', 1, true) or where == 'chart' or where == 'camp') then
     s.hist[#s.hist + 1] = s.at .. '.' .. why
@@ -235,17 +235,18 @@ local function draw_roll(gg)
     f:write(38, 0, fy + 40, X.fell and Fa.head(got) or got .. ' and ' .. X.plus .. ' is ' .. (got + X.plus), 'c', W)
     f:rect(U.l, fy + 62, U.w, 3)
     note = X.fell or 'It wanted ' .. ck.need .. (win and '. That will do.' or '. That will not do.')
-    local list = {}
+    local list, again_ = {}, nil
     local again = cast
     if not win and not X.kept then
       if S.depth == 1 and S.free ~= B.S.at:sub(1, 2) then
         list[1] = { 'Throw again', function() S.free = B.S.at:sub(1, 2); again() end, true, 1 }
-        note = note .. ' On Slack Water one throw a scene may be thrown again.'
+        again_ = { ' On Slack Water one throw a scene may be thrown again.', ' This one may be thrown again.' }
       elseif S.pennies > 0 then
         list[1] = { 'Throw again', function() S.pennies = S.pennies - 1; X.spent = true; again() end, false, 1 }
-        note = note .. ' You have ' .. (S.pennies == 1 and 'a penny' or T.number(S.pennies) .. ' pennies') .. '. A penny buys another throw.'
+        again_ = { ' You have ' .. (S.pennies == 1 and 'a penny' or T.number(S.pennies) .. ' pennies') .. '. A penny buys another throw.', ' A penny buys another throw.' }
       end
     end
+    if again_ then note = note .. again_[#U.wrap(note .. again_[1], 420) > 4 and 2 or 1] end      -- four lines are all that there is room for
     list[#list + 1] = { win and 'Turn the page' or 'Live with it', function()
       B.S.roll, B.S.plus, B.S.need = got, X.plus, ck.need
       S.rolls = (S.rolls or 0) + 1; if win then S.wins = (S.wins or 0) + 1 end
@@ -353,21 +354,22 @@ local function kit_line(n)
   for _i, s in ipairs(T.SLOTS) do local id = T.S.kit[n][s]; if id then o[#o + 1] = T.good(id).name end end
   return #o > 0 and table.concat(o, ', ') or 'Nothing much'
 end
-function L.party_title() return ({ 'You', 'The two of you', 'The three of you' })[#T.D.party] or 'The four of you' end
+function L.party_title() return #T.D.party == 1 and 'You' or 'The ' .. T.number(#T.D.party) .. ' of you' end
 local function draw_party(gg)
   local S = T.S
   U.head(gg, L.party_title(), 'Water ' .. S.water, nil)
   local b = U.sheet(TOP)
   local late = {}
+  local h = min(92, 4 * 92 // #T.D.party)      -- four have room for what they carry. Five or six have room for their life, and seven for their names
   for i, n in ipairs(T.D.party) do
-    local y = U.y + 6 + (i - 1) * 92
-    b:write(26, U.l, y + 28, T.name(n))
-    b:rect(U.l, y + 90, U.w, 1)
-    life_bar(b, late, gg, y + 40, n)
-    U.hit(0, y, W, 92, function() aside('who', { n = n }) end)
+    local y = U.y + 6 + (i - 1) * h
+    b:write(26, U.l, y + (h < 60 and 32 or 28), T.name(n))
+    b:rect(U.l, y + h - 2, U.w, 1)
+    if h >= 60 then life_bar(b, late, gg, y + (h < 70 and 37 or 40), n) end
+    U.hit(0, y, W, h, function() aside('who', { n = n }) end)
     late[#late + 1] = function()
-      U.right(gg, U.r, y + 6, life_words(n), SM)
-      U.line(gg, U.l, y + 58, kit_line(n), SM)
+      U.right(gg, U.r, y + (h < 60 and 10 or 6), life_words(n), SM)
+      if h >= 92 then U.line(gg, U.l, y + 58, kit_line(n), SM) end
     end
   end
   local y = U.y + 6 + 4 * 92 + 8
@@ -456,19 +458,20 @@ local function draw_mend(gg)
   U.head(gg, 'Mending', 'Water ' .. S.water, nil)
   local b = U.sheet(TOP)
   local late = {}
+  local h = min(84, 440 // #T.D.party)
   for i, n in ipairs(T.D.party) do
-    local y = U.y + 6 + (i - 1) * 84
-    b:write(26, U.l, y + 28, T.name(n)); b:rect(U.l, y + 82, U.w, 1)
-    life_bar(b, late, gg, y + 36, n)
+    local y = U.y + 6 + (i - 1) * h
+    b:write(26, U.l, y + (h < 84 and 25 or 28), T.name(n)); b:rect(U.l, y + h - 2, U.w, 1)
+    if h >= 70 then life_bar(b, late, gg, y + h - 48, n) end
     local need = S.hp[n] < T.max(n) or S.wound[n]
     local k = T.mends(n)
     late[#late + 1] = function()
       U.right(gg, U.r, y + 6, life_words(n), SM)
-      U.line(gg, U.l, y + 52, not need and 'Quite well' or (S.bag[k] or 0) < 1 and 'Nothing left for it' or k == 'pitch' and 'Tap to see to it with nails and pitch' or 'Tap to bandage', SM)
+      U.line(gg, U.l, y + h - 32, not need and 'Quite well' or (S.bag[k] or 0) < 1 and 'Nothing left for it' or k == 'pitch' and 'Tap to see to it with nails and pitch' or 'Tap to bandage', SM)
     end
-    U.hit(0, y, W, 84, function() if not T.mend(n) then return false end end)
+    U.hit(0, y, W, h, function() if not T.mend(n) then return false end end)
   end
-  local y = U.y + 6 + 4 * 84 + 14
+  local y = U.y + 6 + max(4, #T.D.party) * h + 14
   U.buttons(b, { { 'Back', go_back, true } }, FOOT)
   b:draw(gg)
   for _i, f in ipairs(late) do f() end
@@ -558,6 +561,37 @@ local function draw_shop(gg)
   U.buttons(b, { { 'Back', go_back }, { X.selling and 'Buy' or 'Sell', function() X.selling = not X.selling or nil end } }, FOOT)
   b:draw(gg)
   late[1](); if n == 2 then late[2](gg) end
+end
+
+------------------------------------------------------------------ before a fight, when there are more of you than can go
+local function draw_fire(gg)
+  local D = T.D
+  U.head(gg, 'Who comes?', 'Three, and you', nil)
+  local b, late = U.sheet(TOP), {}
+  local y0 = U.y + 116
+  local h = min(86, (U.low - 6 - y0) // (#D.party - 1))
+  for i = 2, #D.party do
+    local n = D.party[i]
+    local y, on = y0 + (i - 2) * h, T.comes(n)
+    b:frame(U.l, y, U.w, h - 6, on and 4 or 1, on and 4 or 1)
+    Lk.small(b, n, U.l + 6, y - 2)
+    b:write(26, U.l + 92, y + 32, T.name(n))
+    U.hit(0, y, W, h, function()
+      local s = D.stays[n]
+      if on then if X.said == s.comes then return false end X.said, X.sits = s.comes, nil return end
+      local off = T.choose(n)
+      X.said, X.sits = s.comes, D.stays[off].stays
+    end)
+    late[#late + 1] = function()
+      U.right(gg, U.r - 10, y + 12, on and 'Comes' or 'Stays', SM)
+      U.line(gg, U.l + 92, y + 44, on and life_words(n) or D.stays[n].text, SM)
+    end
+  end
+  U.buttons(b, { { 'Think again', go_back }, { 'Go', function() L.fight(X.id, true) end, true, 1.4 } }, FOOT)
+  b:draw(gg)
+  local s = X.said and X.said .. (X.sits and ' ' .. X.sits or '') or 'The rest look after the camp, and that helps too. Tap somebody who stays, and they come. Whoever has been up longest sits down.'
+  U.para(gg, U.l, U.y + 6, U.w, s, SM)
+  for _i, f in ipairs(late) do f() end
 end
 
 ------------------------------------------------------------------ the journal, and how things are done
@@ -715,7 +749,7 @@ end
 ------------------------------------------------------------------ wiring
 ACTS = { menu = function() aside('menu') end, pick = pick, feet = hub_feet, field = function() return false end }
 local DRAW = { read = draw_read, roll = draw_roll, chart = draw_chart, party = draw_party, who = draw_who, swap = draw_swap, mend = draw_mend, thing = draw_thing, hand = draw_hand, shop = draw_shop,
-  journal = draw_journal, names = draw_names, lessons = draw_lessons, lesson = draw_lesson, answer = draw_answer, menu = draw_menu, depth = draw_depth, recap = draw_recap }
+  journal = draw_journal, names = draw_names, lessons = draw_lessons, lesson = draw_lesson, answer = draw_answer, menu = draw_menu, depth = draw_depth, recap = draw_recap, fire = draw_fire }
 L.SCREENS = DRAW
 function L.draw(gg) DRAW[L.screen](gg) end
 function L.press_back()
@@ -734,7 +768,7 @@ function L.swipe(d)
 end
 function L.place()
   local s = B.S
-  return L.screen .. (s and s.at .. '/' .. s.leaf or '') .. (X.got or '') .. (X.spent and 's' or '') .. (X.on or '') .. (X.n or '') .. (X.slot or '') .. (X.id or '') .. (X.leaf or '') .. (X.selling and 'S' or '') .. (X.said or '')
+  return L.screen .. (s and s.at .. '/' .. s.leaf or '') .. (X.got or '') .. (X.spent and 's' or '') .. (X.on or '') .. (X.n or '') .. (X.slot or '') .. (X.id or '') .. (X.leaf or '') .. (X.selling and 'S' or '') .. (X.said or '') .. (L.screen == 'fire' and table.concat(T.S.four or {}) or '')
 end
 function L.about() return X end
 return L

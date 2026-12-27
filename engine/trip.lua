@@ -190,9 +190,9 @@ function T.onward()
   if not to then
     local p = D.places[S.at]
     if T.under(S.at) then to = D.flood
-    elseif S.day > 1 and not D.cycle then to = p.morning or p.hub
+    elseif S.day > 1 and not D.cycle then to = p.morning or T.page(p.hub)
     elseif not S.seen[S.at] then S.seen[S.at] = true; to = p.first
-    else to = p.hub end
+    else to = T.page(p.hub) end
   end
   B.go(to)
 end
@@ -269,7 +269,7 @@ end
 B.hook.word = function(k)
   if not T.S then return nil end
   if k == 'said' then return T.S.said or '' end
-  if k == 'water' then return T.number(T.S.water) elseif k == 'clock' then return T.clock() end
+  if k == 'water' then return T.number(T.S.water) elseif k == 'clock' then return T.clock() elseif k == 'left' and T.D.left then return T.D.left(T.S) end
 end
 
 ------------------------------------------------------------------ what is added to a die
@@ -296,9 +296,47 @@ local Al = require('aloud')
 T.plain, T.hears = Al.plain, Al.hears
 
 ------------------------------------------------------------------ fights on the way
+-- four at the most. When more than that are walking, S.four says which three come, whoever got up last at the end
+T.FOUR = 4
+function T.comers()
+  local S, party = T.S, T.D.party
+  if #party <= T.FOUR then return party end
+  local o, has = {}, {}
+  local function add(n) if #o < T.FOUR - 1 and n ~= 'you' and not has[n] and T.with(n) then o[#o + 1] = n; has[n] = true end end
+  for _i, n in ipairs(S.four or {}) do add(n) end
+  for _i, n in ipairs(party) do add(n) end
+  S.four = o
+  return { 'you', table.unpack(o) }
+end
+function T.comes(n) for _i, m in ipairs(T.comers()) do if m == n then return true end end return false end
+function T.choose(n)                           -- somebody gets up, and whoever has been standing longest sits down. Returns who
+  if T.comes(n) then return nil end
+  local off = table.remove(T.S.four, 1)
+  T.S.four[T.FOUR - 1] = n
+  return off
+end
+-- the fight as it will be: whoever comes and has no place of their own takes that of somebody who stays, and what is done at the camp is told
+function T.cast(def)
+  if #T.D.party <= T.FOUR then return def end
+  local d, new, named = {}, {}, {}
+  for k, v in pairs(def) do d[k] = v end
+  for _i, q in ipairs(def.units) do named[q[1]] = true end
+  for _i, n in ipairs(T.comers()) do if not named[n] then new[#new + 1] = n end end
+  d.units = {}
+  for i, q in ipairs(def.units) do
+    local k = F.KIND[q[1]]
+    if #new > 0 and k and k.side == 1 and T.with(q[1]) and not T.comes(q[1]) then q = { table.remove(new, 1), q[2], q[3] } end
+    d.units[i] = q
+  end
+  d.stays = function(S)
+    if def.stays then def.stays(S) end
+    for _i, n in ipairs(T.D.party) do if not T.comes(n) and T.D.stays[n] then T.D.stays[n].does(S) end end
+  end
+  return d
+end
 function T.fighters()
   local S, o = T.S, {}
-  for _i, n in ipairs(T.D.party) do o[n] = { hp = min(S.hp[n], T.max(n)), max = T.max(n), breath = S.breath[n] } end
+  for _i, n in ipairs(T.comers()) do o[n] = { hp = min(S.hp[n], T.max(n)), max = T.max(n), breath = S.breath[n] } end
   return o
 end
 -- the fight is over: how everybody came out of it. Those who went under are up again, with a wound

@@ -1,0 +1,12 @@
+# faces and pictures that the next stage adds
+ftull face_tull
+ftulldown tull_down
+ftullup tull_up
+ftullaway tull_away
+ftrewin m27
+fhobb m28
+fpip m29
+fansty m30
+2a s5_2a
+rs s5_rs
+rs2 s5_rs2

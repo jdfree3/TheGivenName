@@ -274,7 +274,7 @@ The jar gives out a mile short. Hedra turns it upside down, and holds it there, 
 
 After that nobody talks. Jory offers you his cuffs, and you get as far as thinking about it. They are salt.
 
-You do get there. You have all got older on the way, and there is less of you.
+You do get there. You have all got older on the way, and there is less of each of you.
 .turn ON Get there
 
 .page 41

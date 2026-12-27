@@ -1,4 +1,4 @@
-# Building The Given Name
+# Building A Given Name
 
 A fantasy CRPG for the Xteink X4 Pro. Read `docs/design.md`, `docs/world.md`, `docs/house-style.md` and `docs/build-process.md`, then `sealed/index.md`. Tools, harness, device notes and process come from https://github.com/jdfree3/XteinkStuff: read its `CLAUDE.md` and `docs/device-notes.md` before writing app code.
 
@@ -17,7 +17,7 @@ Josh does not know the plot and wants it kept from him until he has finished one
 
 ## Process
 
-* Two apps: `apps/lab` (Given Lab, `app_id` `givenlab`, nothing from the plot) and `apps/given` (The Given Name, `app_id` `givenname`). Never change an `app_id`.
+* Two apps: `apps/lab` (Given Lab, `app_id` `givenlab`, nothing from the plot) and `apps/given` (A Given Name, `app_id` `givenname`; it was called The Given Name until 27 December 2026, and Josh chose the new title). Never change an `app_id`.
 * Follow the stages in `docs/build-process.md` in order. New rules go through the Lab first. Josh asked for Stage 5 on 27 December 2026. Do not write past Stage 5 until he has played it. The table of milestones in `docs/design.md` says where each stage stands: keep it true. A stage of the story is sent when it can be played from end to end.
 * Every build: Lua 5.5 compile check, harness screens looked at, click fuzzer, checker, bots, at most 150,000 Lua steps a tap, a scene read in parts of 30 KB or less, one text reader and one art reader open at most, the `refresh` and `too_early` guard from Rim Runner.
 * Deliver the `.xtapp` and a preview PNG, named with display name and version. Say what was tested only on the PC.
@@ -33,6 +33,7 @@ Josh does not know the plot and wants it kept from him until he has finished one
 * Nothing that is said may be cut off or left out. In a fight, more than three small lines go to `G.told`, which has the whole piece of bone and as many leaves as it needs. `all_is_said` in `tests/pc.py` says every line there is, in both apps. A small line on a button that can be too wide needs a shorter form in `LESS` in `engine/board.lua`.
 * The packer leaves lines out of a data file when nine in ten have one length and they do not (that closed Given Lab 0.6.1). `packer.whole` stops such a build. Give a heading a file to itself.
 * What a package may hold: 512 KB of code, 128 data files, and somewhere between 9.9 MB (installed and played) and 34 MB (refused) in all. A package of 10.3 MB installs too. Memory stops near 5,200 KB: `H.tidy` clears up while a page is being read, and `room()` in `tests/lab_test.py` plays fights under a ceiling of 3,500 KB. Opening a data file costs the reader 77 ms for 118 KB, and reading from it next to nothing: `P.whole` keeps the last five, `group` in `tools/packer.py` puts together what is wanted together, and `app.ahead` names what the next page will want. `ahead()` in `tests/lab_test.py` fails when the first page of a fight has to open one. Never hold more than one act's code and one fight at a time. `FULL=1` builds the Lab at the size of the finished game, with made up words and pictures (`apps/lab/full.py`). `tools/shrink.py` shortens the names in the code of both apps, so an error names a line of `build/index.lua` and not the word you wrote.
+* The stage that is being written is in `sealed/next`, and only a command with `NEXT=1` in front of it has it (`engine/README.md`). Never make a package with it until the stage can be played from end to end.
 * Do not run two of the long tests at once: together they run out of memory here.
 * Every throw in a scene needs a line for a 20 and one for a 1, by the page it leads to, in `sealed/data/fate.txt`. `tests/shelf_test.py` fails without them.
 * After any change to what a skill does: `python3 tests/tourney.py trades 64`, then `peoples 24` and `game 12`, one after the other. Nobody more than 4 points off the middle.

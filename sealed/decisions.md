@@ -12,6 +12,18 @@ Newest first. What was decided, why, and what it closes off.
 * 2026-12-26. The ship struck in the last hour of the middle watch. It is the captain who has signed for that watch ever since, by relieving the ones who come up. The player is not told so before Act Three.
 * 2026-12-26. The Bailiff of the Shelf shows the player the empty line and the word against it. He says that he was there and did not receive it. That is as near as Act One goes.
 
+* 2026-12-27. Josh asked for Stage 5, which is taken as Stage 4 passed. The stage lives in `sealed/next` until it can be played from end to end.
+* 2A is a scene of its own and not more pages of 1Z. The hub of the Ribs is 2A30 once `know_line` is set. `line_said` (1 to 5) is what the player told the rib, and Tull asks after it at dinner.
+* The little girl says that the line was coming along until the stranger waved to it. Nobody corrects her. It is true.
+* RS. The ship struck at ten to four and the water went at 5.14 (Merrin). The first plan had it the other way round, which would have cleared him. `knows_hour` is had only by way of the surgeon’s book and Merrin.
+* RS. The stranger stood the middle watch on a Sunday, this month, before they came to the Ribs. Pip found no footprints. Hobb gave up his egg. Trewin did not see anybody in a very good coat. No page adds it up.
+* RS. Tull never says why. If the horn button comes to him he counts the buttons on the player’s coat, and that is as far as it goes. If the button is not in the bag he looks at the coat all the same.
+* RS. Three ways through the night: he owns to having had the watch (`tull_kept`), the player says the hour for him (`tull_blown`, he stays aboard, and signals), or a fight (`fought_rs`). In the morning he tells it himself (`tull_told`) only if the player knows the hour, has three points of his regard, did not fight, and holds the silence.
+* RS. Hobb had four brothers in four ships, and four come up the ladder. Nobody says it.
+* The three at sea call the hands “it” and the Bosun “he”, because the Bosun is the one who talks. The board says so as well.
+* Eleven stays for years, the choir and the rings. The surgeon has seven saws.
+* Four fight. Who comes is asked before every fight once five walk. Hedra keeps watch, Jory lends a blanket, Merrin fills a flask, Tull draws a chart.
+* Still to draw for five and more: the camp, the road, the night. Until then no meeting of the first stage happens on the road with five.
 * 2026-12-26. Stage 5 pictures. A mask for everybody in it who speaks more than once, and a plate for every place. The marks tell on people a little: Pip has a boat he has never seen float, the Bailiff has no mark, Keir’s rail is empty, Mr Carlyon’s eyes are shut. Nobody has any of the player’s six things. The plate at four in the morning has two people in it who are looking the same way, and no page may say so.
 * 2026-12-26. The cold read. Three readers who knew nothing were each given a different telling as text. What they all tripped on is mended in 0.4.4, and what was decided on the way is in the next six lines.
 * The message can only be given to somebody who answers yes to the name. Jory says so at the gate (RB62), before he meets anybody: it would not go to a scarecrow. So he may now meet the stranger (RB64, RB67), or only see a back (RB37), or be told later (RB66), and nothing in Act Two is used up. Flags `fetched`, `told_jory`, `hid_stranger`, `said_name`. This replaces the old line that Jory never meets the stranger in this build.

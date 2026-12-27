@@ -25,6 +25,8 @@ Then go down the last table by eye. When Josh finds something that no check caug
 | A word too wide for its button, or over the edge of the bone | 0.4.1, Lab 0.6.1 | Every shot measures it. A shorter form goes in `LESS` in `engine/board.lua` |
 | Words on the dark, on other words, or under a picture | 0.4.1 | Every shot |
 | A page that runs on to a second leaf, or off the paper when it is opened again after a break | 0.4.3 | `shelf_test.py`, at both sizes of letter, new and reopened |
+| The line under a thrown die runs off the bone. On Slack Water a page about a 1 also says that the throw may be tried again, and four lines are all there is room for | 0.6.0, found by a bot before he met it | `falls` in `shelf_test.py` throws a 20 and a 1 at every page at both depths |
+| A list that has no entry for something the player has heard, been given or written down | While writing Stage 5: the page of names stopped | `every_screen` in `shelf_test.py` opens every list with everything in it |
 | Two people in the same pose | 0.4.2 | `poses` in both tests, and `poses.py` in the workshop |
 | The board says one thing and the rules do another: who is moved, where to, who is hurt, how hard | Lab 0.3.6 | `moved` and `asks` in `lab_test.py` hold what is shown against what happens |
 | A number in a text that the rules no longer agree with | When harm began to be thrown | Texts name the skill and not the number, and `terms` works out every one of them |

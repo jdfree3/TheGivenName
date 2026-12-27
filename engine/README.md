@@ -75,7 +75,9 @@ An app gives `T.D`: places, legs, goods, shops, fights and lessons, as in `apps/
 the start; the rest come with `.set join_who 1`), `make(S)` (builds the people from the save and the level), `cycle` (days come round), `parched`
 (life lost for each hour without water), `way(S, page)` (the hour a page is about, when that is not the hour the day has got to, and a
 number to add to the day), and functions for `road`, `camp` and `night`. A place may have `when` (a condition for being on the chart)
-and `roof` (no camp there). What people know is in
+and `roof` (no camp there), and its `hub` may be a function of the save, for a place that is no longer what it was. `left(S)` gives the word for `{left}`.
+Four fight. When more than that are walking, `T.S.four` says which three come with you, and the screen `fire` in `land.lua` asks before every fight.
+`T.D.stays` says what each of them does if they stay, and what they say either way. What people know is in
 `asks.txt` (who, words, what it sets, text), and the journal is in `journal.txt`.
 
 A picture that was on the page before gives way to the words when there is not room for both, so a scene shows its plate once and then reads
@@ -88,7 +90,17 @@ saves and notes point at them.
 A page that does not fit runs on to another leaf by itself. `python3 tools/scenes.py check` finds ways that lead
 nowhere, pages nobody can reach, missing pictures, dashes, straight quotes and exclamation marks. It prints codes only.
 
+## The stage that is being written
+
+Pages in `sealed/next` and tables in `sealed/next/data` are only read when `NEXT=1` stands in front of a command: `NEXT=1 python3 tools/scenes.py check`,
+`NEXT=1 python3 tests/shelf_test.py`, and the same for a build. A page there with the code of an old one takes its place. `act.lua` is
+handed the tables of the day and the cast and adds to them. `test.txt` says what the tests need to know. A build without it is the game that
+Josh has, so nothing unfinished can reach him. When the stage is done, everything moves into `sealed/scenes` and `sealed/data`.
+
 ## Fights
+
+A fight may have `stays(S)` (called once, when it begins), `after(S)` (called when it is over, to carry something back to the pages), and
+`talked` may be a function of the save. Somebody on the board who is on no side is a kind with `side = 0`, `person` and `there`, which is what is said of them.
 
 A place can leave squares out: `shape` is five rows of six, with `#` for floor, and `slab` is the name of its picture (`SHAPES` in `boards.py` in the workshop, and `packer.boards`). A building is a unit called `wall`, one for each square.
 

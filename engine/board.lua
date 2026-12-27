@@ -618,7 +618,7 @@ local function describe(t)                     -- what is known of the one you a
   if t.side == 0 then
     if F.kind(t).take then return t.has and F.SKILL[t.has].name .. ' is hanging on it. It came off ' .. W.name(S.units[t.of]) .. '. Anybody who stands beside it can take it down.' or 'A post, with nothing on it yet.' end
     if t.kind == 'barrel' then return 'A barrel of lamp oil. Stand beside it and push, and it goes over.' end
-    return W.cap(k.name) .. '. It is in the way.'
+    return W.cap(k.name) .. '. ' .. (k.there or 'It is in the way.')
   end
   return W.cap(W.name(t)) .. ', ' .. floor(t.hp) .. ' of ' .. t.max .. '. ' .. W.means(S, t, intent(S, t)) .. (k.wrapped and ' Nothing hurts it yet.' or '')
 end
