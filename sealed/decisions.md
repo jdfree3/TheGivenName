@@ -12,6 +12,16 @@ Newest first. What was decided, why, and what it closes off.
 * 2026-12-26. The ship struck in the last hour of the middle watch. It is the captain who has signed for that watch ever since, by relieving the ones who come up. The player is not told so before Act Three.
 * 2026-12-26. The Bailiff of the Shelf shows the player the empty line and the word against it. He says that he was there and did not receive it. That is as near as Act One goes.
 
+* 2026-12-27. LA is the road into LI and is walked once. LI stands in the middle of it. The Bride and her fight wait for R2.
+* LA. The three Waders are lost because the second light went out. When it is lit the player sees them go home. They ask for nothing but the way.
+* LI. Mr Carlyon has always known. He asks everybody how she looked from the road, loudly, so that the girl on the stair will hear that nobody has found out. If he is told the truth he says “Not so loud.” The page never explains it before LI46.
+* LI. Merrin wrote to the other lights every month for eleven years and there was no post. She brings him a hundred and thirty two letters. The girl reads them to him, or to an empty chair.
+* LI. The parsons have to tell the truth. That is a rule of the world from now on, and R2 and ED may use it.
+* LI. Losing the fight on the stair takes Mr Carlyon (`carlyon_gone`) and the light is lit all the same. Nobody can leave that room with it dark.
+* LI14: he counts four lights left and his own is one of them. With Farther Sow out it is fewer. `lights` counts those that the player has seen burning since: +1 here.
+* From five on, Jory does not drink. He says so in RS93. A Figurehead will not either.
+* Water stands in more places than it did: buckets at the Ribs (2A35), the gutter of the ship (RS37), the weed (LA03), the glass (LI31). Nobody adds them up.
+* Rules that came into the game without going through the Lab: the ring, the armchair, looking at somebody. They belong in a Lab build, with other people in them, before Stage 5 is sent.
 * 2026-12-27. Josh asked for Stage 5, which is taken as Stage 4 passed. The stage lives in `sealed/next` until it can be played from end to end.
 * 2A is a scene of its own and not more pages of 1Z. The hub of the Ribs is 2A30 once `know_line` is set. `line_said` (1 to 5) is what the player told the rib, and Tull asks after it at dinner.
 * The little girl says that the line was coming along until the stranger waved to it. Nobody corrects her. It is true.

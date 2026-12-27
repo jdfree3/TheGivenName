@@ -51,3 +51,24 @@ ansty	sea,line,it,horizon,wall,drowning		“Drowning is hardly mine at all,” s
 ansty	selk,haul out,bonesetter,ruan		“There is a very good man at the Haul Out, for bones,” says Mr Ansty. “He has all the luck. They have cliffs.”
 ansty	?		“Does it hurt?” says Mr Ansty, hopefully.
 ansty	?		“I would need to see it,” says Mr Ansty.
+# at the Second Light
+carlyon	wenna,girl,child,stair,stove,coal		“It is a very good stove,” says Mr Carlyon, to the door. Then he puts out his hand, and presses yours, quite hard.
+carlyon	sea,line,it,she,her,wall		“She used to come right up to the step,” says Mr Carlyon. “You would hear her stop, and think about it. I do miss her thinking about it.”
+carlyon	light,lamp,glass,oil		“It wants winding every four hours, and trimming at two,” says Mr Carlyon. “I could do it with my eyes shut.”
+carlyon	letter,letters,merrin,lisk,farther sow		“She puts what the weather was,” says Mr Carlyon. “There is none. She puts that.”
+carlyon	parson,parsons,dying,die,dead,ill		“They have been by the end of the lane since April,” says Mr Carlyon. “I can hear them being patient.”
+carlyon	fortnight,seventy years,seventy,old,ninety one		“The other man had a cold,” says Mr Carlyon. “They said that he would be back in two weeks.”
+carlyon	sorrel,sorrel hythe,hythe,stranger,coat		“Somebody stood at the foot of the stair, one night, not long ago,” says Mr Carlyon. “They did not come up. They asked me how anybody knew that a place was theirs. I said that you leave a light on in it.”
+carlyon	eyes,blind,see,dark		“I see quite as much as I want to,” says Mr Carlyon.
+carlyon	eleven,lights,list,keepers,row		He says them all through for you, from the ice to the bar, and what color each of them is. He leaves a gap for the ones that are out, and it is just as long as a name.
+carlyon	?		“I do not get the news,” says Mr Carlyon. “What did it turn out to be?”
+carlyon	?		“It will have been after my time,” says Mr Carlyon, who has not stopped yet.
+wenna	coal,scuttle,ship,stove		“There is a collier in the weed, on her side,” says Wenna. “She is full of it. I have done as far as the second hatch.”
+wenna	mother,aunt,home,house		“My mother thinks that I have made a friend,” says Wenna. She thinks about it. “I suppose that I have.”
+wenna	carlyon,mr carlyon,him,old man		“He tells me what I have missed,” says Wenna. “It is mostly herring.”
+wenna	sea,line,wall,it		“I was one when it went,” says Wenna. “They held me up to look. I have only got the being held up.”
+wenna	parson,parsons		“They came to our gate once, and my gran threw a boot at them,” says Wenna. “She said that it does no good, but it is something to do.”
+wenna	sorrel,sorrel hythe,hythe,stranger,coat		“There was somebody, on a night that I was late,” says Wenna. “They had carried the coal up for me. They had put it in a row, in order of size.”
+wenna	light,lamp,dark,oil		“I used to go to sleep by it,” says Wenna. “It goes over, and you count, and it goes over. After it stopped I used to count anyway.”
+wenna	?		“I am not to talk to people on the road,” says Wenna. “But you are indoors.”
+wenna	?		“You had better ask him,” says Wenna. “He knows everything up to about the year I was born.”

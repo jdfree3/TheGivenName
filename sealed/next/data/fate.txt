@@ -6,3 +6,7 @@ RS56	You have no idea where it came from. It arrives with its sleeves already ro
 RS57	You open your mouth, and what comes out of it is a cough, and the cough goes on.
 RS85	You find that you could sit here all day. It is a strange thing to be good at.
 RS86	It is your stomach. It has a good deal to say, and everybody hears it.
+LA07	You have good eyes, and for once there is something at the end of them.
+LA08	The first thing that you put your hand on is Jory.
+LA11	It comes out in just the voice that your mother uses, to get you out of the water.
+LA12	You say it with your teeth chattering. It does not help.

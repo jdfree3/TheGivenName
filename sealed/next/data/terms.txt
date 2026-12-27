@@ -5,3 +5,14 @@ f.captain	Captain Tull		He is at the wheel, in his dressing gown. He cannot bear
 m.relieves	Relieves	standin	A touch, and no harm. Whoever it came for goes below, and it stands in their square on your side until the end of the next turn. If all of you are below at once you have lost.
 m.signs	Signs		When it changes back it signs the watch bill, and does nothing else that turn.
 t.standin	Standing in		On your side for a turn. It does 8 harm, with no roll, to a foe within 3 squares. Then whoever it relieved comes back with 4 more life.
+# in the weed, and on the stair
+f.wader	A Wader	theirs,drowned,ring	It thinks that it is up to its waist in the sea. It takes whoever is by themselves, and walks them farther in, and means it kindly. Stand in a ring and there is nobody for it to take.
+f.weed	Black weed		It is as high as a church. Nobody walks through it, and it can be seen past.
+f.verger	The Verger	theirs	While anybody is poorly he makes room for the other two, with his broom. When nobody is, he waits, and he does not like to be kept. A parson has to tell you the truth.
+f.carlyon	Mr Carlyon	poorly	He is ninety one, and does not get up. If he goes under, the parsons have what they came for, and you have lost.
+m.leads	Leads	ring	About {n} harm, from the cold, to somebody who has not got two others beside them. If it lands, they are walked two squares farther in.
+m.sweeps	Sweeps	shoved	About {n} harm to somebody beside him, and they are shoved two squares.
+t.ring	A ring		Four of you, each with two others beside them, are in a ring. A square of four will do it. If there are fewer than four of you, one beside each is enough. Hold it for a turn or two and nobody has to be fought.
+s.tea	Tea	roll,dazed	Mr Carlyon holds out a cup to somebody up to 2 squares away. No harm in it. After the first cup they sit a turn out. After the second they go home.
+s.list	The list	breath	He says somebody over, the way he used to say the lights. {list} life back, up to 5 squares away.
+s.doze	Doze		{doze} life back, for himself. If he has more than half of his life, the parsons have no business with him.

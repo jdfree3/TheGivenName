@@ -10,3 +10,8 @@ fansty m30
 2a s5_2a
 rs s5_rs
 rs2 s5_rs2
+fcarlyon m36
+fwenna m37
+li s5_li
+la s5_la
+r2 s5_r2

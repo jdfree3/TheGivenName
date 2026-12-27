@@ -34,3 +34,34 @@ say.look3	{U} [look|looks] at him too. He opens his mouth for a storm, and has n
 say.looked	{U} [look|looks] at him, and [do|does] not look away. It goes on for longer than anybody could bear, and the captain is the one who cannot bear it.
 say.struck	{U} [say|says] it, out loud. Nobody moves. The Bosun asks to have it again, slowly, so that he can get it down.
 say.more	“I can see that,” says the Bosun. “I have been under it. What else?” He is not looking at the line. He is looking at the man at the wheel.
+# in the weed
+wader.leads.hit	{F} takes {T} by the wrist, quite kindly, and off they go. {T} [are|is] as cold as a pump, all the way up.
+wader.leads.hit	“This way, my dear,” says {F}, and {T} [find|finds] that {T} [have|has] gone this way.
+wader.leads.miss	{F} reaches for {T}, and lifts one knee very high to do it, and has to wait for the water that is not there.
+wader.leads.miss	{F} takes hold of a leaf, and pats it, and tells it not to worry. {T} [are|is] beside it.
+wader.comes	{F} comes toward {T}, up to the waist in nothing.
+wader.comes	{F} feels for the bottom, and finds it, and takes a step toward {T}.
+wader.waits	{F} looks along all the hands, and cannot see anybody who needs one.
+wader.looks	They have stopped. You are in a ring, and nobody is by themselves. They look at that for some time.
+wader.joins	One of them holds out a hand, to see if it will do. It does. There is room for all of them. When it has gone right round, they look down.
+wader.dazed	{F} looks at the bottom of the sea, and at the shoes, and at the bottom of the sea.
+wader.dead	{T} [sit|sits] down where it is deepest. It is not deep, and that makes it worse.
+say.hand	{U} [hold|holds] out a hand, and {F} takes it, and holds on, and looks down. “Well,” says {F}. After that there is no need to be led anywhere.
+say.nohand	{U} [hold|holds] out a hand. {F} is so glad of it that {U} [are|is] pulled over.
+say.shallow	{U} [say|says] that it is not deep. {F} stops, with one foot in the air, to think about that.
+say.noshallow	{U} [say|says] that it is not deep. “That is what they told my husband,” says {F}.
+# on the stair
+verger.sweeps.hit	The Verger sweeps {T} up, and along, and into a neat heap. He says that he is sorry. It is a stiff broom.
+verger.sweeps.hit	“Mind yourself,” says the Verger to {T}, a moment after he has done it.
+verger.sweeps.miss	The Verger sweeps where {T} [were|was]. There is a very clean place there now.
+verger.sweeps.miss	The Verger’s broom goes by {T}, and takes the dust off the wall.
+verger.comes	The Verger comes up a stair at a time, and does each one as he goes.
+verger.waits	The Verger leans on his broom, and looks at the clock, and at Mr Carlyon, and at the clock.
+verger.kept	The Verger says that they do not like to be kept, and takes his broom away with him.
+verger.dazed	The Verger is trying to find where one puts a spoon.
+verger.dead	The Verger sits down on the stair, and folds up. His broom stays where it is, on its own.
+carlyon.goes	“Is it that time?” says Mr Carlyon. He feels about for his slippers. He says that everybody has been very kind.
+say.later	{U} [ask|asks] the Verger to come back later. He gets out a small black book, and looks through it for later.
+say.nolater	{U} [ask|asks] the Verger to come back later. “It is later,” says the Verger.
+say.plain	{U} [ask|asks] him how she looked, from the road. “Very plain,” says the Verger, who has to say. He hears it himself. He looks up at the hatch, and takes his hat off, and goes down to wait outside.
+say.out	{U} [ask|asks] him how she looked, from the road. “Out,” says the Verger, who has to say. It goes very quiet. None of the three of them knows where to look.

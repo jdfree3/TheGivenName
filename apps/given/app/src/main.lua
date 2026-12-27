@@ -76,11 +76,11 @@ B.hook.fight = function(id) return D.fights[id] and G.needs(D.fights[id], U.look
 function L.leave() M.leave(); L.read(); to('title') end
 function L.fight(id, sure)
   if id == 'yard' then Te.go('1'); screen = 'yard' return end
-  if #D.party > T.FOUR and not sure then L.aside('fire', { id = id }) return end
+  if #D.party > T.FOUR and not sure and not D.fights[id].small then L.aside('fire', { id = id }) return end
   L.read()
   T.dress()
   T.S.fighting, dkept = id, nil
-  G.begin(T.cast(D.fights[id]), T.S.depth, H.now(), T.fighters())
+  G.begin(T.cast(D.fights[id]), T.S.depth, H.now(), T.fighters(D.fights[id]))
   for k, v in pairs(T.S.bag) do G.S.bag[k] = v end
   screen = 'fight'
 end
@@ -413,7 +413,7 @@ end
 
 ------------------------------------------------------------------ wiring
 local DRAW = { title = draw_title, tellings = draw_tellings, sure = draw_sure, read = draw_read, check = draw_check, menu = draw_menu, settings = draw_settings, report = draw_report,
-  yard = function(gg) Te.Y.draw(gg) end, help = draw_help, who = function(gg) Te.who(gg, T.comers(), function() screen = 'help' end, function() screen = 'fight' end) end,
+  yard = function(gg) Te.Y.draw(gg) end, help = draw_help, who = function(gg) Te.who(gg, G.S and G.sides() or T.comers(), function() screen = 'help' end, function() screen = 'fight' end) end,
   fight = function(gg) G.draw(gg, function() Te.sure = false; screen = 'help' end) end }
 H.start({
   draw = function(gg)

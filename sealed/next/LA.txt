@@ -1,0 +1,216 @@
+# Stage 5. The way in, through the weed
+.scene LA The Long Acre
+.plate none
+
+.page 01 T
+The Long Acre is forty miles of black weed, and it is standing up. The water went out from under it so fast that it never had time to lie down, and now it is too stiff. It is as high as a church. It grows in rows, because that is how the current used to comb it.
+
+At the edge there is a post, with pegs on it, and a coil of rope on every peg. PLEASE TIE YOURSELVES ON, says a board. PLEASE PUT IT BACK.
+
+One of the ropes has been used. It goes off along the ground, between two of the rows, and into the dark.
+.turn 02 Take a rope
+
+.page 02
+Hedra ties you on, as if she were doing up parcels. You are in front. Merrin is next, because she has good eyes, and then Jory. Hedra goes last, where she can see everybody.
+
+?with_tull Captain Tull has tied himself on already. It is a beautiful knot. Hedra looks at it, and undoes it, and ties him to the rest of you, and not to the post.
+
+“Two pulls means stop,” says Hedra. “Three pulls means come back. One pull is Jory, falling over.”
+.turn 03
+
+.page 03
+It is green in there, and very tall. You all begin to whisper. And it drips. The water runs down the stalks, and off the ends of the leaves, and it must have been doing that for a good while, with nobody here.
+
+Hedra takes hold of a leaf that is as long as she is, and wrings it, like a shirt. It runs for a whole minute. You fill the jar, and then the other jar.
+
+“There must be a hundred drams in a row,” says Merrin. “You would think that people would come in for it.”
+
+One after another, you all feel for your knots.
+.set weed_water 1 water +32 saw_damp 1
+.turn 04
+
+.page 04
+All the rows are alike. After an hour you go by a stalk with a bit of blue wool caught on it, and you are quite pleased to see it. After another hour you go by it again.
+
+Then the rope gives two pulls. You stop, and so does everybody.
+
+“What is it?” you say, over your shoulder.
+
+“That was not me,” says Hedra, from the far end.
+.turn 05
+
+.page 05
+“It was not me, either,” says Jory. “I have got both hands on a leaf.”
+
+You feel along the rope. There is another one lying across it. It is old, and wet through, and it is the one that was missing from the post. It goes off to the left, into a fog that was not there a minute ago.
+
+While you are looking at it, it gives two pulls.
+* Give it two pulls back. | 06
+* See what is on the other end. | 07 | check wits notice 13 08
+
+.page 06
+You give it two pulls. It seems only polite.
+
+There is a wait. It is the sort of wait that you get when somebody has turned round to tell the others. Then it gives you two pulls, and then two more, and then a great many, all at once.
+
+“I think that you have made somebody very happy,” says Jory.
+.turn 09
+
+.page 07
+You get right down, with your cheek on the ground, and look along underneath the fog. That is where their feet are.
+
+There are six of them, and they are all bare. They come up very high, and go down again very slowly, toe first, feeling for the bottom. You used to walk like that yourself, off the end of the quay, when you were small. It is how you walk when the water is up to your waist.
+
+There is not any water. They have not looked.
+.set saw_wade 1
+.turn 09
+
+.page 08
+You follow it, hand over hand, and it is longer than you thought. You come to the end of your own rope first. That stops you with one foot in the air. Behind you Merrin sits down, and then Jory sits down. Hedra does not. She says what she thinks, though, in the ordinary voice that she keeps for it.
+
+By the time you have all got up again, there is no need to go and look.
+.turn 09
+
+.page 09
+The fog comes up the row to meet you. It is not alive, and it does not want anything. It is only some of what the sea left running when it went.
+
+But there are three people in it. They are drowned, and they are wading. One is feeling the ground ahead of him with a pole. One has both arms held out. The last one has the end of the rope, and in her other hand she has her shoes, up by her ear, to keep them dry.
+
+“Is it deep, where you are?” she calls.
+* “What are you looking for?” | 10 | if !wade_asked | set wade_asked 1
+* “No. You can put your shoes on.” | 11 | check voice persuade 14 12 | help saw_wade
+* Take hold of one another, and stand still. | fight:wade
+
+.page 10
+“There was a light,” she says. “We were going home by it. We were getting along very well. It went round, and we waited for it, and it did not come round again.” She looks about for it, up over the top of the weed. “We thought that it would, if we kept still. But it only got deeper.”
+
+Merrin has gone very quiet.
+
+“Would you give us a hand?” says the one with his arms out. He has already got hold of your sleeve. He is as cold as a pump, and he is going the wrong way.
+.turn 09
+
+.page 11
+She looks down. You can see that it is a long time since she did. She puts one foot out in front of her, and lets it go down, and down, until it comes to the bottom. It does not take long. It is where she has been standing all along.
+
+“Well,” she says.
+
+She sits down on the bottom of the sea, and puts on her shoes. They are good ones. The man with the pole has a look for himself, and then he leans the pole against a stalk, as you would leave an umbrella in somebody’s hall.
+.set talked_wade 1
+.turn 13
+
+.page 12
+“It is quite dry, apparently,” she tells the other two.
+
+They laugh, all three of them. It is not unkind. It is how people laugh when a child has told them something about the moon.
+
+“You hold on to us, my dear,” says the one with his arms out. “We will have you across.”
+
+He takes you by one wrist, and somebody else takes the other.
+.turn fight:wade Take hold of the others
+
+.page 13
+“And which way is home?” says the one with the shoes.
+
+You do not know what to tell her. Merrin is looking up, over the top of the weed, at the place where a light would be if there was one.
+
+“You stay by the rope,” says Merrin. She says it as if she were somebody much older. “Do not go in any farther. I am going to see about it.”
+
+They all sit down, in a row, to wait. They are very good at it.
+.set wade_waits 1
+.turn 20
+
+.page 14
+There are three pools in the row, and a pair of shoes, side by side. They are perfectly dry.
+
+Merrin picks up the old rope, and goes along it, winding it on her elbow, until she comes to the end. She holds the end out for you to see. It has been tied in a loop, properly, the size of somebody’s waist. There are two more loops, higher up.
+
+“They tied themselves on,” says Merrin. “It said to, and they did.”
+.set fought_wade 1
+.turn 20
+
+.page 15
+They have brought you a long way, and very carefully, by the hand. When the fog comes off, you are all sitting in a ring on the ground. It is a good hour later, and there is nobody there.
+
+You have been put down on a small bank, a foot higher than the rest of the floor. They must have gone to some trouble to find it. They thought that you would be out of the wet.
+
+It is some time before you can feel your hands.
+.set lost_wade 1 hour +1 life -4
+.turn 20
+
+.plate la
+.page 20
+There is a clearing. There is a table in it.
+
+It is laid for a good many people, with plates, and forks, and two candles, lit. Nobody is sitting at it. A few of the chairs have been pulled out from the end, and it is just as many as there are of you.
+* Sit down. | 21 | set sat_company 1
+* “Thank you. But we are expected.” | 27
+
+.plate none
+.page 21
+You sit down. It would be rude not to. The chair is wet, and so is the plate.
+
+By the time you have got your legs under the table all of the others have sat down too. You do not see them do it. They are along both sides of it, right to the end, in their good coats, with water running off them, and they are all in the middle of talking.
+
+“Take plenty,” says the old man on your left, and he passes you a dish. There is nothing in the dish. You take plenty.
+.turn 22
+
+.page 22
+It is just what people say. It is about somebody’s knee, and whose turn it was last time. A woman wants to know if you have had to come far. A boy wants to know if he can get down.
+?lamp_kept “You are Merrin Lisk,” says somebody across the table. “Mrs Ferris says to tell you that she has seen to the fourth rung.”
+
+There are twenty of them, or thereabouts. They must have gone home, at one time or another, and found the lock changed, or a shop there. Nobody mentions it.
+.turn 23
+
+.page 23
+“And you have got somewhere to go to?” the old man says to Jory. He asks it as people ask after your mother.
+?told_thurs “I have supper on Fridays,” says Jory.
+?!told_thurs “I have got a kitchen,” says Jory. “The table has moved a bit.”
+
+You see that go along the table, from one of them to the next, all the way down to the end, and back up on the other side. They pass it with both hands, like the good dish. Everybody takes some.
+.turn 24
+
+.page 24
+There is one place, down at the end, with nobody in it. It has been laid like all the rest.
+
+“Who is that for?” you ask.
+
+“Whoever is next,” says the old man. He is not looking at anybody when he says it. He is looking for the salt.
+?p_drowned Then he finds it, and moves it, so that it is where you could reach. “You know that there is always yours,” he says to you, lower down.
+
+When you get up, they all get up. They push your chairs in for you. From the edge of the weed you see the two candles go out, one and then the other, the way they do between a finger and thumb.
+.turn 28
+
+.page 27
+“Another time,” says somebody, quite close. You do not see who it is.
+
+The chairs go in again, one after another, by themselves. One of them does it rather slowly.
+
+As you go on, there is a sound behind you, of a good many people not minding.
+.turn 28
+
+.plate r2
+.page 28
+And then there is a cow. None of you says anything for a bit. It is eleven years since any of you saw one.
+
+She has a bell round her neck, and a label. NEWBOTTOM, says the label, in chalk. PLEASE.
+* Take her by the rope, and bring her along. | 29 | set cow 1
+* Leave her where she is. She seems happy. | 30
+
+.plate none
+.page 29
+She comes as if she had been waiting for somebody to think of it.
+
+Jory walks at the front end, with a hand on her neck. He has it there for some time.
+
+“She is warm,” says Jory Pask. A bit farther on he says it again.
+
+It is the cow who finds the way. She does not trouble about the rows. She goes straight through them, toward a smell of coal, and you all go after her, with the bell in front.
+.turn LI01
+
+.page 30
+She looks at you until you have gone. After that you can hear her bell, first on the one side of you and then on the other. It is the only bell for ten miles, and it does not ring for anybody.
+
+Then you can smell something. It is coal.
+
+“There is a stove lit,” says Hedra, and she turns you all round by the rope, to face it.
+.turn LI01

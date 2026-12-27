@@ -263,6 +263,66 @@ function B.watched(k)
     end })
 end
 
+------------------------------------------------------------------ led: they take whoever is by themselves, and walk them off
+-- Nobody can be led who has two others beside them (one, if fewer than four are standing). When everybody has been in a ring for
+-- so many turns, or somebody holds out a hand, they come along instead. A bank of fog goes to and fro over the board
+function B.fast(S, h)
+  local n, all = 0, 0
+  for _i, o in ipairs(F.heroes(S)) do all = all + 1; if o ~= h and dist(o, h) == 1 then n = n + 1 end end
+  return n >= (all > 3 and 2 or 1)
+end
+function B.ring(S) for _i, h in ipairs(F.heroes(S)) do if not B.fast(S, h) then return false end end return true end
+local function walked(S, t)                    -- two squares farther in, if there is room, away from the rest
+  local n = 0
+  for _i = 1, F.kind(t).heavy and 1 or 2 do
+    local best, bv
+    for _j, q in ipairs({ { 1, 0 }, { 0, 1 }, { 0, -1 } }) do
+      local c, r = t.c + q[1], t.r + q[2]
+      if F.on(c, r) and not F.at(S, c, r) then
+        local v = c * 4
+        for _k, h in ipairs(F.heroes(S)) do if h ~= t then v = v + dist(h, { c = c, r = r }) end end
+        if not bv or v > bv then best, bv = { c, r }, v end
+      end
+    end
+    if not best then break end
+    t.c, t.r = best[1], best[2]; n = n + 1
+  end
+  return n
+end
+function B.led(k)
+  return with(k, {
+    plan = function(S, f)
+      local l = {}
+      for _i, h in ipairs(F.marks(S, f)) do if not B.fast(S, h) then l[#l + 1] = h end end
+      local t = F.nearest(S, f, l)
+      if not t then return { what = 'waits' } end
+      local to, can = F.close_in(S, f, t)
+      return { what = can and 'leads' or 'comes', t = t.id, n = can and F.hard(S, k.hits or 6) or nil, to = to }
+    end,
+    do_comes = nothing,
+    do_leads = function(S, f, it, e)
+      local t = blow(S, f, it, e, 'cold')
+      if e.n > 0 and up(t) then F.freed(S, t); e.pulled = walked(S, t) end
+    end,
+    dusk = function(S, f)
+      for _i, o in ipairs(S.units) do if o.kind == f.kind and not o.gone and o.id < f.id then return nil end end      -- the first of them speaks for all
+      local c = 5 - (S.round - 1) % 4          -- the bank: two of the squares of a column, then of the next
+      for r = 0, F.H - 1 do if (r + S.round) % 3 ~= 0 then F.lay(S, c, r, 'fog', 2) end end
+      if not B.ring(S) then S.rings = nil; return nil end
+      S.rings = (S.rings or 0) + 1
+      if S.rings < F.DEPTH[S.depth].waits - 1 then return { what = 'looks' } end
+      for _i, o in ipairs(S.units) do if o.kind == f.kind and not o.gone then F.leave(S, o, 'left') end end
+      return { what = 'joins' }
+    end,
+    means = function(S, _f, it, fill)
+      local T = it.t and S.units[it.t]
+      if it.what == 'waits' then return 'Nobody here is by themselves, so it has nobody to take. Turns like that: ' .. (S.rings or 0) .. ' of ' .. F.DEPTH[S.depth].waits - 1 .. '.' end
+      if it.what == 'comes' then return fill('It is coming for {T}, who [have|has] not got two others beside {T}.', S, { T = T }) end
+      if it.what == 'leads' then return fill('It means to take {T} by the hand, and walk {T} off, for {n}.', S, { T = T, n = it.n }) end
+      return nil
+    end })
+end
+
 -- a square of building. Nobody stands on it, and nothing is aimed through it
 K.wall = { side = 0, fig = 0, tall = true, name = 'a wall' }
 return B

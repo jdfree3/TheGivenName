@@ -77,7 +77,8 @@ the start; the rest come with `.set join_who 1`), `make(S)` (builds the people f
 number to add to the day), and functions for `road`, `camp` and `night`. A place may have `when` (a condition for being on the chart)
 and `roof` (no camp there), and its `hub` may be a function of the save, for a place that is no longer what it was. `left(S)` gives the word for `{left}`.
 Four fight. When more than that are walking, `T.S.four` says which three come with you, and the screen `fire` in `land.lua` asks before every fight.
-`T.D.stays` says what each of them does if they stay, and what they say either way. What people know is in
+`T.D.stays` says what each of them does if they stay, and what they say either way. `heads(S)` says how many drink, when that is not everybody.
+A fight with `small = true` has room for fewer: its own list says who stands in it, and nobody is asked. `guests` are people who are in that fight and in no other. What people know is in
 `asks.txt` (who, words, what it sets, text), and the journal is in `journal.txt`.
 
 A picture that was on the page before gives way to the words when there is not room for both, so a scene shows its plate once and then reads

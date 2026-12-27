@@ -147,9 +147,11 @@ function T.flooded(h)
 end
 function T.under(id, h) return T.D.places[id].low and T.flooded(h) or false end
 function T.late() return not T.D.cycle and T.S.day > 1 or T.S.hour >= T.D.dusk or T.S.hour < 5 end
+-- how many drink. An app may know of somebody who does not
+function T.heads() return T.D.heads and T.D.heads(T.S) or #T.D.party end
 function T.leg(a, b)                           -- hours, and drams for everybody
   local h = T.D.legs[a .. ' ' .. b] or T.D.legs[b .. ' ' .. a] or 1
-  return h, T.S.depth == 1 and h * 2 or h * #T.D.party
+  return h, T.S.depth == 1 and h * 2 or h * T.heads()
 end
 function T.can_walk(to)
   local S = T.S
@@ -168,7 +170,7 @@ function T.walk(to)
   local h, w = T.leg(S.at, to)
   S.next = {}
   if S.water < w then                          -- it is never the end, but it is never pleasant
-    T.heal_all(D.parched and -D.parched * -((S.water - w) // #D.party) or -(w - S.water))   -- D.parched: life for each hour without
+    T.heal_all(D.parched and -D.parched * -((S.water - w) // T.heads()) or -(w - S.water))   -- D.parched: life for each hour without
     S.water = 0
     S.next[1] = D.dry
   else S.water = S.water - w end
@@ -196,14 +198,14 @@ function T.onward()
   end
   B.go(to)
 end
-function T.sleep_cost() return #T.D.party end
+function T.sleep_cost() return T.heads() end
 function T.can_sleep() return (T.S.day == 1 or T.D.cycle or false) and T.S.hour >= T.D.dusk - 1 end
 -- a page of the app's that may depend on where you are and what has happened
 function T.page(p) if type(p) == 'function' then return p(T.S) end return p end
 function T.sleep()
   local S = T.S
-  local enough = S.water >= #T.D.party
-  S.water = max(0, S.water - #T.D.party)
+  local enough = S.water >= T.heads()
+  S.water = max(0, S.water - T.heads())
   for _i, n in ipairs(T.D.party) do
     S.breath[n] = F.KIND[n].breath
     if enough and S.depth < 3 then S.wound[n] = nil end
@@ -316,8 +318,8 @@ function T.choose(n)                           -- somebody gets up, and whoever 
   return off
 end
 -- the fight as it will be: whoever comes and has no place of their own takes that of somebody who stays, and what is done at the camp is told
-function T.cast(def)
-  if #T.D.party <= T.FOUR then return def end
+function T.cast(def)                         -- def.small: a place with no room for four. The fight says who stands in it
+  if #T.D.party <= T.FOUR or def.small then return def end
   local d, new, named = {}, {}, {}
   for k, v in pairs(def) do d[k] = v end
   for _i, q in ipairs(def.units) do named[q[1]] = true end
@@ -334,22 +336,24 @@ function T.cast(def)
   end
   return d
 end
-function T.fighters()
+-- def.guests: somebody who is in this fight and in no other, and how they are
+function T.fighters(def)
   local S, o = T.S, {}
-  for _i, n in ipairs(T.comers()) do o[n] = { hp = min(S.hp[n], T.max(n)), max = T.max(n), breath = S.breath[n] } end
+  for n, q in pairs(def and def.guests or {}) do o[n] = q end
+  for _i, n in ipairs(def and def.small and T.D.party or T.comers()) do o[n] = { hp = min(S.hp[n], T.max(n)), max = T.max(n), breath = S.breath[n] } end
   return o
 end
 -- the fight is over: how everybody came out of it. Those who went under are up again, with a wound
 function T.after(Fi)
   local S = T.S
   for _i, u in ipairs(Fi.units) do
-    if u.side == 1 then
+    if u.side == 1 and T.with(u.kind) then
       local n = u.kind
       if u.gone or u.under or u.hp < 1 then
         if S.depth > 1 then S.wound[n] = true end
         S.hp[n] = min(T.max(n), S.depth == 1 and 10 or 5)
         S.went = (S.went or 0) + 1
-      else S.hp[n] = max(1, floor(u.hp)) end
+      else S.hp[n] = max(1, min(T.max(n), floor(u.hp))) end      -- somebody may have had more for as long as it lasted
       if u.breath then S.breath[n] = u.breath end
     end
   end

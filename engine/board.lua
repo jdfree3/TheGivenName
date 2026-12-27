@@ -180,7 +180,7 @@ local function disc(gg, x, y, n)               -- a number for the plate
 end
 -- no two in a fight stand alike. Those who come in numbers are drawn three ways, and take them in turn
 local THREE = { '', 'b', 'c' }
-local WAYS = { [4] = THREE, [6] = THREE, [12] = THREE, [19] = { '', 'b', 'c', 'd' }, [29] = { '', 'b', 'c', 'd' }, [43] = { '', 'b', 'c', 'd' }, [46] = { '', 'b', 'c', 'd' } }       -- 19: a hand, where somebody has gone under
+local WAYS = { [4] = THREE, [6] = THREE, [12] = THREE, [19] = { '', 'b', 'c', 'd' }, [29] = { '', 'b', 'c', 'd' }, [43] = { '', 'b', 'c', 'd' }, [46] = { '', 'b', 'c', 'd' }, [36] = THREE }       -- 19: a hand, where somebody has gone under
 local function shape(S, u, right)
   local fig, n = u.under and 19 or u.has and F.kind(u).figs or F.kind(u).fig, 1
   if not WAYS[fig] then return string.format('f%02d%s', fig, right and 'r' or '') end
@@ -430,6 +430,11 @@ function G.begin(def, depth, seed, party)
   G.tgt = nil
   aim()
   G.say = F.says(F.kind(sel()))
+end
+function G.sides()                              -- who is on your side in this one, by kind
+  local o = {}
+  for _i, u in ipairs(G.S.units) do if u.side == 1 then o[#o + 1] = u.kind end end
+  return o
 end
 function G.save()
   if not G.S or G.S.lesson then return nil end

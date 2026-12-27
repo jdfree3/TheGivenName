@@ -195,6 +195,7 @@ local PLAIN = {
   b_day = '{A} [take|takes] the shutters off. For a moment it is noon, and everybody has been caught at something.',
   b_peal = '{A} [ring|rings] the long one, for everybody. Those who are down get up. The drowned stand still for it.',
 }
+W.PLAIN = PLAIN                                -- an app may have more to say
 -- one note from the log. Dead foes speak from the bank
 function W.note(S, l)
   local a, b = l.a and S.units[l.a], l.b and S.units[l.b]

@@ -575,7 +575,7 @@ def ends():
             assert A.screen() == 'fight', code
             for i in range(4):
                 if S.over: break
-                if what == 'dead': [F.leave(S, u, 'dead') for u in S.units.values() if u.side == 2]
+                if what in ('dead', 'left'): [F.leave(S, u, what) for u in S.units.values() if u.side == 2]
                 elif what == 'lost': [F.leave(S, u, 'off') for u in mine]
                 else:
                     t, u = S.units[int(n[0])], mine[i % 4]; t.c, t.r, u.acts = 3, 2, 2

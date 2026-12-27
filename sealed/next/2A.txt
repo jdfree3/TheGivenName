@@ -201,10 +201,12 @@ You ask her who would know what it is.
 “If it was me,” says Mrs Grice, “I should want a better look. There is a warship, the Resolve, five hours east. She has a glass, and they are always glad of somebody for dinner.”
 
 “The selk were in the water until the last minute,” says the thin man, over his buttons. “At the Haul Out. Ask them if it ever stood up before.” Hedra has found something wrong with a bootlace.
+.turn 22
 
-“Newbottom is very nice, at this time of year,” says the man with the spades.
+.page 22
+“There is a keeper in the Long Acre,” says Merrin. “A day south. He has had his light for seventy years, and he writes everything down. He used to write to me.” She says it to her shoes.
 
-Nobody had mentioned Newbottom.
+“Newbottom is very nice, at this time of year,” says the man with the spades. Nobody had mentioned Newbottom.
 .set know_line 1 note_line 1
 .turn 21
 
@@ -245,7 +247,7 @@ There are buckets all down the market this morning, one under every rib. The rib
 It is clean. It is as cold as a key. Mrs Bole has a card out by hers, ready for the price, and has not written anything on it.
 
 “Take it,” says Mrs Bole. “I do not like to charge for a thing when I do not know whose it is.”
-.set rib_water 1 water +18 saw_damp 1
+.set rib_water 1 water +26 saw_damp 1
 .turn 30
 
 .face grice Mrs Grice

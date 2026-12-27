@@ -3,7 +3,7 @@
 Pictures go into p00.txt, p01.txt and so on: records of one length, 120 to a file, so that no file passes
 30 KB. A record is five hex digits (its number) and 240 of data. Letters go into f<size>.txt, one a line.
 """
-import base64, collections, re, struct, subprocess, sys, zlib
+import os, base64, collections, re, struct, subprocess, sys, zlib
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -291,6 +291,7 @@ def look_art(pk, faces=(), small=None):
         for i in range(0, a.shape[1], 96):          # the reader stamps four groups at a time
             pk.figure(name + str(i // 96), a[:, i:i + 96], m[:, i:i + 96])
     for p in sorted((shop() / 'img').glob('lk_i_*a.png')):
+        if p.stem[5:-1] in ('tea', 'list', 'doze') and not os.environ.get('NEXT'): continue      # they come in with Stage 5
         n = p.name[5:-5]
         piece('i' + n, 'lk_i_' + n)
     for i in range(1, 7):

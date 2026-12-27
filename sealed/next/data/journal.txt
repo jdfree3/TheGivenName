@@ -5,3 +5,5 @@ bill	The middle watch	Nobody stands it, and somebody signs for it every night. O
 told	Reported	He told them himself, standing up. He had a reason, and it is somebody else’s. All ninety of them had thought it was only them who knew.
 stayed	The captain’s door	I said it, and it was true, and they all knew. He shook my hand. He is not coming with us. He will put up a lamp at night, and I can answer it or not.
 tull	Captain Tull	He is coming with us, until the longest night. He applied to himself for leave, and refused, and appealed. Miss Trewin has the ship.
+lights	What the light is for	There are eleven lights, in a row. They are not to show the ships where the rocks are. They are to show the sea where we are, so that she knows how far she can come. Seven are out. She has been very good about it.
+lit	The Second Light	It had been out for two years. It is lit. When it was, Merrin measured the line with her thumb, twice, and it was not so wide.

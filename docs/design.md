@@ -491,14 +491,14 @@ Each stage is a build that Josh plays before the next one is finished. How the w
 | 3, Practice Shore | A whole invented day | Passed 25 December. He stopped five times and was never lost |
 | 4, The first ninety minutes | The true start of the game | A Name Given 0.6.2. He began on 26 December. On the 27th he asked for the next stage, which is taken as passed |
 | 6, Late rules | Everything the later acts need, in Given Lab | Built early, because none of it needs the story. Given Lab 0.8.0. Still wanted: a few sessions in the drill hall on the reader |
-| **5, Act One** | The rest of the act. 45,000 words, levels 2 to 4, nine fights, eleven new scenes, about three and a half hours | **Being built since 27 December.** Two of eleven scenes and one of nine fights are written and tested on the PC, about 9,000 words, and so is choosing who comes. It is sent when the act can be played from end to end, so that nobody reads half of a scene |
+| **5, Act One** | The rest of the act. 45,000 words, levels 2 to 4, nine fights, eleven new scenes, about three and a half hours | **Being built since 27 December.** Four of eleven scenes and three of nine fights are written and tested on the PC, about 15,000 words, and so is choosing who comes. It is sent when the act can be played from end to end, so that nobody reads half of a scene |
 | 7, Act Two | 85,000 words | Not begun |
 | 8, Acts Three and Four | 50,000 words and eight endings | Not begun |
 | 9, The whole book | Balance, the deepest setting, the lock screen, the second telling | Not begun |
 
 Stage 5 in order, with the game kept playable after each step:
 
-1. What the act needs from the game: a bigger chart, levels 3 and 4, callings that somebody gives you, choosing who comes, and fights with a rule of their own. Each is added when the first scene needs it. Done: choosing who comes, five on the road, the first fight with its own rule. Still to do: levels 3 and 4, callings, pictures of the camp and the road for more than four.
+1. What the act needs from the game: a bigger chart, levels 3 and 4, callings that somebody gives you, choosing who comes, and fights with a rule of their own. Each is added when the first scene needs it. Done: choosing who comes, five on the road, three fights with a rule of their own, somebody who joins for one fight only. Three of those rules have not been through the Lab yet, and go there before the act is sent. Still to do: levels 3 and 4, callings, pictures of the camp and the road for more than four.
 2. Eleven scenes, the hardest first, each with its fight. A cold read after the first large one, to see whether the tone holds.
 3. Camp and the road last, when it is known who has said what.
 4. The checker over every path, bots through nine fights at three depths, three cold readers, and every screen looked at.

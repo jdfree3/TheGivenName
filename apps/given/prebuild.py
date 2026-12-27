@@ -41,7 +41,7 @@ if NEXT:                                             # it adds its places, peopl
 else:
     faces = []
 pk = packer.Pack(build, ours=(1, 2, 8, 20))
-packer.fight_art(pk, both=(0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 13, 14, 17, 20) + ((11, 30) if NEXT else ()), one=(16, 19, 21, 22))
+packer.fight_art(pk, both=(0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 13, 14, 17, 20) + ((11, 30, 36, 37, 49) if NEXT else ()), one=(16, 19, 21, 22) + ((50,) if NEXT else ()))
 if NEXT:
     packer.boards(pk, sorted(set(re.findall(r"slab = '(\w+)'", act))))
 called = dict(l.split() for l in table('pics').read_text().split('\n') if l and l[0] != '#')

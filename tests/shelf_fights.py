@@ -26,7 +26,7 @@ def load():
         for _ = 2, level do T.rise(1) end
         local f = C.fights[id]
         f.bag = { bandage = 2, pitch = people == 'oak' and 1 or 0, oil = 0 }
-        return B.play(f, depth, seed, style, T.fighters())
+        return B.play(T.cast(f), depth, seed, style, T.fighters(f))
       end''')
     return L
 

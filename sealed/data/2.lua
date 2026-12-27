@@ -63,7 +63,7 @@ function D.road(S, from, to)
   if B.value('jory_mask') == 0 then B.S.flags.rd_first = 1; return 'RD08' end
   if once('rd_first') then return 'RD01' end
   if S.hour >= 17 and once('rd_dusk') then return 'RD30' end
-  if S.water < 2 * #D.party and once('rd_drip') then return 'RD41' end
+  if S.water < 2 * T.heads() and once('rd_drip') then return 'RD41' end
   if once('rd_pillar') then return 'RD10' end
   if B.value('sow_done') ~= 0 and once('rd_wardrobe') then return 'RD20' end
   if S.hour >= 15 and once('rd_dusk') then S.hour = math.max(S.hour, 18); return 'RD30' end
@@ -212,7 +212,7 @@ function D.recap(S)
 end
 -- said on the chart when there is not enough left for two hours: one of your own thinks of the nearest that has not been found
 function D.thirst(S)
-  local n = #D.party
+  local n = T.heads()
   if S.depth == 3 or S.water >= 3 * n then return nil end
   local left = '“' .. T.cap(S.water == 0 and 'nothing' or T.number(S.water)) .. ' left,” says '
   local v = B.value
