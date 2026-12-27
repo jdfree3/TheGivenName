@@ -226,7 +226,7 @@ Outside the teeth it is a fine, bright morning. The line is still there. It is t
 ?again&!late There is always one of the choir on the floor, with one hand down, looking at nothing. People step over.
 ?again&late The lanterns lean, and come back. In the middle of the floor a baritone has fallen asleep with his hand still flat on the boards.
 * Mrs Bole’s stall | shop:bole | at 118 196
-* The choir, and the rota | 31 | if !rota_seen | at 236 118
+* The choir, and the rota | 31 | if !rota_seen&!late | at 236 118
 * The gate, and Mrs Grice | 32 | at 62 262
 * The buckets, under the ribs | 35 | if !rib_water | at 420 232
 * Find a bed for the night | 33 | if late | at 372 176
