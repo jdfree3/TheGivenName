@@ -1,14 +1,17 @@
--- Pictures from the data files. Records are fetched by seeking, or from the top, or from the whole file,
--- whichever works first (Rim Runner 0.18.1). One reader is open at most. Finished pictures are kept in slots.
+-- Pictures from the data files. Opening a file costs the reader as much as having all of it: 77 ms for 118 KB, and next to nothing
+-- after that (Given Lab 0.6.5). So a file is taken whole, and the last three are kept. If the reader will not give one whole, records
+-- are fetched by seeking, or from the top (Rim Runner 0.18.1). One reader is open at most. Finished pictures are kept in slots.
 local P = { off = false, made = 0, fails = 0, way = '', hexway = '' }
 local IDX                                      -- where every picture is: read from the package once, not part of the code
 
 function P.index()
   if IDX then return IDX end
-  local l, head = {}, nil
-  P.each('ixp.txt', function(s) if head then l[#l + 1] = s else head = s end end)
-  local s, p = head:match('^(%d+) (%d+)$')
-  IDX = { stride = tonumber(s), per = tonumber(p), idx = ';' .. table.concat(l) }
+  local l, stride, starts, list = {}, nil, {}, false
+  P.each('ixp.txt', function(s)
+    if list then l[#l + 1] = s elseif not stride then stride = tonumber(s) elseif s == '=' then list = true
+    else for n in s:gmatch('%d+') do starts[#starts + 1] = tonumber(n) end end
+  end)
+  IDX = { stride = stride, starts = starts, idx = ';' .. table.concat(l) }
   return IDX
 end
 local found = {}                               -- the list is 47 KB in the finished game: a name is looked for in it only once
@@ -104,8 +107,40 @@ local function reader(name)
 end
 P.reader = reader
 
+-- a file as one string, or nil when the reader will not
+local files, order, misses = {}, {}, 0
+local KEEP = 5                                 -- 118 KB each. The reader has 5 MB, and the finished game holds less than 3
+P.reads = 0
+function P.whole(name)
+  if files[name] then
+    for i, n in ipairs(order) do if n == name then table.remove(order, i) break end end
+    order[#order + 1] = name
+    return files[name]
+  end
+  if misses >= 3 then return nil end
+  close()
+  local ok, t = pcall(function() return ctx.package:read(name) end)
+  if not ok or type(t) ~= 'string' or t == '' then misses = misses + 1; return nil end
+  misses, P.reads = 0, P.reads + 1
+  if name:find('^[ps]%d') then                  -- pictures and scenes. The rest is asked for once
+    if #order >= KEEP then files[table.remove(order, 1)] = nil end
+    order[#order + 1] = name; files[name] = t
+  end
+  return t
+end
+
 -- every line of a text file, without its line end; fn returns true to stop. at: the byte to begin at, if the reader will seek
 function P.each(name, fn, at)
+  local t = P.whole(name)
+  if t then
+    local i = (at or 0) + 1
+    while i <= #t do
+      local j = t:find('\n', i, true) or #t + 1
+      if fn((t:sub(i, j - 1):gsub('\r$', ''))) then return end
+      i = j + 1
+    end
+    return
+  end
   close()
   local ok, r = pcall(reader, name)
   if ok then
@@ -124,6 +159,13 @@ end
 
 local function good(l, rec) return type(l) == 'string' and #l >= IDX.stride - 1 and tonumber(l:sub(1, 5), 16) == rec end
 local WAYS = {
+  { 'whole', function(name, at, rec, n, out)
+    local t = P.whole(name)
+    if not t then error('not given whole') end
+    local w = IDX.stride
+    if not good(t:sub(at * w + 1, at * w + w - 1), rec) or not good(t:sub((at + n - 1) * w + 1, (at + n) * w - 1), rec + n - 1) then error('not in place') end
+    for a = at * w, (at + n - 1) * w, w do out[#out + 1] = t:sub(a + 6, a + w - 1) end
+  end },
   { 'seek', function(name, at, rec, n, out)
     local r = reader(name)
     r:seek(at * IDX.stride)
@@ -156,13 +198,13 @@ local WAYS = {
     end
   end },
 }
-local way = 1
+local way = 2                                   -- the first is always tried; of the others the one that last worked
 local function fetch(name, at, rec, n, out)
   local have, errs = #out, {}
   for k = 0, #WAYS - 1 do
-    local w = (way - 1 + k) % #WAYS + 1
+    local w = k == 0 and 1 or (way - 2 + k - 1) % (#WAYS - 1) + 2
     local ok, e = pcall(WAYS[w][2], name, at, rec, n, out)
-    if ok then way = w; P.way = WAYS[w][1]; return end
+    if ok then if w > 1 then way = w end; P.way = WAYS[w][1]; return end
     for q = #out, have + 1, -1 do out[q] = nil end
     close()
     errs[#errs + 1] = WAYS[w][1] .. ' ' .. tostring(e):gsub('^.-:%d+: ', '')
@@ -170,17 +212,20 @@ local function fetch(name, at, rec, n, out)
   error(table.concat(errs, '; '))
 end
 
+-- the file a picture is in: the last that begins no later than it does
+local function file_of(e)
+  local at = P.index().starts
+  local a, b = 1, #at
+  while a < b do local m = (a + b + 1) // 2; if at[m] <= e.rec then a = m else b = m - 1 end end
+  return string.format('p%02d.txt', a - 1), e.rec - at[a]
+end
 -- the text of a picture
 function P.text(name)
   local e = P.entry(name)
   if not e then error('no picture ' .. tostring(name)) end
-  local rec, n, out = e.rec, e.n, {}
-  while n > 0 do
-    local f, at = rec // IDX.per, rec % IDX.per
-    local k = math.min(n, IDX.per - at)
-    fetch(string.format('p%02d.txt', f), at, rec, k, out)
-    rec, n = rec + k, n - k
-  end
+  local out = {}
+  local file, at = file_of(e)
+  fetch(file, at, e.rec, e.n, out)
   return table.concat(out), e
 end
 -- small pieces (a mask, the sign on a button, strokes of a tally) come round with every tap of a fight, so they are kept
@@ -197,6 +242,24 @@ function P.bytes(name)
   end
   return q, e
 end
+
+-- what the next page is likely to want (names of pictures, or of files), fetched while this one is being read. One file at a time:
+-- true when there may be more to do. No more is fetched than is kept
+function P.ahead(names)
+  local n, been = 0, {}
+  for _i, name in ipairs(names) do
+    local e = not name:find('.', 1, true) and P.entry(name)
+    local file = e and file_of(e) or not e and name:find('.', 1, true) and name or nil
+    if file and not been[file] then
+      been[file] = true; n = n + 1
+      if n > KEEP then return false end
+      if not files[file] then return P.whole(file) ~= nil end
+    end
+  end
+  return false
+end
+-- when there is not enough memory: everything that can be read again. From then on fewer files are kept
+function P.let_go(short) small, held, files, order = {}, 0, {}, {}; if short then KEEP = math.max(1, KEEP - 2) end end
 
 ------------------------------------------------------------------ slots
 local slots, frame, bad = {}, 0, {}
@@ -241,8 +304,7 @@ function P.show(gg, slot, key, x, y, build)
     local function make() return P.decode(build()) end
     local ok, img = pcall(make)
     if not ok and P.relief and tostring(img):find('not enough memory', 1, true) then      -- not enough room: let go of what can be, and again
-      small, held = {}, 0
-      P.relief(); P.again = (P.again or 0) + 1
+      P.let_go(true); P.relief(); P.again = (P.again or 0) + 1
       ok, img = pcall(make)
     end
     if not ok then

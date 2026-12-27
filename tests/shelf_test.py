@@ -469,6 +469,22 @@ def puts_down():
     print('fights put down and picked up, and an old save goes on')
 
 
+def ahead():
+    """how many pages have to wait for the card, when somebody plays on from page to page and reads for three seconds"""
+    turns = waited = files = 0
+    for seed in range(8):
+        h = PC(BUILD, native=ALL); born(h); A = h.api; rnd = random.Random(seed)
+        for _ in range(260):
+            at = A.B.S.at if A.B.S else ''; l = list(A.U.hits.values())
+            if not l: break
+            h.wholes.clear(); r = rnd.choice(l[-3:]); h.tap(int(r[1] + r[3] // 2), int(r[2] + r[4] // 2)); h.run(200)
+            if A.screen() == 'read' and A.B.S.at != at:
+                w = [n for n in h.wholes if n[0] in 'ps']; turns += 1; files += len(w); waited += bool(w)
+            h.run(3000)
+    assert turns > 100 and waited < turns / 5, (turns, waited)
+    print('played on from page to page: %d turns, %d had to wait for the card, for %d files in all' % (turns, waited, files))
+
+
 def said():
     h = PC(BUILD, native=ALL); born(h); h.api.T.join(JOIN[0]); show(h, KNOW['fight'][0]); press(h, -1); press(h, -1); h.run(1500)
     assert h.api.screen() == 'fight'; all_is_said(h)
@@ -512,7 +528,7 @@ def slow(n):
 if __name__ == '__main__':
     q = 'quick' in sys.argv
     t = time.time()
-    parish(); who_does_what(); dressed(); poses(); yard(); by_the_hour(); every_page(); every_screen(); asking(); puts_down(); said()
+    parish(); who_does_what(); dressed(); poses(); yard(); by_the_hour(); every_page(); every_screen(); asking(); puts_down(); ahead(); said()
     tellings(24 if q else 150, 1 if q else 4, 8 if q else 30)
     for s in range(1 if q else 4): wild(300 if q else 1000, s)
     slow(80 if q else 200)

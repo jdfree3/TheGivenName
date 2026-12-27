@@ -34,6 +34,15 @@ def whole(build):
             sys.exit('refused: the packer would leave lines out of ' + p.name)
 
 
+def met(want, scenes):
+    """pictures in the order in which the story comes to them, so that the next one is likely to be in the same file"""
+    at = {}
+    for s in scenes.values():
+        for p in s['pages'].values():
+            at.setdefault(p['plate'], len(at))
+    return sorted(want, key=lambda n: (at.get(n, -1), n))
+
+
 def shop():
     if not SHOP.exists():
         subprocess.run([sys.executable, str(ROOT / 'tools/workshop.py'), 'open'], check=True)
@@ -78,19 +87,43 @@ def index(parts):
     return '\n'.join(out + [cur]) + '\n'
 
 
+# Opening a file of 118 KB takes the reader 77 ms, and what is read from it after that next to nothing (Given Lab 0.6.5). So
+# what is wanted together lies together: the bone under a fight by day, the same after dark, what every fight has, the foes, the
+# ground, and the bone of a page. Each group begins a file of its own. Everything else follows in the order it was given
+UNDER = 'head who skl pty slab ptop stop pty1 pty2'.split()
+PAGE = 'foot1 foot2 foot3 mid hea0 hea1 hea2 rtop0 rtop1 rmid rbot0 rbot1 wbot talk wide deep'.split()
+
+
+def group(name, ours):
+    if name[0] in 'dn' and name[1:] in UNDER:
+        return 'dn'.index(name[0]), UNDER.index(name[1:])
+    if name[0] in 'dn' and name[1:] in PAGE:
+        return 6 + 'dn'.index(name[0]), PAGE.index(name[1:])
+    if re.fullmatch(r'[dn]slab\w+', name):
+        return 'dn'.index(name[0]), 99
+    f = re.fullmatch(r'f(\d\d)[bcd]?r?', name)
+    if f:
+        return (2, 1) if int(f[1]) in ours else (3, 0)
+    if re.fullmatch(r'base\w+|small[wb]|bank|gnext|t[wn]\d.*|sw\d.*|mk\w+', name) or name[0] == 'i' and not name.startswith('init'):
+        return 2, 0
+    if re.fullmatch(r'g\d{3}', name):
+        return 4, 0
+    if re.fullmatch(r'w\d\d|stair\d', name):
+        return 5, 0
+    return 8, 0
+
+
 class Pack:
-    def __init__(self, build):
+    def __init__(self, build, ours=()):
         self.out = Path(build) / 'data'
         self.out.mkdir(exist_ok=True)
-        self.recs, self.idx = [], []
+        self.ours, self.idx = ours, []            # ours: the figures who are on your side
 
     def add(self, name, data, w, h, ox=0, oy=0):
         assert name.isalnum(), name
         whole = data + bytes(-len(data) % (PAY * 3 // 4))
         t = base64.b64encode(whole).decode()    # 180 bytes a record; the host unpacks it (docs/device-results.md)
-        first = len(self.recs)
-        self.recs += [t[i:i + PAY] for i in range(0, len(t), PAY)]
-        self.idx.append('%s=%d,%d,%d,%d,%d,%d,%d' % (name, first, len(self.recs) - first, len(data), w, h, ox, oy))
+        self.idx.append((name, [t[i:i + PAY] for i in range(0, len(t), PAY)], (len(data), w, h, ox, oy)))
 
     def picture(self, name, a):
         self.add(name, bmp(a), a.shape[1], a.shape[0])
@@ -102,12 +135,20 @@ class Pack:
         self.add(name, figure(a[y0:y1, x0:x1], m[y0:y1, x0:x1]), (x1 - x0 + 23) // 24, y1 - y0, x0, y0)
 
     def write(self, build):
-        for f in range(0, len(self.recs), PER):
-            body = ''.join('%05x%s\n' % (f + i, r) for i, r in enumerate(self.recs[f:f + PER]))
-            (self.out / ('p%02d.txt' % (f // PER))).write_text(body)
-        # name = first record, records, bytes, width (figures: groups of 24), height, offsets. Read by engine/pics.lua
-        (self.out / 'ixp.txt').write_text('%d %d\n' % (STRIDE, PER) + index(self.idx))
-        return len(self.recs)
+        recs, idx, starts, last = [], [], [0], None
+        for name, r, rest in sorted(self.idx, key=lambda q: group(q[0], self.ours)):
+            g = group(name, self.ours)[0]
+            if g != last and recs or len(recs) - starts[-1] + len(r) > PER:       # no picture lies in two files
+                starts.append(len(recs))
+            last = g
+            idx.append('%s=%d,%d,%s' % (name, len(recs), len(r), ','.join(map(str, rest))))
+            recs += r
+        for k, (a, b) in enumerate(zip(starts, starts[1:] + [len(recs)])):
+            (self.out / ('p%02d.txt' % k)).write_text(''.join('%05x%s\n' % (a + i, r) for i, r in enumerate(recs[a:b])))
+        # the first record of every file, up to a line with =; then name = first record, records, bytes, width (figures: groups of 24), height, offsets.
+        # Read by engine/pics.lua
+        (self.out / 'ixp.txt').write_text('%d\n' % STRIDE + index(map(str, starts)) + '=\n' + index(idx))
+        return len(recs)
 
 
 LATIN = ''.join(chr(c) for c in range(33, 127)) + '\u2018\u2019\u201c\u201d'

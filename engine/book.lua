@@ -200,6 +200,27 @@ function B.page(at)
   return p
 end
 function B.forget() cache = nil; B.laid = nil end
+-- what may be wanted after this page: the pictures of the pages it leads to, and the scene behind a way out. For P.ahead
+function B.ahead()
+  local p, l, code = B.page(), {}, B.S.at:sub(1, 2)
+  local ways = { p.turn and p.turn.go }
+  for _i, c in ipairs(p.choices) do ways[#ways + 1] = c.go; if c.check then ways[#ways + 1] = c.check.fail end end
+  for _i, to in ipairs(ways) do
+    if to:match('^%d%d$') then to = code .. to end
+    local s, n = to:match('^(%w%w)(%d%d)$')
+    local fight = to:match('^fight:(%w+)$')
+    if fight and B.hook.fight then for _k, x in ipairs(B.hook.fight(fight) or {}) do l[#l + 1] = x end
+    elseif s == code and scene.code == code and scene.pages[n] then
+      local plate = scene.pages[n][1]:match('^#%w+\t(%w*)')
+      plate = plate and plate ~= '' and (B.hook.plate and B.hook.plate(plate) or plate)
+      if plate and plate ~= p.plate then l[#l + 1] = plate end
+    elseif s and IDX then
+      local f = IDX:match(';' .. s .. '=(%d+),')
+      if f then l[#l + 1] = string.format('s%02d.txt', tonumber(f)) end
+    end
+  end
+  return l
+end
 
 ------------------------------------------------------------------ moving on
 local since = 0

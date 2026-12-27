@@ -18,7 +18,7 @@ for p in ('trades.lua', 'people.lua', 'boss.lua'):                 # the late ru
 for src, name in (('1', 'cast'), ('2', 'day'), ('3', 'yard')):
     (build / 'src' / (name + '.lua')).write_text((SEALED / (src + '.lua')).read_text())
 cast, day = (SEALED / '1.lua').read_text(), (SEALED / '2.lua').read_text()
-pk = packer.Pack(build)
+pk = packer.Pack(build, ours=(1, 2, 8, 20))
 packer.fight_art(pk, both=(0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 13, 14, 17, 20), one=(16, 19, 21, 22))
 called = dict(l.split() for l in (SEALED / 'pics.txt').read_text().split('\n') if l and l[0] != '#')
 packer.look_art(pk, sorted(n[1:] for n in called), sorted(set(re.findall(r"(\w+) = 'f", re.search(r'D\.faces = (.*)', day)[1]))) + ['you%d' % i for i in range(4)])
@@ -38,7 +38,7 @@ for s in sc.values():
             p['face'] = ('f' + p['face'][0], p['face'][1])
             want.add(p['face'][0])
         want |= {t.split('\t')[1] for k, t in p['lines'] if k == '=' and t.startswith('art\t')}
-for n in sorted(want):
+for n in packer.met(want, sc):
     a = packer.pic(called.get(n) or ('harpoon' if n == 'lharpoon' else 'l_' + n[1:] if n[0] == 'l' and (packer.shop() / 'img' / ('l_%s.png' % n[1:])).exists() else n.replace('init', 'init_')))
     if n == 'title':
         assert a[544:].all()

@@ -47,6 +47,7 @@ function L.resume()
   T.S.fighting = nil
   L.read()
 end
+B.hook.fight = function(id) return D.fights[id] and G.needs(D.fights[id], U.look or 'd') end
 function L.leave() M.leave(); L.read(); to('title') end
 function L.fight(id)
   if id == 'yard' then Te.go('1'); screen = 'yard' return end
@@ -382,6 +383,7 @@ H.start({
   end,
   look = function() return U.look end,
   -- a page of another kind than the one before, and what to show for a moment in between
+  ahead = function() if screen == 'read' and B.S and (not T.S or L.screen == 'read') then local l = B.ahead(); if U.look then table.insert(l, 1, U.look .. 'rmid') end return l end end,
   scene = function() return screen .. (screen == 'fight' and G.mode or screen == 'read' and (T.S and L.screen or '') .. (B.S and B.S.at or '') or '') end,
   clear = function() return B.set.clear ~= 'none' and B.set.clear or nil end,
   noted = function(l)

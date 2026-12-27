@@ -82,7 +82,7 @@ def tellings(n):
 
 def broken():
     """hosts that refuse things must still show every page"""
-    for name, kw in (('no pictures', dict(fail_images=True)), ('no seek', dict(refuse=['seek'])), ('no reader', dict(refuse=['open'])), ('no whole files', dict(refuse=['text']))):
+    for name, kw in (('no pictures', dict(fail_images=True)), ('nothing whole', dict(refuse=['read'])), ('no seek', dict(refuse=['read', 'seek'])), ('no reader', dict(refuse=['read', 'open'])), ('no text', dict(refuse=['read', 'text']))):
         h = PC(BUILD, **kw)
         h.api.begin()
         try:

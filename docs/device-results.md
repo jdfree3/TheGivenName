@@ -290,3 +290,25 @@ Half of what a change of person cost on bone was the card: 17 small pieces read 
 From 0.6.5 and The Given Name 0.4.7 the host clears up by itself (`H.tidy` in `engine/host.lua`): when a page is out and is being read, before a picture is made when little is left, and once more, with a second try, if there was still not enough. On the PC, in fights at the size of the finished game with all its code, the most ever held went from 6,014 KB to about 3,000, and nothing is lost with a ceiling of 3,000. (The PC counts about a fifth higher than the reader.) Clearing now happens while he reads and not while a page is drawn, so fights may also feel quicker. The Results page says how often it was done and how long it took at most.
 
 **What is slow now is reading the card.** A picture of 24 KB takes about 200 ms, in lines of 245 letters. The first page of a fight reads 700 such lines. The page called Room in 0.6.5 (Results, then Room) times other ways of reading, and finds the ceiling.
+
+## Three photos of Given Lab 0.6.5, and Given Lab 0.6.6 (26 December 2026, 16:45)
+
+| What it said | What it means |
+| --- | --- |
+| The ceiling is near 5194 KB | Not 4 MB, as was guessed above. An app has about 5 MB |
+| Most in a fight 2647 KB, where it was 3996. Cleared 9 times, 131 ms at most. No trouble | Clearing up while he reads works, and nobody notices 131 ms after the page is out |
+| Fight on bone by day: 306 ms as a rule, 827 at worst | It was 485 and 1747 in 0.6.1 |
+| First page of a fight: 1941 and 1914 ms | Now the slowest thing in the game by far |
+| Open and close a file of 118 KB: 77 ms. The same, and 98 lines read: 81 and 85 | **Reading lines costs next to nothing. Opening a file is what costs, and it costs as much as having all of it.** The guess above, that the lines were slow, was wrong |
+| 24 KB in a small file: 25 ms, whether in lines of 2 KB or of 8 | So opening takes about 12 ms, and half a millisecond more for every KB in the file |
+| `ctx.package:read(name)`: all 115 KB in 72 ms. An offset and a length are ignored. `read_text` does not work on it | A file can be taken whole and kept |
+| Unpacking 24 KB: 6 ms | Nothing to win there |
+| The False Light in the hall, Tidecaller level 6, Ebb: won in 5 rounds, 5 min 33 s, 85 taps, one under. Fun, and the right length. The Stone Guests: fun, and the right length | Every fight he has played so far has passed |
+
+The first page of a fight opened 14 to 19 files, one after another and some of them three times: more than a second of the 1.9. From 0.6.6 and The Given Name 0.4.8:
+
+* files are taken whole, and the last five are kept in memory (600 KB of the 5 MB)
+* what is wanted together lies together: the bone under a fight, what every fight has, the foes, the ground, the bone of a page, and the pictures of the story in the order they come
+* what the next page will want is fetched while this one is being read, one file at a time (`app.ahead`, `P.ahead`)
+
+On the PC the first page of every one of the twelve fights now opens nothing, if the page before it was up for three seconds. In the story, 16 turns in 145 still had to wait for a file. If the sum is right the first page should come down to about a second. The reader has still to say so.

@@ -90,6 +90,7 @@ function L.resume()
   L.read()
 end
 function L.leave() open('home') end
+B.hook.fight = function(id) return D.fights[id] and G.needs(D.fights[id], G.S and G.S.look or SET.hour) end
 function L.fight(id)
   T.dress()
   T.S.fighting = id
@@ -476,7 +477,7 @@ end
 ------------------------------------------------------------------ home and results
 local function draw_home(gg)
   U.head(gg, 'Given Lab', 'The late rules', nil)
-  local y0 = U.para(gg, 28, 58, 424, Fu.have() and 'New: memory is cleared while you read, so that no fight runs out of it. Please open Results, press Room, and then Begin.' or 'New: foes can take their turn one by one. In the drill hall: four fights with a rule of their own, houses, and a fire where you choose who comes.') + 12
+  local y0 = U.para(gg, 28, 58, 424, Fu.have() and 'New: what a fight needs is fetched while you read the page before it, so it should open sooner. Please play one, and photograph Results.' or 'New: foes can take their turn one by one. In the drill hall: four fights with a rule of their own, houses, and a fire where you choose who comes.') + 12
   local b = U.band('page', y0, 800 - y0)
   local l = {}
   local on = kept and kept:match('id="([%w_]+)"')
@@ -604,7 +605,7 @@ local function result_lines()
   local t, n, sum, worst = {}, 0, 0, 0
   for _i, q in ipairs(H.turns) do if q.code == 'fight' then n = n + 1; sum = sum + q.draw; worst = math.max(worst, q.draw); t[#t + 1] = math.floor(q.wait + q.draw) end end
   o[#o + 1] = 'Board, ms: ' .. (n > 0 and table.concat(t, ' ') .. ', worst ' .. math.floor(worst) or 'none yet')
-  o[#o + 1] = 'Taps ' .. H.taps .. ', too early ' .. H.ignored .. ', frames ' .. H.frames .. ', pictures ' .. P.made .. (P.way ~= '' and ' by ' .. P.way .. ' and ' .. P.hexway or '') .. (P.why and ', trouble ' .. P.why or ', no trouble')
+  o[#o + 1] = 'Taps ' .. H.taps .. ', too early ' .. H.ignored .. ', frames ' .. H.frames .. ', files read ' .. P.reads .. ', ahead of time ' .. (H.fetched or 0) .. ', pictures ' .. P.made .. (P.way ~= '' and ' by ' .. P.way .. ' and ' .. P.hexway or '') .. (P.why and ', trouble ' .. P.why or ', no trouble')
   return o
 end
 local rleaf = 1
@@ -666,6 +667,11 @@ H.start({
   place = function() return screen .. (screen == 'fight' and G.place() or '') .. (screen == 'yard' and Y.at or '') .. (screen == 'day' and L.place() or '') .. (screen == 'talk' and SAY.at or '') .. (screen == 'results' and rleaf or '') .. (screen == 'full' and Fu.at() or '') .. (screen == 'big' and (BIG.left or '') .. '.' .. (BIG.wrong or '') or '') .. ((screen == 'fire' or screen == 'speak') and (FIRE.at or '') .. table.concat(C.FIVE.THREE) or '') end,
   -- a page of another kind than the one before, and what to show for a moment in between
   look = function() return U.look end,
+  ahead = function()
+    if screen == 'intro' then return G.needs(C.fights[pickd]) end      -- these two are on the plain page
+    if screen == 'hall2' then local d = C.fights[HALL.fight] or C.halls[HALL.fight]; return d and G.needs(d, d.hour or SET.hour) end
+    if screen == 'day' and L.screen == 'read' then return B.ahead() end
+  end,
   scene = function() return screen .. (screen == 'fight' and G.mode or screen == 'talk' and SAY.at or '') .. (U.look or '') end,
   clear = function() if (screen == 'fight' and G.S and G.S.look or screen == 'talk' or U.look) and SET.clear ~= 'none' then return SET.clear end end,
   noted = function(l)

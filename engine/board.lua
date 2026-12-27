@@ -406,6 +406,20 @@ local function aim()                           -- somebody sensible to point at:
   local n = F.nearest(S, u, #best > 0 and best or foes)
   G.tgt = n and n.id or nil
 end
+-- the pictures that the first page of a fight is made of, one of each file: for P.ahead
+function G.needs(def, look)
+  local l, foe, house = { look and look .. 'who' or 'slab' .. (def.slab or ''), 'basew' }, nil, def.rise
+  for _i, q in ipairs(def.units) do
+    local k = F.KIND[q[1]]
+    if k and k.side == 2 and k.fig then foe = foe or string.format('f%02d', k.fig) end
+    if k and k.tall then house = true end
+  end
+  l[#l + 1] = foe
+  if look and def.slab then l[#l + 1] = look .. 'slab' .. def.slab end
+  if next(def.ground or {}) then l[#l + 1] = 'g000' end
+  if house then l[#l + 1] = 'w00' end
+  return l
+end
 function G.begin(def, depth, seed, party)
   G.S = F.new(def, depth, seed, party)
   changed()

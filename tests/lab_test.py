@@ -547,7 +547,7 @@ def crosses(a, b, walls):
 def full():
     """the Lab made as big as the game will be (FULL=1): it opens pages from all over by itself, and says how long it took"""
     if not (Path(BUILD) / 'data/full.txt').exists(): print('the full size: not in this build'); return
-    for kw in (dict(native=ALL), dict(native=ALL, refuse=['seek']), dict(fail_images=True)):
+    for kw in (dict(native=ALL), dict(native=ALL, refuse=['read']), dict(native=ALL, refuse=['read', 'seek']), dict(fail_images=True)):
         h = PC(BUILD, **kw); A = h.api
         A.open('home'); A.H.refresh(True); h.run(1500); assert 'One minute, by itself' in h.words(); h.shot()
         A.open('full'); A.H.refresh(True); h.run(1500); h.shot(); press(h, -1); h.run(300); seen = {h.words()}
@@ -576,9 +576,9 @@ def said():
 
 
 def room():
-    """the ceiling, met in a fight on purpose: at the size of the finished game, with all its code, nothing may be lost in two thirds of
-    what the reader has. And the page that measures the ceiling and the card"""
-    for cap in (0, 4000, 3300, 3000):
+    """the ceiling, met in a fight on purpose: at the size of the finished game, with all its code, nothing may be lost with little more
+    than half of what the reader has. And the page that measures the ceiling and the card"""
+    for cap in (0, 4500, 4000, 3500):          # here everything takes about a fifth more than on the reader, which stops at 5194
         h = PC(BUILD, native=ALL, room=cap); A = h.api; rnd = random.Random(cap); H = A.HALL()
         if (Path(BUILD) / 'ballast.lua').exists(): h.L.execute("BALLAST = pyrequire('ballast')")
         for f in ('guests', 'stair', 'lend'):
@@ -586,7 +586,7 @@ def room():
             A.hour(rnd.choice('dn')); A.hall_go(); A.H.refresh(True); h.run(1500)
             for _ in range(3): play(h, rnd, 10); h.trouble(); assert not A.P.why, (cap, A.P.why)
             A.G.S = None; A.open('home'); A.H.refresh(True); h.run(1500)
-        assert h.peak < 3700, h.peak
+        assert h.peak < 4800, h.peak
         print('room for %s KB: %d at most, cleared %d times, tried again %s' % (cap or 'any', h.peak, h.collects, A.P.again or 0))
     h = PC(BUILD, native=ALL, room=6000); A = h.api
     A.open('results'); A.H.refresh(True); h.run(1500); press(h, 2); assert A.screen() == 'room'; h.shot(); press(h, -1); h.run(1500); h.trouble(); h.shot()
@@ -595,6 +595,22 @@ def room():
     A.open('results'); A.H.refresh(True); h.run(1500); h.trouble(); h.shot(); assert 'the ceiling near' in h.words()
     store = dict(h.store); store['lab.txt'] = store['lab.txt'].replace('a_ver=', 'a_ver=0').replace('a_room=', 'a_peak=9\na_room=')
     h = PC(BUILD, native=ALL, store=store); assert not h.api.ANS.peak and not h.api.ANS.room, 'numbers of another version are dropped'
+
+
+def ahead():
+    """what a fight needs is fetched while the page before it is read, so that its first page opens nothing, and a story's next picture"""
+    h = PC(BUILD, native=ALL); A = h.api; H = A.HALL(); worst, late = 0, []
+    A.open('results'); A.H.refresh(True); h.run(1500)
+    for id in ('low', 'light'):
+        A.P.let_go(); A.intro(id); A.H.refresh(True); h.run(3000); h.wholes.clear(); press(h, -1); h.run(1500); assert A.screen() == 'fight'
+        worst = max(worst, sum(n[0] == 'p' for n in h.wholes)); late.append((id, list(h.wholes))); A.G.S = None
+    for id in A.C.HALLS.values():
+        H.fight, H.friends, H.depth, H.level, H.trade, H.way = id, 2, 2, 6, 'pilot', 'low'
+        A.P.let_go(); A.open('hall2'); A.H.refresh(True); h.run(3000); h.wholes.clear(); A.hall_go(); A.H.refresh(True); h.run(1500)
+        worst = max(worst, sum(n[0] == 'p' for n in h.wholes)); late.append((id, list(h.wholes))); A.G.S = None
+    assert worst == 0, late
+    assert h.readers == 0
+    print('fetched ahead: the first page of a fight opens %d files at most' % worst)
 
 
 def late():
@@ -709,8 +725,8 @@ def poses():
 if __name__ == '__main__':
     q = sys.argv[1:] == ['quick']
     t = time.time()
-    words(); terms(); yard(); moved(4 if q else 10); look(); touching(); bases(); poses(); five(); stepped(10 if q else 30); hall(10 if q else 40); fights(6 if q else 30); full(); said(); room(); late(); print('dice shown: %(yours)d of yours, %(theirs)d of theirs' % DICE, '; read about something %d times' % READ[0])
+    words(); terms(); yard(); moved(4 if q else 10); look(); touching(); bases(); poses(); five(); stepped(10 if q else 30); hall(10 if q else 40); fights(6 if q else 30); full(); said(); room(); ahead(); late(); print('dice shown: %(yours)d of yours, %(theirs)d of theirs' % DICE, '; read about something %d times' % READ[0])
     for s in range(1 if q else 4): wild(300 if q else 1000, s, native=ALL if s else ())
-    wild(200, 9, fail_images=True); wild(200, 10, refuse=['seek'])
+    wild(200, 9, fail_images=True); wild(200, 10, refuse=['read', 'seek'])
     slow(100 if q else 200)
     print('all passed in %d s' % (time.time() - t))

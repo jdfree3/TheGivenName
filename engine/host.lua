@@ -30,10 +30,10 @@ function H.memory()
   if not ok or type(v) ~= 'number' then ok, v = pcall(function() return ctx.gc.count() end) end
   return ok and type(v) == 'number' and v // 1024 or nil
 end
--- Clearing up. An app has about 4 MB, and Lua by itself lets what is no longer wanted pile up to twice what is. A long string
+-- Clearing up. An app has about 5 MB (Given Lab 0.6.5 found 5194 KB), and Lua by itself lets what is no longer wanted pile up to twice what is. A long string
 -- that is asked for then is refused without anything being cleared first: that is how a panel of 0.6.4 was lost. So it is cleared
 -- here: once a page is out and somebody is reading it, and before a picture is made when there is little room left
-local MORE, FULL = 500, 2800                   -- KB over what was left after the last time; KB in all
+local MORE, FULL = 500, 3700                   -- KB over what was left after the last time; KB in all
 H.cleared, H.clear_ms = 0, 0
 function H.collect()
   local a = H.now()
@@ -66,6 +66,13 @@ local function close_turn()
 end
 
 -- changed: the player now sees something else. light: no second request (used while a line is being drawn)
+-- somebody is reading, and the reader has nothing to do: fetch what the next page is likely to want, one file at a time, so that a tap
+-- never has to wait for more than one
+local function ahead(n, k)
+  if n ~= H.asked or (k or 0) > 6 then return end
+  local ok, more = pcall(function() local l = app.ahead(); return l and P.ahead(l) end)
+  if ok and more then H.fetched = (H.fetched or 0) + 1; H.after(150, function() ahead(n, (k or 0) + 1) end) end
+end
 function H.refresh(changed, light)
   H.asked = H.asked + 1
   H.asked_at = H.now()
@@ -81,7 +88,7 @@ function H.refresh(changed, light)
       extra = extra + 1
       if not light then invalidate() end     -- a frame drawn while the panel was busy may not have shown
       if extra == 1 then H.tidy(); flush() end
-      if extra < 2 and changed then H.after(700, again) end
+      if extra < 2 and changed then H.after(700, again) elseif extra >= 2 and app.ahead then H.after(40, function() ahead(n) end) end
     elseif tries < 40 then
       invalidate()
       H.after(tries < 12 and 80 or 250, again)
@@ -117,7 +124,7 @@ function H.on_draw(gg)
   end
   local owed, t1 = H.asked, H.now()
   local ok, e = pcall(app.draw, gg)
-  if not ok and short_of(e) then H.collect(); ok, e = pcall(app.draw, gg) end      -- it begins with an empty page
+  if not ok and short_of(e) then P.let_go(true); H.collect(); ok, e = pcall(app.draw, gg) end      -- it begins with an empty page
   if not ok then
     H.drawerr = tostring(e)
     fault(gg, 'draw ' .. H.drawerr)
@@ -130,11 +137,14 @@ end
 
 local function place() return app.place and app.place() or '' end
 local function act(fn, ...)
-  H.tidy(FULL + 300)                           -- a thing that is half done cannot be tried again
+  H.tidy(math.min(FULL, (H.live or FULL) + 800))       -- a thing that is half done cannot be tried again
   local before = place()
   local scene = app.scene and app.scene()
   local ok, r = pcall(fn, ...)
-  if not ok then H.err = tostring(r); r = true end
+  if not ok then
+    if short_of(r) then P.let_go(true); H.collect() end
+    H.err = tostring(r); r = true
+  end
   if r ~= false then
     H.dirty = true
     if scene and app.scene() ~= scene then blank = app.clear and app.clear() or nil end

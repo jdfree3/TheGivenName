@@ -65,7 +65,8 @@ class PC:
         g.pycount, g.pycollect = L.get_memory_used, collect
         L.execute(CTX)
         c = L.eval('ctx')
-        c.package.open_text, c.package.read_text = self._open, self._read_text
+        c.package.open_text, c.package.read_text, c.package.read = self._open, self._read_text, self._read
+        self.wholes = []                                 # files that were asked for whole
         if 'hex' in native:
             c.hex = L.table(decode=lambda _s, s: bytes.fromhex(s).decode('latin-1'))
         if 'base64' in native:
@@ -155,6 +156,11 @@ class PC:
 
     def _read_text(self, _self, name):
         return None if 'text' in self.refuse else self._packed(name).decode('latin-1')
+
+    def _read(self, _self, name, *more):                 # all of a file, whatever else it is asked (Given Lab 0.6.5)
+        if 'read' in self.refuse or not os.path.exists(self._path(name)): return None
+        self.wholes.append(name)
+        return self._packed(name).decode('latin-1')
 
     # ---- time passing
     def frame(self):

@@ -10,7 +10,7 @@ build = Path(sys.argv[1])
 packer.engine(build)
 for p in ('maker.lua', 'ink.lua'):                   # no drawing on masks in this stage
     (build / 'src' / p).unlink()
-pk = packer.Pack(build)
+pk = packer.Pack(build, ours=(1, 2, 3, 20, 23, 24, 25, 26))
 packer.fight_art(pk, both=(1, 2, 3, 4, 5, 6, 12, 13, 14, 17, 20, 23, 24, 25, 26, 27, 28, 29, 43, 44, 45, 46), one=(16, 19, 21, 22, 47, 48))
 packer.boards(pk, ('jetty', 'cross'))
 pk.figure('gnext', packer.pic('isnexta'), packer.pic('isnextm'))
@@ -32,7 +32,7 @@ for s in sc.values():
         if p['face']:
             p['face'] = ('l' + p['face'][0], p['face'][1])
 special = {'lharpoon': 'harpoon'}
-for n in sorted(want):
+for n in packer.met(want, sc):
     pk.picture(n, packer.pic(special.get(n) or (n.replace('init', 'init_') if n.startswith('init') else 'l_' + n[1:] if n[0] == 'l' else n)))
 asked = packer.table(build, HERE / 'asks.txt', 4)
 packer.table(build, HERE / 'journal.txt', 3)
