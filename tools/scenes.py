@@ -167,6 +167,11 @@ def full(scene, go):
     return go if len(go) > 2 else scene['code'] + go
 
 
+def worked_out():
+    """what a page may ask that no page sets: D.knows in the game's own tables says it"""
+    return {k for p in [ROOT / 'sealed/data/2.lua'] + ([NEXT / 'data/act.lua'] if NEXT else []) if p.exists() for k in re.findall(r"if k == '(\w+)' then return", p.read_text())}
+
+
 def check(scenes, pics=None, start=('0A01',), known=()):
     """problems, as page codes and reasons only"""
     bad, pages = [], {p['code']: (s, p) for s in scenes.values() for p in s['pages'].values()}
@@ -199,7 +204,7 @@ def check(scenes, pics=None, start=('0A01',), known=()):
             if re.search('["\']', plain) and k in 'plic=?':
                 bad.append((p['code'], 'straight quote'))
             for v in re.findall(r'\{(\w*)\}', t):
-                if v not in ('name', 'mark', 'roll', 'plus', 'need', 'total', 'water', 'clock', 'said', 'left'):
+                if v not in ('name', 'mark', 'roll', 'plus', 'need', 'total', 'water', 'clock', 'said', 'left', 'took', 'skins', 'ott'):
                     bad.append((p['code'], 'unknown {}'))
             if k == '?':
                 asked |= set(re.findall(r'[a-z_]\w*', t.split('\t')[0]))
@@ -220,7 +225,7 @@ def check(scenes, pics=None, start=('0A01',), known=()):
         s, p = pages[c]
         todo += [full(s, e) for e in [x['go'] for x in p['choices']] + [x['fail'] for x in p['choices'] if x.get('fail')] + ([p['turn']] if p['turn'] else [])]
     bad += [(c, 'cannot be reached') for c in sorted(set(pages) - seen)]
-    lost = {a for a in asked - given - set(known) if not re.match(r'(water|hour|day|depth|late|flooded|poorly|wounded|dry|again|camp_back)$|(bag|own|heard|at|been|with|a|k|p|t)_', a)}
+    lost = {a for a in asked - given - set(known) - worked_out() if not re.match(r'(water|hour|day|depth|late|flooded|poorly|wounded|dry|again|camp_back)$|(bag|own|heard|at|been|with|a|k|p|t)_', a)}
     bad += [('flag', 'asked for and never given: %d %s' % (len(lost), ' '.join(sorted(lost)) if SHOW else ''))] if lost else []
     return bad
 

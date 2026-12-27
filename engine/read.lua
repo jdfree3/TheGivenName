@@ -14,6 +14,7 @@ local function load()
 end
 function Rd.drop() T, order, Rd.at = nil, nil, nil; Rd.laid = nil end
 function Rd.has(k) load(); return T[k] ~= nil end
+function Rd.text(k) load(); return T[k] and T[k][3] or '' end
 -- at: { skill = name, u = hero } or { foe = unit } or { term = key } or { all = true }, with leaf, and from: the one before
 function Rd.open(at) at.leaf = 1; Rd.at = at; Rd.laid = nil end
 

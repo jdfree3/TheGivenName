@@ -12,6 +12,21 @@ local function people(S)                       -- who is with you, and what they
   if S.with then T.D.party = S.with end
   if T.D.make then T.D.make(S); F.rebase() end
 end
+-- what has been said of somebody since they joined: another trade, other points, the way it turned, one working more. See turn.lua
+function T.made(n) local S = T.S; S.made = S.made or {}; S.made[n] = S.made[n] or {}; return S.made[n] end
+local function pend(k, n, old)                 -- to be asked when the page is turned
+  local S = T.S
+  if not T.D.grows then return end
+  S.pend = S.pend or {}
+  for _i, q in ipairs(S.pend) do if q.k == k and q.n == n then return end end
+  S.pend[#S.pend + 1] = { k = k, n = n, old = old }
+end
+local function owed(n, old)                    -- whatever they have not been asked yet
+  local lv, m = T.S.level or 1, T.made(n)
+  if n ~= 'you' and not m.asked then pend('joins', n, old) end
+  if lv >= 3 and not m.way then pend('way', n) end
+  if lv >= 4 and not m.work then pend('work', n) end
+end
 local function arrive(S, n)
   S.kit[n] = {}
   for k, v in pairs(T.D.kit[n] or {}) do S.kit[n][k] = v end
@@ -33,6 +48,7 @@ function T.begin(depth, keep, me)
   B.S.trip = S
   T.S = S
   T.dress()
+  if D.grows then for _i, n in ipairs(D.party) do owed(n) end end
 end
 -- after a save was read. False if it is not one of ours
 function T.wake()
@@ -41,6 +57,7 @@ function T.wake()
   T.S = S
   people(S)
   T.dress()
+  if T.D.grows then for _i, n in ipairs(T.D.party) do owed(n, true) end end
   return true
 end
 function T.with(n) for _i, m in ipairs(T.D.party) do if m == n then return true end end return false end
@@ -51,6 +68,7 @@ function T.join(n)
   people(S)
   if not S.kit[n] then arrive(S, n) end        -- somebody who comes back has what they went with
   T.dress()
+  if T.D.grows then owed(n) end
 end
 function T.part(n)
   for i, m in ipairs(T.S.with) do if m == n then table.remove(T.S.with, i) return end end
@@ -62,7 +80,31 @@ function T.rise(by)                            -- a level for everybody, and the
   people(S)
   for _i, n in ipairs(T.D.party) do S.hp[n] = min(T.max(n), S.hp[n] + F.KIND[n].life - was[n]) end
   T.dress()
+  if T.D.grows then for _i, n in ipairs(T.D.party) do owed(n) end end
 end
+local function anew(n, fn)                     -- they are put together again, and are no worse for it
+  local S = T.S
+  local was = F.KIND[n].life
+  fn()
+  people(S)
+  S.hp[n] = max(1, min(T.max(n), S.hp[n] + F.KIND[n].life - was))
+  S.breath[n] = F.KIND[n].breath
+  T.dress()
+end
+-- another trade. They get what goes with it, and what they had in their hand goes in the bag
+function T.remake(n, trade, a)
+  local S, D = T.S, T.D
+  local m, was = T.made(n), T.made(n).trade or D.grows.base[n].trade
+  anew(n, function() m.trade, m.a = trade, a end)
+  if trade == was then return end
+  m.way, m.work = nil, nil
+  local arm = D.grows.TRADE[trade].arm
+  if T.owns(arm) then arm = arm .. '_of_' .. n end      -- one each: see D.goods
+  if S.kit[n].arm then S.own[#S.own + 1] = S.kit[n].arm end
+  S.kit[n].arm = arm
+  T.dress()
+end
+function T.grow(n, what, id) anew(n, function() T.made(n)[what] = id end) end
 
 ------------------------------------------------------------------ people
 function T.max(n) return F.KIND[n].life - (T.S.wound[n] and 6 or 0) end
@@ -235,8 +277,9 @@ B.hook.get = function(k)
   elseif a == 'heard' then return S.heard[b] and 1 or 0
   elseif a == 'at' then return S.at == b and 1 or 0
   elseif a == 'with' then return T.with(b) and 1 or 0
-  elseif a == 'been' then return S.seen[b] and 1 or 0 end
-  return nil
+  elseif a == 'been' then return S.seen[b] and 1 or 0
+  elseif a == 'way' then return (S.made and S.made.you or {}).way == b and 1 or 0 end
+  return T.D.knows and T.D.knows(k) or nil
 end
 B.hook.set = function(k, v, more)
   local S = T.S
@@ -271,6 +314,8 @@ end
 B.hook.word = function(k)
   if not T.S then return nil end
   if k == 'said' then return T.S.said or '' end
+  local own = B.hook.words and B.hook.words(k)      -- an app may have more to fill in
+  if own then return own end
   if k == 'water' then return T.number(T.S.water) elseif k == 'clock' then return T.clock() elseif k == 'left' and T.D.left then return T.D.left(T.S) end
 end
 

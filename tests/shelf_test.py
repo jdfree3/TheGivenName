@@ -42,7 +42,7 @@ def pictured():
 NEW = pictured()
 
 
-def born(h, depth=2, people='coast', trade='bell', knacks=('persuade', 'notice'), button=True):
+def born(h, depth=2, people='coast', trade='bell', knacks=('persuade', 'notice'), button=True, asks=False):
     """a telling that stands on the first morning, without reading the pages before it"""
     A = h.api
     A.begin(); B = A.B
@@ -50,13 +50,15 @@ def born(h, depth=2, people='coast', trade='bell', knacks=('persuade', 'notice')
     for k in ('p_' + people, 't_' + trade) + tuple('k_' + k for k in knacks): B.S.flags[k] = 1
     B.S.flags.deep = depth
     if button: B.S.flags.button = 1
-    B.go('1B01'); A.H.refresh(True); h.run(1500); h.trouble()
+    B.go('1B01'); A.T.S.pend = None if not asks else A.T.S.pend
+    A.H.refresh(True); h.run(1500); h.trouble()
 
 
 def show(h, code, leaf=1, reopened=False):
     A = h.api
     A.T.S.at = PLACE.get(code[:2], A.T.S.at)
     A.B.S.at, A.B.S.leaf = code, leaf
+    A.T.S.pend = None                          # nobody is asked anything while the pages are looked at
     A.B.shown = None if code in NEW or reopened else PAGES[code]['plate']
     A.B.forget(); A.L.read(); A.set_screen('read'); A.H.refresh(True); h.run(1500); h.trouble()
 
@@ -88,6 +90,9 @@ def every_page():
             for x in KNOW['implies']:            # one of them cannot be so without the other
                 x, y = x.split('=')
                 if B.S.flags[x] == 1: B.S.flags[y] = 1
+            for x in KNOW['only']:               # and only one of these can be so
+                got = [k for k in x.split(',') if B.S.flags[k] == 1]
+                for k in got[:-1]: B.S.flags[k] = 0
             for k in PEOPLE: B.S.flags['p_' + k] = int(k == PEOPLE[n % 6])
             for k in TRADES: B.S.flags['t_' + k] = int(k == TRADES[n % 10])
             if n % 3 == 1:
@@ -101,7 +106,7 @@ def every_page():
                 L_ = lambda: len(list(B.laid.leaves.values()))
                 if KIND[c] == 'camp':                # all of it is drawn in one piece: the words must end above the first name
                     t = ' '.join(i[2] for i in B.page()['items'].values())
-                    assert len(list(B.page().choices.values())) <= 3 + 1 and (plain and 354 + len(list(h.api.U.wrap(t, 440).values())) * h.api.U.pitch() + 6 <= 522 or not plain and 372 + len(list(h.api.U.wrap(t, 424).values())) * h.api.U.pitch() + 3 <= 660 - 42 * len(list(B.page().choices.values())) + 2), (c, n)
+                    assert len(list(B.page().choices.values())) <= 6 and (plain and 354 + len(list(h.api.U.wrap(t, 440).values())) * h.api.U.pitch() + 6 <= 522 or not plain and 372 + len(list(h.api.U.wrap(t, 424).values())) * h.api.U.pitch() + 3 <= 660 - 42 * len(list(B.page().choices.values())) + 2), (c, n)
                 leaf = [q for k_, q in B.laid.leaves[1].items() if isinstance(k_, int)] if B.laid else []
                 caps = [q for q in leaf if q[1] == 'cap']
                 if caps:                             # the cut letter and the words beside it are how the page begins. HO01 had a Y for a T
@@ -274,6 +279,46 @@ def dressed():
     print('dressed: 6 things on 4 cuts of the eyes, on, off, saved and in a fight; dearest %d' % dear)
 
 
+def changes():
+    """keeping and changing everybody, and what levels 3 and 4 ask: every trade, both ways it turns, everything that may be learned"""
+    n = 0
+    for (size, plain), trades in zip(LOOKS, (TRADES, TRADES[:5], TRADES[5:])):
+        for k, t in enumerate(trades):
+            h = PC(BUILD, native=ALL); A = h.api; A.B.set.plain = plain; A.U.set_size(size); A.B.set.size = size
+            born(h, 2, PEOPLE[k % 6], t); T, L, U = A.T, A.L, A.U
+            for q in JOIN + KNOW['walk']: T.join(q)
+            show(h, KNOW['hub'][0])
+            who = list(T.D.party.values())[1:]
+            tab = h.L.table
+            def see(name, m):
+                nonlocal n
+                L.to(name, tab(n=m)); A.set_screen('read'); A.H.refresh(True); h.run(1500); h.trouble(); h.shot(); n += 1
+                assert not U.Lk.long, (name, m, t, U.Lk.long)
+            def at(x, y): h.tap(x, y); h.shot()
+            m = who[k % len(who)]
+            see('joins', m)
+            press(h, 1); assert L.screen == 'trade'
+            i = TRADES.index(t)
+            order = [x for x in T.D.grows.TRADES.values()]
+            for j, o in enumerate(order): at(100 + j % 2 * 230, int(U.y) + 30 + j // 2 * 48); assert L.turning() .startswith(o) or not L.turning(), (o, L.turning())
+            j = order.index(t); at(100 + j % 2 * 230, int(U.y) + 30 + j // 2 * 48)
+            press(h, -1); assert L.screen == 'points', L.screen
+            at(int(U.r) - 92, int(U.y) + 40); at(int(U.r) - 28, int(U.y) + 40 + 74); press(h, -1)
+            assert L.screen == 'read' and T.S.made[m].trade == t, (L.screen, m, t)
+            k_ = h.L.eval('function(F, m) return F.KIND[m] end')(A.F, m); assert k_['of'] == t and T.S.hp[m] <= T.max(m)
+            arms = [T.S.kit[x].arm for x in T.D.party.values()]; assert len(set(arms)) == len(arms), arms
+            see('who', m)
+            T.rise(2)
+            for q in ['you'] + who: see('way', q); at(200, int(U.y) + 60); see('way', q); at(200, 560); press(h, -1); assert T.S.made[q].way, q
+            T.rise(1)
+            for q in ['you'] + who: see('work', q); at(200, int(U.y) + 60 + 150 * (k % 4)); press(h, -1); assert T.S.made[q].work, q
+            see('who', 'you'); see('who', m); T.S.pend = None
+            for q in who: T.made(q).asked = True
+            before = A.B.save_text(); h.G.on_leave()
+            h2 = PC(BUILD, native=ALL, store=h.store, start=h.now); assert h2.api.B.save_text() == before
+    print('changes: %d screens, everybody can be kept or changed' % n)
+
+
 def poses():
     n = 0
     for p in PEOPLE:
@@ -391,7 +436,7 @@ def telling(k, seen, real=False, first_time=False, h=None):
     done, rnd = set(), random.Random(k)
     if not h:
         h = PC(BUILD, native=ALL, start=100000 + 7919 * k)
-        born(h, 2 if first_time else 1 + k % 3, PEOPLE[k % 6], TRADES[(k + k // 10) % 10], rnd.sample(KNACKS, 2), button=k % 4 != 3)
+        born(h, 2 if first_time else 1 + k % 3, PEOPLE[k % 6], TRADES[(k + k // 10) % 10], rnd.sample(KNACKS, 2), button=k % 4 != 3, asks=True)
     A = h.api; T, B, L = A.T, A.B, A.L
     words = taps = fights = dry = 0
     log, low, scared = [], 99, 0
@@ -450,6 +495,10 @@ def telling(k, seen, real=False, first_time=False, h=None):
                 p = T.D.places[rnd.choice(new) if new else ok[-1] if rnd.random() < .5 else rnd.choice(ok)]      # sooner or later they go on
                 h.tap(int(p.x), int(p.y) + 46); taps += 1; continue
             else: h.key('back', 1500); h.trouble(); taps += 1; done -= {x for x in done if x[1] == 'chart'}; continue
+        elif at in ('joins', 'trade', 'points', 'way', 'work'):      # keep them, or change them; which way, and what else
+            if at in ('way', 'work'): r = foot[-1] if L.turning() != '' else rnd.choice(rows)
+            elif at == 'joins': r = foot[-1] if first_time or rnd.random() < .6 else foot[0]
+            else: r = rnd.choice(hits) if rnd.random() < .6 else foot[-1] if rnd.random() < .7 else foot[0]
         elif at in ('read', 'roll'): r = foot[-1] if foot and rnd.random() < .8 else rnd.choice(foot or hits)
         elif rnd.random() < .45: r = rnd.choice(hits)
         else: h.key('back', 1500); h.trouble(); taps += 1

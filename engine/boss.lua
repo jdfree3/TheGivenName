@@ -93,7 +93,7 @@ end
 ------------------------------------------------------------------ pegs: what is hit comes off, and is hung up
 -- Every blow that lands takes one of three buttons, and hangs it on an empty post. He hits 3 harder for each thing that is
 -- hanging. Anybody beside a post can take it down, for an action
-function B.hung(S) local n, free = 0, nil; for _i, o in ipairs(S.units) do if o.kind == 'post' then if o.has then n = n + 1 else free = free or o end end end return n, free end
+function B.hung(S) local n, free = 0, nil; for _i, o in ipairs(S.units) do if F.kind(o).pegs then if o.has then n = n + 1 elseif o.cut ~= S.round then free = free or o end end end return n, free end
 function B.peg(S, t)
   local _n, post = B.hung(S)
   if not post then return false end
@@ -115,8 +115,31 @@ function B.unpeg(S, u, post)
   S.gver = S.gver + 1
   S.fetched = (S.fetched or 0) + 1
 end
-function B.all_down(S) for _i, o in ipairs(S.units) do if o.kind == 'post' and o.has then B.unpeg(S, nil, o) end end end
-K.post = { side = 0, fig = 47, figs = 48, name = 'a post', take = B.unpeg }
+function B.all_down(S) for _i, o in ipairs(S.units) do if F.kind(o).pegs and o.has then B.unpeg(S, nil, o) end end end
+K.post = { side = 0, fig = 47, figs = 48, name = 'a post', take = B.unpeg, pegs = true }
+-- a line that is tied up at its corners. A corner with nothing on it can be cut, and nothing is hung there while it is. If all of
+-- them are cut in one turn the whole of it comes down, and that is the end of the fight. In the dusk of the round he ties them again
+function B.down(S)
+  S.fallen = true
+  B.all_down(S)
+  for _i, o in ipairs(S.units) do if o.side == 2 and not o.gone then F.leave(S, o, 'left') end end
+end
+function B.cut(S, u, post)
+  if post.has then return B.unpeg(S, u, post) end
+  local n, all = 0, 0
+  post.cut = S.round
+  for _i, o in ipairs(S.units) do if F.kind(o).corner then all = all + 1; if o.cut == S.round then n = n + 1 end end end
+  F.swell(S, u, 1)
+  S.gver = S.gver + 1
+  if n == all then F.note(S, 'cut_all', u); B.down(S) else F.note(S, 'cut_one', u, nil, all - n) end
+end
+K.corner = { side = 0, fig = 47, figs = 41, name = 'a corner', take = B.cut, pegs = true, corner = true, term = 's.cutline',
+  hand = function(S, t) return t.has and 'Take down' or t.cut ~= S.round and 'Cut' or nil end,
+  says_of = function(S, t)
+    if t.has then return F.SKILL[t.has].name .. ' is hanging on it. Stand beside it and take it down, and it can be cut after that.' end
+    if t.cut == S.round then return 'It is cut. He will tie it up again when he has had his turn.' end
+    return 'One of the four corners of the line. Cut all four in one turn, and it comes down.'
+  end }
 function B.pegs(k)
   local function n_of(S) return F.hard(S, (k.hits or 7) + 3 * B.hung(S)) end
   return with(k, {
@@ -242,7 +265,7 @@ function B.watched(k)
     dusk = function(S, f)
       local all = true
       for _i, o in ipairs(S.units) do
-        if o.kind == f.kind and not o.gone then
+        if F.kind(o).watched and not o.gone then
           if o.id < f.id then return nil end   -- the first of them speaks for all
           all = all and (o.kept or (S.seen or {})[o.id])
         end
@@ -251,7 +274,7 @@ function B.watched(k)
       if not all then return nil end
       S.stills = (S.stills or 0) + 1
       if S.stills < F.DEPTH[S.depth].waits then F.note(S, 'stills', f, nil, S.stills); return { what = 'all' } end
-      for _i, o in ipairs(S.units) do if o.kind == f.kind and not o.gone then F.leave(S, o, 'left') end end
+      for _i, o in ipairs(S.units) do if F.kind(o).watched and not o.gone then F.leave(S, o, 'left') end end
       return { what = 'given' }
     end,
     means = function(S, _f, it, fill)
@@ -322,6 +345,183 @@ function B.led(k)
       return nil
     end })
 end
+
+------------------------------------------------------------------ carried off: they want the things that stand about, and not you
+-- A thing is a kind with carried, and is there while it has. Whoever takes one makes for the cart, off the last column, and comes
+-- back for another. Any harm at all and he drops it, and it is where it was. When there is none left to take, they go
+function B.things(S) local o = {}; for _i, u in ipairs(S.units) do if F.kind(u).carried and u.has then o[#o + 1] = u end end return o end
+function B.drop(S, f)
+  local p = f.has and S.units[f.has]
+  f.has = nil
+  if p then p.has = true; S.gver = S.gver + 1; F.note(S, 'dropped', f, p) end
+end
+function B.carry(k)
+  local function cartward(S, f)
+    local best, bv
+    for _i, q in ipairs(F.reach(S, f)) do local v = q.c * 10 - q.steps - q.harm * 5; if q.c > f.c and (not bv or v > bv) then best, bv = q, v end end
+    return best
+  end
+  with(k, {
+    struck = function(S, f) if f.has then B.drop(S, f) end end,
+    plan = function(S, f)
+      if f.has then return f.c == F.W - 1 and { what = 'loads', t = f.has } or { what = 'carries', t = f.has, to = cartward(S, f) } end
+      local p, pd
+      for _i, o in ipairs(B.things(S)) do local d = dist(f, o); if not pd or d < pd then p, pd = o, d end end
+      local h = nearest(S, f)
+      if h and (dist(f, h) == 1 and S.round % 2 == 0 or not p) then      -- every other turn he sees to whoever is in his way
+        for _i, o in ipairs(S.units) do if not p and o.side == 2 and up(o) and o.has then p = o end end
+        if p then
+          local to, can = F.close_in(S, f, h)
+          return { what = can and 'yokes' or 'nears', t = h.id, n = can and F.hard(S, k.hits or 8) or nil, to = to }
+        end
+      end
+      if not p or p.side == 2 then return { what = 'runs' } end
+      local to, can = F.close_in(S, f, p)
+      return { what = can and 'unhooks' or 'after', t = p.id, to = to }
+    end,
+    do_nears = nothing, do_after = nothing, do_carries = nothing,
+    do_runs = function(S, f) F.leave(S, f, 'left') end,
+    do_unhooks = function(S, f, it, e)
+      local p = S.units[it.t]
+      if not p.has then e.what = 'late' return end
+      p.has = nil; f.has = p.id; S.gver = S.gver + 1
+    end,
+    do_loads = function(S, f) f.has = nil; S.carried = (S.carried or 0) + 1; S.gver = S.gver + 1 end,
+    do_yokes = function(S, f, it, e) blow(S, f, it, e, 'blunt') end,
+    means = function(S, f, it, fill)
+      local T = it.t and S.units[it.t]
+      local he = k.he == false and 'It' or 'He'
+      if it.what == 'unhooks' then return he .. ' means to take what is on that peg.' end
+      if it.what == 'after' then return he .. ' is making for the nearest peg.' end
+      if it.what == 'carries' then return he .. ' has one, and is making for the cart. Hit him, and he drops it.' end
+      if it.what == 'loads' then return he .. ' is at the cart. Hit him now, or that one is gone.' end
+      if it.what == 'nears' then return fill('Coming to get {T} out of the way.', S, { T = T }) end
+      if it.what == 'yokes' then return fill('{T} [are|is] in his way, and it will cost {T} {n}.', S, { T = T, n = it.n }) end
+      return nil
+    end })
+  k.boss = nil
+  return k
+end
+
+------------------------------------------------------------------ a current: it runs along one row a turn, and takes along whoever stands there
+-- Everybody in that row goes two squares nearer to the last column. Somebody of the place (a kind with folk) who is there already goes
+-- over the edge of it. Tie them on, for an action each, and it cannot have them. When it can have nobody it gives up
+local function bound(S) local loose, all, lost = {}, 0, 0; for _i, u in ipairs(S.units) do if F.kind(u).folk then all = all + 1; if u.gone then lost = lost + 1 elseif not u.on then loose[#loose + 1] = u end end end return loose, all, lost end
+B.loose = bound
+function B.tie(S, u, t)
+  t.on = true
+  F.swell(S, u, 1)
+  local n = #bound(S)
+  F.note(S, 'roped', u, t, n)
+  if n == 0 then S.roped = true; for _i, o in ipairs(S.units) do if o.side == 2 and not o.gone then F.leave(S, o, 'left') end end end
+end
+function B.folk(k)
+  k.side, k.folk, k.person, k.take, k.term = 0, true, true, B.tie, 's.tieon'
+  k.hand = function(_S, t) return not t.on and 'Tie on' or nil end
+  k.says_of = function(_S, t) return k.name:sub(1, 1):upper() .. k.name:sub(2) .. '. ' .. k.there .. (t.on and ' The rope is on, and it cannot have them.' or ' Stand beside them, and tie them on.') end
+  return k
+end
+function B.current(k)
+  return with(k, {
+    heavy = true, flies = true,
+    plan = function(S, f)
+      local best, bv
+      for r = 0, F.H - 1 do
+        local v, first = 0, nil
+        for _i, u in ipairs(S.units) do
+          if u.r == r and not u.gone and u ~= f then
+            if F.kind(u).folk and not u.on then v = v + 3 + u.c / 4; if not first or not F.kind(first).folk then first = u end
+            elseif u.side == 1 and up(u) then v = v + 1; first = first or u end
+          end
+        end
+        if first and (not bv or v > bv) then best, bv = { first, r }, v end
+      end
+      if not best then return { what = 'waits' } end
+      return { what = 'floods', t = best[1].id, row = best[2], n = F.hard(S, k.hits or 6) }
+    end,
+    do_floods = function(S, f, it, e)
+      local l = {}
+      for _i, u in ipairs(S.units) do if u.r == it.row and not u.gone and u ~= f and (F.kind(u).folk and not u.on or u.side == 1 and up(u) and u.brace ~= S.round) then l[#l + 1] = u end end
+      table.sort(l, function(a, b) return a.c > b.c end)
+      e.what = #l > 0 and 'floods' or 'missed'
+      e.n = 0
+      for _i, u in ipairs(l) do
+        F.freed(S, u)
+        for _k = 1, F.kind(u).heavy and 1 or 2 do
+          if u.c == F.W - 1 then
+            if F.kind(u).folk then u.gone = 'well'; F.note(S, 'welled', u) else F.note(S, 'soused', u, nil, F.hurt(S, u, it.n, f, 'water')) end
+            break
+          end
+          if not F.on(u.c + 1, u.r) or F.wall(u.c + 1, u.r) or F.at(S, u.c + 1, u.r) then break end
+          u.c = u.c + 1
+        end
+      end
+      for c = 0, F.W - 1 do if F.on(c, it.row) and not F.at(S, c, it.row) and not F.wall(c, it.row) then f.c, f.r = c, it.row break end end      -- and that is where it is now
+    end,
+    dusk = function(S)
+      local loose, all, lost = bound(S)
+      if lost == all then S.over = 'lost'; return { what = 'has' } end
+      if #loose == 0 then S.roped = true; B.shut(S); return { what = 'gives' } end
+    end,
+    means = function(S, _f, it, fill)
+      if it.what ~= 'floods' then return nil end
+      return fill('It is going to run along the row where {T} [are|is]. Whoever is there, and not tied on, goes two squares nearer to the well.', S, { T = S.units[it.t] })
+    end })
+end
+
+------------------------------------------------------------------ distrained upon: it does no harm, and takes things
+-- What is in the bag goes first, then Swell, then Breath. When it has three it goes home with them. Strike it, and it drops the last
+function B.distrain(k)
+  local function back(S, f)
+    local q = table.remove(f.stash or {})
+    if not q then return end
+    if q[1] == 'bag' then S.bag[q[2]] = (S.bag[q[2]] or 0) + 1
+    else local u = S.units[q[2]]; if u then if q[1] == 'swell' then u.swell = math.min(6, (u.swell or 0) + q[3]) else u.breath = (u.breath or 0) + q[3] end end end
+    F.note(S, 'gotback', f); S.log[#S.log].s = q[4]
+  end
+  return with(k, {
+    struck = back,
+    plan = function(S, f)
+      if f.stash and #f.stash >= 3 then return { what = 'homeward' } end
+      local t = nearest(S, f)
+      if not t then return { what = 'waits' } end
+      local to, can = F.close_in(S, f, t)
+      return { what = can and 'distrains' or 'comes', t = t.id, to = to }
+    end,
+    do_comes = nothing,
+    do_homeward = function(S, f) S.lost_things = #f.stash; F.leave(S, f, 'left') end,
+    do_distrains = function(S, f, it, e)
+      local t, d = S.units[it.t], F.d20(S)
+      S.thrown = d
+      if d == 1 or d < 20 and d + F.atk(S, f) < F.guard(S, t) then e.what = 'fumbles' return end
+      f.stash = f.stash or {}
+      for _i, i in ipairs({ 'bandage', 'oil', 'salt', 'pitch' }) do
+        if (S.bag[i] or 0) > 0 then
+          S.bag[i] = S.bag[i] - 1; f.stash[#f.stash + 1] = { 'bag', i, 1, ({ bandage = 'a bandage', oil = 'a flask of oil', salt = 'a bag of salt', pitch = 'nails and pitch' })[i] }
+          F.note(S, 'distrained', t); S.log[#S.log].s = f.stash[#f.stash][4]
+          return
+        end
+      end
+      local n = t.swell or 0
+      if n > 0 then t.swell = 0; f.stash[#f.stash + 1] = { 'swell', t.id, n, 'the Swell' }
+      elseif (t.breath or 0) > 0 then n = math.min(2, t.breath); t.breath = t.breath - n; f.stash[#f.stash + 1] = { 'breath', t.id, n, 'the Breath' }
+      else f.stash[#f.stash + 1] = { 'swell', t.id, 0, 'a hat' } end
+      F.note(S, 'distrained', t); S.log[#S.log].s = f.stash[#f.stash][4]
+    end,
+    means = function(S, f, it, fill)
+      local T, n = it.t and S.units[it.t], f.stash and #f.stash or 0
+      if it.what == 'homeward' then return 'It has three things of yours, and it is going home with them.' end
+      if it.what == 'comes' then return fill('Coming to see what {T} [have|has] got. It has ' .. n .. ' of 3 already.', S, { T = T }) end
+      if it.what == 'distrains' then return fill('It means to take something from {T}. No harm. It has ' .. n .. ' of 3 already.', S, { T = T }) end
+    end })
+end
+-- everybody sits down on what they have, in one turn, and there is nothing that can be done about it
+function B.sit(text) return { text = text, cost = 2, near = 9, when = function(S, u) return u.sat ~= S.round end, pass = function(S, u)
+  u.sat = S.round
+  local all = true
+  for _i, h in ipairs(F.heroes(S)) do all = all and h.sat == S.round end
+  if all then S.sat = true; B.shut(S) end
+end, yes = function(S) return S.sat and 'sat_all' or 'sat' end } end
 
 -- a square of building. Nobody stands on it, and nothing is aimed through it
 K.wall = { side = 0, fig = 0, tall = true, name = 'a wall' }

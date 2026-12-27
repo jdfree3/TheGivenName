@@ -10,7 +10,20 @@ function W.load(name)
   end)
   W.bank = b
 end
-function W.drop() W.bank = nil end
+function W.drop() W.bank, W.extra = nil, nil end
+-- what is only said in the fights of a later act. It is there for as long as one of those lasts
+function W.more(name)
+  if W.extra == name then return end
+  for k, n in pairs(W.had or {}) do for i = #W.bank[k], n + 1, -1 do W.bank[k][i] = nil end if n == 0 then W.bank[k] = nil end end
+  W.had, W.extra = nil, name
+  if not name then return end
+  local had = {}
+  P.each(name, function(l)
+    local k, t = l:match('^([^\t#]+)\t(.*)$')
+    if k then W.bank[k] = W.bank[k] or {}; local q = W.bank[k]; had[k] = had[k] or #q; q[#q + 1] = t end
+  end)
+  W.had = had
+end
 
 local function cap(s)                          -- the first letter, past an opening quote
   local q = s:sub(1, 3) == '\u{201C}' and s:sub(1, 3) or ''
@@ -93,6 +106,10 @@ local PLAIN = {
   climbed = '{A} [go|goes] up the stair, and [do|does] not look round.',
   entered = 'It goes in the book: {n}.',
   settled = 'That settles the account of {A}. Still open: {n}.',
+  cut_one = '{A} [cut|cuts] a corner of the line. {n} more to go, before he ties it up again.', cut_all = '{A} [cut|cuts] the last corner of the line.',
+  roped = '{A} [tie|ties] {B} on. {n} still to do.', welled = '{A} [go|goes] over the edge, and down, holding on to a hat.', soused = '{A} [go|goes] right under, and [come|comes] up again. {n} harm.',
+  distrained = 'It takes {s} from {A}.', gotback = '{A} [drop|drops] {s}, and you have it back.',
+  dropped = '{A} [drop|drops] it, and it goes back on its peg.', yields = '{A} [have|has] had enough, and [sit|sits] down.',
   pegged = '{s} comes off {A}, and is hung on a post.',
   mine = '{A} [take|takes] {s} down off the post, and [have|has] it back.',
   redeemed = '{A} [take|takes] {s} down off the post, and {B} [have|has] it back.',
@@ -266,7 +283,8 @@ function W.event(S, e)
 end
 
 ------------------------------------------------------------------ the word over a head, and the same thing said in full
-local SHORT = { turns = 'at its own', spoiled = 'lost', flees = 'flees', lured = 'looks', squeeze = 'holds', attends = 'pecks', lights = 'fire', cuts = 'cuts', home = 'leaves', drifts = 'dark', keeps = 'watched', signs = 'signs' }
+local SHORT = { turns = 'at its own', spoiled = 'lost', flees = 'flees', lured = 'looks', squeeze = 'holds', attends = 'pecks', lights = 'fire', cuts = 'cuts', home = 'leaves', drifts = 'dark', keeps = 'watched', signs = 'signs',
+  floods = 'runs', distrains = 'takes', homeward = 'leaves', unhooks = 'takes it', carries = 'to the cart', loads = 'the cart', yokes = 'yoke', nears = 'comes', after = 'to a peg', hangs = 'hangs up' }
 function W.label(it)
   local s = SHORT[it.what] or it.what
   if it.n then s = s .. ' ' .. it.n end

@@ -2,6 +2,7 @@
 local F = require('fight')
 require('foes')
 require('trades')
+local Pe = require('people')
 local K = F.KIND
 local C = { fights = {} }
 local ATTR = { 'brawn', 'grace', 'wits', 'nerve', 'voice' }
@@ -50,14 +51,26 @@ C.PEOPLE = {
 C.PEOPLES = { 'coast', 'selk', 'oak', 'drowned', 'benthe', 'hermit' }
 C.TRADES = { 'lead', 'harpoon', 'fist', 'bone', 'wreck', 'pilot', 'lamp', 'bell', 'tide', 'rain' }
 local function copy(t) local o = {}; for i, v in ipairs(t) do o[i] = v end return o end
+C.base = {}                                    -- everybody as they were before anything was changed: turn.lua asks about it
 local function person(id, q, level)
-  local t, p = C.TRADE[q.trade], C.PEOPLE[q.people or 'coast']
+  C.base[id] = q
+  local m = C.made and C.made[id] or {}        -- what has been said of them since
+  local trade, a = m.trade or q.trade, copy(m.a or q.a)
+  local t, p, turned = C.TRADE[trade], C.PEOPLE[q.people or 'coast'], level >= 3 and m.way and F.WAYS[m.way]
+  if level >= 3 then for i, n in ipairs(ATTR) do if n == Pe.LEAN[trade][1] then a[i] = math.min(8, a[i] + 1) end end end
   local k = { side = 1, fig = q.fig or p.fig, name = q.name, title = q.title, trade = t.trade, level = level, move = 3, does = copy(t.does), breaker = t.breaker, rest = t.rest, about = t.rest, lamp = t.lamp, soak = t.soak, reads = t.reads }
-  for i, a in ipairs(ATTR) do k[a] = q.a[i] end
+  for i, n in ipairs(ATTR) do k[n] = a[i] end
+  k.of = trade
   if id == 'you' then k.gives = p.gives:gsub(' You also have.*$', '') end
   k.life = 10 + 2 * k.brawn + 2 * level + (t.life or 0) + (p.life or 0)
   k.guard = 9 + k.grace + (p.guard or 0)
-  k.breath = t.craft and 3 + k.nerve or nil
+  local more = {}
+  if turned then k.ways = { [m.way] = true }; k.way, k.always = turned.name, turned.always; more[1] = turned.two[1] end
+  if level >= 4 and m.work then more[#more + 1] = m.work end
+  k.more = #more > 0 and more or nil
+  local craft = t.craft
+  for _i, n in ipairs(more) do craft = craft or F.SKILL[n].craft end
+  k.breath = craft and 3 + k.nerve or nil
   for _i, f in ipairs({ 'gift', 'swims', 'mends', 'oak', 'drowned', 'hush', 'deep' }) do if p[f] and (f ~= 'gift' or id == 'you') then k[f] = p[f] end end
   K[id] = k
 end

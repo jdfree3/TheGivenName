@@ -37,6 +37,13 @@ function P.learned(trade, school, level, all)
   for i, at in ipairs({ 7, 8 }) do if level >= at then l[#l + 1] = s[6 + i] end end
   return l
 end
+-- what may be learned at level 4: the four of your own school that are nobody's trade. A trade without one has a thing from each of the four
+function P.offer(trade)
+  local t = F.TRADES[trade]
+  if not t.school then return { 'candle', 'hurry', 'fogbank', 'splint' } end
+  local s = F.SCHOOLS[t.school]
+  return { s[3], s[4], s[5], s[6] }
+end
 -- o.gone: what was left behind by somebody who has walked home, 'matter', 'trade' or 'you'. They are Drowned from then on
 -- o: name, title, fig, trade, level, way, school, second, all, salt, armor, attrs, oak, drowned, gift, rest of a KIND
 function P.make(kind, o)

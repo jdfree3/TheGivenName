@@ -58,11 +58,14 @@ function L.heard(s)                            -- what was typed, for the Result
   l[#l + 1] = s
   if #l > 14 then table.remove(l, 1) end
 end
--- the bank of answers: who, words, what it changes, text. Read from the card when somebody asks
+-- the bank of answers: who, words, what it changes, text. Read from the card when somebody asks. It is in so many files, by who is asked
+local ASKS = 3
 local function answer(who, typed)
   local best, rank, shrug, common = nil, 9, {}, {}
   local strict = F.DEPTH[T.S.depth].strict
-  P.each('asks.txt', function(l)
+  local of = 0
+  for i = 1, #who do of = of + who:byte(i) end
+  P.each('asks' .. of % ASKS .. '.txt', function(l)
     local w, words, sets, text = l:match('^([^\t]*)\t([^\t]*)\t([^\t]*)\t(.*)$')
     if w == who or w == 'all' then
       if words == '?' then local q = w == who and shrug or common; q[#q + 1] = text
@@ -154,7 +157,9 @@ local function drops(n) return n .. (n == 1 and ' dram' or ' drams') end
 ------------------------------------------------------------------ a page
 local function hub_feet()
   local l = { { 'Party', function() aside('party') end }, { 'Camp', function() B.go(T.page(T.D.camp)); read() end }, { 'Chart', function() aside('chart') end, true } }
-  if T.D.places[T.S.at].roof then table.remove(l, 2) end      -- nobody pitches a tent in the street
+  if T.D.places[T.S.at].roof then              -- nobody pitches a tent in the street. But there may be a fire somewhere near
+    if T.D.fire and T.D.fire(T.S) then l[2][1] = 'Fire' else table.remove(l, 2) end
+  end
   return l
 end
 local function pick(c, n)
@@ -751,7 +756,7 @@ ACTS = { menu = function() aside('menu') end, pick = pick, feet = hub_feet, fiel
 local DRAW = { read = draw_read, roll = draw_roll, chart = draw_chart, party = draw_party, who = draw_who, swap = draw_swap, mend = draw_mend, thing = draw_thing, hand = draw_hand, shop = draw_shop,
   journal = draw_journal, names = draw_names, lessons = draw_lessons, lesson = draw_lesson, answer = draw_answer, menu = draw_menu, depth = draw_depth, recap = draw_recap, fire = draw_fire }
 L.SCREENS = DRAW
-function L.draw(gg) DRAW[L.screen](gg) end
+function L.draw(gg) if L.asks then L.asks() end DRAW[L.screen](gg) end
 function L.press_back()
   local s = L.screen
   if s == 'read' then
@@ -768,7 +773,7 @@ function L.swipe(d)
 end
 function L.place()
   local s = B.S
-  return L.screen .. (s and s.at .. '/' .. s.leaf or '') .. (X.got or '') .. (X.spent and 's' or '') .. (X.on or '') .. (X.n or '') .. (X.slot or '') .. (X.id or '') .. (X.leaf or '') .. (X.selling and 'S' or '') .. (X.said or '') .. (L.screen == 'fire' and table.concat(T.S.four or {}) or '')
+  return L.screen .. (L.turning and L.turning() or '') .. (s and s.at .. '/' .. s.leaf or '') .. (X.got or '') .. (X.spent and 's' or '') .. (X.on or '') .. (X.n or '') .. (X.slot or '') .. (X.id or '') .. (X.leaf or '') .. (X.selling and 'S' or '') .. (X.said or '') .. (L.screen == 'fire' and table.concat(T.S.four or {}) or '')
 end
 function L.about() return X end
 return L

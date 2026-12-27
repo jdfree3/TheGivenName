@@ -65,3 +65,109 @@ say.later	{U} [ask|asks] the Verger to come back later. He gets out a small blac
 say.nolater	{U} [ask|asks] the Verger to come back later. “It is later,” says the Verger.
 say.plain	{U} [ask|asks] him how she looked, from the road. “Very plain,” says the Verger, who has to say. He hears it himself. He looks up at the hatch, and takes his hat off, and goes down to wait outside.
 say.out	{U} [ask|asks] him how she looked, from the road. “Out,” says the Verger, who has to say. It goes very quiet. None of the three of them knows where to look.
+# at the pegs
+thief.unhooks	{F} lifts a skin down by its shoulders, very carefully, and puts it over his arm.
+thief.unhooks	{F} takes one off its peg. He says “sorry” to it.
+thief.late	{F} reaches up for a skin that somebody else has got already.
+thief.carries	{F} runs for the cart, with a skin over his shoulder. It looks as if he is helping somebody home.
+thief.carries	{F} goes for the cart. He is trying not to let the end of it drag.
+thief.loads	{F} lays it in the cart, and folds it, and pats it flat. That one is gone.
+thief.after	{F} goes along the wall, looking for a good one.
+thief.nears	{F} comes to get {T} out of the light.
+thief.yokes.hit	{F} swings the yoke round, with a bucket on each end. {T} [get|gets] the second bucket.
+thief.yokes.hit	{F} puts his shoulder into {T}. He has carried water all his life, and it is a hard shoulder.
+thief.yokes.miss	{F} swings the yoke round, and goes round with it.
+thief.yokes.miss	{F} goes for {T}, and treads on his own bucket.
+thief.runs	{F} has a look at the empty pegs, and at all of you, and runs.
+thief.waits	{F} stands quite still, and hopes that he looks like a skin.
+thief.dazed	{F} has a finger in each ear, and turns round, to see where it came from.
+thief.dead	{T} lies down under the pegs, with his yoke across him.
+say.bark	{U} [bark|barks]. {F} lets go of everything he has got. In the big house somebody barks back, asleep.
+say.nobark	{U} [bark|barks]. “Bless you,” says {F}.
+say.whois	{U} [ask|asks] who that is. {F} looks at what he is holding. There is a name over the peg, in wool. He hangs it up again, and does up the peg, and walks off along the shore, and does not go near the cart.
+say.nowhois	{U} [ask|asks] who that is. “It is a gray one,” says {F}.
+# the washing line
+brother.nears	The Brother comes and stands in front of {T}. He is very large, and he looks at his feet.
+brother.yokes.hit	The Brother pushes {T} off with the end of the yoke. “He told me to,” he says.
+brother.yokes.hit	The Brother walks into {T}, with his eyes shut.
+brother.yokes.miss	The Brother swings the yoke, and is careful to miss the washing, and misses {T} as well.
+brother.yokes.miss	The Brother swings at {T}, and stops it himself, halfway.
+brother.waits	The Brother looks at the tub. It wants changing.
+brother.dazed	The Brother is wondering if that last one was asleep.
+say.warm	{U} [ask|asks] him if they were warm. He opens his mouth, and shuts it. He puts down the yoke, and dries his hands, one and then the other, and goes and sits on the tub with his back to everybody.
+say.nowarm	{U} [ask|asks] him if they were warm. “It is the soap,” says the Brother. He does not sound sure.
+skinner.hangs.hit	Mr Sayle snips once, quite lightly, at {T}, and something comes away, and he has it on the line before anybody can think what it was.
+skinner.hangs.hit	“Hold still,” says Mr Sayle to {T}. He has two pegs in his mouth, and then he has one.
+skinner.hangs.miss	Mr Sayle measures {T} by eye, and cuts, and it is a little on the short side.
+skinner.hangs.miss	The shears shut on nothing. Mr Sayle tuts, and wipes them.
+skinner.comes	Mr Sayle comes along the line toward {T}, straightening the pegs as he comes.
+skinner.waits	Mr Sayle looks for somebody to measure.
+skinner.ties	Mr Sayle ties up what was cut. He was a sailmaker, and it does not take him long.
+skinner.dazed	Mr Sayle has lost his pencil. It is behind his ear.
+skinner.dead	Mr Sayle gets as far as the first letter of something, and lies down under the line.
+say.counts	{U} [count|counts] it out on the table. Mr Sayle counts it after. It is right. It is the only time that you have seen him look sorry about a sale.
+say.signed	{U} [ask|asks] him to put himself in the book. It would be neater. He sees that. He gets as far as the first letter, and there he stays.
+say.nosigned	{U} [ask|asks] him to put himself in the book. “There is no call for me,” says Mr Sayle, without sticking at all.
+# in Cabbage Street
+rip.floods	The Rip goes down the street at a run, and it has the row where {T} [are|is].
+rip.floods	The Rip gets up on its toes, and goes. It takes everything that is standing where {T} [are|is], quite politely, all the same way.
+rip.missed	The Rip goes down a row with nobody in it, and looks behind a door.
+rip.waits	The Rip stands in the road, with a chair in it, and turns round.
+rip.has	The Rip has got everybody that it came for, and it takes them home.
+rip.gives	The Rip goes along the rope, and tries each of the knots, and there is nobody that it can have.
+rip.dazed	The Rip has got a hat on, and has stopped to see how it looks.
+rip.dead	{T} comes apart, all at once, and is only a wet street, and a chair, sitting down.
+# sundries
+distrainer.distrains	The Distrainer puts out a claw, and looks at {T} to see if it would be all right.
+distrainer.distrains	The Distrainer hums, and helps itself. It is very careful of {T}.
+distrainer.fumbles	The Distrainer picks up {Ts} hat, and thinks better of it, and puts it back.
+distrainer.comes	The Distrainer comes along to {T}, sideways, humming the part that it knows.
+distrainer.homeward	The Distrainer has got what it came for. It goes home. You can hear the tune for some time.
+distrainer.waits	The Distrainer puts its chair down, and looks at it, and turns it round.
+distrainer.dazed	The Distrainer has lost its place in the tune, and has gone back to the beginning.
+distrainer.dead	The Distrainer sits down in the road, under its chair, and stops humming.
+crabman.grip.hit	{F} takes hold of {T}, by the belt, and writes down what time it is.
+crabman.grip.hit	“If you would not mind,” says {F}, and it has got {T} by the leg.
+crabman.grip.miss	{F} makes a grab for {T}, and gets a good hold of the road.
+crabman.grip.miss	{F} reaches for {T}, and drops the list, and has to go and get it.
+crabman.squeeze	{F} has got {T}, and is reading out the next part, and it does not look where it is squeezing.
+crabman.comes	{F} comes for {T}, sideways, with a finger on the line.
+crabman.waits	{F} is adding something up.
+crabman.dazed	{F} has got a blot on the list, and is trying to lift it off.
+crabman.dead	{F} folds up, with the pencil inside.
+say.sat	{U} [sit|sits] down on a bag, and [stay|stays] there. An article that is being sat upon has to wait. It will want all of you.
+say.sat_all	{U} [sit|sits] down as well. That is everybody. The one with the list looks through it twice, and turns to the back, where the rules are.
+# those who look back
+bride.keeps	The Bride is standing quite still. {T} [are|is] looking at her.
+bride.comes	Nobody was looking, and the Bride is nearer to {T}. Her dress has not moved.
+bride.falls.hit	Nobody was looking, and the Bride has come down on {T}, like the front of a house.
+bride.falls.miss	There is a great thump where {T} [were|was]. The Bride has walked straight into the road.
+bride.waits	The Bride is looking over her shoulder. It is a long road.
+bride.all	All of them are being looked at. They do not know what to do with their hands.
+bride.given	The Bride gives it up. It is not that sort of looking that she wanted.
+bride.dazed	The Bride seems to have heard somebody call.
+bride.dead	The Bride goes, all at once, from the hem up, with a noise like sugar.
+pillar.keeps	{F} is standing quite still. {T} [are|is] looking at it.
+pillar.comes	Nobody was looking, and {F} is nearer to {T} than it was.
+pillar.falls.hit	Nobody was looking, and {F} has fallen on {T}.
+pillar.falls.miss	{F} falls just beside {T}. It must weigh as much as a cart.
+pillar.waits	{F} is looking back at something that is not there.
+pillar.dazed	{F} has the look of somebody who has left the gas on.
+pillar.dead	{F} is a heap of salt, with a glove in it.
+pillar.all	All of them are being looked at. They do not know what to do with their hands.
+pillar.given	They give it up. It is not that sort of looking that they wanted.
+say.nobody	{U} [tell|tells] her that there is nobody there. She has known it for some time. She turns her head round to the front, which is hard work, and goes.
+say.nonobody	{U} [tell|tells] her that there is nobody there. She goes on looking, in case he is only late.
+# at the desk
+shelf.bills.hit	The Bailiff of the Shelf presents {T} with a bill. It is a heavy one, and he does it by hand.
+shelf.bills.hit	“Sundries,” says the Bailiff of the Shelf, and brings down the book on {T}.
+shelf.bills.miss	The Bailiff of the Shelf holds out a bill to {T}, and then sees a mistake in it, and takes it back.
+shelf.bills.miss	The Bailiff of the Shelf reaches over the desk for {T}. It is a wide desk.
+shelf.comes	The Bailiff of the Shelf comes round the desk toward {T}. There are a great many legs, and he sees to them in order.
+shelf.charges	The Bailiff of the Shelf turns up a page, and rules a line, and charges it to {T}. It is all added up quite correctly.
+shelf.shuts	The Bailiff of the Shelf shuts the book.
+shelf.waits	The Bailiff of the Shelf dips his pen.
+shelf.dazed	The Bailiff of the Shelf has found a penny in the wrong column.
+shelf.dead	The Bailiff of the Shelf puts his head down on the book.
+say.unused1	{U} [put|puts] something down on the desk. It is still in its paper. The Bailiff of the Shelf looks at the paper, and at {U}, and rules a line, and says that it is settled.
+say.unused2	{U} [hand|hands] over a thing that {U} never quite got round to. “Thank you,” says the Bailiff of the Shelf. He says that he can only do two like that. It has to be seen to be fair.

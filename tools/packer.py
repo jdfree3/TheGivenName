@@ -325,7 +325,7 @@ def mask_props(pk):
             pk.figure('pr%d%s' % (n, v), pic('pr%d%sa' % (n, v)), pic('pr%d%sm' % (n, v)))
 
 
-def words(build, path):
+def words(build, path, name='words.txt'):
     """what is said in fights: key, tab, text. Lines that could not be read on the page are refused"""
     out, bad = [], []
     for n, l in enumerate(Path(path).read_text().split('\n'), 1):
@@ -342,7 +342,7 @@ def words(build, path):
         sys.exit('words: lines %s' % ' '.join(map(str, bad)))
     body = '\n'.join(out) + '\n'
     assert len(body.encode()) <= 30720
-    (Path(build) / 'data/words.txt').write_text(body)
+    (Path(build) / 'data' / name).write_text(body)
     return len(out)
 
 
@@ -382,7 +382,12 @@ def table(build, path, columns):
         if len(c) != columns or len(l.encode()) > 480 or re.search('[\u2013\u2014!"]| - ', c[-1]) or re.search(r"(?<=\w)[-'](?=\w)", c[-1]):
             sys.exit('%s line %d' % (Path(path).name, n))
         out.append(c)
-    body = '\n'.join('\t'.join(c) for c in out) + '\n'
-    assert len(body.encode()) <= 30720
-    (Path(build) / 'data' / Path(path).name).write_text(body)
+    parts = {Path(path).name: out}
+    if Path(path).name == 'asks.txt':                    # by who is asked, in as many files as engine/land.lua says, so that none is too long to be read
+        n = int(re.search(r'local ASKS = (\d+)', (ROOT / 'engine/land.lua').read_text())[1])
+        parts = {'asks%d.txt' % i: [c for c in out if c[0] == 'all' or sum(c[0].encode()) % n == i] for i in range(n)}
+    for name, l in parts.items():
+        body = '\n'.join('\t'.join(c) for c in l) + '\n'
+        assert len(body.encode()) <= 30720, (name, len(body.encode()))
+        (Path(build) / 'data' / name).write_text(body)
     return out

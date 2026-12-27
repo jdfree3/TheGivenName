@@ -198,6 +198,7 @@ function F.hurt(S, t, n, from, sort)
   S.harm = S.harm or { 0, 0 }
   if t.side > 0 then S.harm[t.side] = S.harm[t.side] + min(n, n + t.hp) end
   if S.tally and from then S.tally[from.id] = (S.tally[from.id] or 0) + min(n, n + t.hp) end      -- for the tests: who did it
+  if k.struck then k.struck(S, t, from) end    -- he drops what he was carrying, say
   if t.hp > 0 then F.swell(S, t, 1); return n end
   t.hp = 0
   if t.side == 1 then
@@ -209,6 +210,7 @@ function F.hurt(S, t, n, from, sort)
     note(S, 'under', t)
     for _i, u in ipairs(F.heroes(S)) do F.swell(S, u, 2) end
     check_over(S)
+  elseif t.side == 2 and k.yields then t.hp = 1; note(S, 'yields', t, from); F.leave(S, t, 'left')      -- somebody who gives it up before it comes to that
   elseif t.side == 2 then note(S, 'dead', t, from); F.leave(S, t, 'dead')
   else t.gone = 'dead' end
   return n
@@ -447,11 +449,18 @@ local function away(a, b)                      -- the way from a to b, as one st
   return 0, y > 0 and 1 or -1
 end
 F.away = away
+-- what somebody can do with their hands to a thing that stands about: the word for it, or nothing. A kind may say so itself (hand)
+function F.hand(S, t)
+  local k = F.kind(t)
+  if t.side ~= 0 then return nil end
+  if k.hand then return k.hand(S, t) end
+  return k.take and t.has and 'Take down' or k.push and 'Push' or nil
+end
 function F.can_push(S, u, t)
   if u.acts < 1 then return false, 'No actions' end
   if dist(u, t) ~= 1 then return false, 'Too far' end
   if F.kind(t).heavy then return false, 'Too heavy' end
-  if F.kind(t).take then return t.has ~= nil, 'Nothing on it' end      -- not to be pushed. What hangs on it can be taken down
+  if F.kind(t).take then return F.hand(S, t) ~= nil, 'Nothing on it' end      -- not to be pushed. What hangs on it can be taken down
   if t.side == 0 and not F.kind(t).push then return false, 'It stays' end
   if t.under then return false, 'Gone under' end
   if t.side == 3 then return false, 'On your side' end

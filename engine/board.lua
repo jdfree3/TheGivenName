@@ -180,7 +180,7 @@ local function disc(gg, x, y, n)               -- a number for the plate
 end
 -- no two in a fight stand alike. Those who come in numbers are drawn three ways, and take them in turn
 local THREE = { '', 'b', 'c' }
-local WAYS = { [4] = THREE, [6] = THREE, [12] = THREE, [19] = { '', 'b', 'c', 'd' }, [29] = { '', 'b', 'c', 'd' }, [43] = { '', 'b', 'c', 'd' }, [46] = { '', 'b', 'c', 'd' }, [36] = THREE }       -- 19: a hand, where somebody has gone under
+local WAYS = { [4] = THREE, [6] = THREE, [12] = THREE, [19] = { '', 'b', 'c', 'd' }, [29] = { '', 'b', 'c', 'd' }, [43] = { '', 'b', 'c', 'd' }, [46] = { '', 'b', 'c', 'd' }, [36] = THREE, [38] = { '', 'b' }, [53] = THREE, [5] = { '', 'b' }, [7] = { '', 'b' } }       -- 19: a hand, where somebody has gone under
 local function shape(S, u, right)
   local fig, n = u.under and 19 or u.has and F.kind(u).figs or F.kind(u).fig, 1
   if not WAYS[fig] then return string.format('f%02d%s', fig, right and 'r' or '') end
@@ -621,6 +621,7 @@ end
 local function describe(t)                     -- what is known of the one you are looking at
   local S, k = G.S, F.kind(t)
   if t.side == 0 then
+    if k.says_of then return k.says_of(S, t) end
     if F.kind(t).take then return t.has and F.SKILL[t.has].name .. ' is hanging on it. It came off ' .. W.name(S.units[t.of]) .. '. Anybody who stands beside it can take it down.' or 'A post, with nothing on it yet.' end
     if t.kind == 'barrel' then return 'A barrel of lamp oil. Stand beside it and push, and it goes over.' end
     return W.cap(k.name) .. '. ' .. (k.there or 'It is in the way.')
@@ -739,11 +740,11 @@ local function skill_buttons(S, u, t)
   end
   if S.again and S.again.u == u.id then
     names[1] = { 'Roll again', function() tick(); F.take_log(S); F.again(S); if S.choose then return ask_which({ W.roll(S.roll), W.twist(S, S.roll) }) end finish_action({ W.roll(S.roll), W.twist(S, S.roll) }, S.roll) end, true, 1, 'Once a fight', k.does[1] }
-  elseif t and t.side == 0 and (F.kind(t).push or F.kind(t).take and t.has) then
+  elseif t and t.side == 0 and F.hand(S, t) then
     local ok, why = F.can_push(S, u, t)
-    names[1] = { F.kind(t).take and 'Take down' or 'Push', function() tick(); F.take_log(S); if F.push(S, u, t) then G.tgt = nil; finish_action({}) else G.say = why .. '.' end end, true, 1, ok and (F.would(S, u, 'push', t) and 'Shoves, no roll' or 'No roll') or why, 'push' }
+    names[1] = { F.hand(S, t), function() tick(); F.take_log(S); if F.push(S, u, t) then G.tgt = nil; finish_action({}) else G.say = why .. '.' end end, true, 1, ok and (F.would(S, u, 'push', t) and 'Shoves, no roll' or 'No roll') or why, 'push' }
   end
-  for i, n in ipairs(k.does) do holds[i] = function() return read(names[i][1] == 'Push' and { term = 's.push' } or names[i][1] == 'Take down' and { term = 's.takedown' } or { skill = n, u = u }) end end
+  for i, n in ipairs(k.does) do holds[i] = function() return read(names[i][1] == 'Push' and { term = 's.push' } or names[i][1] == 'Take down' and { term = 's.takedown' } or t and t.side == 0 and i == 1 and F.kind(t).term and { term = F.kind(t).term } or { skill = n, u = u }) end end
   return names, holds
 end
 local function other_buttons(S, u, t)
@@ -993,7 +994,7 @@ local function draw_more(gg)
   for _i, o in ipairs(S.units) do
     if not o.gone and o.id ~= u.id and F.dist(o, u) == 1 then
       local ok = F.can_push(S, u, o)
-      if ok and F.kind(o).take then add('Take down ' .. F.SKILL[o.has].name, 'No roll', function() tick(); F.take_log(S); F.push(S, u, o); finish_action({}) end, 's.takedown')
+      if ok and F.kind(o).take then add(F.hand(S, o) .. ' ' .. (o.has and F.SKILL[o.has] and F.SKILL[o.has].name or W.name(o)), 'No roll', function() tick(); F.take_log(S); F.push(S, u, o); finish_action({}) end, not o.has and F.kind(o).term or 's.takedown')
       elseif ok then add('Push ' .. W.name(o), 'One square, no roll', function() tick(); F.take_log(S); F.push(S, u, o); finish_action({}) end, 's.push') end
     end
   end

@@ -72,3 +72,71 @@ wenna	sorrel,sorrel hythe,hythe,stranger,coat		“There was somebody, on a night
 wenna	light,lamp,dark,oil		“I used to go to sleep by it,” says Wenna. “It goes over, and you count, and it goes over. After it stopped I used to count anyway.”
 wenna	?		“I am not to talk to people on the road,” says Wenna. “But you are indoors.”
 wenna	?		“You had better ask him,” says Wenna. “He knows everything up to about the year I was born.”
+# at the Haul Out
+senara	sea,line,it,wall,horizon		“I would not wave at it,” says Senara. “I would not turn my back on it, either. I would just go on with what I was doing.”
+senara	marrable,old marrable,widow,husband,crying		“There were six more in the water that night,” says Senara. “Their wives stopped, after a year or two. We do not say so to her.”
+senara	hum,humming,no,song		“It is only good manners,” says Senara. “It gives people time to stop asking.”
+senara	skin,skins,pegs,wall,nail,outside		Senara looks at the needle, and not at you. “They want airing,” she says. You did not know that anybody could hum with their mouth open.
+senara	ruan,bones,bonesetter		“He talks to them until they forget which arm it was,” says Senara. “I wish that there was somebody to do it for him.”
+senara	stranger,sorrel,sorrel hythe,hythe,coat		“Nobody’s,” says Senara. “I looked, on both sides. And the best manners of anybody who ever came up those steps. I do not know who does that to a child.”
+senara	hedra,harpoon,whale,seal		“I know what she did,” says Senara. “She knows that I know. You do not have to like people to leave them a stair to sit on.”
+senara	coat,coats,oilcloth		“We have to ask,” says Senara. “There was a gentleman once who had a very nice pair of gloves.”
+senara	?		“You would have to ask somebody who minds,” says Senara.
+senara	?		She hums, but only a very little.
+keir	skin,skins,pegs,peg,thief,thieves		“They leave the clothes pegs,” says Keir. “They put them in pairs. I think that is what I cannot get over.”
+keir	nail,outside,wall,airing		“It was the fiddle teacher’s, last night,” says Keir. “I brought it in. He said good morning to me, and I said good morning. That was all that either of us could think of.”
+keir	boat,water		“I have tied her at both ends, now,” says Keir.
+keir	name,names,wool		“I do not take them down,” says Keir. “When the wool goes I do it again. It is only wool.”
+keir	sea,line,it		“If that comes in,” says Keir, “I have twenty nine who could go out to meet it. I count them, and then I look at them, and I do not know what it is that I am counting.”
+keir	?		“That would be before my time with the pegs,” says Keir.
+keir	?		Keir looks along the wall, in case it should be there.
+cam	sea,line,it,swim,swimming,water		“I can do a hundred and twenty,” says Cam. “Is that a lot?”
+cam	skin,patch,white		“It was my dad’s, and then it was mine,” says Cam. “It has got bigger. Nobody tells you that they do that.”
+cam	?		“They only ever tell me about the fish,” says Cam.
+ruan	skin,line,drying line,lost,coat		“It was a gray one,” says Ruan. “I would know it. But I expect that everybody says that.”
+ruan	[told_rug]rug,carpet,bedroom,mother,reeve		“I should think that it has gone flat,” says Ruan. “They do, if you lie on them.” He looks at the back of his own hand. “I have, a bit,” he says.
+ruan	stairs,stair,steps		“You go up,” says Ruan, “and then you are up. And everything that you wanted is down.”
+ruan	soup		“I have got used to it,” says Ruan.
+ruan	hedra,harpoon,whale,seal,seals		“I am sure that she is a very nice woman,” says Ruan. He is not looking at her. He does not look at her in a very particular way.
+ruan	bones,bone,arm,mallet		“You have to know where it wants to go,” says Ruan. “Then you only have to stop it going anywhere else.”
+ruan	blue coat,mother,annick,woman,tolcarrow		“She had something in her hand,” says Ruan. “It was a purse. I have thought since that she might have been going to give me something. I was not at my best. I had only had the legs for an hour.”
+ruan	stranger,sorrel,sorrel hythe,hythe		“They asked if I could set anything,” says Ruan. “I said that I could. They asked if I could set a day.” He gives it some thought. “I do not think that they were joking.”
+ruan	sea,line,it		“I used to know what it was thinking,” says Ruan. “It was mostly ‘come on.’”
+ruan	?		“I would have to feel it,” says Ruan.
+ruan	?		“I came to all of that rather late,” says Ruan.
+# at Newbottom, and at the fire
+bodilly	sea,line,it,wall,horizon		“I have been telling them that it is a sort of weather,” says Mr Bodilly. “They asked me what sort.”
+bodilly	children,older,older ones,desk,school		“They are very good, really,” says Mr Bodilly. “They look at one another. It is before they laugh that I do not care for.”
+bodilly	wilmot,drawing,drawings,girl		“I gave her a star for it,” says Mr Bodilly. “She gave it back. She said that it was not finished.”
+bodilly	[!well_turned]well,water,salt,lid,table		“It is a table,” says Mr Bodilly, much too quickly. “It is for functions.”
+bodilly	[well_turned]well,water,salt,lid,table		“We have put it on the time table,” says Mr Bodilly. “They go and look at it, on Wednesdays.”
+bodilly	stranger,sorrel,sorrel hythe,hythe,coat		“They sat at the back for a whole morning,” says Mr Bodilly. “I was doing the four times table. They cried at the end. I have never had that before.”
+bodilly	swim,swimming		“I never learned,” says Mr Bodilly. He looks at the door. “I have not mentioned it.”
+bodilly	?		“That would be next year’s work,” says Mr Bodilly.
+bodilly	?		“Has anybody got an answer to that?” says Mr Bodilly, to a room with nobody in it.
+wilmot	sea,line,it,drawing,wall		“It is not cross,” says Wilmot. “I did it cross, at first, and it came out wrong.”
+wilmot	people,arms,hands,looking		“There are four hundred and nine,” says Wilmot. “I counted them when I had done them. I did not know that it was going to be that many.”
+wilmot	born,mother,eight		“I was born after,” says Wilmot. “They say it as if I had been late.”
+wilmot	stranger,sorrel,sorrel hythe,hythe,coat		“I did try,” says Wilmot. “I could do the coat.”
+wilmot	well,water,salt,lid,table		“It is a well,” says Wilmot. “Everybody knows that it is a well.”
+wilmot	bodilly,teacher,mr bodilly		“He cannot swim,” says Wilmot. “We have not told him that we know.”
+wilmot	?		“I have not drawn that,” says Wilmot. She thinks about how one would.
+wilmot	?		“You could ask a grown up,” says Wilmot. She does not sound as if she thought that it would help.
+intent	letter,letters,message,messages,address		“I am not to say what is in them,” says Good Intent. “Only to whom. That is what makes it a letter.”
+intent	sea,line,it		“So that is what it looks like,” says Good Intent. “I was always so close to.”
+intent	given,boat,passenger,passengers,stern		“I never saw one of them,” says Good Intent. “I should know any of them by the voice.”
+intent	hedra,cobb		“She used to come down to the boat, evenings, with somebody,” says Good Intent. “I will not say who. She has not asked me.”
+intent	sorrel,sorrel hythe,hythe,coat,last		She does not say anything for some time. “I am still thinking about that one,” says Good Intent. Then she asks you if you would turn her a little, to the left.
+intent	wall,knot		“One could have done a great deal worse,” says Good Intent.
+intent	crown		“I have never seen it,” says Good Intent. “I am told that it is a good one.”
+intent	thank you,thanks		“Please do not,” says Good Intent. “It was all that anybody ever said to me, and then they did not come back.”
+intent	annick,reeve,mother		“She came down to the boat by herself, the last year,” says Good Intent. “It was before anybody else. I heard her do up some buttons. She was talking to somebody, quite kindly.”
+intent	?		“That would have been behind me,” says Good Intent.
+intent	?		“Nobody ever mentioned it,” says Good Intent, “and they mentioned most things.”
+reeve	[asked_look]line,wall,it,horizon,standing		“I can see it,” says the Reeve. “I have eyes.” She has pulled down the blind. “It looks tired,” she says.
+reeve	[told_coat]scarf,stranger		“It is only a scarf,” says the Reeve.
+reeve	[ruan_rug]rug,ruan,skin		“I ought to have put it on the list,” says the Reeve. “Things that I had not said. I did have a list.”
+merrin	[lisk_done]father,lisk,john,two o’clock,ladder,slippers		“He had kept the slippers,” says Merrin. “They were under the bed. He got them out to show me. There was nothing left of them but the bit that you hold.”
+merrin	[knows_lights]light,lights,lamp,eleven		“I thought that I was showing somebody the way,” says Merrin. “And I was only standing there with my hand up, saying, that is far enough.”
+jory	[line_true]line,wall,horizon		“It is only standing there,” says Jory. “I know that look. My mother had it. It is when you have called everybody in to tea, and there is one plate over.”
+jory	[jory_sea]lace,boot,fish		“It was quite a small fish,” says Jory.

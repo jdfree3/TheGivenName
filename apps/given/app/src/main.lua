@@ -2,6 +2,7 @@
 local H, P, R, U, B, K, M = require('host'), require('pics'), require('raster'), require('ui'), require('book'), require('ink'), require('maker')
 local Lk, Fa = require('look'), require('fate')
 local F, W, G, T, L, D, Te, Q, C = require('fight'), require('words'), require('board'), require('trip'), require('land'), require('day'), require('teach'), require('parish'), require('cast')
+require('turn')                                -- keeping or changing whoever joins, and what a level brings
 local VERSION = '@VERSION@'
 local WIDE = 480
 local screen, back_to = 'title', nil           -- title, tellings, sure, read, check, menu, settings, report, yard, fight, help, who
@@ -68,6 +69,8 @@ function resume_day()                          -- into it, by way of the page th
 end
 function L.resume()
   T.dress()
+  local later = T.S.fighting and D.fights[T.S.fighting]
+  if later then W.more(later.words) end
   if T.S.fighting and dkept and D.fights[T.S.fighting] and G.resume(D.fights[T.S.fighting], dkept) then L.read(); screen = 'fight' return end
   T.S.fighting = nil
   L.read()
@@ -80,6 +83,7 @@ function L.fight(id, sure)
   L.read()
   T.dress()
   T.S.fighting, dkept = id, nil
+  W.more(D.fights[id].words)
   G.begin(T.cast(D.fights[id]), T.S.depth, H.now(), T.fighters(D.fights[id]))
   for k, v in pairs(T.S.bag) do G.S.bag[k] = v end
   screen = 'fight'
@@ -105,7 +109,7 @@ local function after_fight(gave_up)
   if gave_up then S.over = 'gave up'; log_fight(S) end
   T.after(S)
   T.S.fighting, dkept = nil, nil
-  G.S = nil; G.free()
+  G.S = nil; G.free(); W.more(nil)
   if f.after then f.after(S) end               -- what was said there, for the pages
   B.go(not won and f.lost or dead == 0 and T.page(f.talked) or f.won)
   screen = 'read'; L.read()

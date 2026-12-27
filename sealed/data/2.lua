@@ -35,6 +35,7 @@ D.KNACKS = {
 -- the people as they are now: from what was said to the Reeve, and the level
 function D.make(S)
   local me = S.me
+  C.made = S.made
   C.make(me, S.level or 1)
   D.kit.you = { arm = C.TRADE[me.trade].arm, worn = 'coat1' }
   D.knacks = {}
@@ -81,8 +82,9 @@ function D.night(S)
 end
 
 ------------------------------------------------------------------ things
-local G = {}
+local G = setmetatable({}, { __index = function(t, k) local b = type(k) == 'string' and k:match('^(%w+)_of_%w+$'); return b and rawget(t, b) end })      -- a second handbell, for somebody who has changed their trade
 D.goods = G
+D.grows = C                                    -- who can be changed, and to what: turn.lua
 G.bell = { name = 'The fog bell', low = 'the fog bell', kind = 'Bell', slot = 'arm', price = 8, pic = 'lbell', skill = 'bell', about = 'Bell: {bell} harm, a shove, and a friend mends {chime}.', short = '{bell} harm, and a shove', facts = { '{bell} harm', 'Reach 1', 'Voice' },
   text = { 'It hung on a nail by the harbor lamp so long that people had stopped seeing it.', 'A blow with it shoves a foe one square, and whichever of you needs it most hears it, and mends {chime}.' } }
 G.bell2 = { name = 'A handbell', low = 'the handbell', kind = 'Bell', slot = 'arm', price = 8, pic = 'lbell', skill = 'bell', about = 'Bell: {bell} harm, a shove, and a friend mends {chime}.', short = '{bell} harm, and a shove', facts = { '{bell} harm', 'Reach 1', 'Voice' },
@@ -190,8 +192,8 @@ function D.aim(S)                              -- what for, in a line
   return 'You are on your way to the Ribs, to look in the toll book for Sorrel Hythe.'
 end
 local TENS = { 'ten', 'twenty', 'thirty', 'forty' }
-function D.left(S)                             -- days to the longest night, in words
-  local n = 41 - S.day
+function D.left(S) return D.count(41 - S.day) end      -- days to the longest night, in words
+function D.count(n)
   if n <= 12 then return T.number(math.max(0, n)) end
   local TEENS = { 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen' }
   if n < 20 then return TEENS[n - 12] end
