@@ -99,6 +99,23 @@ local PLAIN = {
   given = '{A} [have|has] {s} back.',
   rested = '{A} [come|comes] back on, {n} life better for the rest.',
   salted = 'It leaves some of itself behind. {A} [have|has] 1 more Salt.',
+  open = '{A} [are|is] off balance: 3 easier to hit for a turn.',
+  back = '{A} [hit|hits] {B} back. {n} harm.',
+  jumped = 'It does not stop there. It jumps to {n} more.',
+  hailed = 'Hail, the size of plums: 5 harm to anybody under it, and that was {n}.',
+  squalled = 'The wind gets in under their coats. Blown back: {n}.',
+  forked = 'It comes down in a fork, with 5 harm at each end. Struck: {n}.',
+  kites = '{A} [send|sends] something up into the weather on a string, and [give|gives] {B} the end to hold.',
+  kited = '{A} [hit|hits] {B}, and something comes down the string. {n} harm to {A}.',
+  snapped = 'It is the coldest night of the year, on five squares only. Frozen to the ground: {n}.',
+  fished = 'It rains fish. It has to be said that nobody was ready for it. Too surprised to move: {n}.',
+  heaved = '{A} [put|puts] {B} down on the other side of things, by way of one shoulder.',
+  riled = '{A} [put|puts] something heavy down, and [ask|asks] who is first. Coming to see about it: {n}.',
+  butted = '{A} [are|is] dazed. It is a little catching: you lose 2 for it.',
+  swung = '{A} [turn|turns] all the way round, with {B} by the ankles. Also struck, for 6: {n}.',
+  hoisted = '{A} [throw|throws] {B} at the trouble. {B} [land|lands] well, and will do 3 more harm with every blow.',
+  b_weather = '{A} [look|looks] up, and [ask|asks] for all of it. All of it comes, except the rain. 7 harm to every foe.',
+  b_unload = 'There is a ship to be emptied, and one pair of hands. {A} [spit|spits] on them. Six blows, for 4 each.',
   hides = '{A} [are|is] not there any more. Nobody saw anybody go.',
   fooled = '{A} [have|has] been told something, and now [look|looks] at a friend in a new way.',
   found_bandage = '{A} also [find|finds] a bandage in there.',
@@ -203,15 +220,26 @@ end
 function W.roll(r)
   if not r then return nil end
   local s = r.d .. ' and ' .. r.a .. ' is ' .. (r.d + r.a) .. ', and it needed ' .. r.need .. '.'
-  if r.d == 20 then s = 'A 20.' .. ((r.talk or r.bare) and '' or ' Twice the harm.') end
-  if r.sure and r.d ~= 20 then return 'It could not miss. ' .. r.n .. ' harm.' end
+  if r.twenty then return (r.d == 18 and 'An ' or 'A ') .. r.d .. ', and a critical ' .. ((r.talk or r.bare) and 'success. It costs no action.' or 'hit. ' .. r.n .. ' harm.') end
+  if r.one then return 'A 1, and a critical miss.' end
+  if r.sure then return 'It could not miss. ' .. r.n .. ' harm.' end
   if r.talk then return s end
   if r.bare then return s .. (r.hit and '' or ' It does not take.') end
   return s .. (r.hit and ' ' .. r.n .. ' harm.' or ' A miss.')
 end
 function W.short_roll(r)                       -- when there is more to say than room to say it
+  if r.twenty then return (r.talk or r.bare) and 'A critical success. It costs no action.' or 'A critical hit, for ' .. r.n .. '.' end
+  if r.one then return 'A critical miss.' end
   if r.talk or r.bare then return (r.d + r.a) .. ', and it needed ' .. r.need .. '.' end
   return r.hit and 'Hit, for ' .. r.n .. '.' or 'A miss.'
+end
+-- and what it looked like, when it was a critical one
+function W.twist(S, r)
+  if not r or not (r.twenty or r.one) then return nil end
+  local k = r.one and 'slip.' or 'crit.'
+  local key = k .. (r.talk and 'talk' or r.bare and 'bare' or r.sort or 'bare')
+  if not W.has(key) then key = k .. 'any' end
+  return W.pick(S, key, { U = S.units[r.u], T = S.units[r.t] })
 end
 -- one entry of the foes' turn
 function W.event(S, e)
@@ -222,6 +250,7 @@ function W.event(S, e)
   if not (W.has(key) or W.has(key .. '.hit')) then key = 'any.' .. e.what end      -- what can be done to any of them
   if W.has(key .. '.hit') then key = key .. (e.n > 0 and '.hit' or '.miss') end
   local o = { W.pick(S, key, { T = t, F = f }) or '' }
+  if e.d == 20 and e.n > 0 then o[1] = 'A critical hit. ' .. o[1] end
   if e.n > 0 and e.what ~= 'waits' and e.what ~= 'drifts' then o[1] = o[1] .. ' ' .. e.n .. ' harm.' .. (e.held and t and t.held and ' Held.' or '') end
   if e.instead and e.n > 0 then o[#o + 1] = fill('It was meant for {T}.', S, { T = S.units[e.meant] }) end
   for _i, x in ipairs(W.notes(S, e.more)) do o[#o + 1] = x end

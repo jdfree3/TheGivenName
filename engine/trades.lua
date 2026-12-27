@@ -1,7 +1,7 @@
 -- The trades that come later, the two ways each trade can turn, and the four schools of craft. Rules only, like gear.lua.
 -- docs/late-rules.md says what they are for. Every skill here has its entry in terms.txt, and the tests hold the two together.
 --
--- Fields beside those in fight.lua: craft (which school), deep (1 Salt), once (a fight), sneak (times the harm, from hiding, and it
+-- Fields beside those in fight.lua: craft (which school), deep (1 Salt), once (a fight), sneak (the harm it does from hiding, and it
 -- cannot miss), ok(S, u, t) (true, or false and why), where(S, square, u), more(t) (harder by), harm_at(S, u, t), before, tried.
 local F = require('fight')
 local K, up, note, dist = F.SKILL, F.up, F.note, F.dist
@@ -19,7 +19,7 @@ local function mend(S, u, t, n) return F.mend(S, t, n + more(u)) end
 local function hurt_or_down(t) return t.under or t.hp < t.max end
 
 ------------------------------------------------------------------ Wrecker
-K.knife = { name = 'Knife', cost = 1, reach = 1, on = 'foe', attr = 'grace', harm = 4, sort = 'blade', sneak = 3, after = function(S, u, t, n)
+K.knife = { name = 'Knife', cost = 1, reach = 1, on = 'foe', attr = 'grace', harm = 6, sort = 'blade', sneak = 12, crit = 18, after = function(S, u, t, n)
   if n >= 12 then F.swell(S, u, 1) end
   if F.has(u, 'cutpurse') and n >= 12 and not t.picked then
     t.picked = true
@@ -39,7 +39,7 @@ K.lights = { name = 'Lights out', gives = 'all of you are hidden, and no foe fin
   every(S, 1, function(t) F.freed(S, t); t.hid = true end)
   for i = 1, F.W * F.H do local g = S.ground[i]; if g and g.k == 'fire' then S.ground[i] = nil; S.gver = (S.gver or 0) + 1 end end end }
 ------------------------------------------------------------------ Tidecaller
-K.douse = { name = 'Douse', craft = 'brine', cost = 1, reach = 3, on = 'foe', attr = 'wits', harm = 4, sort = 'water', after = function(S, u, t)
+K.douse = { name = 'Douse', craft = 'brine', cost = 1, reach = 3, on = 'foe', attr = 'wits', harm = 5, sort = 'water', after = function(S, u, t)
   if F.wet(S, t.c, t.r) then F.swell(S, u, 1) end end }
 K.flood = { name = 'Flood', craft = 'brine', cost = 1, breath = 2, reach = 4, on = 'square', sub = 'Breath 2', ask = 'Where? Brine comes up on that square and the ones round it.', where = bare,
   after = function(S, u, q) local n = 0; for _i, d in ipairs(F.has(u, 'spring') and BLOCK or CROSS) do if F.wet(S, q.c + d[1], q.r + d[2]) then n = n + 1 end end
@@ -58,7 +58,7 @@ K.high = { name = 'High water', gives = 'brine everywhere, and every foe is swep
   table.sort(l, function(a, b) return dist(u, a) * 50 + a.id > dist(u, b) * 50 + b.id end)       -- the farthest first, so that nobody is in the way
   for _i, t in ipairs(l) do if up(t) then local dc, dr = F.away(u, t); F.slide(S, t, dc, dr, 2 + (F.kind(t).heavy and 1 or 0), nil) end end end }
 ------------------------------------------------------------------ Bonesetter
-K.crack = { name = 'Crack', cost = 1, reach = 1, on = 'foe', attr = 'brawn', harm = 4, sort = 'blunt', after = function(S, u, t, n)
+K.crack = { name = 'Crack', cost = 1, reach = 1, on = 'foe', attr = 'brawn', harm = 5, sort = 'blunt', after = function(S, u, t, n)
   if n > 0 and up(t) and (t.weak or 0) < 6 then t.weak = (t.weak or 0) + 3; F.swell(S, u, 1); note(S, 'weakened', t) end end }
 K.setit = { name = 'Set', craft = 'bone', cost = 1, breath = 2, reach = 1, on = 'friend', sub = 'Breath 2', under = true, unfit = 'Not that',
   fits = function(t) return not F.kind(t).oak and hurt_or_down(t) end, after = function(S, u, t)
@@ -69,7 +69,7 @@ K.bones = { name = 'All the bones', gives = '10 harm, and a foe goes to pieces',
   note(S, 'b_bones', u, t, F.hurt(S, t, 10, u, 'blunt'))
   if up(t) then t.weak = 6; t.cracked = max(t.cracked or 0, 4); t.stun = true; t.limp = true end end }
 ------------------------------------------------------------------ Pilot
-K.hook = { name = 'Boathook', cost = 1, reach = 2, on = 'foe', attr = 'wits', harm = 4, sort = 'blunt', after = function(S, u, t, n)
+K.hook = { name = 'Boathook', cost = 1, reach = 2, on = 'foe', attr = 'wits', harm = 5, sort = 'blunt', after = function(S, u, t, n)
   if n > 0 and up(t) then t.marked = u.id; note(S, 'marked', t) end end }
 K.order = { name = 'Order', cost = 1, reach = 5, on = 'other', sub = 'Gives an action', unfit = 'Has one', fits = function(t, u, S)
   local n = t.ordered and t.ordered[1] == S.round and t.ordered[2] or 0
@@ -81,7 +81,131 @@ K.belay = { name = 'Belay', cost = 1, reach = 4, on = 'foe', attr = 'voice', mor
 K.hands = { name = 'All hands', gives = 'another action each, and 3 better at everything', cost = 1, breaker = true, on = 'self', after = function(S, u)
   S.eager = S.round; note(S, 'b_hands', u); every(S, 1, function(t) t.acts = t.acts + 1 end) end }
 
+------------------------------------------------------------------ Rainmaker: weather, and everybody who is standing in it
+local function near(S, q, side, n) local o = {}; for _i, t in ipairs(S.units) do if up(t) and t.side == side and dist(q, t) <= n then o[#o + 1] = t end end return o end
+K.spark = { name = 'Spark', craft = 'storm', cost = 1, reach = 3, on = 'foe', attr = 'nerve', harm = 4, sort = 'storm', after = function(S, u, t)
+  local n, all, got = F.has(u, 'rod') and 4 or 2, near(S, t, 2, 1), { [t.id] = true }
+  if wet_at(S, t) then                         -- brine takes it to everybody who is standing in the same pool, and does not take sides
+    for _i, q in ipairs(F.pool(S, t.c, t.r)) do local o = F.at(S, q[1], q[2]); if o and up(o) and o.side > 0 then all[#all + 1] = o end end
+  end
+  local k = 0
+  for _i, o in ipairs(all) do if not got[o.id] and up(o) then got[o.id] = true; k = k + 1; F.hurt(S, o, n, u, 'storm') end end
+  if k > 0 then F.swell(S, u, 1); note(S, 'jumped', u, nil, k) end end }
+K.hail = { name = 'Hail', craft = 'storm', cost = 1, breath = 2, reach = 4, on = 'square', sub = 'Breath 2', ask = 'Where? It comes down on that square and the four round it, on anybody.', where = function() return true end,
+  after = function(S, u, q)
+    local k, l = 0, {}
+    for _i, d in ipairs(CROSS) do local o = F.on(q.c + d[1], q.r + d[2]) and F.at(S, q.c + d[1], q.r + d[2]); if o and up(o) and o.side > 0 then l[#l + 1] = o end end
+    note(S, 'hailed', u, nil, #l)
+    for _i, o in ipairs(l) do if up(o) then if o.side == 2 then k = k + 1 end F.hurt(S, o, 5, u, 'storm') end end
+    if k > 0 then F.swell(S, u, 1) end end }
+K.squall = { name = 'Squall', craft = 'storm', cost = 1, breath = 1, on = 'self', sub = 'Breath 1', ok = function(S, u) if #near(S, u, 2, F.has(u, 'glass') and 3 or 2) == 0 then return false, 'Nobody near' end return true end,
+  after = function(S, u)
+    local l = near(S, u, 2, F.has(u, 'glass') and 3 or 2)
+    table.sort(l, function(a, b) return dist(u, a) * 50 + a.id > dist(u, b) * 50 + b.id end)
+    note(S, 'squalled', u, nil, #l)
+    F.swell(S, u, 1)
+    for _i, t in ipairs(l) do if up(t) then local dc, dr = F.away(u, t); F.slide(S, t, dc, dr, 2, nil) end end end }
+K.weather = { name = 'All but rain', gives = '7 harm to every foe, wherever they are', cost = 1, breaker = true, on = 'self', after = function(S, u)
+  note(S, 'b_weather', u); every(S, 2, function(t) F.hurt(S, t, 7, u, 'storm') end) end }
+------------------------------------------------------------------ Stevedore: hands
+local function fists(u, t) return u.combo and u.combo[1] == t.id and u.combo[2] or 0 end
+K.fist = { name = 'Fist', cost = 1, reach = 1, on = 'foe', attr = 'brawn', harm = 5, sort = 'blunt',
+  harm_at = function(_S, u, t) return 5 + (F.has(u, 'knuckle') and 2 or 0) + 2 * min(2, t and fists(u, t) or 0) end,
+  after = function(S, u, t) u.combo = { t.id, fists(u, t) + 1 }; if u.combo[2] > 1 then F.swell(S, u, 1) end end }
+-- over the shoulder, or to whichever side there is room: where t would come down
+local function over(S, u, t)
+  local dc, dr = F.away(t, u)
+  for _i, d in ipairs({ { dc, dr }, { dr, dc }, { -dr, -dc } }) do
+    local c, r = u.c + d[1], u.r + d[2]
+    if F.on(c, r) and not F.wall(c, r) and not F.at(S, c, r) then return c, r, d[1], d[2] end
+  end
+end
+K.heave = { name = 'Heave', cost = 1, reach = 1, on = 'foe', attr = 'brawn', harm = 4, sort = 'blunt', moves = { 'throws', 2 }, unfit = 'Too heavy', fits = function(t, u) return not F.kind(t).heavy or F.has(u, 'crane') end,
+  ok = function(S, u, t) if not over(S, u, t) then return false, 'No room' end return true end,
+  would = function(S, u, t, from)
+    if t.brace == S.round or F.kind(t).heavy and not F.has(u, 'crane') then return nil end
+    local uc, ur, n = u.c, u.r, 0
+    if from then u.c, u.r = from.c, from.r end   -- they have walked there by then, and are not where they were
+    local c, r, dc, dr = over(S, u, t)
+    if c then
+      n = 1
+      local k, slid = (F.has(u, 'crane') and 2 or 1) - (F.kind(t).heavy and 1 or 0), false
+      while k > 0 and F.on(c + dc, r + dr) do
+        local o = F.at(S, c + dc, r + dr)
+        if o and o ~= t then break end
+        c, r = c + dc, r + dr; n = n + 1; k = k - 1
+        if k == 0 and not slid and F.ground(S, c, r) == 'oil' then slid = true; k = 1 end      -- and on, over the oil
+      end
+    end
+    u.c, u.r = uc, ur
+    if n == 0 then return nil end
+    return n, { c = c, r = r }, 'throws'
+  end,
+  after = function(S, u, t, n)
+    if n < 1 or not up(t) or t.brace == S.round or F.kind(t).heavy and not F.has(u, 'crane') then return end
+    local c, r, dc, dr = over(S, u, t)
+    if not c then return end
+    F.freed(S, t); if t.holds then F.freed(S, S.units[t.holds]) end
+    note(S, 'heaved', u, t)
+    t.c, t.r, t.trip = c, r, true
+    F.swell(S, u, 1)
+    if F.slide(S, t, dc, dr, F.has(u, 'crane') and 2 or 1, nil) == 0 and up(t) then F.arrive(S, t) end end }
+K.comeon = { name = 'Come on', cost = 1, on = 'self', sub = 'Hits back', ok = function(S, u) if u.riled == S.round then return false, 'Done' end return true end, after = function(S, u)
+  u.riled = S.round; u.hid = nil
+  local l = near(S, u, 2, 3)
+  for _i, t in ipairs(l) do t.cried = u.id end
+  if #l > 0 then F.swell(S, u, 1) end
+  note(S, 'riled', u, nil, #l) end }
+K.unload = { name = 'Unload', gives = 'six blows, 4 harm each, on whoever is near', cost = 1, breaker = true, on = 'self', ok = function(S, u) if #near(S, u, 2, 2) == 0 then return false, 'Nobody near' end return true end, after = function(S, u)
+  note(S, 'b_unload', u)
+  for i = 1, 6 do
+    local l = near(S, u, 2, 2)
+    if #l == 0 or S.over then return end
+    table.sort(l, function(a, b) return dist(u, a) * 50 + a.id < dist(u, b) * 50 + b.id end)
+    F.hurt(S, l[(i - 1) % #l + 1], 4, u, 'blunt')
+  end end }
+
 ------------------------------------------------------------------ the two ways each trade turns
+-- Lightning Rod, Weatherglass
+K.fork = { name = 'Fork', craft = 'storm', cost = 1, breath = 2, on = 'self', sub = 'Breath 2', ok = function(S, u) if #near(S, u, 2, 4) == 0 then return false, 'Nobody near' end return true end, after = function(S, u)
+  local l = near(S, u, 2, 4)
+  table.sort(l, function(a, b) return dist(u, a) * 50 + a.id < dist(u, b) * 50 + b.id end)
+  note(S, 'forked', u, nil, min(3, #l))
+  for i = 1, min(3, #l) do if up(l[i]) then F.hurt(S, l[i], 5, u, 'storm') end end end }
+K.kite = { name = 'Kite', craft = 'storm', cost = 1, breath = 1, reach = 3, on = 'friend', sub = 'Breath 1', unfit = 'Has one', fits = function(t) return not t.kite end, after = function(S, u, t) t.kite = u.id; note(S, 'kites', u, t) end }
+K.snap = { name = 'Cold snap', craft = 'storm', cost = 1, breath = 2, reach = 4, on = 'square', sub = 'Breath 2', ask = 'Where? It gets cold on that square and the four round it.', where = function() return true end, after = function(S, u, q)
+  local l = near(S, q, 2, 1)
+  note(S, 'snapped', u, nil, #l)
+  for _i, t in ipairs(l) do t.trip = true; t.weak = min(6, (t.weak or 0) + 3); F.hurt(S, t, 2, u, 'storm') end end }
+K.fish = { name = 'Fish', craft = 'storm', once = true, cost = 1, breath = 3, reach = 5, on = 'square', sub = 'Breath 3', ask = 'Where? They come down on that square and up to two from it.', where = function() return true end, after = function(S, u, q)
+  local l = near(S, q, 2, 2)
+  note(S, 'fished', u, nil, #l)
+  for _i, t in ipairs(l) do t.stun = true end
+  for _i, t in ipairs(near(S, q, 1, 2)) do F.mend(S, t, 4) end end }
+-- Bare Knuckle, Crane
+K.haymaker = { name = 'Haymaker', cost = 2, reach = 1, on = 'foe', attr = 'brawn', harm = 11, sort = 'blunt', crit = 17 }
+K.butt = { name = 'Headbutt', cost = 1, reach = 1, on = 'foe', attr = 'brawn', harm = 4, sort = 'blunt', unfit = 'Had one', fits = function(t) return not t.butted end, after = function(S, u, t, n)
+  t.butted = true
+  if up(t) then t.stun = true; note(S, 'butted', t) end
+  F.hurt(S, u, 2, nil, 'blunt') end }
+K.swing = { name = 'Swing', cost = 1, reach = 1, on = 'foe', attr = 'brawn', harm = 3, sort = 'blunt', unfit = 'Too heavy', fits = function(t) return not F.kind(t).heavy end, after = function(S, u, t, n)
+  if n < 1 then return end
+  local k = 0
+  for _i, o in ipairs(near(S, u, 2, 1)) do if o.id ~= t.id then k = k + 1; F.hurt(S, o, 6, u, 'blunt') end end
+  note(S, 'swung', u, t, k) end }
+local function landing(S, u, t)                -- the free square beside the nearest foe, for somebody who is thrown at them
+  local best, bd
+  for _i, f in ipairs(near(S, u, 2, 5)) do for _k, d in ipairs(CROSS) do
+    local c, r = f.c + d[1], f.r + d[2]
+    if F.on(c, r) and not F.wall(c, r) and not F.at(S, c, r) and F.ground(S, c, r) ~= 'fire' then local v = dist(u, f) * 10 + F.straight(u, { c = c, r = r }); if not bd or v < bd then best, bd = { c = c, r = r }, v end end
+  end end
+  return best
+end
+K.hoist = { name = 'Hoist', cost = 1, reach = 1, on = 'other', sub = 'A friend flies', unfit = 'Held', fits = function(t) return not t.held end, ok = function(S, u, t) if not landing(S, u, t) then return false, 'Nobody near' end return true end, after = function(S, u, t)
+  local q = landing(S, u, t)
+  t.c, t.r, t.ox = q.c, q.r, S.round
+  note(S, 'hoisted', u, t)
+  F.arrive(S, t) end }
 -- Seawall, Battering Ram
 K.brace = { name = 'Brace', cost = 1, reach = 1, on = 'friend', sub = 'Guard 2, unmoved', fits = function(t, _u, S) return t.brace ~= S.round end, after = function(S, _u, t) F.freed(S, t); t.brace = S.round; note(S, 'braced', t) end }
 K.gate = { name = 'Gate', cost = 1, on = 'self', sub = 'Keeps foes off', ok = function(S, u) if u.gate == S.round then return false, 'Done' end return true end, after = function(S, u) u.gate = S.round; note(S, 'gated', u) end }
@@ -221,6 +345,8 @@ F.TRADES = {
   bell = { name = 'Bellringer', blow = 'bell', two = { 'toll', 'steady' }, breaker = 'peal', ways = { 'sexton', 'crier' }, school = 'bell' },
   tide = { name = 'Tidecaller', blow = 'douse', two = { 'flood', 'borrow' }, breaker = 'high', ways = { 'spring', 'neap' }, school = 'brine' },
   bone = { name = 'Bonesetter', blow = 'crack', two = { 'setit', 'ox' }, breaker = 'bones', ways = { 'surgeon', 'butcher' }, school = 'bone' },
+  rain = { name = 'Rainmaker', blow = 'spark', two = { 'hail', 'squall' }, breaker = 'weather', ways = { 'rod', 'glass' }, school = 'lamp' },
+  fist = { name = 'Stevedore', blow = 'fist', two = { 'heave', 'comeon' }, breaker = 'unload', ways = { 'knuckle', 'crane' } },
   pilot = { name = 'Pilot', blow = 'hook', two = { 'order', 'belay' }, breaker = 'hands', ways = { 'navigator', 'press' } },
 }
 F.WAYS = {
@@ -239,6 +365,10 @@ F.WAYS = {
   surgeon = { name = 'Surgeon', two = { 'stitch', 'graft' }, always = 'Whatever you mend, you mend for 3 more.' },
   butcher = { name = 'Butcher', two = { 'joint', 'cleave' }, always = '2 more harm to any foe who is hurt already.' },
   navigator = { name = 'Navigator', two = { 'change', 'eye' }, always = 'All of you walk 1 square farther in the first round.' },
+  rod = { name = 'Lightning Rod', two = { 'fork', 'kite' }, always = 'A Spark that jumps does 4 harm, and not 2.' },
+  glass = { name = 'Weatherglass', two = { 'snap', 'fish' }, always = 'Your Squall reaches 3 squares, and not 2.' },
+  knuckle = { name = 'Bare Knuckle', two = { 'haymaker', 'butt' }, always = 'Every Fist does 2 more harm.' },
+  crane = { name = 'Crane', two = { 'swing', 'hoist' }, always = 'You can Heave anybody, however heavy, and 1 square farther.' },
   press = { name = 'Press Gang', two = { 'press', 'volley' }, always = 'The same friend can be given an Order twice in a turn.' },
 }
 F.SCHOOLS = {

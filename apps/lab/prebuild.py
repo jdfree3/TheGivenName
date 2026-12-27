@@ -21,6 +21,7 @@ PEOPLE = ('you', 'tam', 'tallow', 'copy', 'loosely', 'spill', 'tuck', 'purl')
 packer.look_art(pk, ('you', 'tam', 'tallow', 'copy') + tuple(n + 'x' for n in PEOPLE), ('you', 'tam', 'tallow', 'copy', 'loosely', 'spill', 'tuck', 'purl'))
 packer.words(build, HERE / 'words.txt')
 packer.terms(build, HERE / 'terms.txt')
+packer.fate(build)
 # the day: its pages, its places, its people, and what they carry
 scenes.SHOW = True
 sc = scenes.load(HERE / 'scenes')

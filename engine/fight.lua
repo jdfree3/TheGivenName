@@ -3,8 +3,9 @@
 --
 -- The board is six squares by five, or as much of that as there is: a place may leave squares out, and put buildings on
 -- others. Distances are counted along the lines, never across a corner, and round a building, never through it.
--- One rule for a roll: a d20, what the hero adds, against the foe's Guard. 5 over is half as much again,
--- a 20 is double.
+-- One rule for a roll: a d20, what the hero adds, against the foe's Guard. 5 over is half as much again.
+-- A 20 is a critical hit: twice the harm, or the action back if there is no harm in it, and 1 Swell. A foe's is half as much again.
+-- A 1 is a critical miss, for anybody: 3 less Guard, until they have had their next turn (t.open is the round it counts in).
 local F = { W = 6, H = 5, KIND = {}, SKILL = {}, ITEM = {} }
 local floor, abs, max, min = math.floor, math.abs, math.max, math.min
 local DIR = { { 0, -1 }, { 1, 0 }, { 0, 1 }, { -1, 0 } }
@@ -167,6 +168,7 @@ function F.hurt(S, t, n, from, sort)
   t.hp = t.hp - n
   S.harm = S.harm or { 0, 0 }
   if t.side > 0 then S.harm[t.side] = S.harm[t.side] + min(n, n + t.hp) end
+  if S.tally and from then S.tally[from.id] = (S.tally[from.id] or 0) + min(n, n + t.hp) end      -- for the tests: who did it
   if t.hp > 0 then F.swell(S, t, 1); return n end
   t.hp = 0
   if t.side == 1 then
@@ -328,7 +330,7 @@ function F.first_to(S, u, name, t)
 end
 -- the squares u steps on to get to q, which came from F.reach: round friends if it is no farther, past them if it is
 function F.way(S, u, q)
-  local k, l, past = F.kind(u), {}, false
+  local k, l, past, dead = F.kind(u), {}, false, {}      -- dead: where it has been found that there is no way on
   local function go(c, r, s, h)
     if c == q.c and r == q.r and s == q.steps and h == q.harm then return true end
     if s >= q.steps then return false end
@@ -339,10 +341,11 @@ function F.way(S, u, q)
         if (not o or past and o.side == u.side and o.side > 0 or passes(S, u)) and not (g == 'salt' and k.drowned) then
           local n = s + ((g == 'brine' and not swims(S, u) and not k.flies) and 2 or 1)
           local hh = h + ((g == 'fire' and not k.flies) and 4 or 0)
-          if n <= q.steps and hh <= q.harm then
+          local id = x + 8 * (y + 8 * (n + 64 * hh))
+          if n + abs(x - q.c) + abs(y - q.r) <= q.steps and hh <= q.harm and not dead[id] then
             l[#l + 1] = { c = x, r = y }
             if go(x, y, n, hh) then return true end
-            l[#l] = nil
+            l[#l] = nil; dead[id] = true
           end
         end
       end
@@ -350,7 +353,7 @@ function F.way(S, u, q)
     return false
   end
   if go(u.c, u.r, 0, 0) then return l end
-  past = true
+  past, dead = true, {}
   return go(u.c, u.r, 0, 0) and l or {}
 end
 -- nobody can aim past one square into fog or out of it
@@ -387,6 +390,7 @@ function F.slide(S, t, dc, dr, n, by)
   end
   return went
 end
+F.arrive = arrive
 -- a barrel goes over: it rolls a square if it can, and what was in it spreads
 function F.spill(S, b, dc, dr)
   if b.empty then return end
@@ -442,7 +446,7 @@ function F.adds(u, attr) return (F.kind(u)[attr] or 0) + (F.kind(u).level or 0) 
 function F.guard(S, t)
   local r = S.round
   return F.kind(t).guard + (t.stand == r and 2 or 0) + (t.brace == r and 2 or 0) + (t.shell == r and 4 or 0) + (t.candle == r and 2 or 0) + (t.splint or 0)
-    - (t.cracked or 0) - (t.rust or 0) - (t.side == 2 and S.shown == r and 3 or 0)
+    - (t.cracked or 0) - (t.rust or 0) - (t.side == 2 and S.shown == r and 3 or 0) - (t.open == r and 3 or 0)
 end
 -- what is added besides what they are good at. s: the skill
 function F.extra(S, u, t, s)
@@ -458,7 +462,7 @@ function F.harm_of(S, u, s, t)
   local n = s.harm
   if not n then return 0 end
   if s.harm_at then n = s.harm_at(S, u, t) end
-  if s.sneak and u.hid then n = n * s.sneak end
+  if s.sneak and u.hid then n = n - s.harm + s.sneak end
   if u.aimed and not s.craft then n = n + 4 end
   if u.ox == S.round then n = n + 3 end
   if u.bear and u.bear >= S.round then n = n + 5 end
@@ -466,16 +470,21 @@ function F.harm_of(S, u, s, t)
   if t and F.has(u, 'butcher') and t.hp < t.max then n = n + 2 end
   return n
 end
+-- the least that is a critical hit with this skill
+function F.crit(_S, _u, s) return s and s.crit or 20 end
+-- somebody has thrown a 1. Yours are open while the foes have their turn, and a foe while you have yours
+function F.trips(S, u) u.open = S.round + (u.side == 2 and 1 or 0); note(S, 'open', u) end
 -- rolls, and gives the harm: 0 for a miss
 local function roll(S, u, t, s)
   local attr, harm = s.attr, F.harm_of(S, u, s, t)
   local d, a, g = F.d20(S), F.adds(u, attr) + F.extra(S, u, t, s), F.guard(S, t)
   local sure = F.sure(S, u, s)
-  local hit = sure or d == 20 or (d > 1 and d + a >= g)
+  local great = d >= F.crit(S, u, s)
+  local hit = sure or great or (d > 1 and d + a >= g)
   if t.marked and t.marked ~= u.id then F.swell(S, S.units[t.marked], 1); t.marked = nil end
   local n = 0
-  if hit then n = d == 20 and harm * 2 or (d + a >= g + 5 and floor(harm * 1.5) or harm) end
-  S.roll = { d = d, a = a, need = g, hit = hit, n = n, twenty = d == 20, sure = sure or nil, bare = not s.harm or nil }
+  if hit then n = great and harm * 2 or (d + a >= g + 5 and floor(harm * 1.5) or harm) end
+  S.roll = { d = d, a = a, need = g, hit = hit, n = n, twenty = great, sure = sure or nil, bare = not s.harm or nil, one = d == 1 and not hit or nil, sort = s.sort, u = u.id, t = t.id }
   return n
 end
 
@@ -513,6 +522,7 @@ F.drag = drag
 -- would this skill move t, if it lands? How many squares, where to, and 'shoves' or 'drags'. Nothing is changed.
 -- from: the square u would have walked to first
 function F.would(S, u, name, t, from)
+  if K[name] and K[name].would and t and t.side == 2 then return K[name].would(S, u, t, from) end
   local m = name == 'push' and { 'shoves', 1 } or K[name] and K[name].moves
   if not m or not t or not t.side or F.kind(t).take then return nil end
   if t.brace == S.round then return nil end
@@ -540,17 +550,17 @@ function F.would(S, u, name, t, from)
   if went == 0 then return nil end
   return went, land, m[1]
 end
-K.lead = { name = 'Strike', cost = 1, reach = 1, on = 'foe', attr = 'brawn', harm = 5, sort = 'blunt' }
+K.lead = { name = 'Strike', cost = 1, reach = 1, on = 'foe', attr = 'brawn', harm = 6, sort = 'blunt' }
 K.stand = { name = 'Stand', cost = 1, on = 'self', sub = 'Guard 2', after = function(S, u) u.stand = S.round; F.swell(S, u, 1); note(S, 'stands', u) end }
-K.ram = { name = 'Ram', cost = 1, reach = 1, on = 'foe', attr = 'brawn', harm = 3, sort = 'blunt', moves = { 'shoves', 2 }, after = function(S, u, t, n)
+K.ram = { name = 'Ram', cost = 1, reach = 1, on = 'foe', attr = 'brawn', harm = 4, sort = 'blunt', moves = { 'shoves', 2 }, after = function(S, u, t, n)
   if n > 0 and up(t) then local dc, dr = away(u, t); if F.slide(S, t, dc, dr, 2, u) > 0 then F.swell(S, u, 1) end end end }
-K.throw = { name = 'Throw', cost = 1, reach = 3, on = 'foe', attr = 'brawn', harm = 7, sort = 'blade', moves = { 'drags', 1 }, after = function(S, u, t, n)
+K.throw = { name = 'Throw', cost = 1, reach = 3, on = 'foe', attr = 'brawn', harm = 6, sort = 'blade', moves = { 'drags', 1 }, after = function(S, u, t, n)
   if n > 0 and up(t) and not F.kind(t).heavy and drag(S, u, t, 1) > 0 then F.swell(S, u, 1) end end }
 K.haul = { name = 'Haul', cost = 1, reach = 3, on = 'any', sub = 'No roll', moves = { 'drags', 2 }, after = function(S, u, t)
   if drag(S, u, t, F.kind(t).heavy and 1 or 2) > 0 then F.swell(S, u, 1) end end }
 K.pin = { name = 'Pin', cost = 1, reach = 2, on = 'foe', attr = 'grace', harm = 4, sort = 'blade', after = function(S, _u, t, n)
   if n > 0 and up(t) then t.trip = true; note(S, 'pinned', t) end end }
-K.lamp = { name = 'Lamp', cost = 1, reach = 2, on = 'foe', attr = 'wits', harm = 5, sort = 'fire', after = function(S, u, t, n)
+K.lamp = { name = 'Lamp', cost = 1, reach = 2, on = 'foe', attr = 'wits', harm = 6, sort = 'fire', after = function(S, u, t, n)
   if n > 0 and not u.dark and ground(S, t.c, t.r) == 'oil' and F.flame(S, t.c, t.r, u) then F.swell(S, u, 1) end end }
 K.flare = { name = 'Set light', craft = 'lamp', lit = true, cost = 1, breath = 1, reach = 4, on = 'square', sub = 'Breath 1', none = 'There is no oil or brine near enough to light.', ask = 'Light which square? Oil burns. Brine turns to fog.',
   where = function(S, q) local g = ground(S, q.c, q.r) return g == 'oil' or g == 'brine' end, after = function(S, u, q)
@@ -572,7 +582,7 @@ end }
 K.steady = { name = 'Steady', craft = 'bell', fits = function(t) return t.under or t.held or t.hp < t.max end, cost = 1, breath = 2, reach = 3, on = 'friend', sub = 'Breath 2', under = true, after = function(S, u, t)
   freed(S, t)
   local rose, was = t.under, t.hp
-  t.under = nil; t.hp = min(t.max, t.hp + 7)
+  t.under = nil; t.hp = min(t.max, t.hp + 6)
   if rose then note(S, 'rose', t) end
   F.swell(S, u, 1); note(S, 'steadied', u, t, t.hp - was) end }
 -- breakers: once a fight, with a full Swell
@@ -652,6 +662,8 @@ function F.act(S, u, name, t)
     n = roll(S, u, t, s)
     if S.roll.hit then S.roll.n = n > 0 and hurt(S, t, n, u, u.dark and 'blunt' or s.sort) or 0; S.again = nil
     else S.again = (S.gift or {})[u.id] and { u = u.id, name = name, t = t.id } or nil end
+    if S.roll.twenty then F.swell(S, u, 1); if not s.harm then u.acts = u.acts + s.cost end end
+    if S.roll.one then F.trips(S, u) end
   else S.again = nil end
   if s.on == 'foe' then u.hid = nil; if s.harm and not s.craft then u.aimed = nil end end
   if s.after and (not s.attr or n > 0 or not s.harm and S.roll.hit) then s.after(S, u, t, n) end
@@ -666,6 +678,7 @@ function F.again(S)
   if not a then return false end
   S.gift[a.u] = nil; S.again = nil
   local u = S.units[a.u]
+  u.open = nil
   u.acts = u.acts + K[a.name].cost
   return F.act(S, u, a.name, S.units[a.t])
 end
@@ -723,8 +736,10 @@ function F.speak(S, u, t, line)
   t.heard[line.n] = (t.heard[line.n] or 0) + 1
   if line.need then
     local d = F.d20(S)
-    ok = d == 20 or d >= line.need
-    S.roll = { d = d, a = F.adds(u, l.attr), need = line.need + F.adds(u, l.attr), hit = ok, n = 0, talk = true }
+    ok = d == 20 or d > 1 and d >= line.need
+    S.roll = { d = d, a = F.adds(u, l.attr), need = line.need + F.adds(u, l.attr), hit = ok, n = 0, talk = true, twenty = d == 20, one = d == 1 or nil, u = u.id, t = t.id }
+    if d == 20 then u.acts = u.acts + (l.cost or 1); F.swell(S, u, 1) end          -- a word that was just right takes no time at all
+    if d == 1 then t.heard[line.n] = t.heard[line.n] + 1 end                          -- and one that was just wrong is remembered
   else S.roll = nil end
   local f = ok and l.pass or l.fail
   if f then f(S, u, t) end
@@ -813,12 +828,16 @@ function F.blow(S, f, t, n, sort)              -- a foe strikes. Harm done, who 
   local w = F.stands_for(S, t)
   local d = F.d20(S)
   local a = F.atk(S, f)
-  n = max(1, n - (f.weak or 0))
+  n = max(1, n - (f.weak or 0) - (w.riled == S.round and 3 or 0))
   S.thrown = d                                 -- shown beside what came of it
   if F.kind(w).hush and not F.kind(f).person and not w.hushed then w.hushed = true return 0, w, w ~= t end   -- the sea's own think twice, once
+  if d == 1 then F.trips(S, f) end
   if d == 1 or (d < 20 and d + a < F.guard(S, w)) then return 0, w, w ~= t end
   if w ~= t then F.swell(S, w, 1) end
-  return hurt(S, w, d == 20 and floor(n * 1.5) or n, f, sort), w, w ~= t
+  n = hurt(S, w, d == 20 and floor(n * 1.5) or n, f, sort)
+  if w.riled == S.round and up(w) and up(f) and dist(f, w) <= 1 then F.swell(S, w, 1); note(S, 'back', w, f, hurt(S, f, 4, w, 'blunt')) end
+  if w.kite and up(f) then local by = S.units[w.kite]; w.kite = nil; note(S, 'kited', f, w, hurt(S, f, 7, by, 'storm')) end
+  return n, w, w ~= t
 end
 function F.nearest(S, f, l)
   local best, bd

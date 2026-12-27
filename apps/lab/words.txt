@@ -273,3 +273,18 @@ hall.shift	Four Night Porters have come down the beach with candles, in nightcap
 hall.lend	There is a shop at the top of the lane, with four posts outside. Mr Lend is in front of it with a stick. What he hits comes off, and he hangs it on a post, and until somebody takes it down you cannot use it. He hits harder for everything that is hanging there. Stand beside a post, tap it, and tap Take down. Nobody can reach through a house: you have to go round.
 hall.fund	The Treasurer has set up his desk at the end of a short jetty. You cannot hurt him. Whatever you do to him he enters in a book. Once it comes to 10 he charges 10 to whichever of you has the most life and still owes. If they are standing after that, they have settled. Settle all four, and he shuts the book. He will also take a bandage or a bag of salt, twice.
 hall.guests	There is a summer house in the Winter Gardens, and four Stone Guests round it who were not on the lawn yesterday. They cannot move while they are looked at. Each of you looks at the nearest one you can see, and nobody can see round a house. The dotted line shows who is looking where. Finish three turns with all four of them looked at, and they will give it up.
+# When somebody throws a 20 or a 1. {U} the one who threw it, {T} the other one
+crit.blade	It goes in as if a place had been kept for it.
+crit.blade	{U} [find|finds] the one gap there is, without having looked for it.
+crit.blunt	It is the kind of noise that brings people out of their houses.
+crit.blunt	Everybody winces, on both sides.
+crit.fire	It catches {T} exactly where anybody would have asked not to be caught.
+crit.water	All of it gets there at once, and it was a good deal.
+crit.storm	For a moment you can see right through {T}.
+crit.bare	{U} [look|looks] at both hands afterward, to see whose they are.
+crit.bare	It goes off like a thing that has been practiced for years.
+slip.any	There is one loose stone here, and {U} [stand|stands] on it.
+slip.any	It was going well, up to the end.
+slip.any	{U} [go|goes] all the way round, and [have|has] to look for {T} again.
+slip.any	It goes over {Ts} head, and {U} very nearly [go|goes] with it.
+slip.bare	{U} [forget|forgets] how it goes, halfway through.

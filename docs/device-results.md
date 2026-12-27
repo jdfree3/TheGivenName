@@ -312,3 +312,7 @@ The first page of a fight opened 14 to 19 files, one after another and some of t
 * what the next page will want is fetched while this one is being read, one file at a time (`app.ahead`, `P.ahead`)
 
 On the PC the first page of every one of the twelve fights now opens nothing, if the page before it was up for three seconds. In the story, 16 turns in 145 still had to wait for a file. If the sum is right the first page should come down to about a second. The reader has still to say so.
+
+## While he plays Stage 4 (26 December 2026, 22:18)
+
+No photo. In his words: he is going through Stage 4 and really enjoying it so far. He asked for hard play tests of every class and race, and for balance; for one more mage who hits areas and one more brawler; for all of them in the game; and for critical hits and misses, successes and failures. All of that is in Given Lab 0.7.0 and The Given Name 0.5.0, tested only on the PC. What the bots found is in [late rules](late-rules.md), under Balance.

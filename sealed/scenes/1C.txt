@@ -150,6 +150,12 @@ Hedra goes and finds her biscuit, and looks it over, and blows on it.
 ?t_lamp Your lamp has burned a small round hole in the shed door. She looks at that as well, and then she stands in front of it.
 ?t_lead Then she puts her thumb in the new dent in your shield. “That is what it is for,” says Hedra.
 ?t_bell “Two bells,” she says. “We shall never hear the last of it.”
+?t_wreck Then she looks round for you, and you are not where you were. You are behind her. “Do not do that,” says Hedra.
+?t_tide There is more wet on the quay than three of them could account for. She looks at that, and at your bucket, and moves the biscuit to the other hand.
+?t_bone Then she lets you put one of her fingers back where it was. She does not say a word. She looks at the biscuit very hard while you do it.
+?t_pilot “You shouted ‘left,’” says Hedra. She thinks it over. “It was left,” she says.
+?t_rain There is a little hail on the roof of the shed, and none anywhere else in the world. She stands and looks at it. “It is very nearly rain,” says Hedra.
+?t_fist Then she looks at your knuckles. She breaks the biscuit, and gives you the half that was on top.
 
 Jory Pask has sat down on the coil of rope with the bell in his lap, holding the clapper so that it will not make a noise. “I did not know they were behind me,” he says. “I would have shut the harbor gate.” There has not been a gate for thirty years.
 .turn 21

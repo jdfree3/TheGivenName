@@ -155,7 +155,7 @@ The drawing is kept as the path your finger took, about 1 KB, and not as a pictu
 
 ### Trades
 
-Eight trades, and one companion of each. Every trade splits into two callings at level 3. At level 5 you may take up a second trade and learn from both, slower.
+Ten trades, all of them there to be chosen from the first evening. Eight have a companion as well. Nobody else in the book is a Rainmaker or a Stevedore, which came in on 26 December 2026 because Josh asked for one more mage who hits areas and one more brawler. Every trade splits into two callings at level 3. At level 5 you may take up a second trade and learn from both, slower.
 
 | Trade | In a fight | Leans on | Callings |
 |---|---|---|---|
@@ -167,6 +167,8 @@ Eight trades, and one companion of each. Every trade splits into two callings at
 | Tidecaller | Floods, heals, drags the ground about | Wits, Nerve | Spring Tide, Neap |
 | Bonesetter | Mends, breaks, borrows strength from animals | Brawn, Wits | Surgeon, Butcher |
 | Pilot | Moves friends, spoils plans, spends others’ actions well | Wits, Voice | Navigator, Press Gang |
+| Rainmaker | Lightning that jumps, hail on five squares, wind that clears a space. Everything but rain | Nerve, Grace | Lightning Rod, Weatherglass |
+| Stevedore | Hits the same foe harder each time, throws people over a shoulder, dares the rest to come on | Brawn, Voice | Bare Knuckle, Crane |
 
 ### Numbers
 
@@ -174,7 +176,7 @@ Eight trades, and one companion of each. Every trade splits into two callings at
 
 - **Knacks:** Haul, Menace, Sneak, Tinker, Notice, Lore, Endure, Handle, Persuade, Deceive. Ranks 0 to 4.
 
-- **Life:** 10, plus 2 for each point of Brawn, plus 2 for each level. Breakwaters have 4 more.
+- **Life:** 10, plus 2 for each point of Brawn, plus 2 for each level. Breakwaters and Stevedores have 4 more, Bonesetters and Wreckers 3 more.
 
 - **Guard:** 9, plus Grace, plus armor.
 
@@ -192,10 +194,16 @@ One roll does everything: **a d20, plus an attribute, plus a knack, plus help, a
 
 | Difficulty | Number | With 4 to add | With 8 to add | With 12 to add |
 |---|---|---|---|---|
-| Easy | 8 | 17 in 20 | 20 in 20 | 20 in 20 |
-| Fair | 12 | 13 in 20 | 17 in 20 | 20 in 20 |
+| Easy | 8 | 17 in 20 | 19 in 20 | 19 in 20 |
+| Fair | 12 | 13 in 20 | 17 in 20 | 19 in 20 |
 | Hard | 16 | 9 in 20 | 13 in 20 | 17 in 20 |
 | Cruel | 20 | 5 in 20 | 9 in 20 | 13 in 20 |
+
+- **A 20 is a critical success.** It always does, whatever the number was, and brings a penny with it, three at most.
+
+- **A 1 is a critical failure.** It never does, and costs 2 Life, though never the last of it. It can still be thrown again.
+
+- **Each has a line of its own** on the page with the die, written for that throw and no other.
 
 - **Help** is 1 for a companion with the right trade beside you, 1 for the right tool, and up to 2 for the regard of the person you are talking to.
 
@@ -219,7 +227,7 @@ Four of you fight on a board of up to six squares by five. It is seen from a cor
 
 3. Over each foe a label shows its **intent**: who it will go for and how hard. Hiding, shoving, taunting and killing all change it.
 
-4. To hit: d20, plus the attribute, plus half your level, against the foe’s Guard. Beat it by 5 for half as much again. A 20 doubles it. Weapons do fixed harm, so there is no second roll.
+4. To hit: d20, plus the attribute, plus half your level, against the foe’s Guard. Beat it by 5 for half as much again. Weapons do fixed harm, so there is no second roll. A 20 is a critical hit: twice the harm and 1 Swell. If there was no harm in it to double, the action comes back. A 1 is a critical miss, and whoever threw it is off balance, 3 easier to hit until the other side has had its turn. The same goes for the foes, except that their 20 is half as much again. Some skills are critical sooner: a Knife on an 18, a Haymaker on a 17.
 
 5. Whoever is to act looks out from the lower left, beside the board. Tap the portrait to read about them. The others wait along the foot of the page, each with a mask and a name.
 
@@ -347,7 +355,7 @@ In Act Three it starts to rain. Water becomes worthless in a week, and salt, whi
 
 ## The party
 
-There are eight companions, one for each trade. Four fight at a time, you included. The rest stay at camp and have a life there.
+There are eight companions, one for each of the first eight trades. Four fight at a time, you included. The rest stay at camp and have a life there.
 
 - **Regard** runs from minus 5 to 5 for each companion, and also between each pair of them. You are never shown the number. You see it in what they call you, where they sit and whether they save you the crust.
 
@@ -392,7 +400,7 @@ You can move between the first three at any camp. Separate switches cover larger
 
 ### Reasons to play again
 
-There are eight endings, six peoples that change how scenes run, eight trades, two sides to most big quests, and a chart that floods in the order you let it. Finishing once opens **The Sea Remembers**: a new telling where three people half recognize you.
+There are eight endings, six peoples that change how scenes run, ten trades, two sides to most big quests, and a chart that floods in the order you let it. Finishing once opens **The Sea Remembers**: a new telling where three people half recognize you.
 
 ## Screens and look
 

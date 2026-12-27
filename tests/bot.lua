@@ -141,7 +141,75 @@ local function novice(S, S2)
     end
   end
 end
+-- somebody who thinks: one person after another, everything they could do now, weighed by the real odds and not by trying it a few
+-- times. About six times as fast as 'good', and nearly as good. For tests/tourney.py
+local function weigh(S, u, o)                  -- what doing this comes to, on average
+  local s = F.SKILL[o.name]
+  local a = { nil, nil }
+  local function go(d)
+    local T = copy(S)
+    T.rnd = { 7, 11, 13 }
+    if d then T.force = { d } end
+    a[1], a[2] = T, T.units[u.id]
+    for i = 3, #o.a do local x = o.a[i]; a[i] = (type(x) == 'table' and x.id and T.units[x.id]) or x end
+    o.fn(table.unpack(a, 1, #o.a))
+    T.force = nil
+    return value(T), T
+  end
+  local need
+  if s and s.attr and not s.breaker then need = F.need(S, u, o.a[4], s.attr, s) elseif o.name == 'speak' then need = o.a[4].need end
+  if not need or need <= 1 then local v, T = go(need and 10 or nil); return v, T end
+  local miss, twenty, well = (need - 1) / 20, 1 / 20, s and s.harm and math.max(0, 19 - (need + 5) + 1) / 20 or 0
+  local plain = 1 - miss - twenty - well
+  local v = 0
+  if miss > 0.05 then v = v + (miss - 0.05) * go(math.min(need - 1, 19) > 1 and need - 1 or 2) end
+  v = v + 0.05 * go(1) + twenty * go(20)
+  if plain > 0 then v = v + plain * go(need) end
+  if well > 0 then v = v + well * go(math.min(19, need + 5)) end
+  return v
+end
+local function able(S, S2)
+  local l = F.heroes(S)
+  for i = #l, 2, -1 do local j = rnd(S2, i); l[i], l[j] = l[j], l[i] end      -- in no particular order
+  local again = true
+  for _ = 1, 3 do
+    if not again or S.over then return end
+    again = false
+    for _i, u in ipairs(l) do
+      local tries = 0
+      while not S.over and up(u) and u.acts > 0 and tries < 6 do
+        tries = tries + 1
+        local base, best = value(S), nil
+        local bv = base + 0.3
+        local first = F.SKILL[F.kind(u).does[1]]
+        local g = F.nearest(S, u, F.foes(S))
+        for _j, o in ipairs(options(S, u)) do
+          if not (o.name == 'cover') then
+            local v, T = weigh(S, u, o)
+            if o.name == 'move' and T then
+              local w = T.units[u.id]
+              if up(w) then
+                local f = F.nearest(T, w, F.foes(T))
+                if f and w.acts > 0 and F.can(T, w, F.kind(w).does[1], f) and not F.can(S, u, F.kind(u).does[1], S.units[f.id]) then v = v + (first.harm or 4) * F.odds(T, w, f, first.attr, first) / 20 * 0.9 end
+                if g and dist(u, g) > first.reach then v = v + (dist(u, g) - dist(w, T.units[g.id])) * 0.9 end
+              end
+            end
+            v = v + 1.1 * (F.SKILL[o.name] and F.SKILL[o.name].cost or 1) + rnd(S2, 100) / 400
+            if v > bv then best, bv = o, v end
+          end
+        end
+        if not best then break end
+        again = true
+        B.taps = B.taps + (best.name == 'move' and 1 or best.name == 'speak' and 3 or (F.ITEM[best.name] and 3) or 1.5)
+        B.used[best.name] = (B.used[best.name] or 0) + 1
+        if B.who then local k = u.kind .. '.' .. best.name; B.who[k] = (B.who[k] or 0) + 1 end
+        best.fn(table.unpack(best.a))
+      end
+    end
+  end
+end
 local function play_turn(S, style, S2)
+  if style == 'able' then return able(S, S2) end
   if style == 'novice' then return novice(S, S2) end
   local guard = 0
   while not S.over and guard < 40 do
@@ -197,6 +265,7 @@ function B.play(def, depth, seed, style, party, dress)
   if dress then dress() end
   local S = F.new(def, depth, seed, party)
   local S2 = { x = seed % 30000 + 3 }
+  if B.tally then S.tally = {} end
   B.taps, B.used, B.events = 0, {}, 0
   while not S.over and S.round < 25 do
     play_turn(S, style, S2)

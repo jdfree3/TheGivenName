@@ -5,20 +5,20 @@ local K = F.KIND
 -- level 3. Life 10 + 2 Brawn + 2 a level, Guard 9 + Grace + armor
 K.you = { side = 1, fig = 20, name = 'you', title = 'You', trade = 'Bellringer', level = 3, brawn = 3, grace = 2, wits = 3, nerve = 4, voice = 4,
   life = 22, guard = 14, move = 3, breath = 7, does = { 'bell', 'toll', 'steady' }, breaker = 'peal',
-  about = 'Bell: 5 harm and a shove. Toll: foes standing in brine lose their turn. Steady: 7 life back, or up from under.',
-  rest = 'Toll: foes standing in brine lose their turn. Steady: 7 life back, or up from under.' }
+  about = 'Bell: 5 harm and a shove. Toll: foes standing in brine lose their turn. Steady: 6 life back, or up from under.',
+  rest = 'Toll: foes standing in brine lose their turn. Steady: 6 life back, or up from under.' }
 K.tam = { side = 1, fig = 1, name = 'Tam', title = 'Tam', trade = 'Harpooner', level = 3, brawn = 5, grace = 4, wits = 2, nerve = 2, voice = 3,
   life = 26, guard = 15, move = 3, gift = true, does = { 'throw', 'haul', 'pin' }, breaker = 'line',
-  about = 'Throw: 7 harm from 3 squares, and they come one nearer. Haul: drag anybody 2 squares. Pin: 4 harm, and they cannot walk.',
+  about = 'Throw: 6 harm from 3 squares, and they come one nearer. Haul: drag anybody 2 squares. Pin: 4 harm, and they cannot walk.',
   rest = 'Haul: drag anybody 2 squares. Pin: 4 harm, and they cannot walk.' }
 K.tallow = { side = 1, fig = 2, name = 'Mrs Tallow', title = 'Mrs Tallow', trade = 'Lampwright', level = 3, brawn = 2, grace = 3, wits = 5, nerve = 4, voice = 2,
   life = 20, guard = 14, move = 3, breath = 7, lamp = true, does = { 'lamp', 'flare', 'leave' }, breaker = 'day',
-  about = 'Lamp: 5 harm from 2 squares, and it lights oil. Set light: burn a pool, or fog one. Night light: a friend who falls gets up.',
+  about = 'Lamp: 6 harm from 2 squares, and it lights oil. Set light: burn a pool, or fog one. Night light: a friend who falls gets up.',
   rest = 'Set light: burn a pool, or fog one. Night light: a friend who falls gets up.' }
 K.copy = { side = 1, fig = 3, name = 'Fair Copy', title = 'Fair Copy', trade = 'Breakwater', level = 3, brawn = 5, grace = 2, wits = 2, nerve = 4, voice = 3,
   life = 30, guard = 16, move = 3, oak = true, does = { 'lead', 'stand', 'ram' }, breaker = 'no',
-  about = 'Strike: 5 harm. Stand: take the blows meant for your neighbors. Ram: 3 harm, and they go 2 squares.',
-  rest = 'Stand: take the blows meant for your neighbors. Ram: 3 harm, and they go 2 squares.' }
+  about = 'Strike: 6 harm. Stand: take the blows meant for your neighbors. Ram: 4 harm, and they go 2 squares.',
+  rest = 'Stand: take the blows meant for your neighbors. Ram: 4 harm, and they go 2 squares.' }
 local C = { party = { 'you', 'tam', 'tallow', 'copy' } }
 C.fights = {
   low = { id = 'low', title = 'The Low Landing',
@@ -45,7 +45,11 @@ C.PEOPLE = {
   purl = { fig = 26, name = 'Ensign Purl', title = 'Ensign Purl', trade = 'pilot', way = 'navigator', second = 'wreck', school = 'bell' },
 }
 C.FRIENDS = { { 'tam', 'tallow', 'copy' }, { 'loosely', 'spill', 'tuck' }, { 'purl', 'tuck', 'copy' }, { 'spill', 'purl', 'tam' }, { 'loosely', 'tallow', 'purl' }, Five.THREE }      -- the sixth is whoever was chosen at the fire
-C.TRADES = { 'lead', 'harpoon', 'wreck', 'lamp', 'bell', 'tide', 'bone', 'pilot' }
+C.TRADES = { 'lead', 'harpoon', 'wreck', 'lamp', 'bell', 'tide', 'bone', 'pilot', 'rain', 'fist' }
+-- what you are made of. The hall tries them all: people.lua has the rules
+C.PEOPLES = { 'coast', 'selk', 'oak', 'drowned', 'benthe', 'hermit' }
+C.KINDS = { coast = { 'Coastfolk', 'A bad roll again, once a fight' }, selk = { 'Selk', 'Swims, and mends in brine' }, oak = { 'Figurehead', 'Blades 2 less, fire 4 more' },
+  drowned = { 'Drowned', 'Swims, and is missed once' }, benthe = { 'Benthe', 'Fog and dark hide nobody' }, hermit = { 'Hermit', 'Guard 2 more, Life 4 less' } }
 C.LEVELS = { 1, 3, 6, 10 }
 C.SCHOOLS = { 'lamp', 'bell', 'brine', 'bone' }
 -- everybody as the hall has them. o: trade, way, school, level, all, friends, salt, and home: what each one who has walked home left behind
@@ -54,7 +58,7 @@ function C.drill(o)
     local q = {}
     for k, v in pairs(p) do q[k] = v end
     q.level, q.all, q.gone = o.level, o.all, (o.home or {})[kind]
-    if me then q.salt = o.salt; q.trade, q.way, q.school, q.second = o.trade, o.way, o.school, o.trade == 'bell' and 'harpoon' or 'bell' end
+    if me then q.salt = o.salt; q.people = o.people or q.people; q.trade, q.way, q.school, q.second = o.trade, o.way, o.school, o.trade == 'bell' and 'harpoon' or 'bell' end
     return P.make(kind, q)
   end
   one('you', C.PEOPLE.you, true)

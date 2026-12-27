@@ -368,7 +368,8 @@ def hall(n):
                 G.mode = 'more'; G.list_of = None; A.H.refresh(True); h.run(1500)
                 q = min((q for q in A.U.hits.values() if q[3] == 480 and q[2] > 480), key=lambda q: q[2]); acts = G.S.units[G.sel].acts; called = dict(G.S.called or {}); u = G.S.units[G.sel]
                 h.answer(word); costs.append((h.cost(lambda: h.tap(200, int(q[2] + q[4] / 2))), 'aloud', H.fight)); h.trouble(); h.shot(); assert h.kb[0] == 'Say which name?' and (G.mode == 'act' and G.say or G.mode in ('told', 'last') and G.told), (h.kb, G.mode, G.say, G.told, word, A.screen(), u.acts, acts)
-                came = acts - u.acts; assert came in (0, 1) and (dict(G.S.called or {}) == called or came) and (G.mode != 'act' or not came), (word, came, G.mode, G.say); said[word] = said.get(word, 0) + came
+                came = acts - u.acts if A.F.up(u) else 1; came = 1 if came == 2 and word.lower().startswith('cold') and not u.acts else came      # frozen where they stood
+                assert came in (0, 1) and (dict(G.S.called or {}) == called or came) and (G.mode != 'act' or not came), (word, came, acts, u.acts, u.hp, u.under, u.gone, G.mode, G.say, G.told, G.S.over); said[word] = said.get(word, 0) + came
                 if G.mode == 'told': press(h, -1); assert G.mode == 'act'
                 if word == 'cold hariet' and H.depth > 2: assert not came
                 if G.lost: LOST.add((True, G.lost)); G.lost = None
@@ -424,8 +425,8 @@ def five():
     p.c, p.r, p.knows = 0, 1, True; at = (you.c, you.r); you.hp -= 6; hp = you.hp
     assert 'and will not miss' in A.W.means(S, p, F.intent(S, p)), A.W.means(S, p, F.intent(S, p))
     F.their_turn(S); assert you.gone == 'off' and p.side == 3 and (p.c, p.r) == at and not S.over
-    w = by(S, 'wrecker')[0]; w.c, w.r, life = 1, 2, w.hp; S.units[4].c = 3; words_ = show(); assert 'standing in' in words_
-    F.their_turn(S); assert not you.gone and p.side == 2 and p.signs and you.hp >= hp and w.hp == life - 8 and (you.c, you.r) == at and you.acts == 2, (you.gone, w.hp, life)
+    w = by(S, 'wrecker')[0]; w.c, w.r = 1, 2; S.units[4].c = 3; S.units[3].hp = S.units[3].max; all_ = lambda: {u.id: u.hp for u in S.units.values() if u.side in (2, 3)}; life = all_(); words_ = show(); assert 'standing in' in words_
+    F.their_turn(S); assert not you.gone and p.side == 2 and p.signs and you.hp >= hp and sum(life[k] - v == 8 for k, v in all_().items()) == 1 and (you.c, you.r) == at and you.acts == 2, (you.gone, all_(), life)
     q = next(l for l in F.lines(S, you, p).values() if 'hurt' in l.l.text) if F.dist(you, p) <= 2 else None
     p.c, p.r = 0, 1; S.units[2].c, S.units[2].r = 5, 0; you.acts = 2
     lines = {l.l.text: l for l in F.lines(S, you, p).values()}; assert len(lines) == 5, list(lines)

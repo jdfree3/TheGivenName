@@ -13,7 +13,7 @@ import packer, scenes, shrink
 build, SEALED = Path(sys.argv[1]), ROOT / 'sealed/data'
 (build / 'data').mkdir(exist_ok=True)
 packer.engine(build)
-for p in ('trades.lua', 'people.lua', 'boss.lua'):                 # the late rules, still in the Lab. They come in with Stage 5
+for p in ('people.lua', 'boss.lua'):                 # the later rules, still in the Lab. They come in with Stage 5
     (build / 'src' / p).unlink()
 for src, name in (('1', 'cast'), ('2', 'day'), ('3', 'yard')):
     (build / 'src' / (name + '.lua')).write_text((SEALED / (src + '.lua')).read_text())
@@ -25,6 +25,7 @@ packer.look_art(pk, sorted(n[1:] for n in called), sorted(set(re.findall(r"(\w+)
 packer.mask_props(pk)
 packer.words(build, ROOT / 'apps/lab/words.txt')
 packer.terms(build)
+fated = packer.fate(build, SEALED / 'fate.txt')
 sc = scenes.load()
 want = {'title', 'dieb'} | {k + str(i) for k in ('mf', 'ml', 'mu', 'md') for i in range(4)}
 want |= set(re.findall(r"(?:pic =|return) '([a-z]\w+)'", day)) | set(re.findall(r"'(f\w+)'", re.search(r'D\.faces = (.*)', day)[1])) | set(re.findall(r"D\.chart.* = '(\w+)', '(\w+)'", day)[0])

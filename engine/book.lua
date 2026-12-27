@@ -12,7 +12,7 @@ function B.fresh()
   return { at = B.start, leaf = 1, name = '', mark = '', eyes = 4, prop = 0, ink = '', flags = {}, hist = {}, trail = {}, secs = 0, times = {}, roll = 0, plus = 0, need = 0 }
 end
 -- plain: no bone. clear: an empty white or black frame before a new page, against shadows of the last one
-B.set = { lessons = true, codes = true, live = false, size = 'medium', quotes = 'auto', plain = false, clear = 'none', steps = false }
+B.set = { lessons = true, codes = true, live = false, size = 'medium', quotes = 'auto', plain = false, clear = 'none', steps = false, slot = 1 }
 
 local function words(t) local o = {}; for k, v in pairs(t) do o[#o + 1] = k .. ':' .. tostring(v) end table.sort(o); return table.concat(o, ',') end
 local function clean(s) return (tostring(s or ''):gsub('[%c]', ' ')) end
@@ -42,32 +42,41 @@ function B.load_text(t)
 end
 -- two copies in turn, so that a write that is cut short never costs more than the last page
 local copy = 1
+-- more than one telling can be kept: the first has the names it always had. settings.txt says which one is open
+function B.file(name, slot) slot = slot or B.set.slot; return name .. (slot > 1 and '_' .. slot or '') .. '.txt' end
 function B.save()
   if not B.S then return end
   local t = B.save_text()
   B.save_size = #t
   copy = 3 - copy
   B.stamp = (B.stamp or 0) + 1
-  kit.write('save' .. copy .. '.txt', 'n=' .. B.stamp .. '\n' .. t)
+  kit.write(B.file('save' .. copy), 'n=' .. B.stamp .. '\n' .. t)
 end
-function B.load()
-  local best, bn
+function B.peek(slot)                          -- the newer of the two copies, without opening it
+  local best, bn, at
   for i = 1, 2 do
-    local t = kit.read('save' .. i .. '.txt')
+    local t = kit.read(B.file('save' .. i, slot))
     local s = t and B.load_text(t)
     local n = s and tonumber(kit.kv(t).n) or 0
-    if s and (not bn or n > bn) then best, bn, copy = s, n, i end
+    if s and (not bn or n > bn) then best, bn, at = s, n, i end
   end
+  return best, bn, at
+end
+function B.drop(slot) for i = 1, 2 do kit.write(B.file('save' .. i, slot), 'none') end end
+function B.load()
+  local best, bn, at = B.peek(B.set.slot)
+  copy = at or copy
   B.S, B.stamp = best, bn or 0
   return best ~= nil
 end
 function B.save_set()
   local s = B.set
-  kit.write('settings.txt', table.concat({ 'lessons=' .. (s.lessons and 1 or 0), 'codes=' .. (s.codes and 1 or 0), 'live=' .. (s.live and 1 or 0), 'plain=' .. (s.plain and 1 or 0), 'steps=' .. (s.steps and 1 or 0), 'clear=' .. s.clear, 'size=' .. s.size, 'quotes=' .. s.quotes }, '\n') .. '\n')
+  kit.write('settings.txt', table.concat({ 'slot=' .. s.slot, 'lessons=' .. (s.lessons and 1 or 0), 'codes=' .. (s.codes and 1 or 0), 'live=' .. (s.live and 1 or 0), 'plain=' .. (s.plain and 1 or 0), 'steps=' .. (s.steps and 1 or 0), 'clear=' .. s.clear, 'size=' .. s.size, 'quotes=' .. s.quotes }, '\n') .. '\n')
 end
 function B.load_set()
   local k, s = kit.kv(kit.read('settings.txt')), B.set
   for _i, n in ipairs({ 'lessons', 'codes', 'live', 'plain', 'steps' }) do if k[n] then s[n] = k[n] == '1' end end
+  s.slot = tonumber(k.slot) or 1
   if k.size == 'medium' or k.size == 'small' then s.size = k.size end
   if k.clear == 'white' or k.clear == 'black' then s.clear = k.clear end
   if k.quotes == 'curly' or k.quotes == 'plain' then s.quotes = k.quotes end

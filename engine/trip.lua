@@ -287,7 +287,7 @@ function T.sum(c)
   if T.S.wound.you then add('A wound', -1) end
   return n, parts
 end
-function T.odds(c) local n = T.sum(c); return max(1, min(20, 21 - (c.need - n))) end
+function T.odds(c) local n = T.sum(c); return 21 - max(2, min(20, c.need - n)) end
 function T.how_hard(need) for _i, h in ipairs(HARD) do if need < h[1] then return h[2] end end end
 B.hook.odds = function(c) return '(' .. T.cap(c.attr) .. ', ' .. T.how_hard(c.need) .. '. ' .. T.odds(c) .. ' in 20)' end
 

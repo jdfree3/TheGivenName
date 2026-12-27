@@ -359,7 +359,7 @@ def all_is_said(h):
     up = [u for u in G.S.units.values() if u.side and u.side > 0 and not u.gone]
     mine = max([u for u in up if u.side == 1 and u.kind != 'you'], key=lambda u: len(W.name(u)))
     foe = max([u for u in up if u.side == 2] or up, key=lambda u: len(W.name(u)))
-    texts = sorted({fill(W, t, G.S, mine, foe) for k, q in W.bank.items() for t in q.values() if k.split('.')[0] in ('say', 'aloud', 'truth')})
+    texts = sorted({fill(W, t, G.S, mine, foe) for k, q in W.bank.items() for t in q.values() if k.split('.')[0] in ('say', 'aloud', 'truth', 'crit', 'slip')})
     long, most, look = 0, 1, G.S.look
     for size in ('small', 'medium', 'large'):
         U.set_size(size)

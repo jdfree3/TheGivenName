@@ -21,26 +21,29 @@ t.oil	Oil		Anybody shoved on to it slides a square further. Any flame sets the w
 t.opened	Opened up		Their Guard is 2 less for the rest of the fight. It can be done to them twice.
 t.pinned	Pinned		They cannot walk on their next turn. They can still strike from where they are.
 t.reach	Reach		How many squares away it works. Count along the lines, never across a corner.
-t.roll	Roll		A die with 20 sides, and what you add to it. 5 more than you needed is half as much harm again. A 20 always hits, and is double. A 1 always misses.
+t.roll	Roll		A die with 20 sides, and what you add to it. 5 more than you needed is half as much harm again.
+t.critical	Critical hit		A 20 on the die. It always lands, and does twice the harm. If there was no harm in it, it costs no action. Either way it is 1 Swell. Something said to a foe can be critical too.
+t.slip	Critical miss		A 1 on the die. It always misses, and leaves whoever threw it off balance. Something said with a 1 is 6 harder to say to them again, and not 3.
+t.balance	Off balance		3 easier to hit, until the other side has had its next turn.
 t.salt	Salt		The drowned will not cross it. It puts out fire, and it stays down for the whole fight.
 t.shoved	Shoved		Sent back in a straight line. Anybody who meets something solid stops there, and both take 3. It breaks any hold.
 t.swell	Swell		It fills to 6: 1 whenever you are hurt, 2 when a friend goes under, and more from some of your skills. A full one pays for the last of your four skills, once a fight.
-t.theirs	Their rolls		A die with 20 sides, and what they add to it, against your Guard. A 20 always hits, and is half as much harm again. A 1 always misses.
+t.theirs	Their rolls		A die with 20 sides, and what they add to it, against your Guard. A 20 is critical: it always hits, and does half as much harm again. A 1 always misses, and leaves them off balance.
 t.under	Under		Off their feet, with 3 rounds left. A bandage gets them up, and so does Steady. After that they are out of this fight.
 t.poorly	Poorly		At less than half of their Life.
 t.walkfirst	Walk first		It does not reach from where you stand. The first tap shows the way you would go, and where you would stop. The second tap walks there and does it, and that is both of your actions.
-s.lead	Strike	roll,guard,harm	5 harm to somebody beside you. There is nothing else to it, which is what people like about it.
+s.lead	Strike	roll,guard,harm	6 harm to somebody beside you. There is nothing else to it, which is what people like about it.
 s.stand	Stand	guard,swell	Until your next turn you have 2 more Guard, and a blow meant for a friend beside you falls on you instead. Being called, squeezed or burned is not a blow. 1 Swell, and 1 more for each blow you take for somebody else.
-s.ram	Ram	shoved,roll,swell	3 harm to somebody beside you. If it lands, they are shoved 2 squares. 1 Swell if they move.
-s.throw	Throw	dragged,reach,roll,heavy,swell	7 harm from up to 3 squares away. If it lands, the line comes back with them on it, and they are dragged 1 square. 1 Swell if they move.
+s.ram	Ram	shoved,roll,swell	4 harm to somebody beside you. If it lands, they are shoved 2 squares. 1 Swell if they move.
+s.throw	Throw	dragged,reach,roll,heavy,swell	6 harm from up to 3 squares away. If it lands, the line comes back with them on it, and they are dragged 1 square. 1 Swell if they move.
 s.haul	Haul	dragged,reach,heavy,swell	Anybody up to 3 squares away, friend or foe, is dragged 2 squares. There is no roll, and no harm in it. It works on a barrel. 1 Swell if they move.
 s.pin	Pin	pinned,reach,roll	4 harm from up to 2 squares away. If it lands, they are pinned.
-s.lamp	Lamp	oil,fire,roll,swell,covered	5 harm from up to 2 squares away. If it lands on somebody standing in oil, the oil goes up. 1 Swell when it does.
+s.lamp	Lamp	oil,fire,roll,swell,covered	6 harm from up to 2 squares away. If it lands on somebody standing in oil, the oil goes up. 1 Swell when it does.
 s.flare	Set light	oil,brine,fire,fog,swell,covered	Lights any square of oil or brine up to 4 squares away. Oil burns. Brine goes up as fog. No roll, and nobody has to be standing there. 2 Swell.
 s.leave	Night light	under,breath,swell	Leaves a light on for you, or for a friend up to 3 squares away. The next time they would go under they get up again at once, with 1 Life, and the light goes out. 1 Swell.
 s.bell	Bell	shoved,roll,heavy,swell	5 harm to somebody beside you. If it lands, they are shoved 1 square. 1 Swell if they move.
 s.toll	Toll	dazed,brine,fog,breath,swell	Every foe standing in brine is dazed, however far away. All the fog on the board settles at once. 1 Swell if anybody was dazed by it.
-s.steady	Steady	under,held,breath,swell	7 Life back for you, or for a friend up to 3 squares away. It gets them up if they are under, and out of anything that is holding them. It works on oak. 1 Swell.
+s.steady	Steady	under,held,breath,swell	6 Life back for you, or for a friend up to 3 squares away. It gets them up if they are under, and out of anything that is holding them. It works on oak. 1 Swell.
 s.hew	Hew	opened,roll,guard	6 harm to somebody beside you. If it lands, they are opened up.
 s.trip	Trip	pinned,reach,roll	4 harm from up to 2 squares away. If it lands, they are pinned.
 s.cut	Cut	action,roll,harm	4 harm to somebody beside you. The first one to land each turn gives you the action back.
@@ -91,22 +94,30 @@ t.afraid	Afraid		On their next turn they get as far away as they can, and do not
 t.ward	Warded		Harm comes off the ward before it comes off them. Fire counts, and so does anything else.
 t.deep	Deep craft		It costs 1 Salt. Salt is what the sea leaves in you. At 4 all your craft is 1 better, and at 8 it is 2 better. Not everybody will like to see it.
 t.gated	Gate		No foe can step on to a square beside whoever holds it. Those who are there already can stay.
-s.knife	Knife	hidden,roll,harm	4 harm to somebody beside you. From hiding it cannot miss, and it is 12. That is 1 Swell.
+s.knife	Knife	hidden,roll,harm	6 harm to somebody beside you. It is critical on an 18 or better. From hiding it cannot miss, and it is 12. That is 1 Swell.
 s.hide	Hide	hidden,swell	You cannot do it with a foe beside you, or while you are held. 1 Swell.
 s.lie	Lie	fooled,roll,swell	Tell a foe something about a friend of theirs, from up to 4 squares away. If it is believed, they are fooled. Nobody hears more than one from you in a fight. 1 Swell.
 s.lights	Lights out	hidden,held,fire,swell	All of you are hidden, wherever you are. Nobody is held any more, and every fire goes out.
-s.douse	Douse	brine,roll,swell	4 harm from up to 3 squares away. If it lands, the square they are on is brine. It puts out fire, and it puts out a link. 1 Swell if the square was dry.
+s.douse	Douse	brine,roll,swell	5 harm from up to 3 squares away. If it lands, the square they are on is brine. It puts out fire, and it puts out a link. 1 Swell if the square was dry.
 s.flood	Flood	brine,breath,swell	Brine on any square up to 4 squares away, and on the four round it. It stays for the whole fight. No roll. 1 Swell.
 s.borrow	Borrow	under,breath,swell	8 Life back for you, or for a friend up to 4 squares away. Then somebody else on the board, friend or foe, loses 4. You do not choose who. It works on oak. 1 Swell.
 s.high	High water	brine,shoved,swell	Every dry square is brine for 2 rounds, and every foe is swept 2 squares away from you, heavy or not.
-s.crack	Crack	weakened,roll,swell	4 harm to somebody beside you. If it lands, they are weakened by 3. It can be done to them twice. 1 Swell each time.
+s.crack	Crack	weakened,roll,swell	5 harm to somebody beside you. If it lands, they are weakened by 3. It can be done to them twice. 1 Swell each time.
 s.setit	Set	limps,under,held,oak,breath,swell	You, or a friend beside you, have all your Life back, whatever has happened to it. Whoever it is limps for the rest of the fight. No use to oak. 1 Swell.
 s.ox	Ox	harm,breath,swell	You, or a friend up to 4 squares away, do 3 more harm with everything that lands, until your next turn. 1 Swell.
 s.bones	All the bones	weakened,limps,dazed,opened,swell	10 harm to one foe up to 2 squares away, with no roll. It is dazed, it limps, it is weakened by 6, and it is 4 easier to hit.
-s.hook	Boathook	marked,roll,swell	4 harm from up to 2 squares away. If it lands, they are hooked. 1 Swell when a friend makes use of it.
+s.hook	Boathook	marked,roll,swell	5 harm from up to 2 squares away. If it lands, they are hooked. 1 Swell when a friend makes use of it.
 s.order	Order	action,swell	A friend up to 5 squares away has one more action this turn. The same friend cannot be given two. 1 Swell.
 s.belay	Belay	spoiled,roll,swell	From up to 4 squares away. If it takes, what a foe was about to do is spoiled. It is 3 harder on the same foe each time. 1 Swell.
 s.hands	All hands	action,swell	Everybody has one more action. Until the end of this turn, everything any of you tries is 3 easier.
+s.spark	Spark	roll,brine,swell	4 harm from up to 3 squares away. If it lands, it jumps to every other foe beside them, for 2. If they are standing in brine it jumps to everybody else in that pool as well, friend or foe. 1 Swell if it jumps.
+s.hail	Hail	breath,swell	5 harm on any square up to 4 squares away, and on the four round it. It falls on friends as well. No roll. 1 Swell if a foe is under it.
+s.squall	Squall	shoved,breath,swell	Every foe within 2 squares is shoved 2 squares away from you. No roll. 1 Swell.
+s.weather	All but rain	harm,swell	7 harm to every foe, wherever they are. No roll.
+s.fist	Fist	roll,harm,swell	5 harm to somebody beside you. If your last Fist landed on the same one it is 7, and if the last two did it is 9. 1 Swell each time after the first.
+s.heave	Heave	pinned,roll,heavy,swell	4 harm to somebody beside you. If it lands they go over your shoulder, come down as much as 2 squares behind you, and are pinned. No use on anybody heavy. 1 Swell.
+s.comeon	Come on	swell,harm	On their next turn every foe within 3 squares goes for you. Until your next turn their blows do you 3 less harm, and whoever is beside you when they land one takes 4 back. 1 Swell.
+s.unload	Unload	harm,swell	Six blows of 4 harm, shared out among the foes within 2 squares of you, the nearest first. No roll.
 s.brace	Brace	guard,held,shoved,dragged	You, or a friend beside you, have 2 more Guard until your next turn, and cannot be shoved or dragged. It breaks any hold.
 s.gate	Gate	gated	Until your next turn you hold the gate.
 s.charge	Charge	shoved,roll	4 harm to a foe up to 4 squares away. You run at them first, and stop beside them, so there has to be a way there. If it lands, they are shoved 1 square.
@@ -137,6 +148,14 @@ s.joint	Joint	limps,roll	5 harm to somebody beside you. If it lands, they limp.
 s.cleave	Cleave	roll,harm	5 harm to somebody beside you. If it lands, it goes on into one more foe who is beside you, for the same.
 s.change	Change places	held,reach	You and a friend up to 5 squares away are each where the other was. Not if either of you is held.
 s.eye	Weather eye	theirs	Until your next turn all their rolls are 3 worse.
+s.fork	Fork	harm,breath	5 harm to the three foes nearest to you, if they are within 4 squares. No roll.
+s.kite	Kite	harm,breath	You, or a friend up to 3 squares away, are given the string to hold. The next foe to land a blow on whoever has it takes 7.
+s.snap	Cold snap	pinned,weakened,breath	Any square up to 4 squares away, and the four round it. Every foe there takes 2, is pinned, and is weakened by 3. No roll.
+s.fish	Fish	dazed,breath	It rains fish on any square up to 5 squares away, and on everything within 2 squares of it. Every foe there is dazed. Every friend there has 4 Life back. Once a fight.
+s.haymaker	Haymaker	roll,action	11 harm to somebody beside you. It is critical on a 17 or better. It takes both of your actions.
+s.butt	Headbutt	dazed,roll	4 harm to somebody beside you. If it lands they are dazed, and you lose 2 Life. It works once on each of them.
+s.swing	Swing	heavy,roll	3 harm to somebody beside you. If it lands you swing them round by the feet, and every other foe beside you takes 6. No use on anybody heavy.
+s.hoist	Hoist	held,harm	You throw a friend who is beside you. They land next to the nearest foe, as much as 5 squares away, and do 3 more harm with everything that lands, until your next turn.
 s.press	Press	harm,roll	One foe up to 4 squares away. If it takes, every friend who is beside it gets a blow in: 4 harm each.
 s.volley	Volley	action,roll	One foe. Every friend who can reach it from where they stand strikes it now, with the first of their skills, and it costs them nothing. It costs you both of your actions. Once a fight.
 s.glare	Glare	dazed,breath,covered,roll	From up to 4 squares away. If it takes, they are dazed.

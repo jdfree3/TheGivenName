@@ -345,6 +345,14 @@ def words(build, path):
     return len(out)
 
 
+def fate(build, more=None):
+    """what a 20 or a 1 looks like in the story: a page or a skill, tab, text"""
+    a = table(build, ROOT / 'engine/fate.txt', 2)
+    b = table(build, more, 2) if more else []
+    (Path(build) / 'data/fate.txt').write_text('\n'.join('\t'.join(c) for c in b + a) + '\n')
+    return {c[0] for c in a + b}
+
+
 def terms(build, more=None):
     """what everything in a fight is called: key, name, the terms explained beneath it, text"""
     out, keys, wants = [], set(), []

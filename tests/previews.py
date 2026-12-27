@@ -41,16 +41,28 @@ def lab():
     def say(word):
         G.mode = 'more'; G.list_of = None; A.H.refresh(True); h.run(1500)
         q = min((q for q in A.U.hits.values() if q[3] == 480 and q[2] > 480), key=lambda q: q[2]); h.answer(word); h.tap(200, int(q[2] + q[4] / 2))
+    def did(name, t, die=None):                  # a skill, with the die laid down first, and what is said of it
+        S.units[1].acts, S.units[1].breath = 2, 9; A.F.take_log(S)
+        if die: S.force = h.L.table(die)
+        assert A.F.act(S, S.units[1], name, t), name
+        l = h.L.table()
+        if S.roll and die: l[1] = A.W.roll(S.roll); l[2] = A.W.twist(S, S.roll) or None
+        G.finish(l, S.roll if die else None); see(False)
+    def near(l):                                 # the foes, where they are wanted, and nobody of yours in the way
+        for u in S.units.values():
+            if u.side == 1 and u.id != 1: u.c, u.r = 0, u.id
+        f = [u for u in S.units.values() if u.side == 2]
+        for u, (c, r) in zip(f, l): u.c, u.r = c, r
+        G.sel, G.tgt, G.say = 1, f[0].id, None; G.changed(); return f
     A.open('home'); see(False)
-    H.fight = 'lend'; A.open('hall2'); see(False); A.fire(); see(False); A.FIRE.at = 'tuck'; A.open('speak'); see(False)
-    S = fight('shift', 'n'); p = [u for u in S.units.values() if u.kind == 'porter']; p[1].c, p[1].r, p[1].knows = 1, 0, True; A.F.their_turn(S); G.tgt = p[1].id; G.say = None; G.changed(); see(False)
-    S = fight('lend', 'd'); A.Bo.peg(S, S.units[1]); A.Bo.peg(S, S.units[2]); S.units[1].c, S.units[1].r = 3, 1; G.tgt = next(u.id for u in S.units.values() if u.has); G.say = None; G.changed(); see(False)
-    S = fight('fund', 'n'); t = next(u for u in S.units.values() if u.kind == 'treasurer'); A.F.hurt(S, t, 14, S.units[1]); G.tgt = t.id; G.say = None; G.changed(); see(False)
-    S = fight('guests', 'd'); G.sel = 2; S.units[2].c, S.units[2].r = 2, 0; G.tgt = next(u.id for u in S.units.values() if u.kind == 'guest'); G.say = None; G.changed(); see(False)
-    A.G.S = None; A.open('home'); A.open('big'); see(False); A.ANS.full = None
-    S = fight('slip', 'd', 1); G.steps = True
-    for _ in range(2): G.sure = True; G.end_turn(); G.steps = _ == 0; G.step = G.step if _ == 0 else None; see(False); G.step, G.mode, G.events = None, 'act', None
-    G.sure, G.steps = True, True; G.end_turn(); see(False); G.steps = False
+    H.trade, H.way, H.level, H.people = 'rain', 'rod', 6, 'selk'; A.open('hall'); see(False)
+    S = fight('slip', 'n'); S.units[1].c, S.units[1].r = 1, 2; f = near([(3, 2), (4, 2), (3, 3), (3, 1)]); see(False)
+    did('spark', f[0], 20); did('squall', None)
+    H.trade, H.way, H.people = 'fist', 'crane', 'oak'; S = fight('low', 'd', 2); S.units[1].c, S.units[1].r = 2, 2; f = near([(5, 0), (3, 2), (2, 1), (4, 3), (5, 2)]); G.tgt = f[1].id; see(False)
+    did('heave', f[1], 12); did('fist', f[2], 1); did('comeon', None)
+    G.sure = True; G.end_turn(); see(False)
+    G.mode = 'act'; A.set_screen('fight') if A.set_screen else None
+    A.C.usual()
     save('lab', o, 4)
 
 
@@ -60,13 +72,18 @@ def given():
     o = [h.shot()]
     def at(code): B.go(code); h.api.H.refresh(True); h.run(1500); h.trouble(); o.append(h.shot())
     press(h, 1); o.append(h.shot())
-    B.S.name = 'Wyn'; at('0A08'); at('0A15'); B.S.prop = 2; at('0B01')
+    B.S.name = 'Wyn'; B.S.prop = 2
     B.go('0B02'); h.api.H.refresh(True); h.run(1500)
     h.stroke(circ(165, 335, 40, .85)); h.stroke(circ(165, 335, 18, 1)); press(h, 4); h.stroke([(292, 210), (300, 250), (290, 300), (300, 350)])
     o.append(h.shot())
     B.S.mark = 'snail'
-    B.go('0B04'); h.api.M.leave(); h.api.H.refresh(True); h.run(1500); o.append(h.shot())
-    h.api.to('settings'); h.api.H.refresh(True); h.run(1500); o.append(h.shot())
+    A = h.api
+    F = B.S.flags; F.t_rain = 1; B.go('1A04'); A.H.refresh(True); h.run(1500); o.append(h.shot())
+    F.t_rain, F.t_fist = None, 1; B.forget(); A.H.refresh(True); h.run(1500); o.append(h.shot())
+    B.go('0A03'); A.H.refresh(True); h.run(1500)
+    c = next(q for q in B.page().choices.values() if q.check); A.check(c, 3, 20); A.H.refresh(True); h.run(1500); o.append(h.shot())
+    A.check(c, 3, 1); A.H.refresh(True); h.run(1500); o.append(h.shot())
+    A.to('tellings'); A.H.refresh(True); h.run(1500); o.append(h.shot())
     save('given', o, 4)
 
 

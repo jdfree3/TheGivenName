@@ -10,3 +10,4 @@ market RB10
 dry RD40
 fight 1C41 1C20
 fights hollow/1/jory rafters/2/jory/merrin rock/1/jory/merrin steps/1/jory
+implies told_thurs=talk_jory

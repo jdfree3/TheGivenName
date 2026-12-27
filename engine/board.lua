@@ -477,7 +477,7 @@ local function finish_action(lines, r)
     G.all = table.concat(lines, ' ')
     if long() then G.told = G.all else G.say = G.all end
   end
-  G.die = r and { d = r.d, say = G.say, told = G.told } or nil
+  G.die = r and { d = r.d, say = G.say, told = G.told, how = r.twenty and 2 or r.one and 3 or 0 } or nil
   G.sure = false
   G.mode = G.told and 'told' or 'act'
   if S.over then
@@ -497,7 +497,7 @@ local function did(name, t)                    -- a skill, at t
   F.take_log(S)
   if not F.act(S, u, name, t) then return false end
   local lines = {}
-  if S.roll then lines[1] = W.roll(S.roll) end
+  if S.roll then lines[1] = W.roll(S.roll); lines[2] = W.twist(S, S.roll) end
   finish_action(lines, S.roll)
 end
 local function fits_three(s) return #U.wrap(s, U.look and 431 or 448, 'small') <= 3 end
@@ -505,7 +505,7 @@ local function plan_says(S, u, t, name, q)     -- what the second tap will do
   local s, you, n = F.SKILL[name], u.kind == 'you', #F.way(S, u, q)
   local a = W.cap(W.name(u)) .. (you and ' walk ' or ' walks ') .. n .. (n == 1 and ' square' or ' squares') .. ' first, then ' .. s.name .. ', ' .. F.odds(S, u, t, s.attr, s) .. ' in 20.'
   local went, _land, how = F.would(S, u, name, t, q)
-  local b = went and ' If it lands, they are ' .. (how == 'shoves' and 'shoved ' or 'dragged ') .. went .. (went == 1 and ' square.' or ' squares.') or ''
+  local b = went and ' If it lands, they are ' .. (how == 'shoves' and 'shoved ' or how == 'throws' and 'thrown ' or 'dragged ') .. went .. (went == 1 and ' square.' or ' squares.') or ''
   local on_a_button = false
   for _i, d in ipairs(F.kind(u).does) do on_a_button = on_a_button or d == name end
   local z = on_a_button and ' Tap ' .. s.name .. ' again to do it.' or ' Tap the ring to do it.'
@@ -715,7 +715,7 @@ local function skill_buttons(S, u, t)
     names[i] = { title, function() return press(n) end, G.plan and G.plan.name == n, 1, under(n, not U.look and 138 or (R.width(26, title) or 90) <= 100 and 100 or 146), n }
   end
   if S.again and S.again.u == u.id then
-    names[1] = { 'Roll again', function() tick(); F.take_log(S); F.again(S); finish_action({ W.roll(S.roll) }, S.roll) end, true, 1, 'Once a fight', k.does[1] }
+    names[1] = { 'Roll again', function() tick(); F.take_log(S); F.again(S); finish_action({ W.roll(S.roll), W.twist(S, S.roll) }, S.roll) end, true, 1, 'Once a fight', k.does[1] }
   elseif t and t.side == 0 and (F.kind(t).push or F.kind(t).take and t.has) then
     local ok, why = F.can_push(S, u, t)
     names[1] = { F.kind(t).take and 'Take down' or 'Push', function() tick(); F.take_log(S); if F.push(S, u, t) then G.tgt = nil; finish_action({}) else G.say = why .. '.' end end, true, 1, ok and (F.would(S, u, 'push', t) and 'Shoves, no roll' or 'No roll') or why, 'push' }
@@ -748,7 +748,7 @@ local function bone_act(gg, S, u, t, others, turn_to)
   local ask = 28 + (R.width(26, k.title) or 100) + 20
   local x = Lk.tally(b, ask + 20, TOP + 22, u.hp, u.max)
   local die = G.die and G.say and G.die.say == G.say and G.die.d
-  if die then b:die(27, TOP + 50, die) end
+  if die then b:die(27, TOP + 50, die, G.die.how) end
   b:draw(gg)
   gg:circle(ask, TOP + 31, 12, { line_width = 2 })
   gg:text(ask - kit.width(kit.font(SM), '?') // 2, TOP + 21, '?', { font = kit.font(SM) })
@@ -876,7 +876,7 @@ local function draw_act(gg)
   U.right(gg, 420, TOP + 9, state, SM)
   if G.die and G.say and G.die.say == G.say then
     local d = U.band('die', TOP + 40, 64, 14, 72)
-    d:die(15, TOP + 41, G.die.d); d:draw(gg)
+    d:die(15, TOP + 41, G.die.d, G.die.how); d:draw(gg)
     fit(gg, 90, TOP + 40, 374, 66, G.say)
   else fit(gg, 16, TOP + 40, 448, 66, G.say or (t and describe(t)) or '') end
   U.subs(gg, subs)
@@ -1010,7 +1010,7 @@ local function draw_speak(gg)
       local _d, _ok, key = F.speak(S, u, t, l)
       if t.gone and t.paid then key = 'paidup' end
       local lines = {}
-      if S.roll then lines[1] = W.roll(S.roll) end
+      if S.roll then lines[1] = W.roll(S.roll) end           -- what they say to it is the rest of it
       lines[#lines + 1] = key and W.pick(S, 'say.' .. key, { U = u, F = t }) or nil
       finish_action(lines, S.roll)
     end }
@@ -1101,7 +1101,7 @@ local function draw_foes(gg)
   local b = panel(gg)
   for _i, q in ipairs(leaf or {}) do
     b:write(26, U.look and 28 or 14, q.y + l.pitch // 2 + 9, tostring(q.e.n))
-    if q.e.d then b:die(U.look and 404 or 418, q.y + 1, q.e.d, true) end
+    if q.e.d then b:die(U.look and 404 or 418, q.y + 1, q.e.d, 1) end
   end
   local more = G.leaf < #l.leaves
   local next_ = e and G.step < #G.events
@@ -1138,7 +1138,7 @@ local function draw_last(gg)
   local n = math.max(1, (#l + per - 1) // per)
   local part = math.min(G.part or 1, n)
   local b = panel(gg)
-  if die then b:die(x, y, die) end
+  if die then b:die(x, y, die, G.die.how) end
   local function on()
     tick()
     if part < n then G.part = part + 1 else G.part = 1; G.mode = G.mode == 'told' and 'act' or 'over' end

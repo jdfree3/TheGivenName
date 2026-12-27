@@ -19,10 +19,12 @@ function Rd.open(at) at.leaf = 1; Rd.at = at; Rd.laid = nil end
 
 ------------------------------------------------------------------ what is on a page: { head, text, gap }
 local function plural(n, s) return n .. ' ' .. s .. (n == 1 and '' or 's') end
-local function terms(o, list, been)
+local terms
+function terms(o, list, been)
   for k in list:gmatch('[%w_]+') do
     local t = T['t.' .. k]
     if t and not been[k] then been[k] = true; o[#o + 1] = { t[1], t[3] } end
+    if k == 'roll' then terms(o, 'critical,slip,balance', been) end
   end
 end
 local function odds_line(S, u, s, t)
@@ -76,6 +78,7 @@ local function page(S, at, t)
     if f.stun then by = 'dazed,' .. by end
     if f.trip then by = 'pinned,' .. by end
     if (f.cracked or 0) > 0 then by = 'opened,' .. by end
+    if f.open == S.round then by = 'balance,' .. by end
     for _i, q in ipairs({ { f.weak, 'weakened' }, { f.limp, 'limps' }, { f.bleed, 'bleeds' }, { f.wear, 'wears' }, { f.rust, 'rusted' }, { f.marked, 'marked' }, { f.fooled, 'fooled' }, { f.belay, 'spoiled' }, { f.fear, 'afraid' } }) do
       if q[1] then by = q[2] .. ',' .. by end
     end

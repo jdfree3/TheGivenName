@@ -1,6 +1,7 @@
 -- The screens of a day's walking: pages, the die, the chart, people and what they carry, the stall, camp,
 -- the journal, and where you were when you put the reader down. The rules are in trip.lua.
 local H, P, R, U, B, T, F, Lk = require('host'), require('pics'), require('raster'), require('ui'), require('book'), require('trip'), require('fight'), require('look')
+local Fa = require('fate')
 local L = { screen = 'read' }
 local W, TOP, FOOT = 480, U.TOP, U.FOOT
 local SM = 'small'
@@ -211,14 +212,14 @@ local function draw_roll(gg)
   local c, S = X.c, T.S
   local ck = c.check
   if not X.plus then X.plus, X.parts = T.sum(ck) end
-  local want = max(1, ck.need - X.plus)
+  local want = Fa.want(X.plus, ck.need)
   U.head(gg, 'Throw for it', T.cap(T.how_hard(ck.need)) .. ', ' .. ck.need, nil)
   local got = X.got
-  local win = got and got + X.plus >= ck.need
+  local win = got and Fa.wins(got, X.plus, ck.need)
   local sum = {}
   for i, q in ipairs(X.parts) do sum[i] = q[1] .. (q[2] < 0 and ' less ' .. -q[2] or ' ' .. q[2]) end
   local y = U.para(gg, U.l, U.y + 10, U.w, c.label) + 4
-  for _i, l in ipairs(U.wrap(table.concat(sum, ', ') .. '. You need ' .. want .. ' or better on the die, which is ' .. min(20, 21 - want) .. ' in 20.', U.w)) do U.line(gg, U.l, y, l); y = y + U.pitch() end
+  for _i, l in ipairs(U.wrap(table.concat(sum, ', ') .. '. You need ' .. want .. ' or better on the die, which is ' .. 21 - want .. ' in 20.', U.w)) do U.line(gg, U.l, y, l); y = y + U.pitch() end
   y = max(y + 4, U.look and 186 or 176)
   local bone = U.look
   local b, step = bone and U.sheet(y) or U.band('page', y, 28), bone and 21 or 22
@@ -229,12 +230,13 @@ local function draw_roll(gg)
   local fy, die_y = y + 262, y
   local f = bone and b or U.band('low', fy, 800 - fy)
   local late, note
+  local function cast() X.got = B.d20(); X.fell = Fa.falls(T, X.got, X.got == 20 and c.go or ck.fail, ck.attr) end
   if got then
-    f:write(38, 0, fy + 40, got .. ' and ' .. X.plus .. ' is ' .. (got + X.plus), 'c', W)
+    f:write(38, 0, fy + 40, X.fell and Fa.head(got) or got .. ' and ' .. X.plus .. ' is ' .. (got + X.plus), 'c', W)
     f:rect(U.l, fy + 62, U.w, 3)
-    note = 'It wanted ' .. ck.need .. (win and '. That will do.' or '. That will not do.')
+    note = X.fell or 'It wanted ' .. ck.need .. (win and '. That will do.' or '. That will not do.')
     local list = {}
-    local function again() X.got = B.d20() end
+    local again = cast
     if not win and not X.kept then
       if S.depth == 1 and S.free ~= B.S.at:sub(1, 2) then
         list[1] = { 'Throw again', function() S.free = B.S.at:sub(1, 2); again() end, true, 1 }
@@ -254,7 +256,7 @@ local function draw_roll(gg)
     U.buttons(f, list, FOOT)
   else
     late = teach(f, gg, fy + 14)
-    U.buttons(f, { { 'Think again', read }, { 'Throw', function() X.got = B.d20() end, true, 1.4 } }, FOOT)
+    U.buttons(f, { { 'Think again', read }, { 'Throw', cast, true, 1.4 } }, FOOT)
   end
   f:draw(gg)
   P.show(gg, 'plate', 'die' .. (got or ''), 75, die_y + 32, function()

@@ -1,0 +1,11 @@
+# What a 20 or a 1 looks like in the story. key, tab, text. The game's own, by page, are in sealed/data/fate.txt
+win.brawn	It goes as if it had only been waiting for somebody to ask.
+win.grace	You do not put a foot wrong. You look down afterward, to see how it was done.
+win.wits	You know it, all at once, and you could not say who told you.
+win.nerve	You had no idea that you were as brave as that.
+win.voice	It comes out in a voice that you will be trying to find again for years.
+fail.brawn	Something in your back says a word that you did not know it knew.
+fail.grace	You find the one thing in the whole place that can be fallen over.
+fail.wits	You are so sure of it that you do not look where you are going.
+fail.nerve	Your knees have an opinion of their own, and they hold it in public.
+fail.voice	You bite your tongue, in the middle of the word that mattered.

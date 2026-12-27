@@ -9,7 +9,7 @@ local W0 = 480
 local screen = 'home'
 local SET = { size = 'medium', depth = 2, hour = 'n', clear = 'none' }
 local BIG = {}                                 -- the bigger board: where the ring is, and how it goes
-local HALL = { trade = 'wreck', way = 'cutpurse', school = 'brine', level = 3, all = false, friends = 2, fight = 'slip', depth = 2, salt = 0, out = {}, home = {}, kept = {} }      -- the drill hall, as it was left
+local HALL = { people = 'coast', trade = 'wreck', way = 'cutpurse', school = 'brine', level = 3, all = false, friends = 2, fight = 'slip', depth = 2, salt = 0, out = {}, home = {}, kept = {} }      -- the drill hall, as it was left
 local WALK = {}                                -- who is walking home, and what they left
 local hallfight = false
 local LOG = {}                                 -- finished fights: strings, newest last
@@ -242,6 +242,7 @@ local function hall_read(s, k)
   if a and F.TRADES[a] and F.WAYS[b] and F.SCHOOLS[c] and C.FRIENDS[tonumber(f)] and (C.fights[g] or C.halls[g]) and F.DEPTH[tonumber(h)] then
     HALL.trade, HALL.way, HALL.school, HALL.level, HALL.all, HALL.friends, HALL.fight, HALL.depth, HALL.salt = a, b, c, tonumber(d), e == '1', tonumber(f), g, tonumber(h), math.min(10, tonumber(i))
   end
+  if C.KINDS[k.people or ''] then HALL.people = k.people end
   for one, n in (k.out or ''):gmatch('(%l+):(%d)') do if C.PEOPLE[one] then HALL.out[one] = tonumber(n) end end
   for one, x in (k.home or ''):gmatch('(%l+):(%l+)') do if C.PEOPLE[one] then HALL.home[one] = x end end
   for one, n in (k.names or ''):gmatch('(%l+):(%d)') do HALL.kept[one] = tonumber(n) end
@@ -269,25 +270,28 @@ local function draw_hall(gg)                   -- who you are
   local t = F.TRADES[HALL.trade]
   local function set(k, v) if HALL[k] == v then return false end HALL[k] = v end
   for i, n in ipairs(C.TRADES) do
-    U.pick(b, 16 + (i - 1) % 2 * 226, 56 + (i - 1) // 2 * 46, 222, 42, F.TRADES[n].name, HALL.trade == n, function() if HALL.trade == n then return false end HALL.trade, HALL.way = n, F.TRADES[n].ways[1] end)
+    U.pick(b, 16 + (i - 1) % 2 * 226, 54 + (i - 1) // 2 * 39, 222, 36, F.TRADES[n].name, HALL.trade == n, function() if HALL.trade == n then return false end HALL.trade, HALL.way = n, F.TRADES[n].ways[1] end)
   end
-  for i, n in ipairs(t.ways) do U.pick(b, 16 + (i - 1) * 226, 250, 222, 42, F.WAYS[n].name, HALL.way == n, function() return set('way', n) end) end
+  for i, n in ipairs(t.ways) do U.pick(b, 16 + (i - 1) * 226, 256, 222, 36, F.WAYS[n].name, HALL.way == n, function() return set('way', n) end) end
   for i, n in ipairs(C.SCHOOLS) do U.pick(b, 16 + (i - 1) * 113, 352, 109, 42, F.SCHOOLS[n].name, HALL.school == n, function() return set('school', n) end) end
   for i, n in ipairs(C.LEVELS) do U.pick(b, 112 + (i - 1) * 60, 402, 56, 42, tostring(n), HALL.level == n, function() return set('level', n) end) end
   U.pick(b, 356, 402, 108, 42, 'It all', HALL.all, function() HALL.all = not HALL.all end)
-  b:rect(16, 454, 448, 1); U.hit(0, 454, W0, 46, function() open('salt') end); b:rect(16, 500, 448, 1)
+  for i, y in ipairs({ 454, 494, 534 }) do b:rect(16, y, 448, 1); if i < 3 then U.hit(0, y, W0, 40, i == 1 and function()
+    for k, n in ipairs(C.PEOPLES) do if n == HALL.people then HALL.people = C.PEOPLES[k % #C.PEOPLES + 1] break end end
+  end or function() open('salt') end) end end
   foot(b, { { 'Home', function() open('home') end }, { 'What it says', function() back_to = 'hall'; open('hallwho') end, false, 1.3 }, { 'Go on', function() open('hall2') end, true, 1.2 } })
   b:draw(gg)
   U.para(gg, 20, 298, 440, HALL.level < 3 and 'It turns this way or that at level 3.' or F.WAYS[HALL.way].always, S)
   U.line(gg, 20, 413, 'Level', S)
-  U.line(gg, 20, 466, 'Salt ' .. HALL.salt .. ' of 10. ' .. (HALL.salt >= 8 and 'Your craft is 2 better.' or HALL.salt >= 4 and 'Your craft is 1 better.' or 'It does not show yet.'), S); U.right(gg, 460, 466, 'Your mask', S)
+  U.line(gg, 20, 463, C.KINDS[HALL.people][1] .. '. ' .. C.KINDS[HALL.people][2], S); U.right(gg, 460, 463, 'Next', S)
+  U.line(gg, 20, 503, 'Salt ' .. HALL.salt .. ' of 10. ' .. (HALL.salt >= 8 and 'Your craft is 2 better.' or HALL.salt >= 4 and 'Your craft is 1 better.' or 'It does not show yet.'), S); U.right(gg, 460, 503, 'Your mask', S)
   C.drill(HALL)
   local k = F.KIND.you
   local more = {}
   for i, n in ipairs(k.more or {}) do more[i] = F.SKILL[n].name end
   local s = k.about .. (#more > 0 and ' Also: ' .. table.concat(more, ', ') .. '.' or '')
-  if #U.wrap(s, 440, S) > 8 then s = 'Also: ' .. table.concat(more, ', ') .. '.' end
-  U.para(gg, 20, 510, 440, s, S)
+  if #U.wrap(s, 440, S) > 7 then s = 'Also: ' .. table.concat(more, ', ') .. '.' end
+  U.para(gg, 20, 542, 440, s, S)
   C.usual()
 end
 local fire_go
@@ -477,7 +481,7 @@ end
 ------------------------------------------------------------------ home and results
 local function draw_home(gg)
   U.head(gg, 'Given Lab', 'The late rules', nil)
-  local y0 = U.para(gg, 28, 58, 424, Fu.have() and 'New: what a fight needs is fetched while you read the page before it, so it should open sooner. Please play one, and photograph Results.' or 'New: foes can take their turn one by one. In the drill hall: four fights with a rule of their own, houses, and a fire where you choose who comes.') + 12
+  local y0 = U.para(gg, 28, 58, 424, 'New: ten trades and six peoples in the drill hall, two of the trades never seen before. A 20 and a 1 now count for something. Please play one, and photograph Results.') + 12
   local b = U.band('page', y0, 800 - y0)
   local l = {}
   local on = kept and kept:match('id="([%w_]+)"')
@@ -691,7 +695,7 @@ H.start({
       local t = G.S and (dayfight or not G.S.over) and G.save() or nil
       if dayfight then dkept = t else kept = t end
     end
-    local o = { 'v=2', 'size=' .. SET.size, 'depth=' .. SET.depth, 'hour=' .. SET.hour, 'clear=' .. SET.clear, 'steps=' .. (G.steps and 1 or 0), 'hall=' .. hall_text(), 'out=' .. some(HALL.out), 'home=' .. some(HALL.home), 'names=' .. some(HALL.kept), 'with=' .. table.concat(C.FIVE.THREE, ',') }
+    local o = { 'v=2', 'size=' .. SET.size, 'depth=' .. SET.depth, 'hour=' .. SET.hour, 'clear=' .. SET.clear, 'steps=' .. (G.steps and 1 or 0), 'hall=' .. hall_text(), 'people=' .. HALL.people, 'out=' .. some(HALL.out), 'home=' .. some(HALL.home), 'names=' .. some(HALL.kept), 'with=' .. table.concat(C.FIVE.THREE, ',') }
     for k, v in pairs(ANS) do o[#o + 1] = 'a_' .. k .. '=' .. v end
     for i, s in ipairs(LOG) do o[#o + 1] = 'log' .. i .. '=' .. s end
     kit.write('lab.txt', table.concat(o, '\n') .. '\n')

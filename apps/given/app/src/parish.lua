@@ -4,7 +4,7 @@ local U, B, C, T = require('ui'), require('book'), require('cast'), require('tri
 local Q = {}
 local on = {}                                  -- what was tapped last
 local function flag(k) return B.S.flags[k] or 0 end
-local function chosen(prefix, list) for _i, id in ipairs(list) do if flag(prefix .. id) ~= 0 then return id end end end
+local function chosen(prefix, list, of) for _i, id in ipairs(list) do if ((of or B.S.flags)[prefix .. id] or 0) ~= 0 then return id end end end
 local function choose(prefix, list, id) for _i, k in ipairs(list) do B.S.flags[prefix .. k] = k == id and 1 or nil end end
 local KN = function() return T.D.KNACKS end
 
@@ -59,14 +59,14 @@ function S.trade(gg, p, o)
   if not chosen('t_', C.TRADES) then choose('t_', C.TRADES, now) end
   local b, l = U.sheet(y), {}
   for i, id in ipairs(C.TRADES) do l[i] = { id, C.TRADE[id].trade } end
-  local y2 = grid(b, y, 2, 50, l, function(id) return id == now end, function(id) if id == now then return false end choose('t_', C.TRADES, id); on.kept = nil end)
+  local y2 = grid(b, y, 2, 38, l, function(id) return id == now end, function(id) if id == now then return false end choose('t_', C.TRADES, id); on.kept = nil end)
   b:rect(U.l, y2, U.w, 3)
   go_on(b, p, o)
   b:draw(gg)
   local q = C.TRADE[now]
   local y3 = U.para(gg, U.l, y2 + 14, U.w, q.text .. ' It leans on ' .. q.leans .. '.') + 10
-  y3 = U.para(gg, U.l, y3, U.w, q.first_blow .. ' ' .. q.rest) + 10
-  if U.size == 'small' or y3 < 640 then U.para(gg, U.l, y3, U.w, 'There are four more trades. Nobody teaches them in Tolcarrow, but you may meet them.', 'small') end
+  local does = q.first_blow .. ' ' .. q.rest
+  U.para(gg, U.l, y3, U.w, does, y3 + #U.wrap(does, U.w) * U.pitch() > U.FOOT - 12 and 'small' or nil)
 end
 local FOR = { brawn = 'Lifting, and being hit', grace = 'Not being hit, or heard', wits = 'What it is, and how it opens', nerve = 'Staying where you are', voice = 'Being listened to' }
 function S.points(gg, p, o)

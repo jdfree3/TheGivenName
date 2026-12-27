@@ -2,22 +2,24 @@
 
 > Safe to read before playing. The people, places and names here are invented for Given Lab. None of them is in the game.
 
-The first ninety minutes need four trades, two levels and four kinds of foe. The rest of the game needs eight trades, ten levels, four schools of craft, Salt, spoken names, bosses and two harder depths. All of those rules go through the Lab first, so that they are known to work before a page is written for them. The code is in `engine/`, shared by both apps, and the game does not show any of it until its time.
+The first ninety minutes need four trades, two levels and four kinds of foe. The rest of the game needs ten trades, ten levels, four schools of craft, Salt, spoken names, bosses and two harder depths. All of those rules go through the Lab first, so that they are known to work before a page is written for them. The code is in `engine/`, shared by both apps, and the game does not show any of it until its time. All ten trades came into the game with 0.5.0, up to level 2. The callings and everything after them wait for Stage 5.
 
 ## Trades
 
-Each trade has a first blow, two workings of its own, and a breaker for a full Swell. The first four are in the game.
+Each trade has a first blow, two workings of its own, and a breaker for a full Swell.
 
 | Trade | Leans on | First blow | Workings | Breaker |
 | --- | --- | --- | --- | --- |
 | Breakwater | Brawn, Nerve | Strike | Stand, Ram | No |
 | Harpooner | Brawn, Grace | Throw | Haul, Pin | All the line |
-| Lampwright | Wits, Grace | Lamp | Set light, Night light | Broad day |
+| Lampwright | Wits, Nerve | Lamp | Set light, Night light | Broad day |
 | Bellringer | Voice, Nerve | Bell | Toll, Steady | The long peal |
-| Wrecker | Grace, Wits | Knife: 4 harm beside, and three times that from hiding | Hide: foes cannot choose you until you strike or speak. Lie: once each foe, a foe goes for its own side next turn | Lights out: all of you are hidden, and no foe finds anybody |
-| Tidecaller | Wits, Nerve | Douse: 4 harm from 3 squares, and it leaves brine | Flood: brine on five squares. Borrow: 8 life to a friend, and somebody else pays 4 of it | High water: brine everywhere for two rounds, and every foe is swept back |
-| Bonesetter | Brawn, Wits | Crack: 4 harm, and the foe hits less hard | Set: a friend beside you is whole again, and limps. Ox: a friend’s blows do 3 more until your next turn | All the bones: 10 harm, no roll, and nothing they have works any more |
-| Pilot | Wits, Voice | Boathook: 4 harm from 2 squares, and the next friend to try finds it easier | Order: give a friend one of your actions. Belay: spoil what a foe means to do | All hands: one more action each, and easier throws |
+| Wrecker | Grace, Wits | Knife: 6 harm beside, critical on an 18, and 12 from hiding | Hide: foes cannot choose you until you strike or speak. Lie: once each foe, a foe goes for its own side next turn | Lights out: all of you are hidden, and no foe finds anybody |
+| Tidecaller | Wits, Nerve | Douse: 5 harm from 3 squares, and it leaves brine | Flood: brine on five squares. Borrow: 8 life to a friend, and somebody else pays 4 of it | High water: brine everywhere for two rounds, and every foe is swept back |
+| Bonesetter | Brawn, Wits | Crack: 5 harm, and the foe hits less hard | Set: a friend beside you is whole again, and limps. Ox: a friend’s blows do 3 more until your next turn | All the bones: 10 harm, no roll, and nothing they have works any more |
+| Pilot | Wits, Voice | Boathook: 5 harm from 2 squares, and the next friend to try finds it easier | Order: give a friend one of your actions. Belay: spoil what a foe means to do | All hands: one more action each, and easier throws |
+| Rainmaker | Nerve, Grace | Spark: 4 harm from 3 squares, and it jumps to every foe beside, for 2. Brine carries it to anybody | Hail: 5 harm on five squares, friends too. Squall: every foe within 2 squares is blown back 2 | All but rain: 7 harm to every foe |
+| Stevedore | Brawn, Voice | Fist: 5 harm beside, then 7, then 9, while it is the same foe | Heave: 4 harm, and they come down behind you, pinned. Come on: every foe within 3 squares goes for you, does you 3 less harm, and takes 4 back | Unload: six blows of 4, shared out among whoever is near |
 
 ## Callings
 
@@ -32,6 +34,8 @@ At level 3 a trade turns one of two ways, for good. The way gives something you 
 | Bellringer | Sexton: the drowned roll 2 worse near you. Knell, Wake | Town Crier: talk is 2 easier for all of you. Cry, Call out |
 | Tidecaller | Spring Tide: Flood covers nine squares. Wave, Hold under | Neap: you walk brine as if it were dry. Ebb, Dry |
 | Bonesetter | Surgeon: what you mend, you mend for 3 more. Stitch, Graft | Butcher: 2 more harm to anybody already hurt. Joint, Cleave |
+| Rainmaker | Lightning Rod: a Spark jumps for 4. Fork, Kite | Weatherglass: Squall reaches 3 squares. Cold snap, Fish |
+| Stevedore | Bare Knuckle: every Fist does 2 more. Haymaker, Headbutt | Crane: anybody can be heaved, and 1 square farther. Swing, Hoist |
 | Pilot | Navigator: everybody walks one farther in the first round. Change places, Weather eye | Press Gang: Order may be given twice to the same friend. Press, Volley |
 
 ## Levels
@@ -49,6 +53,17 @@ At level 3 a trade turns one of two ways, for good. The way gives something you 
 | 10 | The breaker, twice a fight |
 
 Each level is 2 life, and every second level is 1 on every throw.
+
+## A 20 and a 1
+
+| | Yours | A foe’s |
+| --- | --- | --- |
+| 20, critical hit | Twice the harm and 1 Swell. If there is no harm in it, the action comes back | Half as much harm again |
+| 1, critical miss | 3 less Guard until the foes have had their turn | 3 less Guard until yours is over |
+| 20 in talk | It works, and costs no action | |
+| 1 in talk | It is 6 harder to say to them again, and not 3 | |
+
+The die shines on a 20 and has a crack in it on a 1, and each has a line about what it looked like.
 
 ## Craft and Salt
 
@@ -145,6 +160,29 @@ And for the four in 0.6.2, 2,240 fights each for The Treasurer and 560 for the o
 | The Stone Guests | 100 in 100 | 100 in 100 | 0.9 |
 
 Josh found The False Light harder than the bots do, so on the Ebb nothing new was made harder than that. On the Flood, The Thing Under the Sheet is. The Low Landing is the old fight: it is won 91 times in 100 at level 3, and gets hard at levels 6 and 10 for somebody who only presses the first button. A bot that plans wins all six at both depths. It leaves somebody behind on The Last Stair about every second time.
+
+## Balance
+
+On 26 December 2026 Josh asked for every trade and people to be tried hard against the rest. `python3 tests/tourney.py` gives each of them the same party, the same places and the same dice, and lets two bots play: one that weighs everything it could do, against foes who hit nearly twice as hard as they should, and one that presses the first button. About 60,000 fights were played before and after the changes. The score is 100 for a win, up to 30 for the life that is left, and 4 less for everybody who went under.
+
+| Trade | Before | After | What changed |
+| --- | --- | --- | --- |
+| Bonesetter | +0.8 | +2.1 | Crack 5 harm, not 4. 3 more life |
+| Harpooner | +4.1 | +1.8 | Throw 6 harm, not 7 |
+| Bellringer | +2.4 | +1.4 | Steady 6 life, not 7 |
+| Rainmaker | | +0.7 | New |
+| Stevedore | | −0.1 | New |
+| Tidecaller | −2.6 | −0.2 | Douse 5 harm, not 4 |
+| Lampwright | −2.1 | −0.3 | Lamp 6 harm, not 5 |
+| Breakwater | +1.0 | −0.6 | Strike 6 harm, not 5. Ram 4, not 3 |
+| Pilot | −1.9 | −1.9 | Boathook 5 harm, not 4 |
+| Wrecker | −1.6 | −3.0 | Knife 6 harm, not 4, and critical on an 18. From hiding it is still 12. 3 more life |
+
+The numbers are points from the middle of all of them, so somebody can fall behind only because the rest have caught up. At level 10 the best and the worst were 12.6 points apart, and are 7.1 now. The callings are between +3.1 (Butcher) and −3.2 (Cutpurse).
+
+The six peoples were never far apart: Drowned +2.3, Coastfolk +0.4, Benthe −0.6, Selk −0.6, Figurehead −0.7, Hermit −0.8. They stay as they are.
+
+In the four fights of Stage 4, with foes as strong as they really are, whoever only presses the first button wins between 95 and 100 times in 100 on the Flood, whatever they are. Against foes made stronger the Tidecaller does best there, because one of the four is fought among oil and fire.
 
 ## Room
 

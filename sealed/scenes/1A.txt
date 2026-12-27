@@ -41,6 +41,12 @@ She blots the line, and moves her finger along to the next space. It says Trade.
 ?t_harpoon “Harpooner,” she writes. “There has been nothing to harpoon for eleven years,” she says. “It does not seem to have put any of you off.”
 ?t_lamp “Lampwright,” she writes. She looks at the curtains, which are not the ones you grew up with, and she says no more about it.
 ?t_lead “Breakwater,” she writes. “You always stood in front of the other children,” she says. “I used to think you were shy.”
+?t_wreck “Salvage,” she writes. You had said “Wrecker.” She blots it. “If anybody asks you,” she says, “it was salvage.”
+?t_tide “Tidecaller,” she writes. “You stood on the end of the hythe and called it, every night, for a year,” she says. “I used to have to come and carry you in.”
+?t_bone “Bonesetter,” she writes, with the wrist that you set for her when you were fourteen. It has clicked on the downstrokes ever since.
+?t_pilot “Pilot,” she writes. “There is nothing left out there to bring in,” she says. “But you were always a great one for telling people where to stand.”
+?t_rain “Rainmaker,” she writes, and looks up. “Not yet,” you say, before she can ask. She puts “not yet” after it, in small letters, to be fair.
+?t_fist “Stevedore,” she writes. “I did wonder,” she says, “when I came home and the piano was upstairs.”
 
 Then she turns the book round, so that it is the right way up for you. There are some smaller spaces under the big ones.
 .turn 06 Look at them

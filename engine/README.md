@@ -16,7 +16,8 @@ Shared by both apps. `apps/*/prebuild.py` copies these modules into the build, s
 | `gear.lua` | What a thing in the hand, on the back or on the cord does in a fight |
 | `fight.lua` | The rules of a fight. No drawing and no words, so bots can play it. A fight is a plain table that can be saved as it stands |
 | `foes.lua` | What each kind of foe means to do, does, and can be told |
-| `trades.lua` | All eight trades, the sixteen callings and the four schools: every working, and what belongs to whom |
+| `fate.lua` | The story's own throws: what will do, and what a 20 or a 1 does. The lines are in `fate.txt`, and the game's own, by page, in `sealed/data/fate.txt` |
+| `trades.lua` | All ten trades, the twenty callings and the four schools: every working, and what belongs to whom |
 | `people.lua` | Puts a fighter together from a trade, a level, a calling, a school, Salt, and what was left behind on the walk home |
 | `boss.lua` | Four rules that a fight can have of its own, for whoever has the name for them, and the square of building. Not in the game yet |
 | `aloud.lua` | Names said aloud: what was typed, whether slips are forgiven, and what answers. Each app fills in its own names |
@@ -106,6 +107,8 @@ A fight can also have `out` (the foot of a stair, where a hero can leave by a wh
 (who comes in later: round, kind, column, row) and `called` (names already used since the last sleep). A kind with `wrapped` cannot be hurt until
 `truth` is said aloud, and then `named` is run. A kind with `boss` is refused by the Passing bell. `apps/lab/app/src/late.lua` has one of each, and
 `apps/lab/terms.txt` explains them: an app's own terms are added to the shared ones.
+
+`python3 tests/tourney.py trades 64` plays every trade and calling against one another, the same party, places and dice for each, by a bot that thinks (`able`, against foes 1.9 times as strong) and one that presses the first button. `peoples` does the same for the six peoples, and `game` in the game's own fights. A trade more than 4 points off the middle wants mending. Ten minutes each, and one at a time.
 
 `python3 tests/halls.py 30 novice` plays bots through the Lab's drill hall, every trade and calling at four levels. Add trades, places (`sheet`, `under`, `stair`)
 or `depth3` to narrow it. The verb in `[have|has]` goes with whoever was named last before it.

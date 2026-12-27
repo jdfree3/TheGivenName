@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import packer, scenes, shrink
 
-WORDS, WIDE, MASKS, FIGURES, CODE = 210000, 150, 220, 900, 180    # the whole of the game's text, and the pictures and code it is planned to have
+WORDS, WIDE, MASKS, FIGURES, CODE = 210000, 150, 220, 900, 160    # the whole of the game's text, and the pictures and code it is planned to have
 HERE = Path(__file__).resolve().parent
 CODES = [a + b for a in 'QZKJ' for b in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789']
 

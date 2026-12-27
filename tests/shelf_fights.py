@@ -8,6 +8,10 @@ from lupa import lua55
 ROOT = Path(__file__).resolve().parent.parent
 
 
+TRADES = ('bell', 'harpoon', 'lamp', 'lead', 'wreck', 'tide', 'bone', 'pilot', 'rain', 'fist')
+PEOPLES = ('coast', 'selk', 'oak', 'drowned', 'benthe', 'hermit')
+
+
 def load():
     L = lua55.LuaRuntime(unpack_returned_tuples=True, encoding='latin-1')
     L.execute('collectgarbage=nil utf8=nil')
@@ -39,8 +43,8 @@ def main():
             for style in ('good', 'plain', 'novice') + (('talker',) if depth == 2 else ()):
                 c, rounds, taps, dead, left, fell = collections.Counter(), [], 0, 0, 0, 0
                 for s in range(n):
-                    p = o.get('people') or ('coast', 'selk', 'oak', 'drowned', 'benthe', 'hermit')[s % 6]
-                    t = o.get('trade') or ('bell', 'harpoon', 'lamp', 'lead')[s // 6 % 4]
+                    p = o.get('people') or PEOPLES[s % 6]
+                    t = o.get('trade') or TRADES[s // 6 % 10]
                     over, r, k, d, l, f, _ = L.globals().run(fight, depth, 1000 + s * 7919, style, p, t, ' '.join(who), int(level))
                     c[over] += 1; rounds.append(r); taps += k; dead += d; left += l; fell += f
                 rounds.sort()

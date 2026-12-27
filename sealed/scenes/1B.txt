@@ -41,4 +41,10 @@ Hedra puts the rest of her biscuit in her pocket, and buttons the pocket.
 ?t_harpoon “Bring that,” she says. She means your harpoon.
 ?t_lamp “Bring that,” she says. She means your lamp staff, and holds the gate well open for it.
 ?t_lead “Bring that,” she says. She means your shield.
+?t_wreck “Bring that,” she says. She means the knife. You had not known that she knew about the knife.
+?t_tide “Bring that,” she says. She means your bucket.
+?t_bone “Bring that,” she says. She means your mallet. She has seen what it does to a knee.
+?t_pilot “Bring that,” she says. She means your boathook.
+?t_rain “Bring that,” she says. She means your weathervane. Then both of you look up, out of habit.
+?t_fist “Bring those,” she says. She means your hands.
 .turn 1C01 Go down to the quay

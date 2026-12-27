@@ -103,8 +103,11 @@ function B:over(name, bytes) self.raw = bytes; op(self, 'o', name) end
 function B:pen(ver, list, d, white) self.pens = self.pens or {}; self.pens[#self.pens + 1] = list; op(self, 'k', ver, #self.pens, d, white and 1 or 0) end
 function B:disc(x, y, d, white) op(self, 'd', x, y, d, white and 1 or 0) end
 -- a small die with a number on it: white and 62 across for one of yours, black and 48 across for one of theirs
-function B:die(x, y, n, theirs) op(self, 'n', x, y, n, theirs and 1 or 0) end
-local function throw(cv, x, y, n, theirs)
+-- how: 1 one of theirs, 2 yours and critical, 3 yours and a 1. A critical one shines, and a 1 has a crack in it
+function B:die(x, y, n, how) op(self, 'n', x, y, n, how or 0) end
+local function throw(cv, x, y, n, how)
+  local theirs = how == 1
+  local great, slip = how == 2 or theirs and n == 20, how == 3 or theirs and n == 1
   local b, e = P.bytes(theirs and 'smallb' or 'smallw')
   if not b then return end
   R.stamp(cv, b, e, x, y)
@@ -112,6 +115,13 @@ local function throw(cv, x, y, n, theirs)
   local tx, ty = x + d // 2 - (R.width(z, s) or 0) // 2, y + d // 2 + (theirs and 8 or 11)
   for _i, q in ipairs({ { -2, 0 }, { 2, 0 }, { 0, -2 }, { 0, 2 }, { -3, 1 }, { 3, 1 } }) do R.write(cv, z, tx + q[1], ty + q[2], s, not theirs) end
   R.write(cv, z, tx, ty, s, theirs)
+  local cx, cy, r = x + d // 2, y + d // 2, d / 2
+  if great then for i = 0, 15 do
+    local a, u = (i + .5) * math.pi / 8, math.cos((i + .5) * math.pi / 8)
+    local v = math.sin(a)
+    R.stroke(cv, { cx + u * (r - 9), cy + v * (r - 9), cx + u * (r - 3), cy + v * (r - 3) }, i % 2 == 0 and 4 or 2, theirs)
+  end end
+  if slip then for _i, q in ipairs({ { 5, not theirs }, { 2, theirs } }) do R.stroke(cv, { cx + r * .30, cy - r + 2, cx + r * .52, cy - r * .42, cx + r * .30, cy - r * .02, cx + r * .60, cy + r * .40, cx + r * .36, cy + r - 5 }, q[1], q[2]) end end
 end
 
 local function placed(o)
@@ -199,7 +209,7 @@ function B:draw(gg)
       if k == 'r' then R.rect(cv, o[2] - x0, o[3] - y0, o[4], o[5])
       elseif k == 'f' then R.frame(cv, o[2] - x0, o[3] - y0, o[4], o[5], o[6], o[7])
       elseif k == 'd' then R.disc(cv, o[2] - x0, o[3] - y0, o[4], o[5] == 1)
-      elseif k == 'n' then throw(cv, o[2] - x0, o[3] - y0, o[4], o[5] == 1)
+      elseif k == 'n' then throw(cv, o[2] - x0, o[3] - y0, o[4], o[5])
       elseif k == 's' then local s, e = P.bytes(o[2]); R.stamp(cv, s, e, o[3] - x0, o[4] - y0)
       elseif k == 'o' then -- it is there already
       elseif k == 'k' then for _k, p in ipairs(self.pens[o[3]]) do local q = {}; for i = 1, #p, 2 do q[i], q[i + 1] = p[i] - x0, p[i + 1] - y0 end; R.stroke(cv, q, o[4], o[5] == 1) end

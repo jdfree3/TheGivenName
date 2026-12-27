@@ -3,9 +3,20 @@
 local F = require('fight')
 require('trades')
 local P = {}
-local LEAN = { lead = { 'brawn', 'nerve' }, harpoon = { 'brawn', 'grace' }, wreck = { 'grace', 'wits' }, lamp = { 'wits', 'grace' }, bell = { 'voice', 'nerve' }, tide = { 'wits', 'nerve' }, bone = { 'brawn', 'wits' }, pilot = { 'wits', 'voice' } }
+local LEAN = { lead = { 'brawn', 'nerve' }, harpoon = { 'brawn', 'grace' }, wreck = { 'grace', 'wits' }, lamp = { 'wits', 'nerve' }, bell = { 'voice', 'nerve' }, tide = { 'wits', 'nerve' }, bone = { 'brawn', 'wits' }, pilot = { 'wits', 'voice' }, rain = { 'nerve', 'grace' }, fist = { 'brawn', 'voice' } }
 P.LEAN = LEAN
+local BODY = { lead = { life = 4, guard = 2 }, fist = { life = 4 }, bone = { life = 3 }, wreck = { life = 3 } }      -- what a trade does to somebody
+P.BODY = BODY
 local RISE = { 3, 6, 9 }
+-- the six peoples, as far as a fight is concerned. What they are called and what is said of them belongs to the app
+P.PEOPLE = {
+  coast = { gift = true, more = 1 },
+  selk = { swims = true, mends = true },
+  oak = { oak = true },
+  drowned = { swims = true, drowned = true, hush = true },
+  benthe = { deep = true },
+  hermit = { guard = 2, life = -4 },
+}
 -- what they begin with: 2 in everything and 5 to place, 3 on what the trade leans on most and 2 on the other
 function P.start(trade)
   local l, o = LEAN[trade], { brawn = 2, grace = 2, wits = 2, nerve = 2, voice = 2 }
@@ -38,8 +49,11 @@ function P.make(kind, o)
   local bare = o.gone == 'trade'               -- they still have the hands for it, and none of the rest
   for n, v in pairs(a) do k[n] = v end
   for i, at in ipairs(RISE) do if lv >= at then local n = LEAN[o.trade][(i - 1) % 2 + 1]; k[n] = math.min(8, k[n] + 1) end end
-  k.life = 10 + 2 * k.brawn + 2 * lv + (o.trade == 'lead' and 4 or 0)
-  k.guard = 9 + k.grace + (o.armor or 2) + (o.trade == 'lead' and 2 or 0)
+  local pe = P.PEOPLE[o.people or ''] or {}
+  for n, v in pairs(pe) do if type(v) == 'boolean' then k[n] = v end end
+  if pe.more then local n = LEAN[o.trade][1]; k[n] = math.min(8, k[n] + pe.more) end
+  k.life = 10 + 2 * k.brawn + 2 * lv + (BODY[o.trade] and BODY[o.trade].life or 0) + (pe.life or 0)
+  k.guard = 9 + k.grace + (o.armor or 2) + (BODY[o.trade] and BODY[o.trade].guard or 0) + (pe.guard or 0)
   k.move = o.move or 3
   k.does, k.more, k.breaker, k.ways = { t.blow, t.two[1], t.two[2] }, {}, t.breaker, nil
   local w = lv >= 3 and not bare and F.WAYS[o.way or t.ways[1]]
@@ -66,14 +80,16 @@ function P.make(kind, o)
 end
 -- what the panel says of somebody at the start: their three buttons in a line each
 local SAYS = {
-  lead = 'Strike: 5 harm.', stand = 'Stand: take the blows meant for your neighbors.', ram = 'Ram: 3 harm, and they go 2 squares.',
-  throw = 'Throw: 7 harm from 3 squares, and they come one nearer.', haul = 'Haul: drag anybody 2 squares.', pin = 'Pin: 4 harm, and they cannot walk.',
-  lamp = 'Lamp: 5 harm from 2 squares, and it lights oil.', flare = 'Set light: burn a pool, or fog one.', leave = 'Night light: a friend who falls gets up.',
-  bell = 'Bell: 5 harm and a shove.', toll = 'Toll: foes standing in brine lose their turn.', steady = 'Steady: 7 life back, or up from under.',
-  knife = 'Knife: 4 harm, or 12 from hiding.', hide = 'Hide: foes cannot find you until you strike.', lie = 'Lie: a foe goes for one of its own.',
-  douse = 'Douse: 4 harm from 3 squares, and it leaves brine.', flood = 'Flood: brine on five squares.', borrow = 'Borrow: 8 life for a friend, and somebody pays 4.',
-  crack = 'Crack: 4 harm, and they hit less hard.', setit = 'Set: a friend is whole again, and limps.', ox = 'Ox: 3 more harm on a friend’s blows.',
-  hook = 'Boathook: 4 harm, and it is easier for a friend.', order = 'Order: a friend has one more action.', belay = 'Belay: a foe forgets its plan.',
+  lead = 'Strike: 6 harm.', stand = 'Stand: take the blows meant for your neighbors.', ram = 'Ram: 4 harm, and they go 2 squares.',
+  throw = 'Throw: 6 harm from 3 squares, and they come one nearer.', haul = 'Haul: drag anybody 2 squares.', pin = 'Pin: 4 harm, and they cannot walk.',
+  lamp = 'Lamp: 6 harm from 2 squares, and it lights oil.', flare = 'Set light: burn a pool, or fog one.', leave = 'Night light: a friend who falls gets up.',
+  bell = 'Bell: 5 harm and a shove.', toll = 'Toll: foes standing in brine lose their turn.', steady = 'Steady: 6 life back, or up from under.',
+  knife = 'Knife: 6 harm, or 12 from hiding.', hide = 'Hide: foes cannot find you until you strike.', lie = 'Lie: a foe goes for one of its own.',
+  douse = 'Douse: 5 harm from 3 squares, and it leaves brine.', flood = 'Flood: brine on five squares.', borrow = 'Borrow: 8 life for a friend, and somebody pays 4.',
+  crack = 'Crack: 5 harm, and they hit less hard.', setit = 'Set: a friend is whole again, and limps.', ox = 'Ox: 3 more harm on a friend’s blows.',
+  spark = 'Spark: 4 harm from 3 squares, and it jumps.', hail = 'Hail: 5 harm on five squares.', squall = 'Squall: foes near you are blown back.',
+  fist = 'Fist: 5 harm, then 7, then 9.', heave = 'Heave: 4 harm, and over your shoulder.', comeon = 'Come on: they go for you, and you hit back.',
+  hook = 'Boathook: 5 harm, and it is easier for a friend.', order = 'Order: a friend has one more action.', belay = 'Belay: a foe forgets its plan.',
 }
 P.SAYS = SAYS
 function P.about(k) return SAYS[k.does[1]] .. ' ' .. SAYS[k.does[2]] .. ' ' .. SAYS[k.does[3]] end
