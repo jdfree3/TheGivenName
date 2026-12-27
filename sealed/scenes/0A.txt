@@ -2,7 +2,7 @@
 .scene 0A The Giving | Eleven years before
 .plate office
 
-.page 01 T
+.page 01 O
 Once a year there is a draw, and the lots are kept in a biscuit tin. There was a silver box once, and they sold it the winter the herring failed.
 
 You are ten, and under the table, which is not allowed. The cat is not allowed either. You have agreed to say nothing about each other.

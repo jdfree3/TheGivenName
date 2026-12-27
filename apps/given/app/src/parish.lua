@@ -1,6 +1,6 @@
 -- The parish book: four pages on which the player says what they are, and one that asks how deep.
 -- What is chosen is kept as flags, so it is saved with the telling. The words come from the pages and from cast.lua.
-local U, B, C, T = require('ui'), require('book'), require('cast'), require('trip')
+local U, B, C, T, F = require('ui'), require('book'), require('cast'), require('trip'), require('fight')
 local Q = {}
 local on = {}                                  -- what was tapped last
 local function flag(k) return B.S.flags[k] or 0 end
@@ -64,9 +64,12 @@ function S.trade(gg, p, o)
   go_on(b, p, o)
   b:draw(gg)
   local q = C.TRADE[now]
-  local y3 = U.para(gg, U.l, y2 + 14, U.w, q.text .. ' It leans on ' .. q.leans .. '.') + 10
-  local does = q.first_blow .. ' ' .. q.rest
-  U.para(gg, U.l, y3, U.w, does, y3 + #U.wrap(does, U.w) * U.pitch() > U.FOOT - 12 and 'small' or nil)
+  -- who they are, what nobody else can do, and the three things they do. The numbers are those of somebody who puts the points where the Reeve would
+  local k = {}
+  for i, a in ipairs(C.ATTR) do k[a] = q.first[i] end
+  local y3 = U.para(gg, U.l, y2 + 12, U.w, q.text) + 6
+  y3 = U.para(gg, U.l, y3, U.w, F.tell(k, 'It leans on ' .. q.leans .. '. ' .. q.only), 'small') + 6
+  U.para(gg, U.l, y3, U.w, F.tell(k, q.first_blow .. ' ' .. q.rest), 'small')
 end
 local FOR = { brawn = 'Lifting, and being hit', grace = 'Not being hit, or heard', wits = 'What it is, and how it opens', nerve = 'Staying where you are', voice = 'Being listened to' }
 function S.points(gg, p, o)
@@ -97,7 +100,12 @@ function S.points(gg, p, o)
   b:draw(gg)
   for _i, f in ipairs(late) do f() end
   local br, gr = math.max(2, flag('a_brawn')), math.max(2, flag('a_grace'))
+  -- what the points come to: the first line, and how hard each thing is done
+  local me, does = {}, {}
+  for _i, a in ipairs(C.ATTR) do me[a] = math.max(2, flag('a_' .. a)) end
+  for _i, id in ipairs(t.does) do local s = F.tell(me, '{' .. id .. '}'); if s:sub(1, 1) ~= '{' then does[#does + 1] = F.SKILL[id].name .. ' ' .. s end end
   U.para(gg, U.l, y2 + 38, U.w, 'Life ' .. 12 + 2 * br + (t.life or 0) + (pe.life or 0) .. ', Guard ' .. 11 + gr + (pe.guard or 0) .. ' in a coat' .. (t.craft and ', Breath ' .. 3 + math.max(2, flag('a_nerve')) or '') .. '.', 'small')
+  if #does > 0 then U.para(gg, U.l, y2 + 66, U.w, table.concat(does, ', ') .. '. ' .. t.leans .. ' move ' .. (#does > 1 and 'these.' or 'this.'), 'small') end
 end
 function S.knack(gg, p, o)
   local y = top(gg, p, o)

@@ -3,11 +3,12 @@
 local F = require('fight')
 local K = F.KIND
 local dist, up = F.dist, F.up
--- how hard each of them hits
+-- how hard each of them hits. F.now is whoever is at it, and swing what they rolled when the round began
 local N = { grip = 13, squeeze = 10, grasp = 11, calls = 5, attends = 13, cuts = 11, throws = 8, lights = 4, bites = 17 }
-local function H(S, what) return math.floor(N[what] * F.DEPTH[S.depth].harm * (S.soft or 1) * (1 + .07 * (S.rank or 0)) + 0.5) end
+local function H(S, what) return math.floor(N[what] * F.DEPTH[S.depth].harm * (S.soft or 1) * (1 + .07 * (S.rank or 0)) * (F.now and F.now.swing or 1) + 0.5) end
 F.force = H
-function F.hard(S, n) return math.floor(n * F.DEPTH[S.depth].harm * (S.soft or 1) * (1 + .07 * (S.rank or 0)) + 0.5) end      -- the same, for a blow with no name
+function F.flat(S, n) return math.floor(n * F.DEPTH[S.depth].harm * (S.soft or 1) * (1 + .07 * (S.rank or 0)) + 0.5) end      -- the same every round: a debt, say
+function F.hard(S, n) return math.floor(n * F.DEPTH[S.depth].harm * (S.soft or 1) * (1 + .07 * (S.rank or 0)) * (F.now and F.now.swing or 1) + 0.5) end      -- the same, for a blow with no name
 
 local function find(l, fn) local b, bv; for _i, t in ipairs(l) do local v = fn(t); if v and (not b or v < bv) then b, bv = t, v end end return b end
 local function strike(n, sort) return function(S, f, it, e) local t; e.n, t, e.instead = F.blow(S, f, S.units[it.t], type(n) == 'string' and H(S, n) or n, sort); e.t = t.id; e.meant = it.t end end

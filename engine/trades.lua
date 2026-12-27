@@ -6,6 +6,13 @@
 local F = require('fight')
 local K, up, note, dist = F.SKILL, F.up, F.note, F.dist
 local min, max = math.min, math.max
+local R, number = F.ROLLS, F.number
+for k, v in pairs({
+  borrow = { 8, 2, 'wits' }, lent = { 4, 1 }, bones = { 10, 3, 'brawn' }, jump = { 2, 1, 'nerve' }, jump4 = { 4, 1, 'nerve' }, hail = { 5, 2, 'nerve' }, weather = { 7, 3, 'nerve' },
+  fist2 = { 7, 1, 'brawn' }, fist3 = { 9, 1, 'brawn' }, back = { 4, 1, 'brawn' }, blow = { 4, 1, 'brawn' }, fork = { 5, 2, 'nerve' }, kite = { 7, 2, 'nerve' }, snap = { 2, 1, 'nerve' }, fish = { 4, 1, 'nerve' },
+  swung = { 6, 1, 'brawn' }, brace = { 2, 1, 'brawn' }, crush2 = { 12, 1, 'brawn' }, sweep = { 3, 1, 'brawn' }, bleed = { 3, 1 }, wear = { 4, 1 }, knit = { 3, 1 }, ward = { 10, 3, 'wits' }, sneak = { 12, 3, 'grace' },
+  knell2 = { 10, 1, 'voice' }, dry2 = { 10, 1, 'nerve' }, stitch = { 6, 2, 'wits' }, press = { 4, 1, 'brawn' }, candle = { 2, 1, 'wits' }, warm = { 5, 2, 'wits' }, noon = { 6, 2, 'wits' }, shell = { 4, 1, 'wits' }, splint = { 2, 1, 'wits' },
+}) do R[k] = v end
 local CROSS = { { 0, 0 }, { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }
 local BLOCK = { { 0, 0 }, { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 }, { 1, 1 }, { 1, -1 }, { -1, 1 }, { -1, -1 } }
 local function every(S, side, fn) for _i, t in ipairs(S.units) do if t.side == side and up(t) and not S.over then fn(t) end end end
@@ -19,9 +26,10 @@ local function mend(S, u, t, n) return F.mend(S, t, n + more(u)) end
 local function hurt_or_down(t) return t.under or t.hp < t.max end
 
 ------------------------------------------------------------------ Wrecker
-K.knife = { name = 'Knife', cost = 1, reach = 1, on = 'foe', attr = 'grace', harm = 6, sort = 'blade', sneak = 12, crit = 18, after = function(S, u, t, n)
-  if n >= 12 then F.swell(S, u, 1) end
-  if F.has(u, 'cutpurse') and n >= 12 and not t.picked then
+K.knife = { name = 'Knife', cost = 1, reach = 1, on = 'foe', attr = 'grace', harm = 6, wide = 2, sort = 'blade', sneak = 12, crit = 18, flank = 15, after = function(S, u, t)
+  local hid = S.roll and S.roll.hid
+  if hid then F.swell(S, u, 1) end
+  if F.has(u, 'cutpurse') and hid and not t.picked then
     t.picked = true
     local l = { 'bandage', 'oil', 'salt' }; local i = F.pick(S, l)
     S.bag[i] = (S.bag[i] or 0) + 1; note(S, 'found_' .. i, u, t)
@@ -39,17 +47,17 @@ K.lights = { name = 'Lights out', gives = 'all of you are hidden, and no foe fin
   every(S, 1, function(t) F.freed(S, t); t.hid = true end)
   for i = 1, F.W * F.H do local g = S.ground[i]; if g and g.k == 'fire' then S.ground[i] = nil; S.gver = (S.gver or 0) + 1 end end end }
 ------------------------------------------------------------------ Tidecaller
-K.douse = { name = 'Douse', craft = 'brine', cost = 1, reach = 3, on = 'foe', attr = 'wits', harm = 5, sort = 'water', after = function(S, u, t)
+K.douse = { name = 'Douse', craft = 'brine', cost = 1, reach = 3, on = 'foe', attr = 'wits', harm = 4, sort = 'water', after = function(S, u, t)
   if F.wet(S, t.c, t.r) then F.swell(S, u, 1) end end }
 K.flood = { name = 'Flood', craft = 'brine', cost = 1, breath = 2, reach = 4, on = 'square', sub = 'Breath 2', ask = 'Where? Brine comes up on that square and the ones round it.', where = bare,
   after = function(S, u, q) local n = 0; for _i, d in ipairs(F.has(u, 'spring') and BLOCK or CROSS) do if F.wet(S, q.c + d[1], q.r + d[2]) then n = n + 1 end end
     if n > 0 then F.swell(S, u, 1) end note(S, 'flooded', u, nil, n) end }
 K.borrow = { name = 'Borrow', craft = 'brine', cost = 1, breath = 1, reach = 4, on = 'friend', sub = 'Breath 1', under = true, fits = hurt_or_down, after = function(S, u, t)
-  local n = mend(S, u, t, 8)
+  local n = mend(S, u, t, number(S, u, 'borrow') + (F.tide(S) and 0 or 3))
   local l = {}
   for _i, o in ipairs(S.units) do if o.side > 0 and up(o) and o.id ~= t.id then l[#l + 1] = o end end
   note(S, 'borrowed', u, t, n)
-  if #l > 0 then local o = F.pick(S, l); note(S, 'lent', o, nil, F.hurt(S, o, 4, u)) end
+  if #l > 0 then local o = F.pick(S, l); note(S, 'lent', o, nil, F.hurt(S, o, number(S, nil, 'lent'), u)) end
   F.swell(S, u, 1) end }
 K.high = { name = 'High water', gives = 'brine everywhere, and every foe is swept back', cost = 1, breaker = true, on = 'self', after = function(S, u)
   note(S, 'b_high', u)
@@ -58,18 +66,19 @@ K.high = { name = 'High water', gives = 'brine everywhere, and every foe is swep
   table.sort(l, function(a, b) return dist(u, a) * 50 + a.id > dist(u, b) * 50 + b.id end)       -- the farthest first, so that nobody is in the way
   for _i, t in ipairs(l) do if up(t) then local dc, dr = F.away(u, t); F.slide(S, t, dc, dr, 2 + (F.kind(t).heavy and 1 or 0), nil) end end end }
 ------------------------------------------------------------------ Bonesetter
-K.crack = { name = 'Crack', cost = 1, reach = 1, on = 'foe', attr = 'brawn', harm = 5, sort = 'blunt', after = function(S, u, t, n)
-  if n > 0 and up(t) and (t.weak or 0) < 6 then t.weak = (t.weak or 0) + 3; F.swell(S, u, 1); note(S, 'weakened', t) end end }
+K.crack = { name = 'Crack', cost = 1, reach = 1, on = 'foe', attr = 'brawn', harm = 5, wide = 2, sort = 'blunt', ask = 'Something in there has gone. What goes next?', choice = {
+  { name = 'The arm', sub = 'The arm: they hit 3 less hard. It can be done twice.', can = function(_S, _u, t) return (t.weak or 0) < 6 end, act = function(S, u, t) t.weak = min(6, (t.weak or 0) + 3); F.swell(S, u, 1); note(S, 'weakened', t) end },
+  { name = 'The leg', sub = 'The leg: they walk 1 square at a time from now on.', can = function(_S, _u, t) return not t.limp end, act = function(S, u, t) t.limp = true; F.swell(S, u, 1); note(S, 'lamed', t) end } } }
 K.setit = { name = 'Set', craft = 'bone', cost = 1, breath = 2, reach = 1, on = 'friend', sub = 'Breath 2', under = true, unfit = 'Not that',
   fits = function(t) return not F.kind(t).oak and hurt_or_down(t) end, after = function(S, u, t)
   F.freed(S, t); local n = F.mend(S, t, 99); t.limp = true; F.swell(S, u, 1); note(S, 'set_', u, t, n) end }
 K.ox = { name = 'Ox', craft = 'bone', cost = 1, breath = 1, reach = 4, on = 'friend', sub = 'Breath 1', fits = function(t, _u, S) return t.ox ~= S.round end, after = function(S, u, t)
   t.ox = S.round; F.swell(S, u, 1); note(S, 'oxed', t) end }
-K.bones = { name = 'All the bones', gives = '10 harm, and a foe goes to pieces', cost = 1, breaker = true, reach = 2, on = 'foe', after = function(S, u, t)
-  note(S, 'b_bones', u, t, F.hurt(S, t, 10, u, 'blunt'))
+K.bones = { name = 'All the bones', gives = '{bones} harm, and a foe goes to pieces', cost = 1, breaker = true, reach = 2, on = 'foe', after = function(S, u, t)
+  note(S, 'b_bones', u, t, F.hurt(S, t, number(S, u, 'bones'), u, 'blunt'))
   if up(t) then t.weak = 6; t.cracked = max(t.cracked or 0, 4); t.stun = true; t.limp = true end end }
 ------------------------------------------------------------------ Pilot
-K.hook = { name = 'Boathook', cost = 1, reach = 2, on = 'foe', attr = 'wits', harm = 5, sort = 'blunt', after = function(S, u, t, n)
+K.hook = { name = 'Boathook', cost = 1, reach = 2, on = 'foe', attr = 'wits', harm = 6, sort = 'blunt', after = function(S, u, t, n)
   if n > 0 and up(t) then t.marked = u.id; note(S, 'marked', t) end end }
 K.order = { name = 'Order', cost = 1, reach = 5, on = 'other', sub = 'Gives an action', unfit = 'Has one', fits = function(t, u, S)
   local n = t.ordered and t.ordered[1] == S.round and t.ordered[2] or 0
@@ -83,20 +92,20 @@ K.hands = { name = 'All hands', gives = 'another action each, and 3 better at ev
 
 ------------------------------------------------------------------ Rainmaker: weather, and everybody who is standing in it
 local function near(S, q, side, n) local o = {}; for _i, t in ipairs(S.units) do if up(t) and t.side == side and dist(q, t) <= n then o[#o + 1] = t end end return o end
-K.spark = { name = 'Spark', craft = 'storm', cost = 1, reach = 3, on = 'foe', attr = 'nerve', harm = 4, sort = 'storm', after = function(S, u, t)
-  local n, all, got = F.has(u, 'rod') and 4 or 2, near(S, t, 2, 1), { [t.id] = true }
+K.spark = { name = 'Spark', craft = 'storm', cost = 1, reach = 3, on = 'foe', attr = 'nerve', harm = 4, wide = 3, leaps = true, sort = 'storm', after = function(S, u, t)
+  local n, all, got = F.has(u, 'rod') and 'jump4' or 'jump', near(S, t, 2, 1), { [t.id] = true }
   if wet_at(S, t) then                         -- brine takes it to everybody who is standing in the same pool, and does not take sides
     for _i, q in ipairs(F.pool(S, t.c, t.r)) do local o = F.at(S, q[1], q[2]); if o and up(o) and o.side > 0 then all[#all + 1] = o end end
   end
-  local k = 0
-  for _i, o in ipairs(all) do if not got[o.id] and up(o) then got[o.id] = true; k = k + 1; F.hurt(S, o, n, u, 'storm') end end
-  if k > 0 then F.swell(S, u, 1); note(S, 'jumped', u, nil, k) end end }
+  local k, m = 0, 0
+  for _i, o in ipairs(all) do if not got[o.id] and up(o) then got[o.id] = true; k = k + 1; m = m + F.hurt(S, o, number(S, u, n), u, 'storm') end end
+  if k > 0 then F.swell(S, u, 1); note(S, 'jumped', u, nil, k).m = m end end }
 K.hail = { name = 'Hail', craft = 'storm', cost = 1, breath = 2, reach = 4, on = 'square', sub = 'Breath 2', ask = 'Where? It comes down on that square and the four round it, on anybody.', where = function() return true end,
   after = function(S, u, q)
     local k, l = 0, {}
     for _i, d in ipairs(CROSS) do local o = F.on(q.c + d[1], q.r + d[2]) and F.at(S, q.c + d[1], q.r + d[2]); if o and up(o) and o.side > 0 then l[#l + 1] = o end end
-    note(S, 'hailed', u, nil, #l)
-    for _i, o in ipairs(l) do if up(o) then if o.side == 2 then k = k + 1 end F.hurt(S, o, 5, u, 'storm') end end
+    local e = note(S, 'hailed', u, nil, #l); e.m = 0
+    for _i, o in ipairs(l) do if up(o) then if o.side == 2 then k = k + 1 end e.m = e.m + F.hurt(S, o, number(S, u, 'hail'), u, 'storm') end end
     if k > 0 then F.swell(S, u, 1) end end }
 K.squall = { name = 'Squall', craft = 'storm', cost = 1, breath = 1, on = 'self', sub = 'Breath 1', ok = function(S, u) if #near(S, u, 2, F.has(u, 'glass') and 3 or 2) == 0 then return false, 'Nobody near' end return true end,
   after = function(S, u)
@@ -105,8 +114,8 @@ K.squall = { name = 'Squall', craft = 'storm', cost = 1, breath = 1, on = 'self'
     note(S, 'squalled', u, nil, #l)
     F.swell(S, u, 1)
     for _i, t in ipairs(l) do if up(t) then local dc, dr = F.away(u, t); F.slide(S, t, dc, dr, 2, nil) end end end }
-K.weather = { name = 'All but rain', gives = '7 harm to every foe, wherever they are', cost = 1, breaker = true, on = 'self', after = function(S, u)
-  note(S, 'b_weather', u); every(S, 2, function(t) F.hurt(S, t, 7, u, 'storm') end) end }
+K.weather = { name = 'All but rain', gives = '{weather} harm to every foe, wherever they are', cost = 1, breaker = true, on = 'self', after = function(S, u)
+  local e = note(S, 'b_weather', u); e.m = 0; every(S, 2, function(t) e.m = e.m + F.hurt(S, t, number(S, u, 'weather'), u, 'storm') end) end }
 ------------------------------------------------------------------ Stevedore: hands
 local function fists(u, t) return u.combo and u.combo[1] == t.id and u.combo[2] or 0 end
 K.fist = { name = 'Fist', cost = 1, reach = 1, on = 'foe', attr = 'brawn', harm = 5, sort = 'blunt',
@@ -156,13 +165,13 @@ K.comeon = { name = 'Come on', cost = 1, on = 'self', sub = 'Hits back', ok = fu
   for _i, t in ipairs(l) do t.cried = u.id end
   if #l > 0 then F.swell(S, u, 1) end
   note(S, 'riled', u, nil, #l) end }
-K.unload = { name = 'Unload', gives = 'six blows, 4 harm each, on whoever is near', cost = 1, breaker = true, on = 'self', ok = function(S, u) if #near(S, u, 2, 2) == 0 then return false, 'Nobody near' end return true end, after = function(S, u)
-  note(S, 'b_unload', u)
+K.unload = { name = 'Unload', gives = 'six blows, {blow} harm each, on whoever is near', cost = 1, breaker = true, on = 'self', ok = function(S, u) if #near(S, u, 2, 2) == 0 then return false, 'Nobody near' end return true end, after = function(S, u)
+  local e = note(S, 'b_unload', u); e.m = 0
   for i = 1, 6 do
     local l = near(S, u, 2, 2)
     if #l == 0 or S.over then return end
     table.sort(l, function(a, b) return dist(u, a) * 50 + a.id < dist(u, b) * 50 + b.id end)
-    F.hurt(S, l[(i - 1) % #l + 1], 4, u, 'blunt')
+    e.m = e.m + F.hurt(S, l[(i - 1) % #l + 1], number(S, u, 'blow'), u, 'blunt')
   end end }
 
 ------------------------------------------------------------------ the two ways each trade turns
@@ -170,29 +179,29 @@ K.unload = { name = 'Unload', gives = 'six blows, 4 harm each, on whoever is nea
 K.fork = { name = 'Fork', craft = 'storm', cost = 1, breath = 2, on = 'self', sub = 'Breath 2', ok = function(S, u) if #near(S, u, 2, 4) == 0 then return false, 'Nobody near' end return true end, after = function(S, u)
   local l = near(S, u, 2, 4)
   table.sort(l, function(a, b) return dist(u, a) * 50 + a.id < dist(u, b) * 50 + b.id end)
-  note(S, 'forked', u, nil, min(3, #l))
-  for i = 1, min(3, #l) do if up(l[i]) then F.hurt(S, l[i], 5, u, 'storm') end end end }
+  local e = note(S, 'forked', u, nil, min(3, #l)); e.m = 0
+  for i = 1, min(3, #l) do if up(l[i]) then e.m = e.m + F.hurt(S, l[i], number(S, u, 'fork'), u, 'storm') end end end }
 K.kite = { name = 'Kite', craft = 'storm', cost = 1, breath = 1, reach = 3, on = 'friend', sub = 'Breath 1', unfit = 'Has one', fits = function(t) return not t.kite end, after = function(S, u, t) t.kite = u.id; note(S, 'kites', u, t) end }
 K.snap = { name = 'Cold snap', craft = 'storm', cost = 1, breath = 2, reach = 4, on = 'square', sub = 'Breath 2', ask = 'Where? It gets cold on that square and the four round it.', where = function() return true end, after = function(S, u, q)
   local l = near(S, q, 2, 1)
   note(S, 'snapped', u, nil, #l)
-  for _i, t in ipairs(l) do t.trip = true; t.weak = min(6, (t.weak or 0) + 3); F.hurt(S, t, 2, u, 'storm') end end }
+  for _i, t in ipairs(l) do t.trip = true; t.weak = min(6, (t.weak or 0) + 3); F.hurt(S, t, number(S, u, 'snap'), u, 'storm') end end }
 K.fish = { name = 'Fish', craft = 'storm', once = true, cost = 1, breath = 3, reach = 5, on = 'square', sub = 'Breath 3', ask = 'Where? They come down on that square and up to two from it.', where = function() return true end, after = function(S, u, q)
   local l = near(S, q, 2, 2)
   note(S, 'fished', u, nil, #l)
   for _i, t in ipairs(l) do t.stun = true end
-  for _i, t in ipairs(near(S, q, 1, 2)) do F.mend(S, t, 4) end end }
+  for _i, t in ipairs(near(S, q, 1, 2)) do F.mend(S, t, number(S, u, 'fish')) end end }
 -- Bare Knuckle, Crane
-K.haymaker = { name = 'Haymaker', cost = 2, reach = 1, on = 'foe', attr = 'brawn', harm = 11, sort = 'blunt', crit = 17 }
+K.haymaker = { name = 'Haymaker', cost = 2, reach = 1, on = 'foe', attr = 'brawn', harm = 11, wide = 5, sort = 'blunt', crit = 17 }
 K.butt = { name = 'Headbutt', cost = 1, reach = 1, on = 'foe', attr = 'brawn', harm = 4, sort = 'blunt', unfit = 'Had one', fits = function(t) return not t.butted end, after = function(S, u, t, n)
   t.butted = true
   if up(t) then t.stun = true; note(S, 'butted', t) end
   F.hurt(S, u, 2, nil, 'blunt') end }
 K.swing = { name = 'Swing', cost = 1, reach = 1, on = 'foe', attr = 'brawn', harm = 3, sort = 'blunt', unfit = 'Too heavy', fits = function(t) return not F.kind(t).heavy end, after = function(S, u, t, n)
   if n < 1 then return end
-  local k = 0
-  for _i, o in ipairs(near(S, u, 2, 1)) do if o.id ~= t.id then k = k + 1; F.hurt(S, o, 6, u, 'blunt') end end
-  note(S, 'swung', u, t, k) end }
+  local k, m = 0, 0
+  for _i, o in ipairs(near(S, u, 2, 1)) do if o.id ~= t.id then k = k + 1; m = m + F.hurt(S, o, number(S, u, 'swung'), u, 'blunt') end end
+  note(S, 'swung', u, t, k).m = m end }
 local function landing(S, u, t)                -- the free square beside the nearest foe, for somebody who is thrown at them
   local best, bd
   for _i, f in ipairs(near(S, u, 2, 5)) do for _k, d in ipairs(CROSS) do
@@ -207,7 +216,7 @@ K.hoist = { name = 'Hoist', cost = 1, reach = 1, on = 'other', sub = 'A friend f
   note(S, 'hoisted', u, t)
   F.arrive(S, t) end }
 -- Seawall, Battering Ram
-K.brace = { name = 'Brace', cost = 1, reach = 1, on = 'friend', sub = 'Guard 2, unmoved', fits = function(t, _u, S) return t.brace ~= S.round end, after = function(S, _u, t) F.freed(S, t); t.brace = S.round; note(S, 'braced', t) end }
+K.brace = { name = 'Brace', cost = 1, reach = 1, on = 'friend', sub = 'Guard, unmoved', fits = function(t, _u, S) return t.brace ~= S.round end, after = function(S, u, t) F.freed(S, t); t.brace, t.braces = S.round, number(S, u, 'brace'); note(S, 'braced', t, nil, t.braces) end }
 K.gate = { name = 'Gate', cost = 1, on = 'self', sub = 'Keeps foes off', ok = function(S, u) if u.gate == S.round then return false, 'Done' end return true end, after = function(S, u) u.gate = S.round; note(S, 'gated', u) end }
 K.charge = { name = 'Charge', cost = 1, reach = 4, on = 'foe', attr = 'brawn', harm = 4, sort = 'blunt', moves = { 'shoves', 1 },
   ok = function(S, u, t) if dist(u, t) == 1 then return false, 'Too close' end if not F.approach(S, u, t, 1) then return false, 'No way there' end return true end,
@@ -219,7 +228,7 @@ K.crush = { name = 'Crush', cost = 1, reach = 1, on = 'foe', attr = 'brawn', har
 -- Lineman, Widowmaker
 K.tie = { name = 'Tie', cost = 1, reach = 3, on = 'foe', attr = 'grace', harm = 2, sort = 'blunt', after = function(S, _u, t, n) if n > 0 and up(t) then t.trip = true; t.tied = 2; note(S, 'tied', t) end end }
 K.sweep = { name = 'Sweep', cost = 2, on = 'self', sub = 'Both actions', ok = function(S, u) for _i, t in ipairs(F.foes(S)) do if dist(u, t) <= 2 then return true end end return false, 'Nobody near' end, after = function(S, u)
-  local n = 0; every(S, 2, function(t) if dist(u, t) <= 2 then n = n + 1; F.hurt(S, t, 3, u, 'blunt'); if up(t) then t.trip = true end end end); note(S, 'swept', u, nil, n) end }
+  local n = 0; every(S, 2, function(t) if dist(u, t) <= 2 then n = n + 1; F.hurt(S, t, number(S, u, 'sweep'), u, 'blunt'); if up(t) then t.trip = true end end end); note(S, 'swept', u, nil, n) end }
 K.aim = { name = 'Aim', cost = 1, on = 'self', sub = 'The next one lands', ok = function(_S, u) if u.aimed then return false, 'Aimed' end return true end, after = function(S, u) u.aimed = true; note(S, 'aims', u) end }
 K.barb = { name = 'Barb', cost = 1, reach = 3, on = 'foe', attr = 'brawn', harm = 4, sort = 'blade', after = function(S, _u, t, n) if n > 0 and up(t) then t.bleed = 3; note(S, 'barbed', t) end end }
 -- Lamplighter, Cutpurse
@@ -235,7 +244,7 @@ K.lift = { name = 'Lift', cost = 1, reach = 1, on = 'foe', attr = 'grace', unfit
 K.switch = { name = 'Switch', cost = 1, reach = 3, on = 'foe', attr = 'wits', after = function(S, u, t)
   u.c, u.r, t.c, t.r = t.c, t.r, u.c, u.r; F.freed(S, u); F.freed(S, t); t.cracked = min(4, (t.cracked or 0) + 2); note(S, 'switched', u, t) end }
 -- Keeper, Arsonist
-K.ward = { name = 'Ward', craft = 'lamp', cost = 1, breath = 2, reach = 3, on = 'friend', sub = 'Breath 2', fits = function(t) return not t.ward end, after = function(S, _u, t) t.ward = 10; note(S, 'guarded', t) end }
+K.ward = { name = 'Ward', craft = 'lamp', cost = 1, breath = 2, reach = 3, on = 'friend', sub = 'Breath 2', fits = function(t) return not t.ward end, after = function(S, u, t) t.ward = number(S, u, 'ward'); note(S, 'guarded', t, nil, t.ward) end }
 K.home = { name = 'Home', craft = 'lamp', cost = 1, breath = 2, reach = 6, on = 'other', sub = 'Breath 2', fits = function(t, u) return dist(t, u) > 1 end, unfit = 'Beside you',
   ok = function(S, u) for _i, d in ipairs(CROSS) do local c, r = u.c + d[1], u.r + d[2]; if F.on(c, r) and not F.at(S, c, r) and F.ground(S, c, r) ~= 'fire' then return true end end return false, 'No room' end,
   after = function(S, u, t) for _i, d in ipairs(CROSS) do local c, r = u.c + d[1], u.r + d[2]
@@ -257,7 +266,7 @@ K.wave = { name = 'Wave', craft = 'brine', cost = 1, breath = 2, on = 'self', su
   table.sort(l, function(a, b) return dist(u, a) * 50 + a.id > dist(u, b) * 50 + b.id end)
   note(S, 'waved', u, nil, #l)
   for _i, t in ipairs(l) do if up(t) then local dc, dr = F.away(u, t); F.slide(S, t, dc, dr, 2, nil) end end end }
-K.hold = { name = 'Hold under', craft = 'brine', cost = 1, breath = 1, reach = 3, on = 'foe', attr = 'wits', harm = 9, sort = 'water', ok = function(S, _u, t)
+K.hold = { name = 'Hold under', craft = 'brine', cost = 1, breath = 1, reach = 3, on = 'foe', attr = 'wits', harm = 7, wide = 2, sort = 'water', ok = function(S, _u, t)
   if not wet_at(S, t) then return false, 'Not in brine' end if F.kind(t).drowned then return false, 'Drowned' end return true end }
 K.ebb = { name = 'Ebb', craft = 'brine', cost = 1, breath = 1, on = 'self', sub = 'Breath 1', ok = function(S) for i = 1, F.W * F.H do local g = S.ground[i]; if g and g.k == 'brine' then return true end end return false, 'No brine' end, after = function(S, u)
   local n = 0
@@ -266,18 +275,18 @@ K.ebb = { name = 'Ebb', craft = 'brine', cost = 1, breath = 1, on = 'self', sub 
   note(S, 'ebbed', u, nil, mend(S, u, u, min(12, n))) end }
 K.dry = { name = 'Dry', craft = 'brine', cost = 1, breath = 1, reach = 3, on = 'foe', attr = 'nerve', harm = 5, sort = 'dry', harm_at = function(_S, _u, t) return F.kind(t).drowned and 10 or 5 end }
 -- Surgeon, Butcher
-K.stitch = { name = 'Stitch', craft = 'bone', cost = 1, breath = 1, reach = 1, on = 'friend', sub = 'Breath 1', under = true, fits = function(t) return hurt_or_down(t) or ail(t) end, after = function(S, u, t) ease(S, t); note(S, 'stitched', u, t, mend(S, u, t, 6)) end }
+K.stitch = { name = 'Stitch', craft = 'bone', cost = 1, breath = 1, reach = 1, on = 'friend', sub = 'Breath 1', under = true, fits = function(t) return hurt_or_down(t) or ail(t) end, after = function(S, u, t) ease(S, t); note(S, 'stitched', u, t, mend(S, u, t, number(S, u, 'stitch'))) end }
 K.graft = { name = 'Graft', craft = 'bone', cost = 1, breath = 2, reach = 1, on = 'friend', sub = 'Breath 2', fits = function(t) return not t.grafted end, unfit = 'Has one', after = function(S, u, t)
   t.grafted = true; t.max = t.max + 6; note(S, 'grafted', u, t, mend(S, u, t, 6)) end }
 K.joint = { name = 'Joint', cost = 1, reach = 1, on = 'foe', attr = 'brawn', harm = 5, sort = 'blade', after = function(S, _u, t, n) if n > 0 and up(t) and not t.limp then t.limp = true; note(S, 'lamed', t) end end }
 K.cleave = { name = 'Cleave', cost = 1, reach = 1, on = 'foe', attr = 'brawn', harm = 5, sort = 'blade', after = function(S, u, t, n)
-  if n > 0 then for _i, o in ipairs(F.foes(S)) do if o.id ~= t.id and dist(o, u) == 1 then note(S, 'cleft', o, nil, F.hurt(S, o, 5, u, 'blade')) return end end end end }
+  if n > 0 then for _i, o in ipairs(F.foes(S)) do if o.id ~= t.id and dist(o, u) == 1 then note(S, 'cleft', o, nil, F.hurt(S, o, number(S, u, 'blow') + 1, u, 'blade')) return end end end end }
 -- Navigator, Press Gang
 K.change = { name = 'Change places', cost = 1, reach = 5, on = 'other', sub = 'You and a friend', fits = function(t, u) return not t.held and not u.held end, unfit = 'Held', after = function(S, u, t)
   u.c, u.r, t.c, t.r = t.c, t.r, u.c, u.r; note(S, 'changed', u, t) end }
 K.eye = { name = 'Weather eye', cost = 1, on = 'self', sub = 'Foes roll 3 worse', ok = function(S) if S.eye == S.round then return false, 'Done' end return true end, after = function(S, u) S.eye = S.round; note(S, 'watches', u) end }
 K.press = { name = 'Press', cost = 1, reach = 4, on = 'foe', attr = 'voice', ok = function(S, _u, t) if not beside(S, t, 1) then return false, 'No friend by it' end return true end, after = function(S, u, t)
-  every(S, 1, function(h) if h.id ~= u.id and dist(h, t) == 1 and up(t) then note(S, 'pressed', h, t, F.hurt(S, t, 4, h)) end end) end }
+  every(S, 1, function(h) if h.id ~= u.id and dist(h, t) == 1 and up(t) then note(S, 'pressed', h, t, F.hurt(S, t, number(S, h, 'press'), h)) end end) end }
 K.volley = { name = 'Volley', cost = 2, reach = 9, on = 'foe', once = true, ok = function(S, u, t)
   for _i, h in ipairs(F.heroes(S)) do local s = K[F.kind(h).does[1]]; if h.id ~= u.id and s.on == 'foe' and dist(h, t) <= s.reach then return true end end return false, 'Out of reach' end, after = function(S, u, t)
   local acts = u.acts
@@ -286,7 +295,7 @@ K.volley = { name = 'Volley', cost = 2, reach = 9, on = 'foe', once = true, ok =
     if h.id ~= u.id and up(t) and K[name].on == 'foe' then
       local was, r = h.acts, nil
       h.acts = max(h.acts, K[name].cost)
-      if F.can(S, h, name, t) then F.act(S, h, name, t); r = S.roll; note(S, r and r.hit and 'volleyed' or 'volley_miss', h, t, r and r.n or 0) end
+      if F.can(S, h, name, t) then F.act(S, h, name, t); r = S.roll; if S.choose then F.choose(S, F.choices(S)[1][1]) end note(S, r and r.hit and 'volleyed' or 'volley_miss', h, t, r and r.n or 0) end
       h.acts = was
     end
   end
@@ -296,10 +305,10 @@ K.volley = { name = 'Volley', cost = 2, reach = 9, on = 'foe', once = true, ok =
 -- Lamp: flare and leave are in fight.lua
 K.glare = { name = 'Glare', craft = 'lamp', lit = true, cost = 1, breath = 1, reach = 4, on = 'foe', attr = 'wits', fits = function(t) return not t.stun end, unfit = 'Dazed', after = function(S, _u, t) t.stun = true; note(S, 'glared', t) end }
 K.show = { name = 'Show', craft = 'lamp', lit = true, cost = 1, breath = 1, on = 'self', sub = 'Breath 1', ok = function(S) if S.shown == S.round then return false, 'Done' end return true end, after = function(S, u) S.shown = S.round; note(S, 'shows', u) end }
-K.candle = { name = 'Candle', craft = 'lamp', lit = true, cost = 1, breath = 1, on = 'self', sub = 'Breath 1', after = function(S, u) every(S, 1, function(t) if dist(u, t) <= 2 then t.candle = S.round end end); note(S, 'candled', u) end }
-K.warm = { name = 'Warm', craft = 'lamp', cost = 1, breath = 1, reach = 3, on = 'friend', sub = 'Breath 1', fits = function(t) return hurt_or_down(t) or ail(t) end, after = function(S, u, t) ease(S, t); note(S, 'warmed', u, t, mend(S, u, t, 5)) end }
+K.candle = { name = 'Candle', craft = 'lamp', lit = true, cost = 1, breath = 1, on = 'self', sub = 'Breath 1', after = function(S, u) local n = number(S, u, 'candle'); every(S, 1, function(t) if dist(u, t) <= 2 then t.candle, t.candles = S.round, n end end); note(S, 'candled', u, nil, n) end }
+K.warm = { name = 'Warm', craft = 'lamp', cost = 1, breath = 1, reach = 3, on = 'friend', sub = 'Breath 1', fits = function(t) return hurt_or_down(t) or ail(t) end, after = function(S, u, t) ease(S, t); note(S, 'warmed', u, t, mend(S, u, t, number(S, u, 'warm'))) end }
 K.truth = { name = 'Truth', craft = 'lamp', deep = true, lit = true, cost = 1, breath = 2, reach = 4, on = 'foe', fits = function(t) return not t.true_ end, unfit = 'Done', after = function(S, _u, t) t.true_ = true; t.rust = (t.rust or 0) + 4; note(S, 'truth', t) end }
-K.noon = { name = 'Noon', craft = 'lamp', deep = true, once = true, lit = true, cost = 1, breath = 3, on = 'self', sub = 'Breath 3, 1 Salt', after = function(S, u) note(S, 'noon', u); every(S, 2, function(t) t.stun = true; F.hurt(S, t, 6, u, 'fire') end) end }
+K.noon = { name = 'Noon', craft = 'lamp', deep = true, once = true, lit = true, cost = 1, breath = 3, on = 'self', sub = 'Breath 3, 1 Salt', after = function(S, u) local e = note(S, 'noon', u); e.m = 0; every(S, 2, function(t) t.stun = true; e.m = e.m + F.hurt(S, t, number(S, u, 'noon'), u, 'fire') end) end }
 -- Bell: toll and steady are in fight.lua
 K.hush = { name = 'Hush', craft = 'bell', cost = 1, breath = 1, reach = 4, on = 'foe', attr = 'voice', fits = function(t) return (t.weak or 0) < 6 end, unfit = 'Hushed', after = function(S, _u, t) t.weak = 6; note(S, 'hushed_', t) end }
 K.hurry = { name = 'Hurry', craft = 'bell', cost = 1, breath = 2, reach = 4, on = 'other', sub = 'Breath 2', fits = function(t, _u, S) return t.hurried ~= S.round end, unfit = 'Hurried', after = function(S, u, t) t.hurried = S.round; t.acts = t.acts + 2; note(S, 'hurried', u, t) end }
@@ -330,9 +339,9 @@ K.slack = { name = 'Slack water', craft = 'brine', deep = true, once = true, cos
   for i = 1, F.W * F.H do local g = S.ground[i]; if g and g.k == 'fire' then S.ground[i] = nil; S.gver = (S.gver or 0) + 1 end end end }
 -- Bone: set and ox are above
 K.hare = { name = 'Hare', craft = 'bone', cost = 1, breath = 1, reach = 3, on = 'friend', sub = 'Breath 1', fits = function(t, _u, S) return t.hare ~= S.round end, after = function(S, _u, t) t.hare = S.round; t.limp = nil; note(S, 'hared', t) end }
-K.shell = { name = 'Shell', craft = 'bone', cost = 1, breath = 1, reach = 3, on = 'friend', sub = 'Breath 1', fits = function(t, _u, S) return t.shell ~= S.round end, after = function(S, _u, t) t.shell = S.round; note(S, 'shelled', t) end }
+K.shell = { name = 'Shell', craft = 'bone', cost = 1, breath = 1, reach = 3, on = 'friend', sub = 'Breath 1', fits = function(t, _u, S) return t.shell ~= S.round end, after = function(S, u, t) t.shell, t.shells = S.round, number(S, u, 'shell'); note(S, 'shelled', t, nil, t.shells) end }
 K.knit = { name = 'Knit', craft = 'bone', cost = 1, breath = 1, reach = 3, on = 'friend', sub = 'Breath 1', fits = function(t) return not t.knit end, after = function(S, _u, t) t.knit = 3; note(S, 'knitting', t) end }
-K.splint = { name = 'Splint', craft = 'bone', cost = 1, breath = 1, reach = 1, on = 'friend', sub = 'Breath 1', fits = function(t) return not t.splint end, unfit = 'Has one', after = function(S, _u, t) ease(S, t); t.splint = 2; note(S, 'splinted', t) end }
+K.splint = { name = 'Splint', craft = 'bone', cost = 1, breath = 1, reach = 1, on = 'friend', sub = 'Breath 1', fits = function(t) return not t.splint end, unfit = 'Has one', after = function(S, u, t) ease(S, t); t.splint = number(S, u, 'splint'); note(S, 'splinted', t, nil, t.splint) end }
 K.bear = { name = 'Wear the bear', craft = 'bone', deep = true, once = true, cost = 1, breath = 2, on = 'self', sub = 'Breath 2, 1 Salt', after = function(S, u) u.bear = S.round + 2; u.max = u.max + 10; u.hp = u.hp + 10; note(S, 'bear', u) end }
 K.bond = { name = 'Same bone', craft = 'bone', deep = true, cost = 1, breath = 2, reach = 4, on = 'foe', ok = function(_S, u) if u.bond then return false, 'Done' end return true end, after = function(S, u, t) u.bond = t.id; note(S, 'bond', u, t) end }
 

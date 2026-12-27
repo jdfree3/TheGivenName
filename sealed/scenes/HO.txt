@@ -3,10 +3,11 @@
 .plate hollow
 
 .page 01 Y
-?sow_done It is a long way back, for one ring.
-You hear it before you can see it. It sounds like a great many people stirring their tea.
+?sow_done It is a long way back, for one ring. You hear it before you can see it. It sounds like a great many people stirring their tea.
 
-Then the ground drops away, and there they are, in rows. The wind goes along the rows and lifts them, and lets them fall. They are rings. They are wedding rings, very nearly all of them, and every one went off the end of Tolcarrow quay.
+?!sow_done You hear it before you can see it. It sounds like a great many people stirring their tea.
+
+Then the ground drops away, and there they are, in rows. The wind goes along the rows and lifts them, and lets them fall. They are wedding rings, very nearly all of them, and every one went off the end of Tolcarrow quay.
 .turn 02
 
 .page 02
@@ -37,6 +38,7 @@ You tell it whose.
 
 .page 33
 ?!ho_ring “There might be one of ours,” says Jory. He has put his hand up. “It would be under Pask.”
+
 It goes through the cards with the tip of one claw, as lightly as a man turning over a sleeping kitten. “Pask, T.,” says the Bailiff. “Aged thirty. One ring. ‘Thrown hard.’” It considers the card. “It went fourteen yards. From a standing start, that is very creditable.”
 
 Jory makes a small sound. It takes you a moment to see that he is proud of her.

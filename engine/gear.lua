@@ -2,13 +2,13 @@
 -- stories belong to the app that has the things.
 local F = require('fight')
 local K, up = F.SKILL, F.up
-K.hew = { name = 'Hew', cost = 1, reach = 1, on = 'foe', attr = 'brawn', harm = 6, sort = 'blade', after = function(S, _u, t, n)
+K.hew = { name = 'Hew', cost = 1, reach = 1, on = 'foe', attr = 'brawn', harm = 6, wide = 2, sort = 'blade', after = function(S, _u, t, n)
   if n > 0 and up(t) and (t.cracked or 0) < 4 then t.cracked = (t.cracked or 0) + 2; F.note(S, 'opened', t) end end }
 K.trip = { name = 'Trip', cost = 1, reach = 2, on = 'foe', attr = 'grace', harm = 4, sort = 'blade', after = function(S, _u, t, n)
   if n > 0 and up(t) then t.trip = true; F.note(S, 'pinned', t) end end }
 K.cut = { name = 'Cut', cost = 1, reach = 1, on = 'foe', attr = 'grace', harm = 4, sort = 'blade', after = function(S, u, _t, n)
   if n > 0 and u.twice ~= S.round then u.twice = S.round; u.acts = u.acts + 1; F.note(S, 'twice', u) end end }
-K.whack = { name = 'Whack', cost = 1, reach = 1, on = 'foe', attr = 'grace', harm = 1, sort = 'blunt', after = function(S, _u, t, n)
+K.whack = { name = 'Whack', cost = 1, reach = 1, on = 'foe', attr = 'grace', harm = 1, wide = 0, sort = 'blunt', after = function(S, _u, t, n)
   if n > 0 and up(t) and not t.shamed then t.shamed = true; t.stun = true; F.note(S, 'shamed', t) end end }
 
 -- kind: who. now: list of the things they have on, was: the things their numbers were worked out with.

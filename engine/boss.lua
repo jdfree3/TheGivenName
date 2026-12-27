@@ -153,7 +153,7 @@ function B.settle(S, f, t)
 end
 function B.shut(S) for _i, o in ipairs(S.units) do if o.side == 2 and not o.gone then F.leave(S, o, 'left') end end end
 function B.account(k)
-  local function sum(S) return F.hard(S, k.sum or 10) end
+  local function sum(S) return F.flat(S, k.sum or 10) end
   return with(k, {
     books = true,
     plan = function(S, f)

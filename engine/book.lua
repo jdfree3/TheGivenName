@@ -317,9 +317,10 @@ local function lay(p, bone, pitch, GAP)
     if kind ~= 'p' and y < FACE_B then y = FACE_B end
     if bone and FACE_B > 0 and y < 274 and y + pitch // 2 >= 262 then y = 274 end        -- too low to stand beside
     if kind == 'p' then
-      local cap = n == 1 and p.cap ~= '' and p.cap or nil
       local text = it[2]
-      if cap then text = text:gsub('^' .. cap, '', 1) end
+      -- the page says that it wants a cut initial, and the words that are really there say which one
+      local cap = n == 1 and p.cap ~= '' and text:match('^%u') or nil
+      if cap then text = text:sub(2) end
       -- a cut initial is 66 px and stands beside as many lines as it covers
       local beside = cap and math.ceil(72 / pitch) or 0
       local by = y < FACE_B and math.ceil((FACE_B - y) / pitch) or 0

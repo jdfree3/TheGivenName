@@ -2,6 +2,8 @@
 
 Newest first. What was decided, why, and what it closes off.
 
+* 2026-12-27. Each trade has one thing of its own. The people of the story use theirs as well, by trade, so a companion's fights change a little. Nothing in a page mentions a number.
+* 2026-12-27. HO01: its opening was missing for everybody without `sow_done`, because of a slip in the format. Back now, as two versions of one paragraph, and one short sentence cut so that it stays on one leaf. HO33 had lost words in the same way. FS10 has no cut letter any more, because it begins with somebody speaking.
 * 2026-12-26. Ten trades. The Rainmaker and the Stevedore belong to the player: no companion, foe or stranger is one, so nobody has to be moved about in `02.md`. A player who is a Wrecker says so to the Reeve (1A05), and she writes Salvage. The Wreckers in FS take no notice of it yet: in Act One one of them should.
 * 2026-12-26. A 20 or a 1 in the story has a line on the page with the die, before the leaf is turned, and it may say nothing that the next page contradicts. They are in `data/fate.txt`. Write both for every new throw: `tests/shelf_test.py` fails without them.
 * 2026-12-26. Stage 5 is planned in `06.md`, scene by scene, with no pages. Decided on the way: Act One ends at the top of the Drop and not at Newbottom. The Resolve and the Haul Out may be done in either order, or one of them left out. Good Intent can join in this act, and says nothing in it about the last passenger. The stranger has asked six of nine questions by the end of it, and has brows.

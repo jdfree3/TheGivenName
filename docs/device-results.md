@@ -316,3 +316,11 @@ On the PC the first page of every one of the twelve fights now opens nothing, if
 ## While he plays Stage 4 (26 December 2026, 22:18)
 
 No photo. In his words: he is going through Stage 4 and really enjoying it so far. He asked for hard play tests of every class and race, and for balance; for one more mage who hits areas and one more brawler; for all of them in the game; and for critical hits and misses, successes and failures. All of that is in Given Lab 0.7.0 and The Given Name 0.5.0, tested only on the PC. What the bots found is in [late rules](late-rules.md), under Balance.
+
+## A photo of HO01, and more to tell the trades apart (27 December 2026, 10:28)
+
+The Given Name 0.5.0, still in Stage 4. He says it is awesome, and sent a photo of a page where a tall cut Y stood beside "Then the ground drops away". He asked what had happened to it, and for four more things: more difference between the trades, a second choice for the Harpooner when a Throw lands (pull them in, or rip it out for a little more harm), numbers that are thrown for harm, healing and Guard, and attributes that count in them.
+
+**The letter.** Two faults at once. The letter was written by hand in the page, and the scene format let a line with a condition swallow the plain line under it. So on HO01 the opening paragraph was left out for everybody who had not done one thing first, and its letter stood beside the second paragraph. Three more pages had something of the kind: 0A01 and FS10 the wrong letter, HO33 some words missing in one case. From 0.6.0 the letter is taken from the words that are really shown, the checker refuses a plain line straight under a condition, and `tests/shelf_test.py` compares every cut letter with the words beside it, with eight different sets of flags.
+
+**The rest** is in Given Lab 0.8.0 and The Given Name 0.6.0, tested only on the PC. The rules are in [design](design.md) under Trades and Numbers, and in [late rules](late-rules.md).

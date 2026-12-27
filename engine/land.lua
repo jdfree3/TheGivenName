@@ -418,12 +418,12 @@ local function draw_who(gg)
     local yy = y
     late[#late + 1] = function()
       U.right(gg, U.r - 4, yy + 6, g and g.name or 'Nothing', SM)
-      U.line(gg, U.l + 4, yy + 42, g and g.short or 'Tap to put something there.', SM)
+      U.line(gg, U.l + 4, yy + 42, g and F.tell(k, g.short) or 'Tap to put something there.', SM)
     end
     U.hit(0, y, W, 83, function() aside('swap', { n = n, slot = s }) end)
     y = y + 83
   end
-  local l = U.wrap(k.about, U.w, SM)
+  local l = U.wrap(F.says(k), U.w, SM)
   for i, t in ipairs(l) do if y + 8 + i * 26 < U.low + 4 then local yy = y + 8 + (i - 1) * 26; late[#late + 1] = function() U.line(gg, U.l, yy, t, SM) end end end
   local at = 1
   for i, m in ipairs(T.D.party) do if m == n then at = i end end
@@ -488,12 +488,12 @@ local function draw_thing(gg)
   if g.facts then
     local w = U.w // #g.facts
     local fy = y + 8
-    for i, s in ipairs(g.facts) do local x = U.l + (i - 1) * w; late[#late + 1] = function() U.line(gg, x, fy, s, SM) end end
+    for i, s in ipairs(g.facts) do s = F.tell(nil, s); local x = U.l + (i - 1) * w; late[#late + 1] = function() U.line(gg, x, fy, s, SM) end end
     b:rect(U.l, y + 40, U.w, 1)
     y = y + 40
   end
   y = y + 12
-  for _i, s in ipairs(g.text) do local yy = y; late[#late + 1] = function() U.para(gg, U.l, yy, U.w, s) end; y = y + #U.wrap(s, U.w) * U.pitch() + 12 end
+  for _i, s in ipairs(g.text) do s = F.tell(nil, s); local yy = y; late[#late + 1] = function() U.para(gg, U.l, yy, U.w, s) end; y = y + #U.wrap(s, U.w) * U.pitch() + 12 end
   local S = T.S
   if X.buy then
     local can = S.water >= g.price

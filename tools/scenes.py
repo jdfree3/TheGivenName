@@ -115,10 +115,28 @@ def parse(path):
         else:
             if l[0] == '?':                         # every condition starts a paragraph of its own
                 flush()
+            elif para and para[0][0] == '?':        # and ends with it: what stands under it would be left out with it (HO01, 27 December 2026)
+                raise Bad(where + ': an empty line is wanted after a condition')
             para.append(l.strip())
     if page:
         flush()
     return scenes
+
+
+def firsts(p):
+    """every letter that a page with a cut initial can begin with: a paragraph with a condition may be there, or not"""
+    o, asked = [], set()
+    for k, t in p['lines'] if p['cap'] else []:
+        if k in '?p':
+            o.append((t.split('\t')[1] if k == '?' else t)[0])
+        if k == '?':                             # one of a pair is always there, so nothing after them can be first
+            c = t.split('\t')[0]
+            if (c[1:] if c[:1] == '!' else '!' + c) in asked:
+                break
+            asked.add(c)
+        if k in 'plinc':
+            break
+    return o
 
 
 def sets(a, where):
@@ -157,8 +175,10 @@ def check(scenes, pics=None, start=('0A01',), known=()):
             bad.append((p['code'], 'has choices and a turn'))
         if p['choices'] and all(c['if'] for c in p['choices']) and not p.get('covered') and p['kind'] not in ('hub', 'camp'):
             bad.append((p['code'], 'may have no choice open'))
+        if p['cap'] and p['cap'] != (firsts(p) or [''])[-1]:
+            bad.append((p['code'], 'begins with another letter than it says'))
         if pics is not None:
-            for want in ([p['face'][0]] if p['face'] else []) + ([p['plate']] if p['plate'] else []) + (['init' + p['cap']] if p['cap'] else []):
+            for want in ([p['face'][0]] if p['face'] else []) + ([p['plate']] if p['plate'] else []) + ['init' + c for c in firsts(p)]:
                 if want not in pics:
                     bad.append((p['code'], 'picture missing'))
         for k, t in p['lines']:

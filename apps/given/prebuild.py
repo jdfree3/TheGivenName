@@ -33,8 +33,7 @@ for s in sc.values():
     for p in s['pages'].values():
         if p['plate']:
             want.add(p['plate'])
-        if p['cap']:
-            want.add('init' + p['cap'])
+        want |= {'init' + c for c in scenes.firsts(p)}
         if p['face']:
             p['face'] = ('f' + p['face'][0], p['face'][1])
             want.add(p['face'][0])

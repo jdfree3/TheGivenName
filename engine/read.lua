@@ -24,21 +24,24 @@ function terms(o, list, been)
   for k in list:gmatch('[%w_]+') do
     local t = T['t.' .. k]
     if t and not been[k] then been[k] = true; o[#o + 1] = { t[1], t[3] } end
-    if k == 'roll' then terms(o, 'critical,slip,balance', been) end
+    if k == 'roll' then terms(o, 'much,critical,slip,balance', been) end
   end
 end
 local function odds_line(S, u, s, t)
   local k, you = F.kind(u), u.kind == 'you'
   local add = F.adds(u, s.attr) + (s.craft and k.craft or 0)
   local l = W.cap(s.attr) .. ': ' .. (you and 'you add ' or k.title .. ' adds ') .. add .. ' to the die.'
-  if t and t.side == 2 and F.up(t) then l = l .. ' Against ' .. W.name(t) .. ', Guard ' .. F.guard(S, t) .. ', that is ' .. F.odds(S, u, t, s.attr, s) .. ' in 20.' end
+  if t and t.side == 2 and F.up(t) then l = l .. ' Against ' .. W.name(t) .. ', Guard ' .. F.guard(S, t) .. ', that is ' .. F.odds(S, u, t, s.attr, s) .. ' in 20' .. (s.harm and ', for ' .. F.span(F.range(S, u, s, t)) or '') .. '.' end
   return l
 end
 local MOVES = { bailiff = 'grip,squeeze', caller = 'grasp,calls', curate = 'attends,waits', wrecker = 'cuts,gang,runs', linkman = 'throws,lights,runs,home', lanternmouth = 'bites,drifts' }      -- an app adds its own
 Rd.MOVES = MOVES
-local function number(S, k)
+local function number(S, k, of)
   if k == 'waits' then return F.DEPTH[S.depth].waits end
-  return F.force(S, k)
+  F.now = { swing = F.SWING[1] }; local lo = of.hits and F.hard(S, of.hits) or F.force(S, k)      -- what they roll when the round begins
+  F.now = { swing = F.SWING[2] }; local hi = of.hits and F.hard(S, of.hits) or F.force(S, k)
+  F.now = nil
+  return F.span(lo, hi)
 end
 local function page(S, at, t)
   local o, been = {}, {}
@@ -69,7 +72,7 @@ local function page(S, at, t)
     for m in (MOVES[f.kind] or ''):gmatch('%a+') do
       local x = T['m.' .. m]
       if x and (m ~= 'gang' or F.DEPTH[S.depth].gang) then
-        o[#o + 1] = { x[1], (x[3]:gsub('{n}', function() return tostring(number(S, m)) end)) }
+        o[#o + 1] = { x[1], (x[3]:gsub('{n}', function() return tostring(number(S, m, k)) end)) }
         by = by .. ',' .. x[2]
       end
     end
@@ -79,14 +82,21 @@ local function page(S, at, t)
     if f.trip then by = 'pinned,' .. by end
     if (f.cracked or 0) > 0 then by = 'opened,' .. by end
     if f.open == S.round then by = 'balance,' .. by end
-    for _i, q in ipairs({ { f.weak, 'weakened' }, { f.limp, 'limps' }, { f.bleed, 'bleeds' }, { f.wear, 'wears' }, { f.rust, 'rusted' }, { f.marked, 'marked' }, { f.fooled, 'fooled' }, { f.belay, 'spoiled' }, { f.fear, 'afraid' } }) do
+    for _i, q in ipairs({ { f.weak, 'weakened' }, { f.limp, 'limps' }, { f.bleed, 'bleeds' }, { f.alight, 'alight' }, { f.wear, 'wears' }, { f.rust, 'rusted' }, { f.marked, 'marked' }, { f.fooled, 'fooled' }, { f.belay, 'spoiled' }, { f.fear, 'afraid' } }) do
       if q[1] then by = q[2] .. ',' .. by end
     end
     terms(o, by, been)
   end
   return o
 end
-Rd.page = function(S, at, t) load(); return page(S, at, t) end
+-- and the numbers in it are worked out for whoever it is about
+local function told(S, at, t)
+  local o, k, f = page(S, at, t), at.u and F.kind(at.u), at.foe
+  if f and f.flame then k = { wits = 4 + f.flame + f.blaze } end      -- it burns as hard as whoever lit it was good at that
+  for _i, q in ipairs(o) do q[2] = F.tell(k, q[2]) end
+  return o
+end
+Rd.page = function(S, at, t) load(); return told(S, at, t) end
 
 ------------------------------------------------------------------ laid out on as many leaves as it takes
 local HEAD = 26
@@ -105,7 +115,7 @@ local function lay(S, at, t, top)
   local _x, _w, FOOT = room()
   local key = table.concat({ U.look or '', U.size, top, at.skill or '', at.term or '', at.foe and at.foe.id or '', at.u and at.u.id or '', at.all and 'a' or '', t and t.id or '', S.round, S.gver }, '.')
   if Rd.laid and Rd.laid.key == key then return Rd.laid end
-  local o = page(S, at, t)
+  local o = told(S, at, t)
   local size = U.size
   measure(o, size)
   local pitch = U.pitch(size) - (size == 'medium' and 2 or 1)

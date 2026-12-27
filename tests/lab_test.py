@@ -42,7 +42,8 @@ def terms():
     for n, s in F.SKILL.items():
         name, by, t = T['s.' + n]
         assert name == s.name, n
-        if s.harm: assert t.startswith('%d harm' % s.harm), n
+        if s.harm: assert t.startswith('{%s} harm' % n), n
+        if s.choice: assert 'you choose' in t, n
         if s.reach and 1 < s.reach < 9: assert 'up to %d squares away' % s.reach in t, n
         if s.reach == 1: assert 'beside you' in t, n
         used |= set(by.split(','))
@@ -58,6 +59,10 @@ def terms():
         by = set(T['f.' + n][1].split(',')); used |= by
         for flag, term in (('heavy', 'heavy'), ('drowned', 'drowned'), ('flies', 'flies')): assert bool(x[flag]) == (term in by), (n, flag)
         assert T['f.' + n][0].lower() == x.name.lower(), n
+    # what stands for a number is one, for everybody: in the terms, on the goods, and in what each trade says of itself
+    said = [q[2].encode().decode('latin-1') for q in T.values()] + [x for g in A.T.D.goods.values() for x in [g.about or '', g.short or ''] + list((g.facts or h.L.table()).values()) + list(g.text.values())]
+    said += [k.about or '' for k in F.KIND.values()] + [F.SKILL[n].gives or '' for n in F.SKILL] + [c.sub for n in F.SKILL if F.SKILL[n].choice for c in F.SKILL[n].choice.values()]
+    for s in said: assert not re.search(r'\{(?!n\})', F.tell(None, s)), F.tell(None, s)
     # a good stretch of the rules themselves, against what is said of them
     def t(k): return T['t.' + k][2]
     assert 'Everybody has two' in t('action') and '3 rounds' in t('under') and 'fills to 6' in t('swell')
@@ -218,6 +223,7 @@ def moved(n):
                             if q: u2.c, u2.r = q.c, q.r
                             was = (t2.c, t2.r)
                             if name == 'push': F.push(S2, u2, t2)
+                            elif F.SKILL[name].choice: F.SKILL[name].choice[1].act(S2, u2, t2)      # the first thing to choose is the one that moves them
                             else: F.SKILL[name].after(S2, u2, t2, 1)
                             went = (t2.c, t2.r) != was
                             assert went == bool(said), (name, t.kind, said)
@@ -303,7 +309,7 @@ def look():
     assert G.S.look == 'n' and h.shot().tobytes() == one.tobytes(), 'the fight came back looking different'
     for size in ('medium', 'small'):                 # what is said of everybody's skills fits on the bone
         A.U.set_size(size)
-        for t in ['It fills when you are hurt, when a friend goes under, and by your trade. At 6: ' + k.gives + '.' for k in A.F.SKILL.values() if k.gives] + [k.about for k in A.F.KIND.values() if k.about]:
+        for t in ['It fills when you are hurt, when a friend goes under, and by your trade. At 6: ' + A.F.tell(None, k.gives) + '.' for k in A.F.SKILL.values() if k.gives] + [A.F.says(k) for k in A.F.KIND.values() if k.about]:
             G.say = t; G.changed(); A.H.refresh(True); h.run(1500); h.trouble(); assert not G.lost, G.lost
     A.U.set_size('medium')
     h.tap(100, 20); q = [q for q in A.U.hits.values() if 640 < q[2] < 700]; assert len(q) == 2
@@ -396,6 +402,7 @@ def five():
     T = h.L.table_from
     def go(where, depth=2, friends=1):
         H.fight, H.friends, H.depth, H.level, H.trade, H.way = where, friends, depth, 3, 'lead', 'seawall'
+        F.SWING[1], F.SWING[2] = 1, 1            # they hit exactly as hard as is written, for this
         A.hall_go(); G.changed(); A.H.refresh(True); h.run(1500); h.trouble(); h.shot(); return G.S
     def show(): G.say = None; G.changed(); A.H.refresh(True); h.run(1500); h.trouble(); h.shot(); return h.words()
     def by(S, kind): return [u for u in S.units.values() if u.kind == kind and not u.gone]
@@ -543,6 +550,68 @@ def crosses(a, b, walls):
         t = i / 400; x, y = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
         if any(abs(x - c) < .47 and abs(y - r) < .47 for c, r in walls): return True
     return False
+
+
+def asks():
+    """a hit that asks something (0.8.0): both answers, by day and after dark, and the question is still there when the reader has been put
+    down; the tide in the corner, and the die that a Pilot has seen; a shield, a fire that goes on, and a Spark that strikes again"""
+    n = 0
+    for look in (None, 'n', 'd'):
+        for trade, way, skill, d in (('harpoon', 'line', 'throw', 3), ('bone', 'surgeon', 'crack', 1)):
+            for answer in (0, 1):
+                h = PC(BUILD, native=ALL); A = h.api; F, G, H = A.F, A.G, A.HALL(); T = h.L.table
+                H.trade, H.way, H.level, H.fight, H.friends, H.people = trade, way, 3, 'slip', 1, 'coast'
+                A.hall_go(); S = G.S; S.look = look; me = S.units[1]; f = [u for u in S.units.values() if u.side == 2][0]
+                for u in S.units.values():
+                    if u.id > 1 and u.r == 2: u.r = 4 if u.c != 3 else 0
+                S.ground = T(); me.c, me.r, f.c, f.r, f.hp = 1, 2, 1 + d, 2, f.max; G.sel, G.tgt = 1, f.id; G.changed(); A.H.refresh(True); h.run(1500)
+                S.force = T(14); h.tap(90, 610); assert G.mode == 'choose' and S.choose.name == skill and me.acts == 1, (G.mode, G.say)
+                assert '14 and' in h.words() and F.SKILL[skill].ask in h.words() and not G.lost, h.words()
+                h.G.on_leave(); h = PC(BUILD, native=ALL, store=h.store, start=h.now); A = h.api; F, G = A.F, A.G; press(h, 2)      # put down, and picked up
+                assert A.screen() == 'fight' and G.mode == 'choose' and '14 and' not in h.words() and F.SKILL[skill].ask in h.words(), (A.screen(), G.mode)
+                S = G.S; f = S.units[f.id]; hp, c = f.hp, f.c; press(h, -2 + answer); h.shot()
+                assert G.mode == 'act' and not S.choose and S.units[1].acts == 1, G.mode
+                if trade == 'harpoon': assert (f.c == c - 1 and f.hp == hp) if answer == 0 else (f.c == c and 1 <= hp - f.hp <= 6), (answer, f.c, c, hp, f.hp)
+                else: assert (f.weak == 3 and not f.limp) if answer == 0 else (f.limp and not f.weak)
+                n += 1
+    # the ranges move with every point, and what is thrown stays inside them and reaches both ends
+    h = PC(BUILD, native=ALL); A = h.api; F, H, G = A.F, A.HALL(), A.G; T = h.L.table
+    lim = lambda v: F.limits(T(brawn=v), T(5, 2, 'brawn'))
+    assert [tuple(lim(v)) for v in range(2, 9)] == [(2, 6), (2, 7), (3, 7), (3, 8), (4, 8), (4, 9), (5, 9)], [tuple(lim(v)) for v in range(2, 9)]
+    def fight(trade, way, where='slip'):
+        H.trade, H.way, H.level, H.fight, H.friends, H.people = trade, way, 3, where, 1, 'coast'; A.hall_go(); S = G.S; S.ground = T(); return S, S.units[1], [u for u in S.units.values() if u.side == 2]
+    for trade, way, skill in (('harpoon', 'line', 'throw'), ('rain', 'rod', 'spark'), ('lamp', 'arson', 'lamp'), ('lead', 'ram', 'lead'), ('wreck', 'cutpurse', 'knife')):
+        S, me, foes = fight(trade, way); f = foes[0]; me.c, me.r, f.c, f.r = 1, 2, 2, 2; got = set(); again = 0
+        for u in S.units.values():
+            if u.id not in (1, f.id): u.c, u.r = 5, u.id % 5
+        lo, hi = F.range(S, me, F.SKILL[skill], f)
+        for k in range(300):
+            me.acts, f.hp, f.max, f.gone, f.limp = 2, 900, 900, None, None; need = F.need(S, me, f, F.SKILL[skill].attr, F.SKILL[skill]); S.force = T(need); assert F.act(S, me, skill, f)
+            if S.roll.leapt: again += 1
+            else: got.add(S.roll.n)
+        assert min(got) == lo and max(got) == (hi - 1 if skill == 'spark' else hi), (skill, lo, hi, sorted(got)); assert (again > 10) == (skill == 'spark')
+        if skill == 'lamp':                          # it goes on for two rounds, and water puts it out
+            assert f.alight == 2; F.wet(S, f.c, f.r, 1); assert not f.alight
+    # a foe's number is the one over its head, and is another one next round
+    S, me, foes = fight('lead', 'ram'); seen = set()
+    for k in range(60):
+        F.arm(S); f = foes[0]; it = F.intent(S, f)
+        if it.n: seen.add(it.n)
+    assert len(seen) >= 4, seen
+    # a shield
+    me.hp = me.max = 900; soaked = set()
+    for k in range(200):
+        me.hp = 900; S.force = T(15); F.take_log(S); n_ = F.blow(S, foes[0], me, 10, 'blunt'); n_ = n_[0] if isinstance(n_, tuple) else n_; soaked.add(10 - n_)
+    lo, hi = F.limits(F.kind(me), F.ROLLS.soak); assert min(soaked) == lo and max(soaked) == hi, (soaked, lo, hi)
+    # the next die, seen, said, and thrown
+    S, me, foes = fight('pilot', 'press'); f = foes[0]; assert 1 <= S.next <= 20; S.next = 17; me.c, me.r, f.c, f.r = 1, 2, 2, 2
+    G.sel, G.tgt = 1, f.id; G.changed(); A.H.refresh(True); h.run(1500); assert 'Next die 17' in h.words() and 'Will hit' in h.words(), h.words()
+    h.tap(90, 610); assert S.roll.d == 17 and not S.next and 'Next die' not in h.words()
+    S.next = 1; G.mode = 'act'; me.acts = 2; G.changed(); A.H.refresh(True); h.run(1500); assert 'Will miss' in h.words()
+    # the tide: in on the first round, out on the next
+    S, me, foes = fight('tide', 'neap'); f = foes[0]; me.c, me.r, f.c, f.r = 1, 2, 3, 2; G.changed(); A.H.refresh(True); h.run(1500); a = F.range(S, me, F.SKILL.douse, f); assert 'Tide in' in h.words()
+    S.round = 2; G.changed(); A.H.refresh(True); h.run(1500); b = F.range(S, me, F.SKILL.douse, f); assert 'Tide out' in h.words() and a[0] == b[0] + 2 and a[1] == b[1] + 2
+    print('a hit that asks: %d answers given, kept while the reader was down. Ranges, shield, fire, tide and the next die are as they say' % n)
 
 
 def full():
@@ -726,7 +795,7 @@ def poses():
 if __name__ == '__main__':
     q = sys.argv[1:] == ['quick']
     t = time.time()
-    words(); terms(); yard(); moved(4 if q else 10); look(); touching(); bases(); poses(); five(); stepped(10 if q else 30); hall(10 if q else 40); fights(6 if q else 30); full(); said(); room(); ahead(); late(); print('dice shown: %(yours)d of yours, %(theirs)d of theirs' % DICE, '; read about something %d times' % READ[0])
+    words(); terms(); yard(); moved(4 if q else 10); look(); touching(); bases(); poses(); five(); stepped(10 if q else 30); hall(10 if q else 40); asks(); fights(6 if q else 30); full(); said(); room(); ahead(); late(); print('dice shown: %(yours)d of yours, %(theirs)d of theirs' % DICE, '; read about something %d times' % READ[0])
     for s in range(1 if q else 4): wild(300 if q else 1000, s, native=ALL if s else ())
     wild(200, 9, fail_images=True); wild(200, 10, refuse=['read', 'seek'])
     slow(100 if q else 200)

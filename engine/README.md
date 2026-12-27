@@ -69,7 +69,7 @@ With `trip.lua` a scene can do more:
 Ways on that are not pages: `ON` (whatever is due next, or the place itself), `chart`, `camp`, `ask:who`, `say:where`,
 `shop:whose`, `fight:which`. Conditions can use `water>7`, `hour>17`, `late`, `flooded`, `poorly`, `own_rope`, `at_gate`,
 `been_wreck`, `with_who` and `heard_name`. `again` is true when the page was open before since the last walk or sleep, so that a place
-need not say the same words each time you come back to it. A page may have several `.set` lines, and all of them count. `.covered` says that the conditions on a page's choices leave nobody out.
+need not say the same words each time you come back to it. After a line with a condition there has to be an empty line, or the checker refuses the page. The letter after a page's code only asks for a cut initial: which one it is comes from the first words that are shown. A page may have several `.set` lines, and all of them count. `.covered` says that the conditions on a page's choices leave nobody out.
 
 An app gives `T.D`: places, legs, goods, shops, fights and lessons, as in `apps/lab/app/src/day.lua`. It may also give `first` (who is there at
 the start; the rest come with `.set join_who 1`), `make(S)` (builds the people from the save and the level), `cycle` (days come round), `parched`

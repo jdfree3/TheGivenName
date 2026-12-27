@@ -170,6 +170,21 @@ Ten trades, all of them there to be chosen from the first evening. Eight have a 
 | Rainmaker | Lightning that jumps, hail on five squares, wind that clears a space. Everything but rain | Nerve, Grace | Lightning Rod, Weatherglass |
 | Stevedore | Hits the same foe harder each time, throws people over a shoulder, dares the rest to come on | Brawn, Voice | Bare Knuckle, Crane |
 
+**What only they can do.** Josh asked on 27 December 2026 for the trades to be less alike. Each has one thing now that nobody else has:
+
+| Trade | Only theirs |
+|---|---|
+| Breakwater | The shield takes 1 to 3 off every blow that lands |
+| Harpooner | When a Throw lands: pull them in, or rip it out for 2 to 4 more. His own idea |
+| Wrecker | Critical on an 18, and on a 15 if a friend is beside the foe too |
+| Lampwright | Whoever the Lamp hits goes on burning for 2 rounds |
+| Bellringer | When the Bell lands, whoever needs it most mends a little |
+| Tidecaller | The tide is in one round, for 2 more harm, and out the next, for 3 more life |
+| Bonesetter | When a Crack lands: the arm, and they hit less hard, or the leg, and they walk 1 square |
+| Pilot | Sees the first die of every round before it is thrown |
+| Rainmaker | A Spark that does the most it can strikes again |
+| Stevedore | Every Fist on the same foe is harder than the last |
+
 ### Numbers
 
 - **Attributes:** Brawn, Grace, Wits, Nerve and Voice, each from 1 to 8. Everyone starts at 2 in each, with 5 points to place. One more point at levels 3, 6 and 9.
@@ -179,6 +194,8 @@ Ten trades, all of them there to be chosen from the first evening. Eight have a 
 - **Life:** 10, plus 2 for each point of Brawn, plus 2 for each level. Breakwaters and Stevedores have 4 more, Bonesetters and Wreckers 3 more.
 
 - **Guard:** 9, plus Grace, plus armor.
+
+- **Harm, life given back, and Guard from a skill are thrown, not fixed** (27 December 2026, he asked). Each has a middle and a spread, and leans on an attribute. At 4 the range is as written. Every point more or less moves it: 5 raises the most by 1, 6 raises the least as well, and so on up to 2 more of each at 8. The page where points are placed shows the ranges move. A foe throws for its blow when the round begins, from a fifth less to three tenths more, so the number over its head is always what will happen.
 
 - **Levels:** 1 to 10, earned by finishing things and not by counting kills. Talking your way past a fight pays the same as winning it.
 
@@ -227,7 +244,7 @@ Four of you fight on a board of up to six squares by five. It is seen from a cor
 
 3. Over each foe a label shows its **intent**: who it will go for and how hard. Hiding, shoving, taunting and killing all change it.
 
-4. To hit: d20, plus the attribute, plus half your level, against the foe’s Guard. Beat it by 5 for half as much again. Weapons do fixed harm, so there is no second roll. A 20 is a critical hit: twice the harm and 1 Swell. If there was no harm in it to double, the action comes back. A 1 is a critical miss, and whoever threw it is off balance, 3 easier to hit until the other side has had its turn. The same goes for the foes, except that their 20 is half as much again. Some skills are critical sooner: a Knife on an 18, a Haymaker on a 17.
+4. To hit: d20, plus the attribute, plus half your level, against the foe’s Guard. Beat it by 5 for half as much again. How much it does is thrown as well, in a range that is shown before you commit to it. A 20 is a critical hit: twice the harm and 1 Swell. If there was no harm in it to double, the action comes back. A 1 is a critical miss, and whoever threw it is off balance, 3 easier to hit until the other side has had its turn. The same goes for the foes, except that their 20 is half as much again. Some skills are critical sooner: a Knife on an 18, or on a 15 with a friend beside the foe, and a Haymaker on a 17.
 
 5. Whoever is to act looks out from the lower left, beside the board. Tap the portrait to read about them. The others wait along the foot of the page, each with a mask and a name.
 

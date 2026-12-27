@@ -120,7 +120,7 @@ function Te.who(gg, party, back, on)
   for i, n in ipairs(party) do
     local k = F.KIND[n]
     local br = F.SKILL[k.breaker]
-    text[i] = k.about .. (k.way and k.always and ' ' .. k.way .. ': ' .. k.always or '') .. ' With a full Swell, ' .. br.name .. ': ' .. br.gives .. '.' .. (k.gives and ' ' .. k.gives or '')
+    text[i] = F.says(k) .. (k.way and k.always and ' ' .. k.way .. ': ' .. k.always or '') .. ' With a full Swell, ' .. br.name .. ': ' .. F.tell(k, br.gives) .. '.' .. (k.gives and ' ' .. k.gives or '')
     lines = lines + #U.wrap(text[i], WW, 'small')
   end
   if #party * 44 + lines * pitch > U.low - U.y - 20 then pitch, gap = 21, 6 end        -- four people, and one of them with a good deal to say
@@ -129,8 +129,8 @@ function Te.who(gg, party, back, on)
     for i, n in ipairs(party) do
       local k, l = F.KIND[n], {}
       for j, s in ipairs(k.more or {}) do l[j] = F.SKILL[s].name end
-      text[i] = k.about
-      also[i] = #l > 0 and k.about .. ' Also: ' .. table.concat(l, ', ') .. '.' or k.about
+      text[i] = F.says(k)
+      also[i] = #l > 0 and F.says(k) .. ' Also: ' .. table.concat(l, ', ') .. '.' or F.says(k)
     end
     local m = 0
     for i = 1, #party do m = m + #U.wrap(also[i], WW, 'small') end

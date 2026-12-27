@@ -99,7 +99,7 @@ Merrin has found everybody somewhere to sit. It has taken some doing, because th
 .covered
 
 .plate none
-.page 10 M
+.page 10
 “That was the last one,” says Merrin. “Tolcarrow always sent us the name.” She takes down the book, and opens it at a ribbon. She was sixteen when she wrote it.
 
 “Boat by, ten past nine. One lamp. Wind none. Boat home again, twenty to eleven. The one in the stern sat up very straight, and never moved. I thought, that is brave.”

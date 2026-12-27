@@ -54,14 +54,20 @@ def lab():
         f = [u for u in S.units.values() if u.side == 2]
         for u, (c, r) in zip(f, l): u.c, u.r = c, r
         G.sel, G.tgt, G.say = 1, f[0].id, None; G.changed(); return f
+    def asked(name, t, die, answer):             # a hit that asks something: the question, and then what came of the answer
+        S.units[1].acts = 2; S.force = h.L.table(die); G.mode, G.say, G.plan = 'act', None, None; G.changed(); A.H.refresh(True); h.run(1500)
+        h.tap(90, 610); assert G.mode == 'choose', (G.mode, G.say); o.append(h.shot()); press(h, answer); o.append(h.shot())
+    def place(l): S.units[1].c, S.units[1].r = 1, 2; return near(l)
     A.open('home'); see(False)
-    H.trade, H.way, H.level, H.people = 'rain', 'rod', 6, 'selk'; A.open('hall'); see(False)
-    S = fight('slip', 'n'); S.units[1].c, S.units[1].r = 1, 2; f = near([(3, 2), (4, 2), (3, 3), (3, 1)]); see(False)
-    did('spark', f[0], 20); did('squall', None)
-    H.trade, H.way, H.people = 'fist', 'crane', 'oak'; S = fight('low', 'd', 2); S.units[1].c, S.units[1].r = 2, 2; f = near([(5, 0), (3, 2), (2, 1), (4, 3), (5, 2)]); G.tgt = f[1].id; see(False)
-    did('heave', f[1], 12); did('fist', f[2], 1); did('comeon', None)
+    H.trade, H.way, H.level, H.people = 'harpoon', 'line', 3, 'selk'; S = fight('slip', 'n'); f = place([(3, 2), (3, 3), (5, 1), (4, 0)]); see(False)
+    asked('throw', f[0], 14, -1); f = place([(3, 2), (3, 3), (5, 1), (4, 0)]); f[0].hp = f[0].max; asked('throw', f[0], 14, -2)
+    H.trade, H.way, H.people = 'bone', 'ox', 'coast'; S = fight('slip', 'd'); f = place([(2, 2), (3, 3), (5, 1), (4, 0)]); asked('crack', f[0], 14, -2)
+    H.trade, H.way = 'pilot', 'press'; S = fight('slip', 'd'); f = place([(2, 2), (3, 3), (5, 1), (4, 0)]); S.next = 17; see(False)
+    A.Rd.open(h.L.table(skill='hook', u=S.units[1])); G.was, G.mode = 'act', 'read'; see(False); G.mode = 'act'
+    H.trade, H.way = 'tide', 'neap'; S = fight('slip', 'n'); f = place([(3, 2), (3, 3), (5, 1), (4, 0)]); see(False)
+    H.trade, H.way = 'lamp', 'keeper'; S = fight('slip', 'n'); f = place([(3, 2), (3, 3), (5, 1), (4, 0)]); did('lamp', f[0], 13)
     G.sure = True; G.end_turn(); see(False)
-    G.mode = 'act'; A.set_screen('fight') if A.set_screen else None
+    G.mode = 'act'
     A.C.usual()
     save('lab', o, 4)
 
@@ -78,12 +84,13 @@ def given():
     o.append(h.shot())
     B.S.mark = 'snail'
     A = h.api
-    F = B.S.flags; F.t_rain = 1; B.go('1A04'); A.H.refresh(True); h.run(1500); o.append(h.shot())
-    F.t_rain, F.t_fist = None, 1; B.forget(); A.H.refresh(True); h.run(1500); o.append(h.shot())
-    B.go('0A03'); A.H.refresh(True); h.run(1500)
-    c = next(q for q in B.page().choices.values() if q.check); A.check(c, 3, 20); A.H.refresh(True); h.run(1500); o.append(h.shot())
-    A.check(c, 3, 1); A.H.refresh(True); h.run(1500); o.append(h.shot())
-    A.to('tellings'); A.H.refresh(True); h.run(1500); o.append(h.shot())
+    F = B.S.flags
+    last = None
+    for t in ('harpoon', 'pilot', 'tide'):       # the class page, for three of them
+        if last: F['t_' + last] = None
+        F['t_' + t] = 1; last = t; B.S.at = '1A04'; B.forget(); A.H.refresh(True); h.run(1500); o.append(h.shot())
+    F.t_tide, F.t_harpoon = None, 1; B.S.at = '1A06'; B.forget(); A.H.refresh(True); h.run(1500); o.append(h.shot())
+    at('HO01')                                   # he has read this one, and sent a photo of it
     save('given', o, 4)
 
 

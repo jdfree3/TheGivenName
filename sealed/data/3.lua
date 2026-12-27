@@ -3,7 +3,7 @@ local WALK = 'You get two actions a turn. A walk of up to three squares is one. 
 local Y = { title = 'The yard',
   ['1'] = { n = 1, p = { 'Half of Tolcarrow learned to fight on that barrel. It has a better record than most of them. “Show me how you walk,” says Hedra.' },
     l = WALK, rings = { { 1, 3 }, { 0, 2 }, { 1, 2 }, { 2, 3 }, { 1, 4 }, { 0, 4 } }, big = { 2, 2 }, b = { { 'I know all this', 'home' }, { 'Walk there', '2' } } },
-  ['2'] = { n = 2, p = { 'The barrel lets you come.' }, l = 'Tap a foe, and then a blow. You always see the odds before you commit to it.', aim = true, b = { { 'Strike the barrel', '3', '5 harm, 16 in 20' } } },
+  ['2'] = { n = 2, p = { 'The barrel lets you come.' }, l = 'Tap a foe, and then a blow. You always see the odds before you commit to it. How hard it lands is thrown as well.', aim = true, b = { { 'Strike the barrel', '3', '16 in 20, 4 to 6 harm' } } },
   ['3'] = { n = 3, die = 12, p = { '12 and 5 is 17, and it needed 10. That was your two actions. The barrel spends its own turn being a barrel. “Now move it,” says Hedra.' },
     l = 'Some things are better pushed than hit. A push takes one action and no roll.', aim = true, b = { { 'Push the barrel', '4', 'One square, no roll' } } },
   ['4'] = { n = 4, p = { 'It goes over, and comes open. It turns out to have been full of lamp oil since before you were born.' },

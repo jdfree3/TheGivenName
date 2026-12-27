@@ -10,16 +10,20 @@ Each trade has a first blow, two workings of its own, and a breaker for a full S
 
 | Trade | Leans on | First blow | Workings | Breaker |
 | --- | --- | --- | --- | --- |
-| Breakwater | Brawn, Nerve | Strike | Stand, Ram | No |
-| Harpooner | Brawn, Grace | Throw | Haul, Pin | All the line |
-| Lampwright | Wits, Nerve | Lamp | Set light, Night light | Broad day |
-| Bellringer | Voice, Nerve | Bell | Toll, Steady | The long peal |
-| Wrecker | Grace, Wits | Knife: 6 harm beside, critical on an 18, and 12 from hiding | Hide: foes cannot choose you until you strike or speak. Lie: once each foe, a foe goes for its own side next turn | Lights out: all of you are hidden, and no foe finds anybody |
-| Tidecaller | Wits, Nerve | Douse: 5 harm from 3 squares, and it leaves brine | Flood: brine on five squares. Borrow: 8 life to a friend, and somebody else pays 4 of it | High water: brine everywhere for two rounds, and every foe is swept back |
-| Bonesetter | Brawn, Wits | Crack: 5 harm, and the foe hits less hard | Set: a friend beside you is whole again, and limps. Ox: a friend’s blows do 3 more until your next turn | All the bones: 10 harm, no roll, and nothing they have works any more |
-| Pilot | Wits, Voice | Boathook: 5 harm from 2 squares, and the next friend to try finds it easier | Order: give a friend one of your actions. Belay: spoil what a foe means to do | All hands: one more action each, and easier throws |
-| Rainmaker | Nerve, Grace | Spark: 4 harm from 3 squares, and it jumps to every foe beside, for 2. Brine carries it to anybody | Hail: 5 harm on five squares, friends too. Squall: every foe within 2 squares is blown back 2 | All but rain: 7 harm to every foe |
-| Stevedore | Brawn, Voice | Fist: 5 harm beside, then 7, then 9, while it is the same foe | Heave: 4 harm, and they come down behind you, pinned. Come on: every foe within 3 squares goes for you, does you 3 less harm, and takes 4 back | Unload: six blows of 4, shared out among whoever is near |
+| Breakwater | Brawn, Nerve | Strike: 4 to 6 harm. The shield takes 1 to 3 off every blow that lands | Stand: 1 to 3 more Guard, and it takes the blows meant for whoever is beside. Ram: 3 to 5 harm, and shoves 2 squares | No: nothing hurts anybody until your next turn |
+| Harpooner | Brawn, Grace | Throw: 3 to 7 harm from 3 squares, and then a choice. Pull them 1 square nearer, for 1 Swell, or rip it out for 2 to 4 more | Haul: anybody comes 2 squares nearer. Pin: 3 to 5 harm, and they cannot walk | All the line: 13 to 19 harm, no roll, and they are dragged the whole way |
+| Lampwright | Wits, Nerve | Lamp: 4 to 6 harm from 2 squares, and 2 to 4 at the end of each of 2 rounds, unless they get wet | Set light: burns oil, and turns brine to fog. Night light: the next time they would go under, they do not | Broad day: 3 to 5 harm to every foe, and none of them act |
+| Bellringer | Voice, Nerve | Bell: 3 to 5 harm, a shove, and whoever needs it most within 3 squares mends 1 to 3 | Toll: foes in brine lose their turn. Steady: 4 to 8 life back, or up from under | The long peal: everybody up, with 6 to 10 life back |
+| Wrecker | Grace, Wits | Knife: 4 to 8 harm beside, critical on an 18, and on a 15 if a friend is beside them too. 9 to 15 from hiding | Hide: foes cannot choose you until you strike or speak. Lie: once each foe, a foe goes for its own side next turn | Lights out: all of you are hidden, and no foe finds anybody |
+| Tidecaller | Wits, Nerve | Douse: 3 to 5 harm from 3 squares, 2 more while the tide is in, and it leaves brine | Flood: brine on five squares. Borrow: 6 to 10 life to a friend, 3 more while the tide is out, and somebody else pays 3 to 5 of it | High water: brine everywhere for two rounds, and every foe is swept back |
+| Bonesetter | Brawn, Wits | Crack: 3 to 7 harm, and then a choice. The arm, and they hit 3 less hard, or the leg, and they walk 1 square | Set: a friend beside you is whole again, and limps. Ox: a friend’s blows do 3 more until your next turn | All the bones: 7 to 13 harm, no roll, and nothing they have works any more |
+| Pilot | Wits, Voice | Sees the first die of the round. Boathook: 5 to 7 harm from 2 squares, and the next friend to try finds it easier | Order: give a friend one of your actions. Belay: spoil what a foe means to do | All hands: one more action each, and easier throws |
+| Rainmaker | Nerve, Grace | Spark: 1 to 7 harm from 3 squares, and again if it was 7. It jumps to every foe beside, for 1 to 3. Brine carries it to anybody | Hail: 3 to 7 harm on five squares, friends too. Squall: every foe within 2 squares is blown back 2 | All but rain: 4 to 10 harm to every foe |
+| Stevedore | Brawn, Voice | Fist: 4 to 6 harm beside, then 6 to 8, then 8 to 10, while it is the same foe | Heave: 3 to 5 harm, and they come down behind you, pinned. Come on: every foe within 3 squares goes for you, does you 3 less harm, and takes 3 to 5 back | Unload: six blows of 3 to 5, shared out among whoever is near |
+
+The ranges are those of somebody with 4 in what the skill leans on. Every point more raises first the most it can do, and then the least. The middle, the spread and the attribute of each are on the skill (`harm`, `wide`, `attr`) or in `F.ROLLS` in `engine/fight.lua`, and `{throw}` in any text is filled in for whoever is reading.
+
+A hit that asks something waits for the answer, and is kept that way if the reader is put down. A skill's `choice` is a list of names, small lines, conditions and acts, so any other skill can have one.
 
 ## Callings
 
@@ -180,7 +184,24 @@ On 26 December 2026 Josh asked for every trade and people to be tried hard again
 
 The numbers are points from the middle of all of them, so somebody can fall behind only because the rest have caught up. At level 10 the best and the worst were 12.6 points apart, and are 7.1 now. The callings are between +3.1 (Butcher) and −3.2 (Cutpurse).
 
-The six peoples were never far apart: Drowned +2.3, Coastfolk +0.4, Benthe −0.6, Selk −0.6, Figurehead −0.7, Hermit −0.8. They stay as they are.
+**After the numbers were thrown, and each trade had a thing of its own (27 December 2026).** Every trade was played again, 19,200 fights in the last count and 25,000 on the way to it:
+
+| Trade | 0.7.0 | 0.8.0 | What changed |
+| --- | --- | --- | --- |
+| Bellringer | +1.4 | +1.9 | Bell 4 in the middle, not 5, and whoever needs it most mends |
+| Rainmaker | +0.7 | +1.3 | Spark from 1 to 7, and again when it does the most it can |
+| Harpooner | +1.8 | +1.3 | Throw 5 in the middle, not 6, and then pull or rip for 3 more |
+| Breakwater | −0.6 | +0.8 | Strike 5, not 6. The shield takes about 2 off every blow |
+| Stevedore | −0.1 | −0.7 | Nothing but the ranges |
+| Tidecaller | −0.2 | −0.7 | Douse 4, not 5. The tide |
+| Bonesetter | +2.1 | −0.9 | Crack 5 as before, and then the arm or the leg, where it was always the arm |
+| Wrecker | −3.0 | −1.0 | Critical on a 15 beside a friend |
+| Lampwright | −0.3 | −1.1 | Lamp 5, not 6, and they go on burning |
+| Pilot | −1.9 | −1.1 | Boathook 6, not 5. Sees the first die |
+
+The best and the worst are 3.0 points apart, where it was 5.1, and the callings are between +2.7 (Weatherglass) and −1.9 (Crane). Foes throw a little higher on average than they used to hit, which makes up for what the attributes give, so the fights are as hard as they were: somebody who only presses the first button wins 87 in 100 on the Flood in the Lab, against 84 before.
+
+The six peoples were never far apart: Drowned +2.3, Coastfolk +0.4, Benthe −0.6, Selk −0.6, Figurehead −0.7, Hermit −0.8. They stay as they are. On 27 December, with the new rules: Drowned +1.4, Figurehead +0.4, Coastfolk +0.2, Benthe −0.5, Hermit −0.5, Selk −1.0.
 
 In the four fights of Stage 4, with foes as strong as they really are, whoever only presses the first button wins between 95 and 100 times in 100 on the Flood, whatever they are. Against foes made stronger the Tidecaller does best there, because one of the four is fought among oil and fire.
 

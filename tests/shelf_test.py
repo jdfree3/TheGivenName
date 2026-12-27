@@ -68,7 +68,7 @@ def flags_of():
 
 LOOKS = (('medium', False), ('small', False), ('medium', True))      # size of letter, and whether it is the plain page
 def every_page():
-    dear, fl = [], flags_of()
+    dear, fl, capped = [], flags_of(), set()
     for size, plain in LOOKS:
         h = PC(BUILD, native=ALL); h.api.B.set.plain = plain
         h.api.U.set_size(size); h.api.B.set.size = size
@@ -97,6 +97,13 @@ def every_page():
                 if KIND[c] == 'camp':                # all of it is drawn in one piece: the words must end above the first name
                     t = ' '.join(i[2] for i in B.page()['items'].values())
                     assert len(list(B.page().choices.values())) <= 3 + 1 and (plain and 354 + len(list(h.api.U.wrap(t, 440).values())) * h.api.U.pitch() + 6 <= 522 or not plain and 372 + len(list(h.api.U.wrap(t, 424).values())) * h.api.U.pitch() + 3 <= 660 - 42 * len(list(B.page().choices.values())) + 2), (c, n)
+                leaf = [q for k_, q in B.laid.leaves[1].items() if isinstance(k_, int)] if B.laid else []
+                caps = [q for q in leaf if q[1] == 'cap']
+                if caps:                             # the cut letter and the words beside it are how the page begins. HO01 had a Y for a T
+                    want = next(q[2] for q in B.page()['items'].values() if q[1] == 'p')
+                    line = next(q[4] for q in leaf if q[1] == 'line')
+                    assert want.startswith(caps[0][4] + line.strip()), (c, caps[0][4], line[:20], want[:20])
+                    capped.add(c)
                 while B.laid and KIND[c] == '' and i < L_():
                     i += 1; show(h, c, i); h.shot(); more.add(c)
                 if KIND[c] == '' and L_() > 2: crowd.add(c)
@@ -110,6 +117,7 @@ def every_page():
         print('pages %d, %s%s: run to a second leaf %d: %s. To a third: %s. Places that do not fit: %s' % (len(CODES), size, ', plain' if plain else '', len(more), ' '.join(sorted(more)) if size == 'medium' else '', ' '.join(sorted(crowd)) or 'none', ' '.join(sorted(hubs)) or 'none'))
         assert not hubs and not crowd and (plain or not more)       # on bone every page is one leaf
     dear.sort(reverse=True)
+    print('cut letters: %d pages, each beside its own words' % len(capped)); assert capped == {c for c in CODES if PAGES[c]['cap']}, {c for c in CODES if PAGES[c]['cap']} - capped
     print('dearest pages:', ', '.join('%s %s %d' % (c, s, n) for n, c, s in dear[:4]))
     assert dear[0][0] <= 150000
 
@@ -493,7 +501,7 @@ def three_tellings():
 
 def every_blow():
     """all ten trades in a fight, by tapping: each of their skills at somebody near and somebody far, and nothing too wide for its button"""
-    n, did = 0, collections.defaultdict(set)
+    n, did, chosen = 0, collections.defaultdict(set), set()
     for k, t in enumerate(TRADES):
         for size in ('medium', 'small'):
             h = PC(BUILD, native=ALL); A = h.api; born(h, 1, PEOPLE[k % 6], t); A.U.set_size(size); A.T.join(JOIN[0]); A.L.fight(KNOW['fights'][0].split('/')[0]); G = A.G; S = G.S
@@ -502,7 +510,7 @@ def every_blow():
                 for b in range(4):
                     if not G.S or G.S.over: break
                     me.acts, me.breath, me.swell, me.hp, me.under = 2, 9, 6, me.max, None
-                    f = next(u for u in foes if not u.gone); f.hp = f.max
+                    f = next(iter([u for u in foes if not u.gone and not A.F.kind(u).heavy] or [u for u in foes if not u.gone])); f.hp = f.max = 99
                     for u in S.units.values():
                         if u.id != me.id and u.c == me.c + at[0] and u.r == me.r: u.c, u.r = f.c, f.r
                     f.c, f.r = me.c + at[0], me.r
@@ -512,9 +520,14 @@ def every_blow():
                     if b < 3 and len(row) > b: q = row[b]
                     elif row: q = row[0]
                     else: continue
+                    if b == 0: S.force = h.L.table(15)      # the first of them lands
                     h.tap(int(q[1] + q[3] / 2), int(q[2] + q[4] / 2)); h.run(1500); h.trouble(); h.shot(); n += 1
+                    if G.mode == 'choose':                # a hit that asks something: the one answer near, the other from afar
+                        assert not G.lost, G.lost
+                        press(h, -1 if at[0] == 1 else -2); chosen.add((t, at[0])); assert G.mode in ('act', 'told', 'last') and not S.choose, G.mode; h.shot()
                     if b < 3: did[t].add(me.last if me.last else G.mode + (G.plan and '+' or ''))
     assert all(len(v) > 1 or t in ('tide',) for t, v in did.items()) and len(did) == 10, did
+    assert {t for t, _d in chosen} == {'harpoon', 'bone'}, chosen
     print('every blow: %d buttons pressed in the hands of ten trades' % n)
 
 

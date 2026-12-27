@@ -63,7 +63,7 @@ local function value(S, talker)
       if u.wait then v = v + u.wait * 3 end
       if u.paid then v = v + 14 end
       if u.doused then v = v + 12 end
-      v = v + (u.weak or 0) * .7 + (u.cracked or 0) * .6 + (u.rust or 0) * .6 + (u.bleed or 0) * 2.4 + (u.wear and 11 or 0) + (u.limp and 2 or 0) + (u.trip and 1 or 0) + (u.tied and 2 or 0) + (u.marked and 1.5 or 0) + (u.fooled and 3 or 0)
+      v = v + (u.weak or 0) * .7 + (u.cracked or 0) * .6 + (u.rust or 0) * .6 + (u.bleed or 0) * 2.4 + (u.alight or 0) * 1.7 + (u.wear and 11 or 0) + (u.limp and 2 or 0) + (u.trip and 1 or 0) + (u.tied and 2 or 0) + (u.marked and 1.5 or 0) + (u.fooled and 3 or 0)
     end
   end
   for i, n in pairs(S.bag) do v = v + n * 2 end
@@ -74,10 +74,27 @@ local function value(S, talker)
     if it.t and it.n and S.units[it.t].side == 1 then
       local t = F.stands_for(S, S.units[it.t])
       local p = it.what == 'squeeze' and 1 or math.min(0.95, math.max(0.05, (21 - (F.guard(S, t) - F.atk(S, f))) / 20))
-      v = v - it.n * p * ((t.hp <= it.n) and 2.5 or 1) * ((S.shield == S.round) and 0 or 1)
+      local n = F.kind(t).soak and it.n - 2 or it.n
+      v = v - n * p * ((t.hp <= n) and 2.5 or 1) * ((S.shield == S.round) and 0 or 1)
     end
   end
   return v
+end
+-- a hit that asks something: whichever comes to more. thinks: false for somebody on a first evening, who does the one or the other
+local function decide(S, thinks, S2)
+  if not S.choose then return end
+  local l = F.choices(S)
+  local best, bv = l[1][1], nil
+  if thinks then
+    for _, c in ipairs(l) do
+      local T = copy(S); T.mean = true
+      F.choose(T, c[1])
+      local v = value(T)
+      if not bv or v > bv then best, bv = c[1], v end
+    end
+  else best = l[rnd(S2, #l)][1] end
+  if B.chose and not S.mean then local k = S.choose.name .. '.' .. best; B.chose[k] = (B.chose[k] or 0) + 1 end
+  F.choose(S, best)
 end
 -- somebody on a first evening: hits what is near with the first button, walks at the nearest foe, mends the badly hurt
 local function novice(S, S2)
@@ -128,7 +145,7 @@ local function novice(S, S2)
       if not done then
         local best
         for _, t in ipairs(F.foes(S)) do if F.can(S, u, d, t) and not F.kind(t).wrapped and (not best or t.hp < best.hp) then best = t end end
-        if best then F.act(S, u, d, best); done = true; B.taps = B.taps + 1.5
+        if best then F.act(S, u, d, best); decide(S, false, S2); done = true; B.taps = B.taps + 1.5
         else
           local f = F.nearest(S, u, F.foes(S))
           local q, bd
@@ -148,16 +165,18 @@ local function weigh(S, u, o)                  -- what doing this comes to, on a
   local a = { nil, nil }
   local function go(d)
     local T = copy(S)
-    T.rnd = { 7, 11, 13 }
+    T.rnd, T.mean = { 7, 11, 13 }, true
     if d then T.force = { d } end
     a[1], a[2] = T, T.units[u.id]
     for i = 3, #o.a do local x = o.a[i]; a[i] = (type(x) == 'table' and x.id and T.units[x.id]) or x end
     o.fn(table.unpack(a, 1, #o.a))
     T.force = nil
+    decide(T, true)
     return value(T), T
   end
   local need
   if s and s.attr and not s.breaker then need = F.need(S, u, o.a[4], s.attr, s) elseif o.name == 'speak' then need = o.a[4].need end
+  if need and S.next then local v, T = go(nil); return v, T end      -- somebody has seen what it will be
   if not need or need <= 1 then local v, T = go(need and 10 or nil); return v, T end
   local miss, twenty, well = (need - 1) / 20, 1 / 20, s and s.harm and math.max(0, 19 - (need + 5) + 1) / 20 or 0
   local plain = 1 - miss - twenty - well
@@ -203,7 +222,7 @@ local function able(S, S2)
         B.taps = B.taps + (best.name == 'move' and 1 or best.name == 'speak' and 3 or (F.ITEM[best.name] and 3) or 1.5)
         B.used[best.name] = (B.used[best.name] or 0) + 1
         if B.who then local k = u.kind .. '.' .. best.name; B.who[k] = (B.who[k] or 0) + 1 end
-        best.fn(table.unpack(best.a))
+        best.fn(table.unpack(best.a)); decide(S, true)
       end
     end
   end
@@ -236,7 +255,7 @@ local function play_turn(S, style, S2)
             T.rnd = { rnd(S2, 30000), rnd(S2, 30000), rnd(S2, 30000) } -- the bot must not see the dice
             local a = { T, T.units[o.u] }
             for i = 3, #o.a do local x = o.a[i]; a[i] = (type(x) == 'table' and x.id and T.units[x.id]) or x end
-            o.fn(table.unpack(a, 1, #o.a))
+            o.fn(table.unpack(a, 1, #o.a)); decide(T, true)
             v = v + value(T) / n
           end
           if o.name == 'move' then
@@ -258,7 +277,7 @@ local function play_turn(S, style, S2)
     end
     B.taps = B.taps + (best.name == 'move' and 1 or best.name == 'speak' and 3 or (F.ITEM[best.name] and 3) or 1.5)
     B.used[best.name] = (B.used[best.name] or 0) + 1
-    best.fn(table.unpack(best.a))
+    best.fn(table.unpack(best.a)); decide(S, true)
   end
 end
 function B.play(def, depth, seed, style, party, dress)

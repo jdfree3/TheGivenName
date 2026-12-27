@@ -47,8 +47,8 @@ local YARD = {
   ['1'] = { n = 1, p = { 'Everyone here learned to fight on that barrel. It has a better record than most of them. \u{201C}Show me how you walk,\u{201D} says Tam.' },
     l = 'You get two actions a turn. A walk of up to three squares is one. Tap the big ring by the barrel.', rings = { { 1, 3 }, { 0, 2 }, { 1, 2 }, { 2, 3 }, { 1, 4 }, { 0, 4 } }, big = { 2, 2 },
     b = { { 'I know all this', 'home' }, { 'Walk there', '2' } } },
-  ['2'] = { n = 2, p = { 'The barrel lets you come.' }, l = 'Tap a foe, and then a blow. You always see the odds before you commit to it.', aim = true,
-    b = { { 'Strike the barrel', '3', '5 harm, 16 in 20' } } },
+  ['2'] = { n = 2, p = { 'The barrel lets you come.' }, l = 'Tap a foe, and then a blow. You always see the odds before you commit to it. How hard it lands is thrown as well.', aim = true,
+    b = { { 'Strike the barrel', '3', '16 in 20, 4 to 6 harm' } } },
   ['3'] = { n = 3, die = 12, p = { '12 and 5 is 17, and it needed 10. That was your two actions. The barrel spends its own turn being a barrel. \u{201C}Now move it,\u{201D} says Tam.' },
     l = 'Some things are better pushed than hit. A push takes one action and no roll.', aim = true, b = { { 'Push the barrel', '4', 'One square, no roll' } } },
   ['4'] = { n = 4, p = { 'It goes over, and comes open. It turns out to have been full of lamp oil since before you were born.' },
@@ -289,7 +289,7 @@ local function draw_hall(gg)                   -- who you are
   local k = F.KIND.you
   local more = {}
   for i, n in ipairs(k.more or {}) do more[i] = F.SKILL[n].name end
-  local s = k.about .. (#more > 0 and ' Also: ' .. table.concat(more, ', ') .. '.' or '')
+  local s = F.says(k) .. (#more > 0 and ' Also: ' .. table.concat(more, ', ') .. '.' or '')
   if #U.wrap(s, 440, S) > 7 then s = 'Also: ' .. table.concat(more, ', ') .. '.' end
   U.para(gg, 20, 542, 440, s, S)
   C.usual()
@@ -366,7 +366,7 @@ local function draw_speak(gg)                  -- one of them, on a page of thei
   local t = F.TRADES[p.trade]
   U.para(gg, 122, 106, 338, F.WAYS[p.way].always, S)
   local y = U.para(gg, 20, 172, 440, C.FIVE.SAYS[n][on and 1 or 2]) + 16
-  y = U.para(gg, 20, y, 440, require('people').about({ does = { t.blow, t.two[1], t.two[2] } })) + 16
+  y = U.para(gg, 20, y, 440, F.tell(nil, require('people').about({ does = { t.blow, t.two[1], t.two[2] } }))) + 16
   U.para(gg, 20, y, 440, 'At the camp, ' .. p.title .. ' ' .. C.FIVE.STAYS[n][1]:sub(1, 1):lower() .. C.FIVE.STAYS[n][1]:sub(2))
 end
 local function draw_hallwho(gg)
@@ -481,7 +481,7 @@ end
 ------------------------------------------------------------------ home and results
 local function draw_home(gg)
   U.head(gg, 'Given Lab', 'The late rules', nil)
-  local y0 = U.para(gg, 28, 58, 424, 'New: ten trades and six peoples in the drill hall, two of the trades never seen before. A 20 and a 1 now count for something. Please play one, and photograph Results.') + 12
+  local y0 = U.para(gg, 28, 58, 424, 'New: harm, healing and Guard are thrown, and lean on what you are good at. Each trade has one thing that only it can do. Please play one, and photograph Results.') + 12
   local b = U.band('page', y0, 800 - y0)
   local l = {}
   local on = kept and kept:match('id="([%w_]+)"')
