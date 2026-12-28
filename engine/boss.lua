@@ -465,7 +465,7 @@ function B.current(k)
     end,
     means = function(S, _f, it, fill)
       if it.what ~= 'floods' then return nil end
-      return fill('It is going to run along the row where {T} [are|is]. Whoever is there, and not tied on, goes two squares nearer to the well.', S, { T = S.units[it.t] })
+      return fill('It will run along the row where {T} [are|is]. Whoever is not tied on goes with it.', S, { T = S.units[it.t] })
     end })
 end
 

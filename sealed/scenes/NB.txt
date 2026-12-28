@@ -117,6 +117,7 @@ They have got a rhyme. The first verse is about a sailor who went to buy some mi
 It takes a good hour. They are waiting for something. Then the last of the net curtains drops back into its place, and they all look at one another, and somebody jumps in.
 
 “Candle Tam, Candle Tam, who put out the light?
+
 Everybody stand you still, and nobody say good night.”
 
 And they do stand still. The rope stops in the air. For about as long as you could hold your breath there are no shadows anywhere. You can see the key under the pot, and a man behind a curtain, and what is written on the inside of the bell.
@@ -231,6 +232,7 @@ They are at four hundred the next time you go by. There is nobody behind the hou
 Nobody has told them what you count up to.
 .turn 34
 
+.face jory Jory Pask
 .page 34
 Jory has been standing at the corner of Turnip Street. He has come no nearer than that.
 
@@ -425,10 +427,15 @@ And then, one after another, three hundred people turn round on their chairs and
 It is six lines long, in her best writing.
 
 “They have voted, and I am to ask you to do this for the coast.
+
 You need not.
+
 Fifty drams are put by for you at the Ribs. Mrs Grice has it down.
+
 Let Hedra carry things. Do not let her carry all of it.
-If anybody says anything to you about me, I would sooner that you asked me.
+
+If anybody says anything to you about me, I would sooner you asked me.
+
 Wear something warm.”
 
 She has blotted the second line with her thumb. You can see every line of the thumb.
@@ -485,10 +492,15 @@ OPEN, it says.
 It is six lines long, in her best writing.
 
 “They have voted, and I am to ask you to do this for the coast.
+
 You need not.
+
 Fifty drams are put by for you at the Ribs. Mrs Grice has it down.
+
 Let Hedra carry things. Do not let her carry all of it.
-If anybody says anything to you about me, I would sooner that you asked me.
+
+If anybody says anything to you about me, I would sooner you asked me.
+
 Wear something warm.”
 
 She has blotted the second line with her thumb. You can see every line of the thumb.

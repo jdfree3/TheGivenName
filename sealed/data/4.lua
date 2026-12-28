@@ -140,7 +140,7 @@ function D.way(S, at)
     return nil
   end
   if a == 'NB' then
-    if n == 40 or n == 41 then return 2, 1 elseif n >= 42 and n <= 45 then return 3, 1 elseif n >= 50 and n <= 62 then return 4, 1 end
+    if n == 40 or n == 41 then return 2, 1 elseif n >= 42 and n <= 45 then return 3, 1 elseif n >= 50 and n <= 62 or n == 64 then return 4, 1 end
     return nil
   end
   if a == 'ED' then

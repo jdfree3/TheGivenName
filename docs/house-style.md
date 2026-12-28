@@ -40,6 +40,10 @@ Second person, present tense, dry, and kind underneath. The reader should want t
 
 16. **Speech drops what a mouth would drop.** “I thought it was only me,” and not “I thought that it was only me.” Nobody uses contractions, so every other word has to earn its place.
 
+17. **True in any order.** Before a page is finished, ask what has not happened yet when somebody comes to it first, and what already has when they come last. Nobody is introduced twice, and nobody is in two places on one day.
+
+18. **Say a thing once in a place.** A joke about the bell is for the first visit. And watch the words that this book is too fond of: “nobody”, “you can see”, “for some time”, “a good many”, “as you would”. One to a page.
+
 A secret may stay a secret. The reader should always be able to tell that something has been left out, and how the people in the room feel about it.
 
 ### How a scene gets written
