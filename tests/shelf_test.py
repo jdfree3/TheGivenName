@@ -316,6 +316,10 @@ def changes():
             T.rise(1)
             for q in ['you'] + who: see('work', q); at(200, int(U.y) + 60 + 150 * (k % 4)); press(h, -1); assert T.S.made[q].work, q
             see('who', 'you'); see('who', m); T.S.pend = None
+            for q in who: T.S.made[q].work = None; T.made(q).asked = True      # and all of them at once, if they are left to it
+            T.rise(0); left = [x.n for x in T.S.pend.values()] if T.S.pend else []; assert sorted(left) == sorted(who), (left, who)
+            see('work', left[0]); press(h, -2); assert all(T.S.made[q].work for q in who) and not len(list(T.S.pend.values())) and L.screen == 'read'
+            T.S.pend = None
             for q in who: T.made(q).asked = True
             before = A.B.save_text(); h.G.on_leave()
             h2 = PC(BUILD, native=ALL, store=h.store, start=h.now); assert h2.api.B.save_text() == before
@@ -348,6 +352,7 @@ def explained():
     for f in A.D.fights.values():
         for u in f.units.values():
             k = K[u[1]]
+            if u[1] == 'wall' and 't.wall' not in has: lost.add('t.wall')
             if not k or k.side == 1 or u[1] in ('rock', 'barrel', 'wall', 'watcher'): continue
             n += 1
             if 'f.' + u[1] not in has: lost.add('f.' + u[1])
@@ -361,7 +366,16 @@ def explained():
     way = lambda a, b: A.D.legs[a + ' ' + b] or A.D.legs[b + ' ' + a]
     lost |= {(a, b) for a, b in itertools.combinations(A.D.order.values(), 2) if not way(a, b)}      # every two places, or it would be an hour
     lost |= {n for n in KNOW['heard'] if not A.D.names[n]}
+    lost |= {'t.' + g for f in A.D.fights.values() if f.ground for g in f.ground if 't.' + g not in has}
     assert not lost, lost
+    for id in A.D.fights:                            # and a finger held on every square of every board opens something, or nothing, and never closes the app
+        if id in ('steps', 'hollow'): continue
+        for q in JOIN: A.T.join(q)
+        show(h, KNOW['hub'][0]); A.L.fight(id, True); A.H.refresh(True); h.run(1500)
+        for u in list(A.G.S.units.values()):
+            x, y = A.G.centre(u.c, u.r); h.hold(int(x), int(y) + 40); h.shot()
+            if A.G.mode == 'read': press(h, 1 + sum(q[2] < 700 for q in A.U.hits.values())); assert A.G.mode != 'read', id
+        A.G.S = None; A.T.S.fighting = None; A.set_screen('read')
     print('explained: %d on the boards, each with its entry' % n)
 
 
@@ -382,7 +396,10 @@ def yard():
         born(h)
         for at in re.findall(r"^  \['(\w+)'\] = \{ n", (ROOT / 'sealed/data/3.lua').read_text(), re.M):
             A.Te.go(at); A.set_screen('yard'); A.H.refresh(True); h.run(1500); h.trouble(); h.shot(); n += 1
-    print('the yard: %d pages' % n)
+        def go(): A.Te.go('6'); A.set_screen('yard')
+        theirs(h, go, press, lambda: A.Te.place()); n += 3; assert A.B.set.steps == A.G.steps
+        go(); A.H.refresh(True); h.run(1500); press(h, -2); assert A.B.set.steps, 'what is chosen in the yard holds for every fight'; press(h, -2); assert not A.B.set.steps
+    print('the yard: %d pages, and the turn of the others both ways' % n)
 
 
 def by_the_hour():
@@ -522,7 +539,7 @@ def telling(k, seen, real=False, first_time=False, h=None):
             kind = KIND[code]
             stay = [i for i in fresh if goes[i] != 'chart']
             if kind == 'camp' and T.can_sleep() and (not fresh or not first_time and rnd.random() < .25): r = foot[0]
-            elif kind == 'camp' and not T.can_sleep() and not fresh: r = foot[-1] if not S.waited else foot[0]
+            elif kind == 'camp' and not T.can_sleep() and not fresh: r = foot[-1] if any(first(T.can_walk(p)) and B.test(T.D.places[p].when) for p in T.D.order.values()) else foot[0]      # nowhere to go today: wait for evening
             elif kind == 'camp' and not fresh: r = foot[0]
             elif kind == 'hub' and not stay:
                 can = [p for p in T.D.order.values() if first(T.can_walk(p)) and B.test(T.D.places[p].when)]

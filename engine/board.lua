@@ -696,8 +696,9 @@ local function hold_board(S)
     best = best or c and F.at(S, c, r)
     if best and best.side >= 2 then return read({ foe = best }) end
     if best and best.side == 1 then return about(best) end
+    if best and Rd.text('f.' .. best.kind) ~= '' then return read({ term = 'f.' .. best.kind }) end
     if best and F.kind(best).push then return read({ term = 's.push' }) end
-    if best and F.kind(best).take then return read({ term = 's.takedown' }) end
+    if best and F.kind(best).take then return read({ term = F.kind(best).term or 's.takedown' }) end
     if best and F.kind(best).tall then return read({ term = 't.wall' }) end
     local k = c and F.ground(S, c, r)
     if not best and k then return read({ term = 't.' .. k }) end

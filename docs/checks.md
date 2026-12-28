@@ -28,10 +28,11 @@ Then go down the last table by eye. When Josh finds something that no check caug
 | The line under a thrown die runs off the bone. On Slack Water a page about a 1 also says that the throw may be tried again, and four lines are all there is room for | 0.6.0, found by a bot before he met it | `falls` in `shelf_test.py` throws a 20 and a 1 at every page at both depths |
 | A list that has no entry for something the player has heard, been given or written down | While writing Stage 5: the page of names stopped | `every_screen` in `shelf_test.py` opens every list with everything in it |
 | Two places with no distance between them on the chart. It says one hour | While writing Stage 5 | `explained` in `shelf_test.py` wants a distance for every two places |
-| Somebody or something on a board with no entry to read, or a hand that can do something nobody explains. Holding a finger on it closed the app | The same | The same |
+| Somebody or something on a board with no entry to read, or a hand that can do something nobody explains. Holding a finger on it closed the app | The same, twice | The same, and it holds a finger on everybody on every board |
 | Somebody who has answers and can never be asked | The same: three answers of one person | `asking` in `shelf_test.py` asks everybody in the list, at the page where they are |
 | An answer that belongs to what has just happened, hidden under an older one for the same word | The same | The same. Lines with a condition go first |
 | More things of one kind than there is room for on the screen, once seven people carry some | The same | `every_screen`, with everybody walking and everything in the bag |
+| A lesson that shows something one way when the player has it set to the other | The yard, their turn all at once. Josh asked on 27 December 2026 | `theirs` in `tests/pc.py` plays that page both ways, in both apps |
 | Two people in the same pose | 0.4.2 | `poses` in both tests, and `poses.py` in the workshop |
 | The board says one thing and the rules do another: who is moved, where to, who is hurt, how hard | Lab 0.3.6 | `moved` and `asks` in `lab_test.py` hold what is shown against what happens |
 | A number in a text that the rules no longer agree with | When harm began to be thrown | Texts name the skill and not the number, and `terms` works out every one of them |

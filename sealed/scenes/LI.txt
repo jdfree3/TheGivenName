@@ -11,7 +11,8 @@ There is smoke coming from the stovepipe. A small girl is standing by the door, 
 
 .plate none
 .page 02
-Merrin stands there, with her head back, for some time.
+Merrin stands there, with her head back.
+?with_tull Captain Tull has taken off his hat to it. He looks into the hat, and puts it on again.
 
 “It is early,” says Merrin. “It is only just four. He will be having his tea, and then he will go up.” She says it quickly, in one breath. “He has kept it for seventy years. He would not miss.”
 
@@ -24,9 +25,9 @@ She wipes her feet. There is not a mat.
 .page 03
 “Come up, come up,” calls Mr Carlyon. “Mind the step. There is no step. I only say it for the look of the thing.”
 
-He is ninety one. He is in an armchair, with a stove behind him, and his eyes shut. His face is tipped up to where the pipe goes through the ceiling, as you would sit in the sun.
+He is ninety one. He is in an armchair, with a stove behind him, and his eyes shut. His face is tipped up to where the pipe goes through the ceiling, like somebody sitting in the sun.
 
-He holds out his hand to where he thinks that you are. He is out by about a yard. Hedra moves over, so that he is right.
+He holds out his hand to where he thinks you are. He is out by about a yard. Hedra moves over, so that he is right.
 .turn 04
 
 .page 04
@@ -52,15 +53,15 @@ Merrin has put her cup down. She has gone to look out of the window. There is on
 .page 06
 “No, no. You would not,” says Mr Carlyon. He rubs his hands together. “But if you had come by the road,” he says, louder, to the door.
 
-“The glass is beautifully clean,” says Merrin.
+“It is a very fine glass,” says Merrin.
 
-Each word comes out by itself. It is a true thing, so she is able to say it.
+Each word comes out by itself.
 
-“It is,” says Mr Carlyon. “Somebody goes over it.” He is so pleased about that that it is a moment before you hear what he has said.
+“It is,” says Mr Carlyon. “Somebody goes over it.” He is so pleased with it that it is a moment before you hear what he has said.
 .turn 08
 
 .page 07
-He stops smiling. It is not in the way that you had expected. It is how people stop when you have said a thing in front of the children.
+He stops smiling. It is not in the way you had expected. It is how people stop when you have said a thing in front of the children.
 
 He finds your sleeve, at the first try, and pulls you down, until your ear is next to his mouth.
 
@@ -70,7 +71,7 @@ Then he lets go of you. “She looked very well, they say,” he says, to the ro
 .turn 08
 
 .page 08
-“Lisk?” says Mr Carlyon, when she tells him, and he gets up. It takes him some time. “White to the sea, and red to the land. Farther Sow.” He stands quite straight to say it. “We all had the list by heart. I used to go through you in bed.”
+“Lisk?” says Mr Carlyon, when she tells him, and he gets up. It takes him some time. “White to the sea, and red to the land. Farther Sow.” He stands quite straight to say it. “We all had the list by heart. I say it still, to get to sleep.”
 
 “I wrote,” says Merrin. She puts the parcel in his hands.
 
@@ -106,7 +107,7 @@ He goes round the edge of it with his thumb, counting. “I shall want somebody 
 * Leave him to his tea. | ON
 
 .page 12
-It is Merrin who asks him. “My father used to say that it was not for the ships,” she says.
+It is Merrin who asks him. “My father used to say it was not for the ships,” she says.
 
 “No more it is,” says Mr Carlyon. He has turned his face toward the little lamp, on the end of her boathook. He cannot see it. He has got it exactly, all the same.
 
@@ -128,7 +129,9 @@ He feels along the table, and moves his cup out of the way, to make some room.
 
 He starts to take biscuits away. That one was the first winter. That one had a bad chest. That one married. By the time he has finished there are four, a long way apart, and he puts a finger on one of the four, and gives it a little pat, because it is his.
 
-Merrin looks at it, and at the hatch. She does not say that it is three.
+?lamp_kept Merrin looks at it, and at the hatch. She does not say it is three.
+
+?!lamp_kept Merrin looks at it, and at the hatch. She does not say it is two, or which one he ought to take away next.
 .set knows_lights 1 note_lights 1
 .turn 11
 
@@ -136,7 +139,7 @@ Merrin looks at it, and at the hatch. She does not say that it is three.
 .page 20
 She is sitting on the ninth stair, with the scuttle on her knees, holding her breath. She is about twelve. She has matches stuck in her scarf, and where other people have a mark on their mask there is soot.
 
-She goes so white that the soot looks like ink.
+She goes so still that you can hear the coal settle.
 
 “Do not tell him,” says the girl.
 .set met_wenna 1
@@ -145,26 +148,26 @@ She goes so white that the soot looks like ink.
 .page 21
 Her name is Wenna. She lives where the weed stops.
 
-“It went out,” says Wenna. “It was the winter before last. I can see it from my bed. I thought that he was only late, so I came to look. And he was sitting there in the dark, with no fire. He said, ‘Is that you?’ I do not know who he meant.”
+“It went out,” says Wenna. “It was the winter before last. I can see it from my bed. I thought he was only late, so I came to look. And he was sitting there in the dark, with no fire. He said, ‘Is that you?’ I do not know who he meant.”
 
 She moves the scuttle, to make room for your feet.
 .turn 22
 
 .page 22
-“So I lit the stove,” says Wenna. “And he put up his face, like that, and he said, ‘There she is.’” She looks down at her hands. “I was going to tell him that it was only the stove. But he was so pleased.”
+“So I lit the stove,” says Wenna. “And he put up his face, like that, and he said, ‘There she is.’” She looks down at her hands. “I was going to tell him it was only the stove. But he was so pleased.”
 
 It is two miles. She has done it every evening since.
 
-“I thought that somebody would come,” says Wenna. “I thought there would be somebody whose job it was.”
+“I thought somebody would come,” says Wenna. “I thought there would be somebody whose job it was.”
 * “Why did you not light the lamp?” | 23
 * “What would you like us to do?” | 26
 
 .page 23
-“There is no oil,” says Wenna. “I looked. There are cans and cans, and every one of them is empty. And I am not allowed up there by myself.”
+“There is no oil,” says Wenna. “I looked. There are cans and cans, and every one of them is empty. And I am not allowed to touch it.”
 
 She thinks about that.
 
-“Nobody has ever said that I am not,” says Wenna.
+“Nobody has ever said I am not,” says Wenna.
 .turn 24
 
 .page 24
@@ -178,7 +181,7 @@ She thinks about that.
 * Leave her to it. | ON
 
 .page 26
-Nobody has asked her that before. She thinks about it for so long that the scuttle begins to slip.
+It is not a thing she has been asked before. She thinks about it for so long that the scuttle begins to slip.
 
 “I would like it to be true,” says Wenna.
 .set asked_wenna 1
@@ -202,7 +205,7 @@ Nobody has asked her that before. She thinks about it for so long that the scutt
 .page 31
 There is a gutter round the foot of the glass, to catch what runs down it in the night. There is one like it at Farther Sow. Merrin knew where it would be without looking.
 
-Wenna has been emptying it into the coal bucket, to keep the dust down. She did not know that it was worth anything. She has emptied out more than Newbottom drinks in a month.
+Wenna has been emptying it into the coal bucket, to keep the dust down. She did not know it was worth anything. She has emptied out more than Newbottom drinks in a month.
 
 She will not take anything for it. She holds the bucket for you, while you pour.
 .set li_water 1 water +22 saw_damp 1
@@ -224,9 +227,9 @@ She wipes off her fingermarks, and shuts the small door.
 .turn 36
 
 .page 35
-There is about a spoonful in each. You hold them up over a jug, one at a time, and stand there while they make up their minds. Hedra gives a sock to strain it through. Jory holds the sock open.
+There is about a spoonful left in each. You hold them up over a jug, one at a time, and stand there while they make up their minds. Hedra gives a sock to strain it through. Jory holds the sock open.
 
-It goes on until long after dark. Nobody says much. When you are about halfway, there is suddenly one more pair of hands. They are small, and black, and they pass you the next can, and the next.
+It goes on until long after dark. When you are about halfway, there is suddenly one more pair of hands. They are small, and black, and they pass you the next can, and the next.
 
 It comes to a quart.
 .set till 21
@@ -248,7 +251,7 @@ Past the end of the weed there is the line.
 
 Merrin shuts one eye. She holds up her thumb to it, on the end of a straight arm. She takes it down, and wipes it, and does it again.
 
-“That is funny,” says Merrin. She is slow to say it, because she does not say things that she has not measured. “It is not so wide.”
+“That is funny,” says Merrin. She is slow to say it, because she does not say things she has not measured. “It was up to there on my thumb. It has gone down. It is thinner.”
 
 Wenna has sat down on the top stair. She still has hold of the scuttle.
 
@@ -262,7 +265,7 @@ Wenna has sat down on the top stair. She still has hold of the scuttle.
 
 .page 40
 .set till 22
-There is one bed, and he will not hear of any of you sleeping on the floor. There is nowhere else, so he does not hear of it, and you do. Wenna is still here. Her mother thinks that she is at her aunt’s.
+There is one bed, and he will not hear of any of you sleeping on the floor. There is nowhere else, so he does not hear of it, and you do. Wenna is still here. Her mother thinks she is at her aunt’s.
 
 At ten there is a knock at the door. It is a slow one, and there is something hard in it. Nobody lives near enough to knock.
 
@@ -271,7 +274,7 @@ At ten there is a knock at the door. It is a slow one, and there is something ha
 .turn 41
 
 .page 41
-Parsons are gulls, the height of a man. They come for people who are very ill, and like to be in good time. There are three of them, at the foot of the stair. Two have their hands folded. The third is the Verger, who sweeps up afterward. He has already begun.
+There are three of them, at the foot of the stair, gulls, as tall as you are. Parsons come for people who are very ill, and like to be in good time, and they never lie to you about it. Two have their hands folded. The third, the Verger, sweeps up afterward. He has begun.
 
 “We were not going to knock,” says the Verger. “We were going to wait until it was convenient.”
 
@@ -286,7 +289,7 @@ They sit in a row, with a cup each. Nobody has ever asked them in before. They d
 
 “And how did she look?” says Mr Carlyon. “From the road?”
 
-Everybody stops drinking. There is one thing that people know about parsons. They have to tell you the truth.
+Everybody stops drinking. It is a parson he has asked, and a parson has to say.
 * Wait to hear it. | 44 | if lit_second
 * Wait to hear it. | 45 | if !lit_second
 .covered
@@ -309,7 +312,7 @@ Mr Carlyon gets up. He puts his hand on the stovepipe, and then a little higher,
 
 It is a small word, and he is sorry about it, but he was asked. One of the others looks into his cup.
 
-There is a crash from the stair, and then coal, a great deal of it, coming down one piece after another. It takes a long time to finish.
+There is a crash from the stair, and then coal, a great deal of it, coming down one piece after another, all the way to the bottom.
 
 “It has been out for two years,” says Wenna, in the doorway. “It was only the stove. I never said. I am sorry. I am sorry.”
 
@@ -320,7 +323,7 @@ There is a crash from the stair, and then coal, a great deal of it, coming down 
 .page 46
 “I burned oil for seventy years,” says Mr Carlyon. “I can smell coal, child.”
 
-Nobody moves.
+The stove ticks.
 
 “I could not manage the stair,” he says. “I sat here in the dark, and I was ashamed, and I waited for somebody to come and tell me so. And you came, and you lit the stove. I thought, if I thank her for the fire, then she will know that I know. And then she need not come.”
 
@@ -347,8 +350,8 @@ They look at one another. It has never come up before. The Verger takes out a sm
 .covered
 
 .page 48
-There is about a spoonful in each of them. You hold them up over a jug, one at a time, and stand there while they make up their minds. Wenna passes them, and Mr Carlyon has the jug, on his knees, with both arms round it.
-?parsons_in The parsons do the high ones. It is the first time that anybody has asked them for anything useful. The Verger gives a sock to strain it through, and it is a very good sock.
+There are hundreds of oil cans, up by the lamp, and they are all empty but for about a spoonful. You hold them up over a jug, one at a time, and stand there while they make up their minds. Wenna passes them, and Mr Carlyon has the jug, on his knees, with both arms round it.
+?parsons_in The parsons do the high ones. It is the first time anybody has asked them for anything useful. The Verger gives a sock to strain it through, and it is a very good sock.
 ?!parsons_in Hedra gives a sock to strain it through. Jory holds it open.
 
 It takes until two in the morning, and it comes to a quart.
@@ -356,11 +359,11 @@ It takes until two in the morning, and it comes to a quart.
 
 .page 50
 .set sleep 1 li_done 1
-?!carlyon_gone You wake up to somebody reading. She is not quick, and she stops at the long words. “‘Dear Mr Carlyon,’” reads Wenna. “‘I hope that you are well. Nothing has happened.’”
+?!carlyon_gone You wake up to somebody reading. She is not quick, and she stops at the long words. “‘Dear Mr Carlyon,’” reads Wenna. “‘I hope you are well. Nothing has happened.’”
 
 ?!carlyon_gone “That is Farther Sow all over,” says Mr Carlyon, with great contentment. “Go on.”
 
-?carlyon_gone Wenna is in the armchair. Her feet do not reach the floor. She has the parcel open in her lap, and is going along the first letter with one finger. “‘Dear Mr Carlyon,’” she reads. “‘I hope that you are well. Nothing has happened.’”
+?carlyon_gone Wenna is in the armchair. Her feet do not reach the floor. She has the parcel open in her lap, and is going along the first letter with one finger. “‘Dear Mr Carlyon,’” she reads. “‘I hope you are well. Nothing has happened.’”
 
 ?carlyon_gone She turns it over, and looks at the back. It is quite clean. “I could write back,” says Wenna.
 
@@ -370,11 +373,17 @@ There are a hundred and thirty one more of them.
 .page 51
 “It wants trimming at two in the morning,” says Merrin. She has been trying not to say it.
 
-?!carlyon_gone “I am ninety one,” says Mr Carlyon. “I am always up at two.”
+?!carlyon_gone “I am ninety one,” says Mr Carlyon. “I am always up at two. She can push.”
 
 ?carlyon_gone “I know,” says Wenna. She has got it written on her hand.
 
-Merrin nods. She goes up once more, all the same, and you hear her walk round it, and come to a stop. When she comes down she has dust on her fingers, from somewhere that nobody else would have thought of.
+“And oil?” says Hedra.
+
+?parsons_in There is a can on the step this morning, a full one, with a feather stuck to it.
+
+?!parsons_in “My aunt has got a barrel,” says Wenna. “I am always there. My mother thinks so.”
+
+Merrin goes up once more, all the same, and you hear her walk round it, and come to a stop. When she comes down she has dust on her fingers, from somewhere nobody else would have thought of.
 * On, then. | 52 | if cow | set cow_home 1
 * On, then. | ON | if !cow
 .covered
@@ -382,7 +391,7 @@ Merrin nods. She goes up once more, all the same, and you hear her walk round it
 .page 52
 The cow has been in the coal shed all night. She has had the best of the weed, and has kicked down a door.
 
-“That is Newbottom’s,” says Wenna. “I will walk her home on Saturday.” She takes hold of the rope. She has been frightened of every single thing for two years, but it seems that cows are not one of them. “I have got somebody to do the evenings now,” says Wenna.
+“That is Newbottom’s,” says Wenna. “I will walk her home on Saturday.” She takes hold of the rope. She has been frightened of every single thing for two years, but it seems cows are not one of them.
 .turn ON
 
 .page 53
@@ -397,9 +406,9 @@ There are feathers all the way down the stair. The broom is at the bottom, on it
 
 “Was that the parsons?” says Mr Carlyon, when it is quiet.
 
-You tell him that it was.
+You tell him it was.
 
-“What a pity,” he says. “I was going to ask them how she looked. They have to say, you know. I thought that I would like to hear somebody say it.” He sits down, and feels for the arm of his chair, and turns his face to the door.
+“What a pity,” he says. “I was going to ask them how she looked. They have to say, you know. I thought I would like to hear somebody say it.” He sits down, and feels for the arm of his chair, and turns his face to the door.
 
 “Come in, child,” says Mr Carlyon. “You will get cold out there. I know all about it.”
 .set fought_stair 1
@@ -421,9 +430,9 @@ She turns the slipper over.
 .covered
 
 .page 55
-Nobody decides it. Merrin goes up, and Wenna goes after her, and then you all do.
+Merrin goes up, and Wenna goes after her, and then you all do.
 
-There is about a spoonful of oil in each of the cans. You hold them up over a jug, one at a time, and stand there while they make up their minds. Wenna passes them to you. Now and then she stops, and holds on to one, and then passes it.
+There are hundreds of oil cans up there, all of them empty but for about a spoonful. You hold them up over a jug, one at a time, and stand there while they make up their minds. Wenna passes them to you. Now and then she stops, and holds on to one, and then passes it.
 
 It takes until two in the morning, and it comes to a quart.
 .turn 36
@@ -431,5 +440,5 @@ It takes until two in the morning, and it comes to a quart.
 .page 58
 .set sleep 1 water +6
 It is warm in here, and it is not dark. Every so often the light goes across the ceiling, through the hatch, and the whole room looks up. At two o’clock you hear somebody go up the stair in slippers, and somebody smaller go up behind, telling them where to put their feet.
-?carlyon_gone Or you think that you do. In the morning there is only the one cup.
+?carlyon_gone Or you think you do. In the morning there is only the one cup.
 .turn ON

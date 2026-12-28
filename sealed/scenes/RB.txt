@@ -121,7 +121,7 @@ Inside the teeth Hedra stops everybody.
 
 “You ask,” says Hedra.
 
-“Yes,” says Jory. He moves his jaw, as if there was still toffee in it. “They have to say that it is them, you see. It will not go to just anybody. I tried it on a scarecrow, the first day.”
+“Yes,” says Jory. He moves his jaw, like somebody with a toffee in it. “They have to say that it is them, you see. It will not go to just anybody. I tried it on a scarecrow, the first day.”
 .turn 10 Look round
 
 .plate ribs
@@ -241,7 +241,7 @@ You know the coat.
 The last time you saw it you were ten, and it was going out past the harbor lamp, in the stern of a boat, with somebody in it who sat up very straight.
 ?button You know why it does not do up, as well. That is in your pocket.
 
-One good coat, it says in the book. No name. They went out in the boat, your mother said, and we all saw it. People walk home, said Jory.
+One good coat, it says in the book. No name. They went out in the boat, your mother said, and we all saw it. But people do walk home. You have had breakfast with one.
 
 The stranger has got egg on the front of it. They are trying to get it off with a cuff.
 .turn 28 Look at them again

@@ -56,7 +56,8 @@ local YARD = {
   ['5'] = { n = 5, p = { 'A Curate has come over the wall. They come for whoever is doing worst, which at present is the barrel.' }, labels = true,
     l = 'White underfoot is yours, black is theirs, gray is nobody\u{2019}s. The word by a foe is what it means to do next. It is never a lie. The bar is its life.', b = { { 'End your turn', '6', 'Keep your last action, and see' } } },
   ['6'] = { n = 5, nums = { 'The Curate steps nearer and folds its hands, or what it has.', 'The barrel leaks.', 'Tam finishes his biscuit.' },
-    l = 'Their whole turn comes as one picture. Read it by the numbers.', b = { { 'Your turn', '7' } } },
+    l = 'That was their whole turn. Read it by the numbers. Tap One by one to have it a piece at a time.',
+    l1 = 'Their turn comes a piece at a time. The ring shows who it is about. Tap All at once to have it in one picture.', b = { { 'Your turn', '7' } } },
   ['7'] = { n = 6, p = { '\u{201C}You could hit it,\u{201D} says Tam. \u{201C}Think of something else first.\u{201D}' }, l = 'There is always another way past a foe. Fighting is only the loud one.', labels = true,
     o = { { 'Hit it. (12 in 20)', '8a' }, { 'Say that the barrel is feeling much better.', '8b' }, { 'Light the oil.', '8c' } } },
   ['8a'] = { n = 6, die = 14, p = { 'You hit it. It is deeply offended, and also hit. It leaves by the gate, like a person.', '\u{201C}You will do,\u{201D} says Tam, which is not true yet, and is kind.' } },
@@ -487,7 +488,7 @@ end
 ------------------------------------------------------------------ home and results
 local function draw_home(gg)
   U.head(gg, 'Given Lab', 'The late rules', nil)
-  local y0 = U.para(gg, 28, 58, 424, 'New: harm, healing and Guard are thrown, and lean on what you are good at. Each trade has one thing that only it can do. Please play one, and photograph Results.') + 12
+  local y0 = U.para(gg, 28, 58, 424, 'New: five more fights, each with a rule of its own. They are in the drill hall, on the second page, under Six more places. Please play one or two, and photograph Results.') + 12
   local b = U.band('page', y0, 800 - y0)
   local l = {}
   local on = kept and kept:match('id="([%w_]+)"')
@@ -674,7 +675,7 @@ H.start({
     else open('home') end
     return true
   end,
-  place = function() return screen .. (screen == 'fight' and G.place() or '') .. (screen == 'yard' and Y.at or '') .. (screen == 'day' and L.place() or '') .. (screen == 'talk' and SAY.at or '') .. (screen == 'results' and rleaf or '') .. (screen == 'full' and Fu.at() or '') .. (screen == 'big' and (BIG.left or '') .. '.' .. (BIG.wrong or '') or '') .. ((screen == 'fire' or screen == 'speak') and (FIRE.at or '') .. table.concat(C.FIVE.THREE) or '') end,
+  place = function() return screen .. (screen == 'fight' and G.place() or '') .. (screen == 'yard' and Te.place() or '') .. (screen == 'day' and L.place() or '') .. (screen == 'talk' and SAY.at or '') .. (screen == 'results' and rleaf or '') .. (screen == 'full' and Fu.at() or '') .. (screen == 'big' and (BIG.left or '') .. '.' .. (BIG.wrong or '') or '') .. ((screen == 'fire' or screen == 'speak') and (FIRE.at or '') .. table.concat(C.FIVE.THREE) or '') end,
   -- a page of another kind than the one before, and what to show for a moment in between
   look = function() return U.look end,
   ahead = function()
@@ -750,5 +751,5 @@ if rawget(_G, '__TEST') then
   __TEST.api = { H = H, P = P, U = U, F = F, W = W, G = G, Rd = require('read'), C = C, ANS = ANS, LOG = LOG, SET = SET, Lk = Lk, TALK = TALK, SAY = SAY, hour = set_hour, B = false, T = T, L = L, D = D, K = B, day = function() screen = 'day' end, open = function(n) open(n) end, screen = function() return screen end,
     intro = function(k) pickd = k; open('intro') end, yard = function(k) yard_go(k); screen = 'yard' end, kept = function() return kept end,
     HALL = function() return HALL end, FIRE = FIRE, BIG = BIG, Bo = require('boss'), fire = function() fire_go() end, choose = choose, hall_go = hall_go, walk = function(n) WALK.who, WALK.what = n, nil; screen = 'walk' end,
-    step = function() return screen .. (screen == 'fight' and G.place() or screen == 'day' and L.place() or screen == 'talk' and SAY.at or Y.at) end }
+    step = function() return screen .. (screen == 'fight' and G.place() or screen == 'day' and L.place() or screen == 'talk' and SAY.at or Te.place()) end }
 end

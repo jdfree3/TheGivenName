@@ -23,18 +23,27 @@ local function yard_state(at)
 end
 local function yard_go(k)
   if k == 'home' or k == 'done' then return leave(k) end
-  Y.at, Y.S = k, yard_state(k)
+  Y.at, Y.S, Y.step = k, yard_state(k), 1
   G.changed()
 end
 Te.go = yard_go
+function Te.place() return Y.at .. (YARD[Y.at].nums and G.steps and '.' .. Y.step or '') end      -- the page, and how far their turn has got
 function Te.yard(words, done) YARD, leave = words, done end
 function Y.draw(gg)
   local q = YARD[Y.at]
+  -- their turn, as it will come in a real fight: all of it on one plate, or one by one, by the same setting and with the same buttons
+  local one = q.nums and G.steps and Y.step or nil
+  local nums, lesson, keys = one and { q.nums[one] } or q.nums, one and q.l1 or q.l, q.b
+  if q.nums then
+    keys = { { one and 'All at once' or 'One by one', function() G.steps, Y.step = not G.steps, 1; G.changed(); if G.on_steps then G.on_steps(G.steps) end end },
+      one and one < #q.nums and { 'Next', function() Y.step = one + 1; G.changed() end } or q.b[1] }
+  end
   U.head(gg, YARD.title or 'The yard', 'Lesson ' .. q.n .. ' of 6', nil)
   local discs
   if q.nums then
     local a, b, c = { G.centre(3, 1) }, { G.centre(4, 2) }, { G.centre(5, 1) }
     discs = { { a[1] - 30, a[2] - 40, 1 }, { b[1] + 30, b[2] - 26, 2 }, { c[1] - 28, c[2] - 44, 3 } }
+    if one then discs = { discs[one] } end
   end
   G.picture(gg, Y.S, { labels = q.labels, discs = discs })
   for _i, r in ipairs(q.rings or {}) do G.ring(gg, { c = r[1], r = r[2] }, false, Y.S) end
@@ -44,6 +53,7 @@ function Y.draw(gg)
   end
   G.brackets(gg, Y.S.units[1])
   if q.aim then G.oval(gg, Y.S.units[2]) end
+  if one then G.oval(gg, Y.S.units[({ 4, 2, 3 })[one]]) end      -- whoever it is about
   local top = G.BOTTOM
   -- your size of letter if it fits, small if not
   local size, pitch
@@ -56,15 +66,15 @@ function Y.draw(gg)
     size, pitch = s[1], s[2]
     local h = first - top
     for k, p in ipairs(q.p or {}) do h = h + math.max(q.die and k == 1 and 66 or 0, #U.wrap(p, WW, size, q.die and k == 1 and 74 or nil, q.die and math.ceil(66 / pitch) or nil) * pitch) + 6 end
-    for _k, p in ipairs(q.nums or {}) do h = h + #U.wrap(p, WW - 32, size) * pitch + 4 end
-    if q.l then h = h + 26 + #U.wrap(q.l, WW - 17, size) * pitch end
+    for _k, p in ipairs(nums or {}) do h = h + #U.wrap(p, WW - 32, size) * pitch + 4 end
+    if lesson then h = h + 26 + #U.wrap(lesson, WW - 17, size) * pitch end
     if top + h <= floor_y then break end
   end
   local b = bone and U.sheet(top, top) or U.band('panel', top, 800 - top)
   if not bone then b:rect(0, top, W, 3) end
   local late, y = {}, first
   local function para(x, w, s) for _k, t in ipairs(U.wrap(s, w, size)) do local yy = y; late[#late + 1] = function() gg:text(x, yy + (pitch - kit.line_h(size)) // 2, t, { font = kit.font(size) }) end; y = y + pitch end end
-  for i, p in ipairs(q.nums or {}) do b:write(26, X + 2, y + pitch // 2 + 9, tostring(i)); para(X + 32, WW - 32, p); y = y + 4 end
+  for i, p in ipairs(nums or {}) do b:write(26, X + 2, y + pitch // 2 + 9, tostring(one or i)); para(X + 32, WW - 32, p); y = y + 4 end
   for i, p in ipairs(q.p or {}) do
     if q.die and i == 1 then                   -- a throw: the die stands beside the first lines
       local n, y1 = math.ceil(66 / pitch), y
@@ -74,10 +84,10 @@ function Y.draw(gg)
     else para(X, WW, p) end
     y = y + 6
   end
-  if q.l then
-    local h = 26 + #U.wrap(q.l, WW - 17, size) * pitch
+  if lesson then
+    local h = 26 + #U.wrap(lesson, WW - 17, size) * pitch
     b:rect(X, y, 5, h); b:write(26, X + 17, y + 20, 'How it is done')
-    y = y + 26; para(X + 17, WW - 17, q.l)
+    y = y + 26; para(X + 17, WW - 17, lesson)
   end
   local subs
   if q.o then
@@ -89,7 +99,7 @@ function Y.draw(gg)
     end
   else
     local l = {}
-    for i, o in ipairs(q.b) do l[i] = { o[1], function() yard_go(o[2]) end, i == #q.b, 1, o[3] } end
+    for i, o in ipairs(keys) do l[i] = { o[1], type(o[2]) == 'function' and o[2] or function() yard_go(o[2]) end, i == #keys, 1, o[3] } end
     if bone then Lk.feet(b, l, gg) else subs = U.buttons(b, l, FOOT, 56) end
   end
   b:draw(gg)
@@ -103,6 +113,7 @@ local HELP = {
   'You each have two actions a turn. A walk is one, and so is a blow, a push or a word.',
   'Hold a finger on a skill, a foe or a square to read about it, or tap the question mark.',
   'Tap a foe to hear what it means to do. The dotted arrow points at its target.',
+  'Their turn comes all at once, or one by one. The button for that is under it.',
   '\u{201C}Walk first\u{201D} on a button: one tap shows the way, a second one walks there and does it.',
   '\u{201C}Shoves\u{201D} or \u{201C}drags\u{201D} on a button: if it lands, they will be moved.',
   'Squares are counted along the lines, never across a corner.',
@@ -150,9 +161,14 @@ function Te.help(gg, give_up, put_down, on, who, extra)
   U.head(gg, 'How it is done', '', nil)
   local X, WW = U.look and U.l or 16, U.look and U.w or 448
   local y, size, pitch, gap = U.y + 10, 'small', 26, 10
-  local n = 0
-  for _i, s in ipairs(HELP) do n = n + #U.wrap(s, WW, U.size) end
-  if U.size == 'medium' and n * 28 + #HELP * 6 <= (U.look and 584 or 590) then size, pitch, gap = 'medium', 28, 6 end
+  for _k, z in ipairs({ { 'medium', 28, 6 }, { 'medium', 27, 3 }, { 'small', 26, 10 }, { 'small', 24, 8 }, { 'small', 23, 5 } }) do      -- the first that fits, at your size of letter if it can
+    if z[1] == 'small' or U.size == 'medium' then
+      local h = 0
+      for _i, s in ipairs(HELP) do h = h + #U.wrap(s, WW, z[1]) * z[2] + z[3] end
+      size, pitch, gap = z[1], z[2], z[3]
+      if h <= (U.look and 584 or 590) then break end
+    end
+  end
   local b = U.sheet(640)
   foot(b, { { Te.sure and 'Sure?' or 'Give up', function()
     if not Te.sure then Te.sure = true return end

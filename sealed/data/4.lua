@@ -101,6 +101,8 @@ local function done() local v, n = B.value, 0; for _i, k in ipairs({ 'rs_done', 
 D.places_done = done
 function D.knows(k)
   if k == 'well_ready' then return (done() > 1 or T.S.day > 14) and 1 or 0 end
+  if k == 'saw_wardrobe' then return B.value('rd_wardrobe') end
+  if k == 'thursday' then return T.S.day % 7 == 1 and 1 or 0 end      -- the first day was one
   if k == 'over_four' then return #T.D.party > 4 and 1 or 0 end
 end
 function D.fire() return B.value('know_line') ~= 0 end      -- from here on there is a fire everywhere, and everybody is at it
@@ -134,7 +136,6 @@ function D.way(S, at)
   if a == 'HA' then
     if n >= 41 and n <= 50 then return 4, 1
     elseif n >= 51 and n <= 53 then return 5, 1
-    elseif n >= 55 and n <= 60 and B.value('ha_done') == 0 then return 8, S.hour > 12 and 1 or 0
     elseif n == 70 then return 23 end
     return nil
   end
@@ -159,10 +160,14 @@ function D.way(S, at)
   return way(S, at)
 end
 local road = D.road
+function D.dry(S)                              -- not the same page every time
+  S.dried = (S.dried or 0) + 1
+  return S.dried < 2 and 'RD40' or S.dried < 3 and 'RD42' or 'RD43'
+end
 -- once each, and one a walk. { page, how long a walk it wants, whether it may happen yet }
 local MEET = {
-  { 'R203', 3 }, { 'R205', 3 }, { 'R220', 3 }, { 'R209', 2 }, { 'R201', 4, function() return B.value('told_family') == 0 and B.value('nb_done') == 0 end },
-  { 'R230', 4 }, { 'R210', 3, function() return B.value('promised_glass') ~= 0 or D.places_done() > 0 end }, { 'R240', 2, function() return D.places_done() > 1 end }, { 'R242', 2 } }
+  { 'R203', 3 }, { 'R205', 3 }, { 'R220', 3 }, { 'R209', 2, function() return T.S.water > 0 end }, { 'R201', 4, function() return B.value('told_family') == 0 and B.value('nb_done') == 0 end },
+  { 'R230', 4 }, { 'R210', 3, function() return B.value('promised_glass') ~= 0 or D.places_done() > 0 end }, { 'R240', 2, function() return D.places_done() > 1 and T.S.water > 0 end }, { 'R242', 2 } }
 function D.road(S, from, to)
   if B.value('know_line') == 0 then return road(S, from, to) end
   if D.places_done() > 1 and B.value('called') == 0 then return 'CB70' end
@@ -232,7 +237,7 @@ K.hand = Bo.relief({ fig = 4, name = 'a Hand', family = 'hands', life = 26, guar
     Bo.report('sunday', 'Report: one Sunday, it was somebody else.', function() return true end),
     quiet('Report: all is well.'),
   } })
-local function done(S)                         -- the Bosun is satisfied. Whoever had gone below comes up again, and they all go
+local function satisfied(S)                         -- the Bosun is satisfied. Whoever had gone below comes up again, and they all go
   for _i, u in ipairs(S.units) do if u.side == 1 and u.gone == 'off' then u.gone = nil end end
   for _i, u in ipairs(S.units) do if (u.side == 2 or u.side == 3) and not u.gone then u.side = 2; F.leave(S, u, 'left') end end
 end
@@ -243,9 +248,9 @@ K.bosun = Bo.relief({ fig = 30, name = 'the Bosun', family = 'hands', he = true,
       pass = function(S, u)
         S.looker, S.look_round = u.id, S.round
         S.looks = (S.looks or 0) + 1
-        if S.looks >= LOOKS[S.depth] then done(S) end
+        if S.looks >= LOOKS[S.depth] then satisfied(S) end
       end, yes = function(S) return S.looks >= LOOKS[S.depth] and 'looked' or 'look' .. math.min(3, S.looks) end },
-    { text = 'Report: she struck an hour before the water went.', near = 3, when = function(S) return S.known end, pass = function(S) S.blown = true; done(S) end, yes = 'struck' },
+    { text = 'Report: she struck an hour before the water went.', near = 3, when = function(S) return S.known end, pass = function(S) S.blown = true; satisfied(S) end, yes = 'struck' },
     { text = 'Report: the line has not moved.', near = 2, when = is_theirs, yes = 'more' },
     quiet('Report: all is well, sir.'),
   } })
@@ -287,7 +292,7 @@ W.PLAIN.second = '{A} [pour|pours] {B} a second cup. {B} [say|says] that this ha
 W.PLAIN.listed = '{A} [say|says] {B} over, as if {B} were a light. {n} life back.'
 W.PLAIN.dozed = '{A} [shut|shuts] his eyes. It is hard to tell, because they were shut already. {n} life back.'
 local function poorly(S, f) for _i, h in ipairs(F.marks(S, f)) do if h.hp * 2 < h.max then return true end end return false end
-K.verger = { side = 2, fig = 37, name = 'the Verger', family = 'parsons', life = 30, guard = 14, atk = 9, move = 3, flies = true, he = true,
+K.verger = { side = 2, hits = 7, fig = 37, name = 'the Verger', family = 'parsons', life = 30, guard = 14, atk = 9, move = 3, flies = true, he = true,
   plan = function(S, f)
     if not poorly(S, f) then return { what = 'waits', n = (f.wait or 0) + 1 } end
     local t = F.nearest(S, f, F.marks(S, f))      -- he makes room, and the others see to it
@@ -384,7 +389,7 @@ MOVES.crabman = 'grip,squeeze'
 K.trice = Bo.folk({ fig = 53, name = 'Mrs Trice', there = 'She has got the bell, and is ringing it.' })
 K.bodilly = Bo.folk({ fig = 53, name = 'Mr Bodilly', there = 'He has got the register. He is calling it.' })
 K.wilmot = Bo.folk({ fig = 53, name = 'Wilmot', there = 'She has got her drawing, and is holding it up out of the wet.' })
-K.cow = Bo.folk({ fig = 40, name = 'the cow', there = 'She is eating somebody’s hat.' })
+K.cow = Bo.folk({ fig = 40, name = 'the other cow', there = 'She is eating somebody’s hat.' })
 K.rip = Bo.current({ fig = 39, name = 'the Rip', family = 'rips', life = 150, guard = 13, atk = 9, move = 0, hits = 8, drowned = true, deaf = true, says = {} })
 C.fights.rip = { id = 'rip', title = 'Cabbage Street', soft = 1, lost = 'NB45', won = 'NB42', talked = 'NB43',
   units = { { 'you', 1, 2 }, { 'hedra', 0, 1 }, { 'jory', 0, 3 }, { 'merrin', 1, 4 }, { 'trice', 2, 1 }, { 'bodilly', 3, 3 }, { 'wilmot', 3, 2 }, { 'cow', 2, 4 }, { 'rip', 0, 2 }, { 'wall', 0, 0 }, { 'wall', 1, 0 }, { 'wall', 4, 0 }, { 'wall', 5, 0 } },
@@ -429,8 +434,9 @@ local aim, thirst = D.aim, D.thirst
 function D.aim(S)
   local v = B.value
   if v('ed_done') ~= 0 then return 'You are at the top of the stair, with somebody’s letter in your hat.' end
+  if v('unsent') ~= 0 then return 'You are going down past the edge, to the sea. Tolcarrow has it written down that you go for them, and so has Newbottom. The stair is at the Drop.' end
   if v('nb_done') ~= 0 then return v('side') < 2 and 'You are going down past the edge, for Tolcarrow, to ask the sea to come home. The stair is at the Drop.' or 'You are going down past the edge, for Newbottom, to ask the sea to stay where it is. The stair is at the Drop.' end
-  if D.knows('well_ready') ~= 0 and v('nb_seen') ~= 0 then return 'The line is the sea, and it is waiting for something. There is a well in Newbottom, with a lid on it, that nobody would talk about.' end
+  if D.knows('well_ready') ~= 0 and v('nb_seen') ~= 0 then return 'The line is the sea, and it is waiting for something. ' .. (v('saw_lid') ~= 0 and 'There is a well in Newbottom, with a lid on it, that nobody would talk about.' or 'There is a lane in Newbottom, with a rope across it, that nobody would talk about.') end
   if D.knows('well_ready') ~= 0 then return 'The line is the sea, and it is waiting for something. Everybody says how nice Newbottom is, and nobody asked them.' end
   if v('line_true') ~= 0 then return 'The line is the sea. It is standing up, it has stopped, and it is waiting for something.' end
   if v('know_line') ~= 0 then return 'There is a line on the horizon, all the way across. You are looking for somebody who knows what it is.' end

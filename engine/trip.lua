@@ -210,11 +210,11 @@ function T.walk(to)
   local S, D = T.S, T.D
   if not T.can_walk(to) then return false end
   local h, w = T.leg(S.at, to)
+  local dry = S.water < w
   S.next = {}
-  if S.water < w then                          -- it is never the end, but it is never pleasant
+  if dry then                          -- it is never the end, but it is never pleasant
     T.heal_all(D.parched and -D.parched * -((S.water - w) // T.heads()) or -(w - S.water))   -- D.parched: life for each hour without
     S.water = 0
-    S.next[1] = D.dry
   else S.water = S.water - w end
   S.left, S.hour = S.hour, S.hour + h
   B.mark_trail()
@@ -223,7 +223,8 @@ function T.walk(to)
   S.at = to
   local e = D.road
   if type(e) == 'function' then e = e(S, from, to) elseif S.day == 1 then e = e[S.walks] else e = nil end
-  if e then S.next[#S.next + 1] = e end
+  if e then S.next[1] = e end
+  if dry then S.next[#S.next + 1] = T.page(D.dry) end      -- a mile short: whatever is met on the way comes before it
   T.onward()
   return true
 end

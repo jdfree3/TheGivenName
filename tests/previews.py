@@ -69,6 +69,13 @@ def lab():
     G.sure = True; G.end_turn(); see(False)
     G.mode = 'act'
     A.C.usual()
+    o = [o[0]]; H.leaf = None; H.fight = 'awning'; A.open('hall2'); see(False)      # the newest five, and the page they are on
+    H.trade, H.way, H.level, H.people = 'lead', 'seawall', 3, 'coast'
+    S = fight('awning', 'd'); A.Bo.peg(S, S.units[1]); G.tgt = next(u.id for u in S.units.values() if u.kind == 'corner' and u.has); G.changed(); see(False)
+    fight('sleepers', 'n'); see(False); fight('lost', 'd'); see(False)
+    S = fight('bath', 'n'); f = [u for u in S.units.values() if u.kind == 'p_lend'][0]; S.units[1].c, S.units[1].r = 1, 1; G.tgt = f.id; G.changed(); see(False)
+    fight('tin', 'd'); see(False); G.sure = True; G.end_turn(); see(False)
+    A.C.usual()
     save('lab', o, 4)
 
 
@@ -91,7 +98,14 @@ def given():
         F['t_' + t] = 1; last = t; B.S.at = '1A04'; B.forget(); A.H.refresh(True); h.run(1500); o.append(h.shot())
     F.t_tide, F.t_harpoon = None, 1; B.S.at = '1A06'; B.forget(); A.H.refresh(True); h.run(1500); o.append(h.shot())
     at('HO01')                                   # he has read this one, and sent a photo of it
-    save('given', o, 4)
+    import shelf_test as s                       # and what is asked when somebody joins, with people he has met
+    o = o[:4] + [o[-1]]; h = s.PC(s.BUILD, native=s.ALL); A = h.api; s.born(h, 2, 'coast', 'bell')
+    for q in s.JOIN: A.T.join(q)
+    s.show(h, s.KNOW['hub'][0])
+    def see(name, n): A.L.to(name, h.L.table(n=n)); A.set_screen('read'); A.H.refresh(True); h.run(1500); h.trouble(); o.append(h.shot())
+    see('joins', next(k for k in A.T.D.party.values() if k != 'you')); s.press(h, 1); h.tap(330, 252); o.append(h.shot()); s.press(h, -1); o.append(h.shot())
+    A.T.rise(2); see('way', s.JOIN[1]); h.tap(200, 100); o[-1] = h.shot()
+    save('given', o[:4] + o[5:], 4)
 
 
 for a in sys.argv[1:] or ('lab', 'given'):

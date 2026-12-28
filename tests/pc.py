@@ -317,7 +317,7 @@ class PC:
 
 def alike(h, S):
     """no two people or creatures on a board may be drawn from the same picture, whichever way they face and whoever has gone under"""
-    A = h.api; units = [u for u in S.units.values() if u.kind not in ('rock', 'barrel', 'hull', 'post', 'wall', 'weed', 'skin', 'corner')]; was = [u.under for u in units]
+    A = h.api; units = [u for u in S.units.values() if u.kind not in ('rock', 'barrel', 'hull', 'post', 'wall', 'weed', 'skin', 'corner', 'umbrella')]; was = [u.under for u in units]
     def look():
         names = [A.G.shape(S, u, False) for u in units]; assert len(set(names)) == len(names), names
         for u, n in zip(units, names):
@@ -380,3 +380,15 @@ def all_is_said(h):
     U.set_size('medium'); G.S.roll = None
     G.finish(L.table(), None)
     print('all that can be said in a fight: %d lines, %d times the bone was needed for it, on %d leaves at most, and nothing cut off' % (len(texts), long, most))
+
+
+def theirs(h, go, press, at):
+    """the page of the yard where the others have their turn: all at once and one by one, as the player has set it, and changed on the page"""
+    A = h.api; SAID = ('steps nearer', 'leaks', 'biscuit')
+    def look(): A.H.refresh(True); h.run(1500); h.trouble(); h.shot(); w = h.words(); return [k for k in SAID if k in w]
+    A.G.steps = False; go(); assert look() == list(SAID), look()
+    press(h, -2); assert A.G.steps and look() == [SAID[0]], look()
+    for k in SAID[1:]: press(h, -1); assert look() == [k], (k, look())
+    press(h, -1); assert at().endswith('7'), at()
+    go(); assert look() == [SAID[0]]; press(h, -1); press(h, -2); assert not A.G.steps and look() == list(SAID)
+    press(h, -1); assert at().endswith('7'), at()

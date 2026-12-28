@@ -3,9 +3,9 @@
 .plate town
 
 .page 01 T
-The whole town is on the quay, with its back to you. There are nine hundred people, and nobody is talking.
+The whole town is on the quay, nine hundred people, and nobody is talking. For a moment you think it is for you.
 
-You can see it from here, now. It goes across from one end of the sky to the other, just above the bar, as if somebody had underlined the place.
+They are looking over your heads. It goes from one end of the sky to the other, just above the bar, as if somebody had underlined the place.
 
 Jory Pask says good morning. This time a good many of them say it back.
 .turn 02
@@ -57,16 +57,18 @@ You know all of Tolcarrow by their hats. It takes some time, all the same.
 
 The Otts are not in it. Number nine is not in it. Bram Pask went by on the other side, with a plank on his shoulder, looking straight in front of him.
 
-And there is one more. You go along the queue again to be sure of that one. Then you look up. There is a lamp lit in the office, over the square, and somebody is standing at the window, a little way back, where they think that they cannot be seen.
+And there is one more. You go along the queue again to be sure of that one. Then you look up. There is a lamp lit in the office, over the square, and somebody is standing at the window, a little way back, where they think they cannot be seen.
 
 She has never once put yours in.
 .set saw_third 1
 .turn 11
 
 .page 13
-“We had a letter,” says Mr Ott. “About the baby. It has got her down as ‘infant.’” He looks into his bucket. It is the first time that you have ever seen anything in it. It has a loaf in it, and a kettle, and a good many small, square cloths, all ironed.
+?!met_ott The Otts have had a baby, since March, and have not said what she is called. A name would have to go in the tin.
+
+“We had a letter,” says Mr Ott. “About the baby. It has got her down as ‘infant.’” He looks into his bucket. It is the first time you have ever seen anything in it. It has a loaf in it, and a kettle, and a pile of small, square cloths, all ironed.
 ?named_ott “We call her {ott},” says Mr Ott, very low. “In the house. It suits her down to the ground. She looked round.” He looks round himself. “If I write it down, then that is where it goes.”
-?!named_ott “We still say You,” says Mr Ott. “I cannot write that. They would think that I meant them.”
+?!named_ott “We still say You,” says Mr Ott. “I cannot write that. They would think I meant them.”
 * “Then you have nothing to put in.” | 14 | set ott_done 1
 * “Everybody is in it, Mr Ott.” | 15 | set ott_done 2
 * “What is the bucket for?” | 16 | set ott_done 3
@@ -84,7 +86,7 @@ It is dreadfully quiet. Then somebody in the middle of the queue looks at the bi
 .page 15
 “Yes,” says Mr Ott. “Everybody is.”
 
-He takes the paper out of his hat. He has had it there all this time. He has written it very neatly, and you can see that it took him more than one go.
+He takes the paper out of his hat. He has had it there all this time. He has written it very neatly. There is another try at it on the back.
 
 He joins on at the end. When he gets to the tin he holds the paper over the hole, and he does not let go of it. The man behind him does not hurry him. Nobody has ever hurried anybody, there.
 
@@ -92,7 +94,7 @@ You do not stay to see. You hear it, though. It is only a bit of paper. It makes
 .turn 11
 
 .page 16
-“We thought that we would go for a walk,” says Mr Ott.
+“We thought we would go for a walk,” says Mr Ott.
 
 There is a cot round the corner, on wheels. Mrs Ott has her hat on. They have got as far as that, and it turns out that neither of them has ever thought about where people walk to.
 
@@ -103,7 +105,7 @@ She tells them the way, twice. She tells them about the fourth rung. By the time
 .turn 11
 
 .page 18
-You tear a corner off something, and write your name on it, and stand in line behind the man with the goat. You get to the tin. You have the paper over the hole.
+You tear a corner off something, and write your name on it, and stand in line, behind a man with his hat off. You get to the tin. You have the paper over the hole.
 
 There is a hand on it. It is flat on the lid, with ink on the thumb.
 
@@ -115,16 +117,20 @@ She looks down at her hand as if it had come out by itself. “You have got some
 
 .face pask Mrs Pask
 .page 20
-?!chair_done&told_thurs>0 “It is a Friday,” says Jory, on the step. “I made sure.” He has got his hair wet, and combed it. It would have been wet in any case.
+?!chair_done&told_thurs>0&!thursday “It is not a Thursday,” says Jory, on the step. “I made sure.” He has got his hair wet, and combed it. It would have been wet in any case.
 
-?!chair_done&told_thurs<1 It is a Thursday. Nobody has told him. You see Mrs Pask look at the table, where there is a third place laid, and then look at who is standing in the door. She holds on to the back of a chair.
+?!chair_done&told_thurs>0&thursday “It is a Thursday,” says Jory, on the step. He has turned round twice. “I could come tomorrow.” The top half of the door has opened behind him.
+
+?!chair_done&told_thurs<1 There is a third place laid. You see Mrs Pask look at that, and then look at who is standing in the door. She holds on to the back of a chair.
 
 ?!chair_done&told_thurs<1 “Well,” says Mrs Pask, when she can. “You had better come in, before it gets cold.”
 
 ?chair_done&pask_laughed “He has been selling me things,” says Mrs Pask. “Over the door. I have bought the same onion twice.”
 
-?chair_done&!pask_laughed “He went down to see if the boat was in,” says Mrs Pask. “I told him that there was no boat. He said that he would just look.”
+?chair_done&!pask_laughed “He went down to see if the boat was in,” says Mrs Pask. “I told him there was no boat. He said he would just look.”
 * Go in after him. | 21 | if !chair_done
+* Give her the ring. | 25 | if own_ring_pask&!told_ring
+* “Your ring got there. It has a label.” | 26 | if saw_ring&!told_ring&!own_ring_pask
 * Ask about a word. | ask:pask
 * Say goodbye. | ON
 
@@ -133,7 +139,7 @@ She looks down at her hand as if it had come out by itself. “You have got some
 .set chair_done 1
 Bram has made a chair.
 
-It is a beautiful chair. It has arms, and holes in the seat, for the wet. He has been at it since the day that you left. He sets it down by the stove, and nobody can open the oven. He sets it down by the window, and nobody can get to the door. He turns it round. He tries it on the table.
+It is a beautiful chair. It has arms, and holes in the seat, for the wet. He has been at it since the day you left. He sets it down by the stove, and nobody can open the oven. He sets it down by the window, and nobody can get to the door. He turns it round. He tries it on the table.
 
 It is a very small kitchen. It was built for two people, and it has got two people in it.
 
@@ -144,35 +150,60 @@ It is a very small kitchen. It was built for two people, and it has got two peop
 .page 22
 It is a door in two halves. They shut the bottom one, and Jory sits out in the lane, in the best chair in Tolcarrow, with his elbows along the top of it. He looks like somebody with fish to sell.
 
-?told_joke He clears his throat. He has been practicing this for a week, at the fire, when he thought that nobody was awake. “Kettle not boiled yet?” says Jory.
+?told_joke He clears his throat. He has been practicing this at the fire, when he thought nobody was awake. “Kettle not boiled yet?” says Jory.
 ?!told_joke He looks round for something to say. “Kettle not boiled yet?” says Jory.
 
 There is a noise. It is Mrs Pask. She has got her apron up over her mask, and her shoulders are going. “You great wet lump,” she says, inside the apron.
 
-Bram has stopped hammering. In twenty nine years he has never heard that one. He listens to it, all the way to the end. Then he finds something to do to the leg of a table.
+Bram has stopped hammering. In twenty nine years he has never heard that one. He listens to it, all the way to the end. Jory says he will catch you up.
 .set pask_laughed 1 re_jory +2 re_pask +1
 .turn ON
 
 .page 23
 “Yes,” says Jory. “I like a view.”
 
-They carry it down between them, he and Bram, and put it on the end of the quay, facing out. Jory says that it is just the right height.
+They carry it down between them, he and Bram, and put it on the end of the quay, facing out. Jory says it is just the right height.
 
 It is a long way from there to number nine. When you look back, he has put up one hand, to keep the light out of his eyes, and there he sits, in his good chair, waiting for a boat.
 
-Bram is standing behind him. He is holding on to the hammer. He has thought of something that he could say, and it will take him until about Tuesday to say it.
+Bram is standing behind him. He is holding on to the hammer. He has thought of something he could say. He will not have got it out by the time you all go.
 .turn ON
+
+.face pask Mrs Pask
+.page 25
+She holds it up to the light, and looks at the lane through it.
+
+“It never fitted,” says Mrs Pask. “He got the size off his own finger.”
+
+“I did,” says Jory. “I had not got yours with me.”
+
+She laughs, once, down her nose, and it takes her by surprise. For a moment you can see exactly who it was that he married.
+
+She puts it in the drawer with the string.
+.set own_ring_pask 0 told_ring 1 re_pask +2
+.turn 20
+
+.page 26
+“There were eleven hundred of them,” you tell her. “They have each got a peg.”
+
+“Eleven hundred,” says Mrs Pask. She has to sit down.
+?jory_ring Jory holds up his hand. It is on the smallest finger. “It fits me,” he says.
+?jory_ring “It would,” says Mrs Pask. “You got the size off yourself.”
+
+“Well,” she says, a good deal later. “I thought it was only me.”
+.set told_ring 1 re_pask +1
+.turn 20
 
 .face tidy Mr Tidy
 .page 24
-“I have been sold out of string since Monday,” says Mr Tidy. “They come in, and they ask for string, and then they stand there. I do not think that they want it for anything.” He turns the card round to CLOSED, and looks at it. “I am to go on a journey,” says Mr Tidy. “She has not said yet. But she came in and asked me what size my boots were.”
+“I have been sold out of string since Monday,” says Mr Tidy. “They come in, and they ask for string, and then they stand there. I do not think they want it for anything.” He turns the card round to CLOSED, and looks at it. “I am to go on a journey,” says Mr Tidy. “She has not said yet. But she came in and asked me what size my boots were.”
 * See what he has. | shop:tidy
 * Ask about a word. | ask:tidy
 * Go, and let him open. | ON
 
 .plate tb
 .page 30
-In the boathouse people put things that they think they may want again. There are oars, and a door, and a boat, upside down.
+In the boathouse people put things they think they may want again. There are oars, and a door, and a boat, upside down.
 
 At the back somebody is standing with her nose to the wall. She is made of oak. She has a crown on, and four people’s coats.
 .turn 31
@@ -183,14 +214,14 @@ She used to be on the front of the boat that rowed the given out, once a year, w
 
 “I do not like to make a fuss,” she says, in a deep voice, with a creak in it. “But is it still the wall?”
 
-You tell her that it is.
+You tell her it is.
 
 “I had an idea that it might be,” says Good Intent. “It is a very good one. There is a knot in it that I am fond of.”
 * Turn her round. | 32
 * Take the coats off her, and see about it later. | ON
 
 .page 32
-?!p_oak It takes you, and Jory, and Hedra, and a good deal of breath.
+?!p_oak It takes you, and Jory, and Hedra, and most of your breath.
 
 ?p_oak “If you please,” you say. You are oak yourself, and you know how you would like it put. She helps. It hardly takes any time at all.
 
@@ -202,7 +233,7 @@ She comes round with a noise like a ship. Behind her there is the whole of the b
 
 .face intent Good Intent
 .page 33
-“I was always on the front,” says Good Intent. “Sixty years. I saw everything that we were going to, and then I had to be told what it had been.” She thinks about that. “People talk, on the way out, to the back of your head. I have some letters to deliver, in a manner of speaking. I never was any good with an address.”
+“I was always on the front,” says Good Intent. “Sixty years. I saw everything we were going to, and then I had to be told what it had been.” She thinks about that. “People talk, on the way out, to the back of your head. I have some letters to deliver, in a manner of speaking. I never was any good with an address.”
 
 Then she sees Hedra.
 
@@ -216,9 +247,9 @@ Then she sees Hedra.
 .page 34
 “I should like to be shown a hill,” says Good Intent, when she has thought. “From the side. I have only ever had them coming at me.”
 
-She does not want helping down. She walks as you would expect of somebody who has never had to. The first step is a very long one. At the second she says that she can see how people get to like it.
+She does not want helping down. She walks as you would expect of somebody who has never had to. The first step is a very long one. At the second she says she can see how people get to like it.
 
-She stops at the door, and goes back, and you think that she has changed her mind. She has bent down, until her nose is nearly on the wall. She says something to the knot.
+She stops at the door, and goes back, and you think she has changed her mind. She has bent down, until her nose is nearly on the wall. She says something to the knot.
 .turn ON
 
 .page 35
@@ -229,7 +260,7 @@ When you get to the top of the lane you can still see her. She has got the doors
 
 .face annick The Reeve
 .page 40
-?!asked_look “Shut the door,” says the Reeve. “Sit down. No, take that off first, you are letting the wet in.”
+?!asked_look “Shut the door,” says the Reeve. “Sit down. No, boots first. You are bringing it in with you.”
 ?!asked_look She has not got up. She has her two hands flat on the parish book, as if it might open.
 ?!asked_look “What does it look like?” says your mother. “Near to?”
 
@@ -242,7 +273,7 @@ When you get to the top of the lane you can still see her. She has got the doors
 .covered
 
 .page 41
-“Yes,” says the Reeve. “I thought that it would be.”
+“Yes,” says the Reeve. “I thought it would be.”
 
 She writes it down. She does it quite steadily, and puts the time.
 
@@ -250,21 +281,21 @@ She writes it down. She does it quite steadily, and puts the time.
 
 You have to think about that. “No,” you say. “It looks as though it had lost something.”
 
-Your mother gets up, and goes to the window. There is a pot of red sorrel on the sill. She moves it an inch to the left. She stands there and looks at it, and moves it back.
+Your mother gets up, and goes to the window. There is a pot of red sorrel on the sill. She turns it round, so that the other side of it is facing out.
 .turn 43
 
 .page 42
 “How long a way?” says the Reeve.
 
-You tell her that it is a good long way, and it is only a line. She has known you since you were in a fish basket. She listens to all of it, with her head on one side.
+You tell her it is a good long way, and it is only a line. She has known you since you were in a fish basket. She listens to all of it, with her head on one side.
 
 “Well,” she says, and she pats your arm. “That is nice.”
 
-Then she goes to the window, where she can see it quite well for herself. There is a pot of red sorrel on the sill. She moves it an inch to the left, and it is still there.
+Then she goes to the window, where she can see it quite well for herself. There is a pot of red sorrel on the sill. She moves the pot an inch to the left. The line is still there.
 .turn 43
 
 .page 43
-She does not ask you about the message. She has got her back to you.
+“They come at breakfast,” says the Reeve. “The three of them. I say you are out.” She has got her back to you. She does not ask about the message.
 
 “Have you met anybody your own age?” says the Reeve.
 
@@ -281,7 +312,7 @@ She does not turn round. She has picked up the can, and it is empty, and she wat
 
 “Yes,” says your mother. “There would be.”
 
-She is a long time finding something in the cupboard. It is a scarf, just like yours, but it has no name in it. It is folded very small.
+She looks for something in the cupboard. It is at the front. It is a scarf, just like yours, but it has no name in it. It is folded very small.
 
 “If you should run into them again,” says the Reeve. “It gets cold, down there, I should think.” And she does up your top button, though it was done up.
 .set own_scarf2 1 told_coat 1 re_reeve +2
@@ -301,7 +332,7 @@ She takes a dead leaf off the sorrel, and looks round for somewhere to put it. S
 ?!knows_rug You go up. There is the bed, and the chair, and the gray rug that you had the measles on, with the sun on one end of it. You go round it to get to the chair. She never did like people to walk on it.
 ?knows_rug You go up, and you get as far as the door. It is by the bed, on the side where she puts her feet down. It is gray. The sun is on one end of it. She has sewn a bit of flannel all the way round the edge, so that it will not fray.
 ?knows_rug You get the shawl. You go round by the wall.
-?knows_rug&with_ruan&!told_rug “Is it a nice room?” says Ruan, at the foot of the stairs. He is standing by the mat, and not on it. He says that it is manners.
+?knows_rug&with_ruan&!told_rug “Is it a nice room?” says Ruan, at the foot of the stairs. He is standing by the mat, and not on it. He says it is manners.
 .set saw_rug 1
 * Go down again. | 40 | if !with_ruan
 * Go down again. | 40 | if with_ruan&!told_rug

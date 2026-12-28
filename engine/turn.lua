@@ -107,7 +107,11 @@ function L.SCREENS.points(gg)
 end
 
 ------------------------------------------------------------------ two ways to turn, and one thing more
-local function choose(gg, n, head, note, list, fn)      -- list: { key, name, lines }
+local function leave(what, first)               -- everybody but you makes up their own mind, so that seven screens need not come one after another
+  for i = #(T.S.pend or {}), 1, -1 do local q = T.S.pend[i]; if q.k == what and q.n ~= 'you' then T.grow(q.n, what, first(q.n)); table.remove(T.S.pend, i) end end
+  X = {}; B.forget(); L.read()
+end
+local function choose(gg, n, head, note, list, fn, what, first)      -- list: { key, name, lines }
   U.head(gg, head, note, nil)
   local b, late = U.sheet(U.TOP), {}
   local y0 = U.y + 8
@@ -123,7 +127,8 @@ local function choose(gg, n, head, note, list, fn)      -- list: { key, name, li
       if yy > y + h - 4 then U.Lk.long = q[2] end
     end
   end
-  U.buttons(b, { { X.on and 'That one' or 'Tap one', function() if not X.on then return false end fn(X.on); done() end, X.on ~= nil } }, U.FOOT)
+  local one = { X.on and 'That one' or 'Tap one', function() if not X.on then return false end fn(X.on); done() end, X.on ~= nil, 1.2 }
+  U.buttons(b, n == 'you' and { one } or { { 'They choose', function() leave(what, first) end }, one }, U.FOOT)
   b:draw(gg)
   for _i, f in ipairs(late) do f() end
 end
@@ -137,13 +142,13 @@ function L.SCREENS.way(gg)
     local q = F.WAYS[w]
     l[i] = { w, q.name, { of(n, q.always), F.SKILL[q.two[1]].name .. ': ' .. words(n, q.two[1]) } }
   end
-  choose(gg, n, n == 'you' and 'What are you?' or 'What is ' .. T.name(n) .. '?', t.name .. ', level 3', l, function(w) T.grow(n, 'way', w) end)
+  choose(gg, n, n == 'you' and 'What are you?' or 'What is ' .. T.name(n) .. '?', 'Level 3', l, function(w) T.grow(n, 'way', w) end, 'way', function(m) return F.TRADES[trade(m)].ways[1] end)
 end
 function L.SCREENS.work(gg)
   local n = L.about().n
   local l = {}
   for i, id in ipairs(Pe.offer(trade(n))) do l[i] = { id, F.SKILL[id].name .. (F.SKILL[id].breath and ', Breath ' .. F.SKILL[id].breath or ''), { words(n, id) } } end
-  choose(gg, n, n == 'you' and 'What did you learn?' or T.name(n) .. ' has learned', 'Level 4', l, function(w) T.grow(n, 'work', w) end)
+  choose(gg, n, n == 'you' and 'What did you learn?' or T.name(n) .. ' has learned', 'Level 4', l, function(w) T.grow(n, 'work', w) end, 'work', function(m) return Pe.offer(trade(m))[1] end)
 end
 function L.turning() return (X.t or '') .. (X.on or '') .. (X.a and table.concat(X.a) or '') end
 -- whatever is still to be asked comes up when the page is turned, and not before that page has been read

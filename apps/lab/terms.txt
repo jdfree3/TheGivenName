@@ -17,7 +17,6 @@ m.charges	Charges	account	When there is 10 or more in the book he charges 10 of 
 m.bills	Bills		{n} harm to somebody beside him, while there is not yet enough in the book to charge.
 m.falls	Falls	looking	{n} harm to somebody beside it, if nobody is looking.
 s.takedown	Take down	post,action	Take what is hanging on a post beside you. There is no roll. Whoever it came off has it back at once.
-t.wall	Building		Nobody walks through it, and nothing is thrown, aimed or said through it. How far it is to somebody is counted round it.
 t.post	Post		Something of yours that is hanging on a post cannot be used until it is taken down. Any of you can do that, from beside it.
 t.account	Account		Each of you has one. It is settled by taking a charge and still being on your feet, or by handing something over.
 t.looking	Looking		Each of you looks at the nearest one you can see. You cannot see round a building, or through fog, and nobody looks while they are under. The dotted line shows it.

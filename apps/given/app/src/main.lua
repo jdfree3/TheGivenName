@@ -450,7 +450,7 @@ H.start({
   end,
   place = function()
     local s = B.S
-    return screen .. (screen == 'fight' and G.place() or '') .. (screen == 'yard' and Te.Y.at or '') .. (screen == 'read' and T.S and L.place() or s and s.at .. '/' .. s.leaf or '') .. (roll and roll.got and 'got' or '')
+    return screen .. (screen == 'fight' and G.place() or '') .. (screen == 'yard' and Te.place() or '') .. (screen == 'read' and T.S and L.place() or s and s.at .. '/' .. s.leaf or '') .. (roll and roll.got and 'got' or '')
   end,
   look = function() return U.look end,
   -- a page of another kind than the one before, and what to show for a moment in between

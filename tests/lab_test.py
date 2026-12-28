@@ -107,7 +107,8 @@ def yard():
         h.api.U.set_size(size)
         for k in ('1', '2', '3', '4', '5', '6', '7', '8a', '8b', '8c'):
             h.api.yard(k); h.api.H.refresh(True); h.run(1500); h.trouble(); h.shot()
-    print('the yard: ten pages, two sizes')
+        theirs(h, lambda: h.api.yard('6'), press, lambda: h.api.step())
+    print('the yard: ten pages, two sizes, and the turn of the others both ways')
 
 
 DICE = {'yours': 0, 'theirs': 0}

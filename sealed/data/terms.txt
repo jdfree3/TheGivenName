@@ -33,7 +33,7 @@ s.cutline	Cut	line,action	Cut one corner of the line, if you are beside it and n
 f.trice	Mrs Trice	tied	She is the chair of Newbottom, and nobody has tied her on.
 f.bodilly	Mr Bodilly	tied	He teaches the school. He cannot swim. He has never told them.
 f.wilmot	Wilmot	tied	She is eight, and does not weigh much.
-f.cow	The cow	tied	She belongs to Newbottom. She does not seem to have noticed.
+f.cow	The other cow	tied	Newbottom has two. The first one went for a walk, with a label on. This one has not noticed anything.
 f.rip	The Rip	theirs,tied	Some of the sea, in a hurry. It runs along one row each turn, and it does not mean any harm by it. It wants all of them where it can see them.
 m.floods	Runs	tied	Everybody in that row who is not tied on goes two squares nearer to the well, on the right. Whoever of the town is there already goes down it. Any of you who are there already take about 8 harm.
 t.tied	Tied on		Stand beside somebody of the town, tap them, and tie them on. There is no roll. When all of them are tied on, or as many as are left, it gives up. If it gets all of them you have lost.

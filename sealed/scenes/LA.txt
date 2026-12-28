@@ -23,7 +23,7 @@ It is green in there, and very tall. You all begin to whisper. And it drips. The
 
 Hedra takes hold of a leaf that is as long as she is, and wrings it, like a shirt. It runs for a whole minute. You fill the jar, and then the other jar.
 
-“There must be a hundred drams in a row,” says Merrin. “You would think that people would come in for it.”
+“There must be a hundred drams in a row,” says Merrin. “You would think people would come in for it.”
 
 One after another, you all feel for your knots.
 .set weed_water 1 water +32 saw_damp 1
@@ -53,7 +53,7 @@ You give it two pulls. It seems only polite.
 
 There is a wait. It is the sort of wait that you get when somebody has turned round to tell the others. Then it gives you two pulls, and then two more, and then a great many, all at once.
 
-“I think that you have made somebody very happy,” says Jory.
+“I think you have made somebody very happy,” says Jory.
 .turn 09
 
 .page 07
@@ -66,7 +66,8 @@ There is not any water. They have not looked.
 .turn 09
 
 .page 08
-You follow it, hand over hand, and it is longer than you thought. You come to the end of your own rope first. That stops you with one foot in the air. Behind you Merrin sits down, and then Jory sits down. Hedra does not. She says what she thinks, though, in the ordinary voice that she keeps for it.
+You follow it, hand over hand, and it is longer than you thought. You come to the end of your own rope first. That stops you with one foot in the air. Behind you Merrin sits down, and then Jory sits down. Hedra does not. She says what she thinks, though, in the ordinary voice she keeps for it.
+?with_tull “Avast,” says Captain Tull, from somewhere in the weed. It is a little late.
 
 By the time you have all got up again, there is no need to go and look.
 .turn 09
@@ -82,7 +83,7 @@ But there are three people in it. They are drowned, and they are wading. One is 
 * Take hold of one another, and stand still. | fight:wade
 
 .page 10
-“There was a light,” she says. “We were going home by it. We were getting along very well. It went round, and we waited for it, and it did not come round again.” She looks about for it, up over the top of the weed. “We thought that it would, if we kept still. But it only got deeper.”
+“There was a light,” she says. “We were going home by it. We were getting along very well. It went round, and we waited for it, and it did not come round again.” She looks about for it, up over the top of the weed. “We thought it would, if we kept still. But it only got deeper.”
 
 Merrin has gone very quiet.
 
@@ -90,11 +91,11 @@ Merrin has gone very quiet.
 .turn 09
 
 .page 11
-She looks down. You can see that it is a long time since she did. She puts one foot out in front of her, and lets it go down, and down, until it comes to the bottom. It does not take long. It is where she has been standing all along.
+She looks down. She does not seem to have done it lately. She puts one foot out in front of her, and lets it go down, and down, until it comes to the bottom. It does not take long. It is where she has been standing all along.
 
 “Well,” she says.
 
-She sits down on the bottom of the sea, and puts on her shoes. They are good ones. The man with the pole has a look for himself, and then he leans the pole against a stalk, as you would leave an umbrella in somebody’s hall.
+She sits down on the bottom of the sea, and puts on her shoes. They are good ones. The man with the pole has a look for himself, and then he leans the pole against a stalk, like an umbrella in somebody’s hall.
 .set talked_wade 1
 .turn 13
 
@@ -131,7 +132,7 @@ Merrin picks up the old rope, and goes along it, winding it on her elbow, until 
 .page 15
 They have brought you a long way, and very carefully, by the hand. When the fog comes off, you are all sitting in a ring on the ground. It is a good hour later, and there is nobody there.
 
-You have been put down on a small bank, a foot higher than the rest of the floor. They must have gone to some trouble to find it. They thought that you would be out of the wet.
+You have been put down on a small bank, a foot higher than the rest of the floor. They must have gone to some trouble to find it. They thought you would be out of the wet.
 
 It is some time before you can feel your hands.
 .set lost_wade 1 hour +1 life -4
@@ -156,9 +157,9 @@ By the time you have got your legs under the table all of the others have sat do
 
 .page 22
 It is just what people say. It is about somebody’s knee, and whose turn it was last time. A woman wants to know if you have had to come far. A boy wants to know if he can get down.
-?lamp_kept “You are Merrin Lisk,” says somebody across the table. “Mrs Ferris says to tell you that she has seen to the fourth rung.”
+?lamp_kept “You are Merrin Lisk,” says somebody across the table. “Mrs Ferris says to tell you she has seen to the fourth rung.”
 
-There are twenty of them, or thereabouts. They must have gone home, at one time or another, and found the lock changed, or a shop there. Nobody mentions it.
+There are twenty of them, or thereabouts. They must have gone home, at one time or another, and found the lock changed, or a shop there. It does not come up.
 .turn 23
 
 .page 23
@@ -175,7 +176,7 @@ There is one place, down at the end, with nobody in it. It has been laid like al
 “Who is that for?” you ask.
 
 “Whoever is next,” says the old man. He is not looking at anybody when he says it. He is looking for the salt.
-?p_drowned Then he finds it, and moves it, so that it is where you could reach. “You know that there is always yours,” he says to you, lower down.
+?p_drowned Then he finds it, and moves it, so that it is where you could reach. “You know there is always yours,” he says to you, lower down.
 
 When you get up, they all get up. They push your chairs in for you. From the edge of the weed you see the two candles go out, one and then the other, the way they do between a finger and thumb.
 .turn 28
@@ -190,7 +191,7 @@ As you go on, there is a sound behind you, of a good many people not minding.
 
 .plate r2
 .page 28
-And then there is a cow. None of you says anything for a bit. It is eleven years since any of you saw one.
+And then there is a cow. It is eleven years since any of you saw one.
 
 She has a bell round her neck, and a label. NEWBOTTOM, says the label, in chalk. PLEASE.
 * Take her by the rope, and bring her along. | 29 | set cow 1
@@ -200,7 +201,7 @@ She has a bell round her neck, and a label. NEWBOTTOM, says the label, in chalk.
 .page 29
 She comes as if she had been waiting for somebody to think of it.
 
-Jory walks at the front end, with a hand on her neck. He has it there for some time.
+Jory walks at the front end, with a hand on her neck.
 
 “She is warm,” says Jory Pask. A bit farther on he says it again.
 
@@ -208,7 +209,7 @@ It is the cow who finds the way. She does not trouble about the rows. She goes s
 .turn LI01
 
 .page 30
-She looks at you until you have gone. After that you can hear her bell, first on the one side of you and then on the other. It is the only bell for ten miles, and it does not ring for anybody.
+She looks at you until you have gone. After that you can hear her bell, first on the one side of you and then on the other. It does not ring for anybody.
 
 Then you can smell something. It is coal.
 

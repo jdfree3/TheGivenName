@@ -277,6 +277,20 @@ After that nobody talks. Jory offers you his cuffs, and you get as far as thinki
 You do get there. You have all got older on the way, and there is less of each of you.
 .turn ON Get there
 
+.page 42
+It gives out again. This time nobody turns the jar upside down.
+
+Hedra has a button in her cheek. She says that it helps, and she gives you one, and it does, as far as the next ridge.
+
+When you get there Jory goes and stands where all of you can have some of his shade. He is not very wide. He turns sideways, and sees what that does, and turns back.
+.turn ON Get there
+
+.page 43
+The jar is empty before the road is.
+
+You have all got good at this. Nobody says anything, and nobody looks at the jar, and you get there.
+.turn ON Get there
+
 .page 41
 “Wait,” says Jory. He goes round behind a rock, and gets down on his knees. You hear it then as well. It goes tk. You could boil an egg before it goes tk again.
 

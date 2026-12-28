@@ -396,7 +396,7 @@ Josh asked for this on 27 December 2026. When somebody joins, a screen shows the
 
 - **Trade.** Any of the ten. The weapon that goes with it is in their hand, and the old one goes into the bag.
 - **Attributes.** The points of the trade are laid out for you, and you can move them, by the same rules as your own.
-- **Later.** At level 3 you choose the calling for each of them, and at level 4 one working out of three or four.
+- **Later.** At level 3 you choose the calling for each of them, and at level 4 one working out of three or four. They choose, on the same page, leaves it to all of them at once.
 - **Once.** It is asked when they join and not again. The three who were with him already are each asked about once, when he opens his save in 0.7.0.
 - **What does not change.** Their people, their mask, and what the story says of them. Somebody who has kept a light goes on having kept it.
 
@@ -528,7 +528,7 @@ The first plan was written on 24 December 2026. These came out of playing it.
 | Clues for lines that could mean two things, and an award standard | Rules 11 to 16 of the [house style](house-style.md), and a read of everything before he gets it |
 | Nobody in the same pose | A pose for everybody, counted by a test |
 | Props for the player's mask | Six, and nobody else may have one |
-| Reading the foes' turn one by one | A setting |
+| Reading the foes' turn one by one | A setting, and a button under their turn. The yard shows that turn the way the player has it set, with the same button |
 | Houses, and boards of other shapes | Built. Bigger boards are parked |
 | Two more trades, criticals, and balance | Ten trades, a 20 and a 1 that count, and tournaments between them |
 | Trades less alike, numbers that are thrown, attributes that count | One thing that only each trade can do, ranges that move with every point, and hits that ask a question |

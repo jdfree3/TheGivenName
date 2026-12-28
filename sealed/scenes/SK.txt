@@ -13,7 +13,7 @@ There is a gully, with ropes across it from side to side, and there is a skin on
 Each of them has a label, in a neat hand. HEARTH RUG, it says. SLIPPERS, GENTLEMAN’S, FOUR PAIRS. FOR A DRAFT. SEAT OF A CHAIR.
 
 ?with_ruan Ruan goes along the first of the ropes with one hand out, and touches every one, just at the neck. He is quick about it. He goes along the second. At the end of the last he looks at his hand, and puts it in his pocket.
-?with_ruan “I did not think that it would be,” says Ruan. “It was only that I was passing.”
+?with_ruan “I did not think it would be,” says Ruan. “It was only that I was passing.”
 
 ?!with_ruan “They have been well done,” says Hedra. She used to do something very like it for a living, and it was out before she thought. She walks the rest of the way up the middle, with her elbows in, looking at the sky.
 .turn 03
@@ -61,7 +61,7 @@ He turns it round for you on the table, and goes off to see to a peg.
 .page 07
 There is a page with a T at the top of it, for Tolcarrow. It has only one line on it.
 
-“One, gray, for a bedroom floor. Forty drams. Asked me what it was, twice, and then asked how anybody would give one back. I said that they do not. Cried. Would not leave without it. Knocked off two.”
+“One, gray, for a bedroom floor. Forty drams. Asked me what it was, twice, and then asked how anybody would give one back. I said they do not. Cried. Would not leave without it. Knocked off two.”
 
 It is fourteen years ago, in the summer.
 .turn 08
@@ -93,7 +93,7 @@ It does, you tell him, in the mornings. Nobody has ever walked on it in boots. H
 .page 10
 It makes more noise than you would have thought. You put it in your hat, next to nothing in particular.
 ?with_ruan Ruan has looked round. “Was it a good book?” says Ruan.
-?with_ruan You say that it was mostly slippers.
+?with_ruan You say it was mostly slippers.
 
 You can feel it up there, through the lining. It is only a piece of paper.
 .turn 04
@@ -150,11 +150,11 @@ You take hold of the first peg.
 
 .plate none
 .page 30
-The brothers have gone. They took the tub.
+The brothers have sat down against the rock, a long way apart. One of them is rolling his sleeves down.
 
-Mr Sayle is lying under his ropes, quite straight, with the pencil still behind his ear. The book is open on the table. Every line in it has a line ruled under it but one, and it is today’s, and he had not got to it.
+Mr Sayle is lying under his ropes, quite straight, with the pencil still behind his ear. He is not going to get up. The book is open on the table. Every line in it has a line ruled under it but one, and it is today’s, and he had not got to it.
 
-Jory looks at it for some time. Then he shuts the book, and puts a stone on top, because of the wind.
+Jory reads down it, with his finger. Then he shuts the book, and puts a stone on top, because of the wind.
 .set sk_end 4 skins 34
 .turn 40
 
@@ -181,9 +181,11 @@ There are nine. The one on the top is small, and brown, with a white patch at th
 .turn 41
 
 .page 40
-One of the brothers helps you to take them down. He folds each one, and pats it.
+?sk_end<4 One of the brothers helps you with them. He folds each one, and pats it. Mr Sayle has sat down on an empty box, with his back to you, and is looking at his hands.
 
-“I used to say good night to them,” he says. “I thought they were a sort of blanket.” He stops for a while. “And then last week I had my face down close, over the tub. And it was warm. The water was cold, and it was warm.”
+?sk_end>3 One of the brothers helps you to take them down. He folds each one, and pats it.
+
+“I used to say good night to them,” he says. “I thought they were a sort of blanket.” He has stopped with one in his arms. “And then last week I had my face down close, over the tub. And it was warm. The water was cold, and it was warm.”
 
 He takes his sleeves down. He does the buttons up wrong.
 
@@ -194,11 +196,11 @@ There are two left, at the end of the last rope. One is small, and brown, with a
 .page 42
 It is a good, strong peg. You leave it there, and it turns round, and looks after the cart, for as long as you can see it.
 
-You will have to say that you never found it. There is a baker who will say what a pity that is, and be able to sleep.
+You will have to say you never found it. There is a baker who will say what a pity that is, and be able to sleep.
 .turn 41
 
 .page 41
-?skins>9 There is a donkey that goes with the cart. She has been waiting all this time with her head down. She knows the way back, and seems to have been hoping that somebody would ask.
+?skins>9 There is a donkey that goes with the cart. She has been waiting all this time with her head down. She knows the way back to the Haul Out, and seems to have been hoping that somebody would ask. She will go when you do.
 ?skins<10 Nine of them do not weigh much. You could carry them under your arms.
 ?with_ruan&knows_rug&!told_rug “Mine was not in the book, then,” says Ruan. He is doing up a strap. It is not quite a question.
 .set sk_done 1
@@ -210,7 +212,7 @@ You will have to say that you never found it. There is a baker who will say what
 .covered
 
 .page 43
-“No,” says Ruan. “I did not think that it would be.” He pulls the strap tight. “It was a nice line. I expect that it only blew off.”
+“No,” says Ruan. “I did not think it would be.” He pulls the strap tight. “It was a nice line. I expect it only blew off.”
 
 He is a kind man, and he does not want you to feel bad about it. He tells you about a strap that he once had, for quite some way.
 .turn ON
