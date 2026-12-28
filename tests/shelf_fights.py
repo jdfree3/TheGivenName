@@ -37,7 +37,7 @@ def main():
     n = int(a[0]) if a else 200
     L = load()
     know = collections.defaultdict(list)
-    for q in (ROOT / 'sealed/data/test.txt', *([ROOT / 'sealed/next/data/test.txt'] if os.environ.get('NEXT') else [])):
+    for q in (ROOT / 'sealed/data/test.txt', *(ROOT / 'sealed/next/data').glob('test.txt' if os.environ.get('NEXT') else 'none')):
         for l in q.read_text().split('\n'):
             if l and l[0] != '#': know[l.split()[0]] += l.split()[1:]
     for i, row in enumerate(know['fights'], 1):

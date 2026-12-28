@@ -13,7 +13,7 @@ ALL = ('hex', 'base64', 'zlib')
 
 def words():
     """every caption the rules can ask for is there, and none is there for nothing"""
-    have = {l.split('\t')[0] for l in (ROOT / 'apps/lab/words.txt').read_text().split('\n') if '\t' in l and l[0] != '#'}
+    have = {l.split('\t')[0] for l in ((ROOT / 'apps/lab/words.txt').read_text() + (ROOT / 'apps/lab/words2.txt').read_text()).split('\n') if '\t' in l and l[0] != '#'}
     h = PC(BUILD, native=ALL)
     want = set()
     for name, k in h.api.F.KIND.items():
@@ -54,7 +54,7 @@ def terms():
         if x.side != 2: continue
         moves = set(A.Rd.MOVES[n].split(','))
         does = {str(k)[3:] for k in x if str(k).startswith('do_')} - {'comes'} | ({'comes'} & moves) | ({'waits'} if n == 'curate' else set())
-        assert moves - {'gang'} == does, (n, moves, does)
+        assert moves - {'gang'} == does - ({'nears', 'after', 'carries', 'runs'} if n == 'remover' else set()), (n, moves, does)      # those are only walking
         for m in moves: assert 'm.' + m in T, m
         by = set(T['f.' + n][1].split(',')); used |= by
         for flag, term in (('heavy', 'heavy'), ('drowned', 'drowned'), ('flies', 'flies')): assert bool(x[flag]) == (term in by), (n, flag)
@@ -77,7 +77,7 @@ def terms():
                 if u.side == 2: ats.append(dict(foe=u))
             who = S.units[1]
             ats += [dict(skill=n, u=who) for n in ('hew', 'trip', 'cut', 'whack') if F.SKILL[n]] + [dict(term=k) for k in T if k[0] in 'st'] + [dict(all=True)]
-            for k in ('linkman', 'wrecker', 'lanternmouth', 'sheeted', 'clock', 'understudy', 'porter', 'lend', 'treasurer', 'guest'):
+            for k in ('linkman', 'wrecker', 'lanternmouth', 'sheeted', 'clock', 'understudy', 'porter', 'lend', 'treasurer', 'guest', 'sleeper', 'remover', 'overflow', 'collector'):
                 f = h.L.table_from(dict(S.units[5].items())); f.kind = k; f.of = f.want = 1; ats.append(dict(foe=f))
             for at in ats:
                 G.mode = 'read'; A.Rd.open(h.L.table_from(at)); pages += 1
@@ -507,6 +507,58 @@ def five():
     print('five new rules: distances round buildings, four fights won and lost by their own rule, %d pages at the fire' % pages)
 
 
+def six():
+    """the newest five: cut the line, stand in a ring, make them drop it, tie them on, sit down. By the rules, and every screen looked at"""
+    h = PC(BUILD, native=ALL); A = h.api; F, Bo, G, H = A.F, A.Bo, A.G, A.HALL()
+    def go(where):
+        H.fight, H.friends, H.depth, H.level, H.trade, H.way = where, 1, 2, 3, 'lead', 'seawall'
+        F.SWING[1], F.SWING[2] = 1, 1
+        A.hall_go(); show(); return G.S
+    def show(): G.say = None; G.changed(); A.H.refresh(True); h.run(1500); h.trouble(); h.shot(); return h.words()
+    def by(S, kind): return [u for u in S.units.values() if u.kind == kind and not u.gone]
+    def tap(S, t): G.sel, G.tgt = 1, t.id; show(); return [q for q in F.lines(S, S.units[1], t).values()] if t.side == 2 else None
+    S = go('awning'); l, you = by(S, 'lend')[0], S.units[1]; c = by(S, 'corner'); assert len(c) == 4
+    Bo.peg(S, you); assert sum(bool(x.has) for x in c) == 1; full = next(x for x in c if x.has); tap(S, full); assert F.hand(S, full) == 'Take down'
+    F.their_turn(S); Bo.unpeg(S, you, full); Bo.cut(S, you, c[0]); assert F.hand(S, c[0]) is None; show(); F.their_turn(S); assert F.hand(S, c[0]) in ('Cut', 'Take down'), 'he ties it up again'
+    Bo.all_down(S)
+    for x in c: Bo.cut(S, you, x)
+    assert S.over == 'won' and S.fallen; show()
+    S = go('sleepers'); s = by(S, 'sleeper'); it = F.intent(S, s[0]); assert it.what in ('leads', 'comes'); tap(S, s[0])
+    for u, (cc, r) in zip([S.units[i] for i in (1, 2, 3, 4)], ((1, 2), (1, 3), (0, 2), (0, 3))): u.c, u.r = cc, r
+    assert Bo.ring(S); n = 0
+    while not S.over and n < 6: F.their_turn(S); n += 1; show()
+    assert S.over == 'won' and n <= 3, (S.over, n)
+    S = go('lost'); p = by(S, 'umbrella'); assert len(Bo.things(S)) == 3 and G.shape(S, p[0], False) == 'f48'; tap(S, p[0]); n = 0
+    while not any(m.has for m in by(S, 'remover')) and n < 5: F.their_turn(S); n += 1; show()
+    m = next(m for m in by(S, 'remover') if m.has); tap(S, m); F.hurt(S, m, 1, S.units[1]); F.kind(m).struck(S, m) if m.has else None; assert not m.has and len(Bo.things(S)) >= 2; show(); n = 0
+    while not S.over and n < 30:
+        n += 1
+        for u in S.units.values():
+            if u.side == 1: u.hp, u.under = u.max, None
+        F.their_turn(S); show()
+    assert S.over, 'they take what there is, and go'
+    S = go('bath'); w = by(S, 'overflow')[0]; assert F.intent(S, w).what == 'floods'; f = [by(S, k)[0] for k in ('p_lend', 'p_treasurer', 'p_porter')]
+    for u in f: tap(S, u); assert F.hand(S, u) == 'Tie on'
+    F.their_turn(S); show()
+    for u in f:
+        if not u.gone: Bo.tie(S, S.units[1], u)
+    assert S.over == 'won' and S.roped; show()
+    S = go('bath'); n = 0
+    while not S.over and n < 20:
+        n += 1
+        for u in S.units.values():
+            if u.side == 1: u.hp, u.under = u.max, None
+        F.their_turn(S); show()
+    assert S.over == 'lost', 'and if nobody ties them on it has them'
+    S = go('tin'); k = by(S, 'collector')[0]; n = 0; had = sum(S.bag.values()); tap(S, k)
+    while not (k.stash and len(list(k.stash.values()))) and n < 12: F.their_turn(S); n += 1; show()
+    assert sum(S.bag.values()) < had; F.kind(k).struck(S, k); assert sum(S.bag.values()) == had
+    sit = lambda u: next(x for x in F.lines(S, u, k).values() if 'Sit' in x.l.text)
+    for i in (1, 2, 3, 4): S.units[i].acts = 2; S.units[i].under = None; F.speak(S, S.units[i], k, sit(S.units[i]))
+    assert S.over == 'won' and S.sat; show()
+    print('the newest five: cut down, stood in a ring, dropped, tied on, and sat upon')
+
+
 def stepped(n):
     """their turn one by one (0.6.3): the same things in the same order, each on the board as it was, and the setting is kept"""
     turns = steps = 0; dear = []
@@ -795,7 +847,7 @@ def poses():
 if __name__ == '__main__':
     q = sys.argv[1:] == ['quick']
     t = time.time()
-    words(); terms(); yard(); moved(4 if q else 10); look(); touching(); bases(); poses(); five(); stepped(10 if q else 30); hall(10 if q else 40); asks(); fights(6 if q else 30); full(); said(); room(); ahead(); late(); print('dice shown: %(yours)d of yours, %(theirs)d of theirs' % DICE, '; read about something %d times' % READ[0])
+    words(); terms(); yard(); moved(4 if q else 10); look(); touching(); bases(); poses(); five(); six(); stepped(10 if q else 30); hall(10 if q else 40); asks(); fights(6 if q else 30); full(); said(); room(); ahead(); late(); print('dice shown: %(yours)d of yours, %(theirs)d of theirs' % DICE, '; read about something %d times' % READ[0])
     for s in range(1 if q else 4): wild(300 if q else 1000, s, native=ALL if s else ())
     wild(200, 9, fail_images=True); wild(200, 10, refuse=['read', 'seek'])
     slow(100 if q else 200)

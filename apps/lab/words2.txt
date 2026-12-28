@@ -1,0 +1,54 @@
+# what is said in the newest five fights: words.txt has no room for it
+sleeper.leads.hit	{F} takes {T} by the hand, as if {T} were the banister, and off they go.
+sleeper.leads.hit	“Mind the cat,” says {F}, and walks {T} round it. There is no cat.
+sleeper.leads.miss	{F} feels about for {T}, and gets hold of the fog, and shakes hands with it.
+sleeper.leads.miss	{F} puts out the candle, says good night to {T}, and lights it again.
+sleeper.comes	{F} comes toward {T}, with both arms out, stepping over things that are in some other room.
+sleeper.comes	{F} looks for the light switch, and finds that it is nearer to {T}.
+sleeper.waits	{F} goes from one of you to the next. Everybody has got somebody. It lets itself out.
+sleeper.looks	The Sleepwalkers have stopped. You are all standing so close together that they cannot find where one of you ends.
+sleeper.joins	One after another the Sleepwalkers bump into the ring, and beg its pardon, and turn round. They go home. One of them has your candle, and you have its.
+sleeper.dazed	{F} has opened one eye. It does not care for what it sees, and shuts it again.
+sleeper.dead	{T} [lie|lies] down on the sand, and [pull|pulls] up a corner of the fog, and that is all that you will hear from it until morning.
+say.home	{U} [turn|turns] {F} round by the shoulders, and [point|points] it up the beach. It goes. It says “Night night” to a rock.
+say.nohome	{U} [turn|turns] {F} round by the shoulders. It goes on turning, and comes out facing {U}.
+say.cough	{U} [cough|coughs]. {F} stands quite still, like somebody on a stair who hopes that they were not heard.
+say.nocough	{U} [cough|coughs]. {F} coughs as well, to be friendly.
+remover.unhooks	{F} takes an umbrella off its peg, and puts it up, to see if it is a good one. It is indoors, so that is that for his luck.
+remover.unhooks	{F} takes one down, and reads the ticket, and puts the ticket in his hat.
+remover.late	{F} reaches up for an umbrella, and somebody else has got it already.
+remover.carries	{F} makes for the cart, with the umbrella under his arm, whistling, like a man who has always had it.
+remover.carries	{F} goes for the cart. The umbrella opens on the way, and he goes a good deal slower.
+remover.loads	{F} puts it in the cart with the others. That one is gone.
+remover.after	{F} goes along the pegs, looking for one with a duck on the handle.
+remover.nears	{F} comes to move {T} to one side. He has a trolley for it.
+remover.yokes.hit	{F} says “Mind your backs,” and then hits {T} in the back.
+remover.yokes.hit	{F} swings round, with a plank on his shoulder, to see who called him. {T} [get|gets] the end of the plank.
+remover.yokes.miss	{F} swings round with a plank, and {T} [duck|ducks], and he swings back, and {T} [duck|ducks].
+remover.yokes.miss	{F} takes a run at {T}, and is let down by his trolley.
+remover.runs	{F} looks at the bare pegs, and at the four of you, and remembers another job.
+remover.waits	{F} leans on a wall, and looks as if he is being paid by the hour.
+remover.dazed	{F} is reading a ticket, with his lips moving, and has lost his place.
+remover.dead	{T} [sit|sits] down among the umbrellas, and one of them comes down over him, like a tent.
+say.mine	“That is mine,” [say|says] {U}. {F} is so used to hearing it that he has hung it up again before he has thought.
+say.nomine	“That is mine,” [say|says] {U}. {F} asks what color it is, inside.
+say.ticket	{U} [ask|asks] to see the ticket. {F} takes off his hat, and there are thirty in it. He hangs up the umbrella, and goes to sort them out, and does not come back.
+say.noticket	{U} [ask|asks] to see the ticket. {F} shows one. It is for a tram.
+overflow.floods	The Overflow goes along the row where {T} [are|is], at a run, with its arms out.
+overflow.floods	The Overflow gets up on its toes, and goes. It takes the row where {T} [are|is], and leaves it very clean.
+overflow.missed	The Overflow goes along a row with nobody in it, and has a look under a mat.
+overflow.waits	The Overflow stands and drips, and cannot think what it came in for.
+overflow.has	The Overflow has got all three of them, and takes them down the well. You can hear Mr Lend, for some time, asking what the charge is.
+overflow.gives	The Overflow tries each of the knots. They are good ones. It goes back down the well, and pulls the lid on after it.
+overflow.dazed	The Overflow has gone round and round in one place, and has to wait until it stops.
+overflow.dead	{T} [come|comes] apart, and is a wet place with a good many opinions about it.
+collector.distrains	The Collector rattles the tin at {T}, and it is remarkable how fast something goes into it.
+collector.distrains	“It is for a good cause,” says the Collector, and helps itself. It gives {T} a paper flag.
+collector.fumbles	The Collector holds out the tin, and {T} [say|says] that {T} gave last week.
+collector.comes	The Collector comes along to {T}, sideways, rattling.
+collector.homeward	The Collector has filled its tin. It thanks everybody, and goes home. You still do not know what it was for.
+collector.waits	The Collector counts what is in the tin, and looks at all of you, and counts it again.
+collector.dazed	The Collector has dropped the tin, and is feeling about for the lid.
+collector.dead	The Collector sits down in the road, on its tin, and there is a button in it, and a good deal of sand.
+say.sat	{U} [sit|sits] down on a bag, and [stay|stays] there. The Collector cannot very well ask {U} to get up. It will want all of you.
+say.sat_all	{U} [sit|sits] down as well. That is everybody. The Collector looks along the row of you, and puts the tin away, and says that it will call again when you are standing.

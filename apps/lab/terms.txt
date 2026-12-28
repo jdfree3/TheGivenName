@@ -22,3 +22,25 @@ t.post	Post		Something of yours that is hanging on a post cannot be used until i
 t.account	Account		Each of you has one. It is settled by taking a charge and still being on your feet, or by handing something over.
 t.looking	Looking		Each of you looks at the nearest one you can see. You cannot see round a building, or through fog, and nobody looks while they are under. The dotted line shows it.
 t.standin	Standing in		On your side for a turn. It does 8 harm, with no roll, to a foe within 3 squares. Then whoever it relieved comes back with 4 more life.
+f.corner	A corner	line	One of the four that hold the awning up. What he hits off you is hung here.
+t.line	The line		It is tied up at four corners. Stand beside one to take down what is hanging there, and whoever it came off has it back. A corner with nothing on it can be cut. Cut all four in one turn, and it comes down on him, and that is the end of it. He ties up again whatever was cut before.
+s.cutline	Cut	line,action	Cut one corner of the line, if you are beside it and nothing is hanging there. There is no roll. Nothing can be hung there until he has tied it up again.
+f.sleeper	A Sleepwalker	theirs,ring	It is fast asleep, and very kind. It takes whoever is by themselves, and walks them off. Stand in a ring and there is nobody for it to take.
+m.leads	Leads	ring	About {n} harm, from the cold, to somebody who has not got two others beside them. If it lands, they are walked two squares off.
+t.ring	A ring		Four of you, each with two others beside them, are in a ring. A square of four will do it. If there are fewer than four of you, one beside each is enough. Hold it for a turn or two and nobody has to be fought.
+f.remover	A Removal Man	theirs	He is paid by the umbrella. Whoever has one makes for the cart, off the far side of the board. If you do him any harm at all he drops it, and it is back on its peg.
+f.umbrella	A peg		There is an umbrella on it, and somebody is going to come back for it. You need not guard it. You need only see that nobody gets to the cart with it.
+m.unhooks	Takes one	carried	He takes an umbrella off its peg. He will need another turn, or two, to get it to the cart.
+m.loads	The cart	carried	He puts it in the cart, and it is gone. Then he comes back for another.
+m.yokes	A plank		About {n} harm to somebody beside him.
+t.carried	Carried off		Every other turn he sees to whoever is in his way, and the rest of the time he sees to the pegs. The far side of the board is where the cart is.
+f.overflow	The Overflow	theirs,heavy,drowned,flies,tied	It runs along one row each turn, and takes whoever is not tied on. It does not mean anything by it.
+f.p_lend	Mr Lend	tied	He has come down to complain, and nobody has tied him on.
+f.p_treasurer	The Treasurer	tied	He has come down to see what the noise is costing.
+f.p_porter	A Night Porter	tied	It is off duty in ten minutes.
+m.floods	Runs	tied	Everybody in that row who is not tied on goes two squares nearer to the well, on the right. Whichever of the three is there already goes down it. Any of you who are there already take about 8 harm.
+t.tied	Tied on		Stand beside one of the three, tap them, and tie them on. There is no roll. When all of them are tied on, or as many as are left, it gives up. If it gets all of them you have lost.
+s.tieon	Tie on	tied,action	Put the rope round somebody who is beside you. The water cannot have them after that.
+f.collector	The Collector	theirs,heavy	It does no harm at all. It takes things. If all of you sit down on what you have, in the same turn, there is nothing that it can do.
+m.distrains	Takes	swell	It takes a thing out of the bag, or your Swell, or 2 Breath. When it has three it goes home with them. Whoever strikes it gets the last one back.
+m.homeward	Goes home		It has got three things, and is on its way. Strike it, and it has two.

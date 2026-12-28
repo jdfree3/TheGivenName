@@ -291,7 +291,6 @@ def look_art(pk, faces=(), small=None):
         for i in range(0, a.shape[1], 96):          # the reader stamps four groups at a time
             pk.figure(name + str(i // 96), a[:, i:i + 96], m[:, i:i + 96])
     for p in sorted((shop() / 'img').glob('lk_i_*a.png')):
-        if p.stem[5:-1] in ('tea', 'list', 'doze') and not os.environ.get('NEXT'): continue      # they come in with Stage 5
         n = p.name[5:-5]
         piece('i' + n, 'lk_i_' + n)
     for i in range(1, 7):

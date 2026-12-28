@@ -18,7 +18,7 @@ CODES = [c for c in PAGES if c[:2] not in ('0A', '0B', '1A')]
 KIND = {c: p['kind'] for c, p in PAGES.items()}
 WORDS = {c: sum(len(t.split()) for k, t in p['lines'] if k in 'pil?') + sum(len(t.split('\t')[0].split()) for k, t in p['lines'] if k == 'c') for c, p in PAGES.items()}
 KNOW = collections.defaultdict(list)
-for q in [ROOT / 'sealed/data/test.txt'] + ([scenes.NEXT / 'data/test.txt'] if scenes.NEXT else []):      # NEXT=1: with the stage that is being written
+for q in [ROOT / 'sealed/data/test.txt'] + ([scenes.NEXT / 'data/test.txt'] if scenes.NEXT and (scenes.NEXT / 'data/test.txt').exists() else []):      # NEXT=1: with the stage that is being written
     for l in q.read_text().split('\n'):
         if l and l[0] != '#': KNOW[l.split()[0]] += l.split()[1:]
 PLACE = dict(x.split('=') for x in KNOW['place'])
@@ -28,7 +28,7 @@ PEOPLE, TRADES, KNACKS = ('coast', 'selk', 'oak', 'drowned', 'benthe', 'hermit')
 
 def told(name):                                  # one of the lists of the game, with what the next stage adds to it
     return '\n'.join(q.read_text() for q in (ROOT / 'sealed/data' / name, *([scenes.NEXT / 'data' / name] if scenes.NEXT else [])) if q.exists())
-ENDS = {m[1]: re.findall(r"'([0-9A-Z]{2}\d\d)'", m[2]) for m in re.finditer(r'C\.fights\.(\w+) = \{(.*?\n.*?\n)', told('1.lua') + told('act.lua'))}
+ENDS = {m[1]: re.findall(r"'([0-9A-Z]{2}\d\d)'", m[2]) for m in re.finditer(r'C\.fights\.(\w+) = \{(.*?\n.*?\n)', told('1.lua') + (told('4.lua') + told('act.lua')))}
 def pictured():
     """pages that may be the first to show their picture: some way to them comes from a page with another one"""
     come = collections.defaultdict(set)
@@ -87,7 +87,7 @@ def every_page():
             if n % 2: T.join(JOIN[0])
             if n > 2: T.join(JOIN[0]); T.join(JOIN[1])
             for k in fl: B.S.flags[k] = rnd.randint(0, 1) if n not in (0, 7) else int(n == 7)
-            for x in KNOW['implies']:            # one of them cannot be so without the other
+            for x in KNOW['implies'] * 3:        # one of them cannot be so without the other, nor that without a third
                 x, y = x.split('=')
                 if B.S.flags[x] == 1: B.S.flags[y] = 1
             for x in KNOW['only']:               # and only one of these can be so
@@ -324,7 +324,7 @@ def explained():
     h = PC(BUILD, native=ALL); A = h.api; born(h)
     has = {l.split('\t')[0] for l in (Path(BUILD) / 'data/terms.txt').read_text().split('\n') if l}
     K, M = A.F.KIND, h.L.eval('GOT and GOT.read or nil')
-    moves = re.findall(r"MOVES\.(\w+)", told('act.lua')) + ['bailiff', 'caller', 'curate', 'wrecker', 'linkman']
+    moves = re.findall(r"MOVES\.(\w+)", (told('4.lua') + told('act.lua'))) + ['bailiff', 'caller', 'curate', 'wrecker', 'linkman']
     lost, n = set(), 0
     for f in A.D.fights.values():
         for u in f.units.values():
@@ -467,7 +467,7 @@ def telling(k, seen, real=False, first_time=False, h=None):
     A = h.api; T, B, L = A.T, A.B, A.L
     words = taps = fights = dry = 0
     log, low, scared = [], 99, 0
-    for step in range(2200 if scenes.NEXT else 900):
+    for step in range(2200):
         if A.screen() == 'fight':
             fights += 1
             if real:
@@ -520,7 +520,7 @@ def telling(k, seen, real=False, first_time=False, h=None):
             if L.about().on and first(T.can_walk(L.about().on)): r = foot[-1]
             elif ok:
                 near = sorted((p for p in new if p != 'drop'), key=lambda p: first(T.leg(S.at, p)))      # somebody who reads goes to the nearest that they have not seen, and then to where they are wanted
-                to = near[0] if near and rnd.random() < .8 else 'newbottom' if scenes.NEXT and first_time and B.value('nb_done') == 0 and B.value('well_ready') == 1 and 'newbottom' in ok else 'drop' if 'drop' in ok else None
+                to = near[0] if near and rnd.random() < .8 else 'newbottom' if first_time and B.value('nb_done') == 0 and B.value('well_ready') == 1 and 'newbottom' in ok else 'drop' if 'drop' in ok else None
                 p = T.D.places[to if first_time and to else rnd.choice(new) if new else ok[-1] if rnd.random() < .5 else rnd.choice(ok)]      # sooner or later they go on
                 h.tap(int(p.x), int(p.y) + 46); taps += 1; continue
             else: h.key('back', 1500); h.trouble(); taps += 1; done -= {x for x in done if x[1] == 'chart'}; continue
@@ -744,8 +744,7 @@ def slow(n):
 if __name__ == '__main__':
     q = 'quick' in sys.argv
     t = time.time()
-    parish(); who_does_what(); dressed(); poses(); yard(); by_the_hour(); every_page(); every_screen(); asking(); every_blow(); three_tellings(); who_comes(); ends(); puts_down(); ahead(); said(); changes()
-    if scenes.NEXT: explained()
+    parish(); who_does_what(); dressed(); poses(); yard(); by_the_hour(); every_page(); every_screen(); asking(); every_blow(); three_tellings(); who_comes(); ends(); puts_down(); ahead(); said(); changes(); explained()
     tellings(24 if q else 150, 1 if q else 4, 8 if q else 30)
     for s in range(1 if q else 4): wild(300 if q else 1000, s)
     slow(80 if q else 200)

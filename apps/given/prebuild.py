@@ -1,8 +1,8 @@
 """Fills build/ with the engine, the pages, the pictures and the letters. Run by build_app.py.
 
 Everything that would give the plot away is in sealed/: the pages in scenes/, and in data/ who goes, the places and
-what is sold there (1.lua and 2.lua), what is said in the yard (3.lua), what people know (asks.txt), the journal
-(journal.txt) and which picture is which (pics.txt).
+what is sold there (1.lua and 2.lua, and 4.lua for Act One), what is said in the yard (3.lua), what people know (asks.txt),
+the journal (journal.txt), what is said in the later fights (words.txt, terms.txt) and which picture is which (pics.txt).
 """
 import json, os, re, sys
 from pathlib import Path
@@ -14,8 +14,6 @@ build, SEALED = Path(sys.argv[1]), ROOT / 'sealed/data'
 NEXT = scenes.NEXT and scenes.NEXT / 'data'          # NEXT=1: with the stage that is being written, which nobody is sent
 (build / 'data').mkdir(exist_ok=True)
 packer.engine(build)
-if not NEXT:                                         # a rule of the later fights, still in the Lab
-    (build / 'src/boss.lua').unlink()
 
 
 def table(name, tail='.txt'):
@@ -31,19 +29,19 @@ def table(name, tail='.txt'):
 for src, name in (('1', 'cast'), ('2', 'day'), ('3', 'yard')):
     (build / 'src' / (name + '.lua')).write_text((SEALED / (src + '.lua')).read_text())
 cast, day = (SEALED / '1.lua').read_text(), (SEALED / '2.lua').read_text()
-if NEXT:                                             # it adds its places, people and fights to those of the stage before
-    act = (NEXT / 'act.lua').read_text()
-    (build / 'src/act.lua').write_text(act)
-    assert day.rstrip().endswith('return D')
-    (build / 'src/day.lua').write_text(day.rstrip()[:-len('return D')] + "require('act')(D, C)\nreturn D\n")
-    faces = sorted(set(re.findall(r"^D\.faces\.(\w+) = 'f", act, re.M)))
-    day += act
-else:
-    faces = []
+act = (SEALED / '4.lua').read_text()                 # an act adds its places, people and fights to those before it
+(build / 'src/act.lua').write_text(act)
+more = "require('act')(D, C)\n"
+if NEXT and (NEXT / 'act.lua').exists():
+    (build / 'src/next.lua').write_text((NEXT / 'act.lua').read_text())
+    act, more = act + (NEXT / 'act.lua').read_text(), more + "require('next')(D, C)\n"
+assert day.rstrip().endswith('return D')
+(build / 'src/day.lua').write_text(day.rstrip()[:-len('return D')] + more + 'return D\n')
+faces = sorted(set(re.findall(r"^D\.faces\.(\w+) = 'f", act, re.M)))
+day += act
 pk = packer.Pack(build, ours=(1, 2, 8, 20))
-packer.fight_art(pk, both=(0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 13, 14, 17, 20) + ((7, 11, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 49, 51, 52, 53) if NEXT else ()), one=(16, 19, 21, 22) + ((41, 42, 47, 50) if NEXT else ()))
-if NEXT:
-    packer.boards(pk, sorted(set(re.findall(r"slab = '(\w+)'", act))))
+packer.fight_art(pk, both=(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 20, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 49, 51, 52, 53), one=(16, 19, 21, 22, 41, 42, 47, 50))
+packer.boards(pk, sorted(set(re.findall(r"slab = '(\w+)'", act))))
 called = dict(l.split() for l in table('pics').read_text().split('\n') if l and l[0] != '#')
 packer.look_art(pk, sorted(n[1:] for n in called if n[0] == 'f'), sorted(set(re.findall(r"(\w+) = 'f", re.search(r'D\.faces = (.*)', day)[1]))) + [f for f in faces if (ROOT / 'sealed/workshop/img' / ('lk_m_%sa.png' % f)).exists()] + ['you%d' % i for i in range(4)])
 packer.mask_props(pk)
@@ -51,9 +49,8 @@ packer.mask_props(pk)
 lab = re.compile(r'(hall|porter|lend|treasurer|guest|understudy|clock|sheeted|lanternmouth)\.')
 (build / 'said.txt').write_text('\n'.join(l for l in (ROOT / 'apps/lab/words.txt').read_text().split('\n') if l and not lab.match(l)))
 packer.words(build, build / 'said.txt')
-if NEXT:
-    packer.words(build, NEXT / 'words.txt', 'words2.txt')
-packer.terms(build, NEXT / 'terms.txt' if NEXT else None)
+packer.words(build, table('words'), 'words2.txt')
+packer.terms(build, table('terms'))
 fated = packer.fate(build, table('fate'))
 sc = scenes.load()
 want = {'title', 'dieb'} | {k + str(i) for k in ('mf', 'ml', 'mu', 'md') for i in range(4)}

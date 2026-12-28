@@ -70,7 +70,7 @@ She goes on until Hedra has stood the harpoon against the bottom step. “It wil
 * Ruan, at his door | 24 | if met_ruan&!with_ruan | at 110 176
 * The big house | 30 | at 262 124
 * The boat, down in the bay | 15 | if !ha_water
-* Stay until it gets dark | 39 | if !late&!ha_night
+* Stay until it gets dark | 39 | if !late&!ha_night&ha_water
 * Find somewhere to sleep | 40 | if late&!ha_night
 * Find somewhere to sleep | 70 | if late&ha_night
 * Hang up what you have brought | 61 | if skins&!skins_home&!late
@@ -306,7 +306,9 @@ Nobody at the Haul Out has a bed. When it is dark they all lie down in one heap,
 
 They tell you where to put your knees. Merrin says that she will be quite all right by the door. In an hour she has somebody’s grandmother across her, and is snoring.
 
-There is a fire outside, and two people are not sitting at it. Hedra is on the bottom step, minding the harpoon. Ruan is on his door. They have their backs to each other, and it burns away nicely in between.
+?met_ruan There is a fire outside, and two people are not sitting at it. Hedra is on the bottom step, minding the harpoon. Ruan is on his door. They have their backs to each other, and it burns away nicely in between.
+
+?!met_ruan There is a fire outside, and two people are not sitting at it. Hedra is on the bottom step, minding the harpoon. The man who sets their bones is on his door. They have their backs to each other, and it burns away nicely in between.
 .turn 41 Go to sleep
 
 .page 41

@@ -561,6 +561,8 @@ They have lent you Pip Lacey, to turn the sandglass. He has had to promise to be
 
 He shows you all where to stand. There is one of you in front, one behind, and one on either side. “And you look,” says Pip. “If there is something there, you say what it is. If there is nothing there, you say all is well.”
 
+?over_four Whoever is left over gets sent to bed. “Somebody has to be asleep,” says Pip, “or it is not a watch.”
+
 “What if there is nothing there,” says Jory, “and it is not?”
 
 Pip has a good think about it.

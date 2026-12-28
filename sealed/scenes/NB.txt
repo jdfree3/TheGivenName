@@ -264,7 +264,7 @@ It does not spill. It gets up, all in one piece, like somebody getting out of a 
 .page 42
 There is only a wet street, with a chair in it.
 
-They are all there. You go along the rope, and count them, and then Mrs Trice does, and then everybody. Whoever is on it does not care to let go. The cow, if it was a cow, has eaten somebody’s hat.
+They are all there. You go along the rope, and count them, and then Mrs Trice does, and then everybody. Whoever is on it does not care to let go. The cow has eaten somebody’s hat.
 .set fought_rip 1
 .turn 50 Go in, out of the wet
 

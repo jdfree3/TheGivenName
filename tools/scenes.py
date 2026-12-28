@@ -169,7 +169,7 @@ def full(scene, go):
 
 def worked_out():
     """what a page may ask that no page sets: D.knows in the game's own tables says it"""
-    return {k for p in [ROOT / 'sealed/data/2.lua'] + ([NEXT / 'data/act.lua'] if NEXT else []) if p.exists() for k in re.findall(r"if k == '(\w+)' then return", p.read_text())}
+    return {k for p in [ROOT / 'sealed/data/2.lua', ROOT / 'sealed/data/4.lua'] + ([NEXT / 'data/act.lua'] if NEXT else []) if p.exists() for k in re.findall(r"if k == '(\w+)' then return", p.read_text())}
 
 
 def check(scenes, pics=None, start=('0A01',), known=()):
@@ -233,7 +233,7 @@ def check(scenes, pics=None, start=('0A01',), known=()):
 def starts():
     """the pages that the game's own tables send people to: places, roads, camp, the ends of fights"""
     out = ['0A01', '1B02', '1B03']
-    for p in [ROOT / 'sealed/data/1.lua', ROOT / 'sealed/data/2.lua'] + ([NEXT / 'data/act.lua'] if NEXT else []):
+    for p in [ROOT / ('sealed/data/%d.lua' % i) for i in (1, 2, 4)] + ([NEXT / 'data/act.lua'] if NEXT else []):
         if p.exists():
             out += re.findall(r"'([0-9A-Z][0-9A-Z]\d\d)'", p.read_text())
     return out

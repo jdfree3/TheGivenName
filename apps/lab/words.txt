@@ -288,3 +288,9 @@ slip.any	It was going well, up to the end.
 slip.any	{U} [go|goes] all the way round, and [have|has] to look for {T} again.
 slip.any	It goes over {Ts} head, and {U} very nearly [go|goes] with it.
 slip.bare	{U} [forget|forgets] how it goes, halfway through.
+hall.awning	Mr Lend has bought an awning. It has four corners, and he hangs things on those now. What he hits comes off, and somebody beside that corner can take it down. A corner with nothing on it can be cut. Cut all four in one turn, and it comes down on him. If you do not, he ties them up again.
+hall.sleepers	Three Sleepwalkers have come down the beach, with candles. They take whoever is by themselves by the hand, and walk them off into the fog. If each of you has two others beside them, there is nobody to take. A square of four will do it. Hold it for a turn or two, and they go home to bed.
+hall.lost	Everything that was ever left on a boat hangs in one shed, on pegs, with tickets. Two Removal Men have come for the umbrellas. Whoever has one makes for the cart, off the right side of the board. Do him any harm at all and he drops it, and it goes back on its peg.
+hall.bath	Mr Lend, the Treasurer and a Night Porter have come to complain about the noise. So has the water. It runs along one row each turn, and takes whoever is standing there two squares to the right, where the well is. Go beside somebody, tap them, and tap Tie on. When all three are tied on it gives up. If it gets all three you have lost.
+hall.tin	There is a Collector on the road, with a tin. It is for a good cause, and nobody has ever liked to ask which. It does no harm. It takes a thing out of the bag, or your Swell, or your Breath, and when it has three it goes home. Strike it, and you get the last one back. Or sit down on what you have, all of you, in one turn.
+lend.ties	Mr Lend goes round with a ball of string, and ties up every corner that you cut. He has priced the string.

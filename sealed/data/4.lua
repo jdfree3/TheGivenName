@@ -1,4 +1,4 @@
--- What Stage 5 adds: places, people, things and fights. Only a build made with NEXT=1 has it. prebuild.py copies it in as act.lua,
+-- What Act One adds: places, people, things and fights. prebuild.py copies it in as act.lua,
 -- and day.lua ends by handing its own tables to this.
 local F, T, B, Bo = require('fight'), require('trip'), require('book'), require('boss')
 local K, MOVES = F.KIND, require('read').MOVES
@@ -101,6 +101,7 @@ local function done() local v, n = B.value, 0; for _i, k in ipairs({ 'rs_done', 
 D.places_done = done
 function D.knows(k)
   if k == 'well_ready' then return (done() > 1 or T.S.day > 14) and 1 or 0 end
+  if k == 'over_four' then return #T.D.party > 4 and 1 or 0 end
 end
 function D.fire() return B.value('know_line') ~= 0 end      -- from here on there is a fire everywhere, and everybody is at it
 local camp, night = D.camp, D.night

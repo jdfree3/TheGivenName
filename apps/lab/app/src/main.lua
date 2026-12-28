@@ -254,6 +254,7 @@ G.heard = function(key) if hallfight then HALL.kept[key] = 2 end end
 local function hall_go(text)                   -- begin one, or go on with one that was put down
   hall_in()
   local d = C.hall_fight(HALL.fight, HALL)
+  W.more(d.words)
   if text then if not G.resume(d, text) then C.usual(); hallfight = false; return false end
   else
     local n = C.HEARD[HALL.fight]; if n then HALL.kept[n] = math.max(1, HALL.kept[n] or 0) end
@@ -298,7 +299,12 @@ local fire_go
 local function draw_hall2(gg)                  -- where, and who with
   U.head(gg, 'Where, and who with', '2 of 2', nil)
   local b, late, S = U.band('page', 46, 754), {}, 'small'
-  for i, n in ipairs(C.HALLS) do U.pick(b, 16 + (i - 1) % 2 * 226, 54 + (i - 1) // 2 * 44, 222, 40, C.SHORT[n], HALL.fight == n, function() if HALL.fight == n then return false end HALL.fight = n end) end
+  local at = 0                                 -- nine on the first leaf, and the rest on the second
+  local function cell(s, on, go) U.pick(b, 16 + at % 2 * 226, 54 + at // 2 * 44, 222, 40, s, on, go); at = at + 1 end
+  if HALL.leaf == nil then HALL.leaf = 0; for i, n in ipairs(C.HALLS) do if n == HALL.fight and i > 9 then HALL.leaf = 9 end end end
+  for i = HALL.leaf + 1, HALL.leaf == 0 and 9 or #C.HALLS do local n = C.HALLS[i]; cell(C.SHORT[n], HALL.fight == n, function() if HALL.fight == n then return false end HALL.fight = n end) end
+  at = 9
+  cell(HALL.leaf == 0 and 'Six more places' or 'The first nine', false, function() HALL.leaf = 9 - HALL.leaf end)
   local x = 16
   for i, w in ipairs({ 100, 90, 110, 136 }) do U.pick(b, x, 280, w, 40, DEEP[i], HALL.depth == i, function() if HALL.depth == i then return false end HALL.depth = i end); x = x + w + 4 end
   b:rect(16, 328, 448, 1); U.hit(0, 328, W0, 42, function() fire_go() end); b:rect(16, 370, 448, 1)

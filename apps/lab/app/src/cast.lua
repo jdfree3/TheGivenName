@@ -32,7 +32,7 @@ C.fights = {
 }
 
 ------------------------------------------------------------------ the drill hall: any trade, any level, with whoever is about
-local P, Late, Five = require('people'), require('late'), require('five')
+local P, Late, Five, Six = require('people'), require('late'), require('five'), require('six')
 C.LATE, C.FIVE = Late, Five
 C.PEOPLE = {
   you = { fig = 20, name = 'you', title = 'You' },
@@ -89,8 +89,8 @@ function C.hall_fight(id, o)
   end
   return q
 end
-C.HALLS = { 'slip', 'low', 'light', 'sheet', 'under', 'stair', 'shift', 'lend', 'fund', 'guests' }
-C.SHORT = { slip = 'The Slipway', low = 'Low Landing', light = 'False Light', sheet = 'Under the Sheet', under = 'Understudies', stair = 'The Last Stair', shift = 'The Night Shift', lend = 'Lend and Sons', fund = 'The Treasurer', guests = 'Stone Guests' }
+C.HALLS = { 'slip', 'low', 'light', 'sheet', 'under', 'stair', 'shift', 'lend', 'fund', 'guests', 'awning', 'sleepers', 'lost', 'bath', 'tin' }
+C.SHORT = { slip = 'The Slipway', low = 'Low Landing', light = 'False Light', sheet = 'Under the Sheet', under = 'Understudies', stair = 'The Last Stair', shift = 'The Night Shift', lend = 'Lend and Sons', fund = 'The Treasurer', guests = 'Stone Guests', awning = 'The Awning', sleepers = 'Sleepwalkers', lost = 'Lost Property', bath = 'The Overflow', tin = 'The Collector' }
 C.BACK = { 'you', 'tam', 'tallow', 'copy', 'loosely', 'spill', 'tuck', 'purl' }
 C.HEARD = { slip = 'harriet', low = 'nineteen', light = 'thrift' }      -- the name that is said in the page before each
 function C.title(id) id = id:gsub('^h_', ''); return (C.fights[id] or C.halls[id] or C.fights.low).title end
@@ -102,4 +102,5 @@ C.halls = {
 }
 for k, v in pairs(Late.places) do C.halls[k] = v end
 for k, v in pairs(Five.places) do C.halls[k] = v end
+for k, v in pairs(Six.places) do C.halls[k] = v end
 return C

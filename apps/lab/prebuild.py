@@ -11,7 +11,7 @@ packer.engine(build)
 for p in ('maker.lua', 'ink.lua'):                   # no drawing on masks in this stage
     (build / 'src' / p).unlink()
 pk = packer.Pack(build, ours=(1, 2, 3, 20, 23, 24, 25, 26))
-packer.fight_art(pk, both=(1, 2, 3, 4, 5, 6, 12, 13, 14, 17, 20, 23, 24, 25, 26, 27, 28, 29, 43, 44, 45, 46), one=(16, 19, 21, 22, 47, 48))
+packer.fight_art(pk, both=(1, 2, 3, 4, 5, 6, 12, 13, 14, 17, 20, 23, 24, 25, 26, 27, 28, 29, 43, 44, 45, 46, 54), one=(16, 19, 21, 22, 41, 47, 48))
 packer.boards(pk, ('jetty', 'cross'))
 pk.figure('gnext', packer.pic('isnexta'), packer.pic('isnextm'))
 a, m = packer.pic('isstaira'), packer.pic('isstairm')
@@ -20,6 +20,7 @@ for i in range(2):
 PEOPLE = ('you', 'tam', 'tallow', 'copy', 'loosely', 'spill', 'tuck', 'purl')
 packer.look_art(pk, ('you', 'tam', 'tallow', 'copy') + tuple(n + 'x' for n in PEOPLE), ('you', 'tam', 'tallow', 'copy', 'loosely', 'spill', 'tuck', 'purl'))
 packer.words(build, HERE / 'words.txt')
+packer.words(build, HERE / 'words2.txt', 'words2.txt')
 packer.terms(build, HERE / 'terms.txt')
 packer.fate(build)
 # the day: its pages, its places, its people, and what they carry
