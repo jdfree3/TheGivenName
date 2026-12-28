@@ -23,7 +23,7 @@ local function pend(k, n, old)                 -- to be asked when the page is t
 end
 local function owed(n, old)                    -- whatever they have not been asked yet
   local lv, m = T.S.level or 1, T.made(n)
-  if n ~= 'you' and not m.asked then pend('joins', n, old) end
+  if n ~= 'you' and not m.asked and not (T.D.grows and T.D.grows.wait and T.D.grows.wait(n)) then pend('joins', n, old) end
   if lv >= 3 and not m.way then pend('way', n) end
   if lv >= 4 and not m.work then pend('work', n) end
 end
@@ -63,7 +63,10 @@ end
 function T.with(n) for _i, m in ipairs(T.D.party) do if m == n then return true end end return false end
 function T.join(n)
   local S = T.S
-  if T.with(n) then return end
+  if T.with(n) then                            -- there from the start, and only now says so
+    if T.D.grows and not T.made(n).asked then pend('joins', n) end
+    return
+  end
   S.with[#S.with + 1] = n
   people(S)
   if not S.kit[n] then arrive(S, n) end        -- somebody who comes back has what they went with

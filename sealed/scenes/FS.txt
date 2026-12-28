@@ -193,8 +193,19 @@ You go down the ladder to tell them so and miss the fourth rung from the top.
 It is not a long way, as it turns out, if you fall into a cart full of straw. The two with the cart help you out and pick the worst of it off you, and could not be nicer about it.
 
 “You see, it’s not safe, miss,” says the Linkman, and puts his foot on the ladder.
-.set life_you -2 join_merrin 1
+.set life_you -2
+.turn 44
+
+.face merrindown Merrin Lisk
+.page 44
+The ladder shakes, and the Linkman looks up, and so do you. Merrin is coming down it backward, with the spare lamp on the end of a boathook. She steps over the fourth rung without looking, and she stops one rung above his hat, where he cannot get by.
+
+“It’s my ladder,” says Merrin, to the hat. “And I’m with them.” Then she looks at the lamp, and at you. “I’ve only ever done this to moths,” she says.
+.set join_merrin 1
+.item Merrin Lisk | Is with you, and will fight at your side.
 .turn fight:rock Take hold of his foot
+
+.plate none
 
 .page 19
 “That’s private,” says the Linkman. But the lantern has dipped, and you can see the side of the cart, where there is a name, painted over, and the paint has gone thin.
@@ -213,8 +224,7 @@ It is not a long way, as it turns out, if you fall into a cart full of straw. Th
 You tell him that if there is somebody he is ashamed of, he can say so. It is not the right thing to have said, and you see all three of them stand up straighter. Whatever they have come out here for, it seems, it is not something they are ashamed of.
 
 “She’s had her letters,” says the Linkman, and he puts his foot on the ladder.
-.set join_merrin 1
-.turn fight:rock Go down and meet him
+.turn 36 Go down and meet him
 
 .page 22
 Merrin has heard. She has both arms through the rail, and is holding on to it from the outside.
@@ -265,15 +275,18 @@ They leave the cart. Up on the gallery Merrin has sat down on the floor, with he
 .set talked_rock 1 lamp_known 1 re_merrin +2
 .turn 24
 
+.face merrindown Merrin Lisk
 .page 36
 You have got as far as the third rung when somebody treads on your hand. It is Merrin, coming down after you with the spare lamp on the end of a boathook, and she is looking at them, and not at the ladder.
 
-“I’ve only ever done this to moths,” says Merrin.
+“It’s my ladder,” says Merrin. “I’m coming down it with you. I’ve only ever done this to moths.”
 
 The Linkman looks up. He sees four of you, one above another, and he puts his hat on, so as to have both hands.
 .set join_merrin 1
+.item Merrin Lisk | Is with you, and will fight at your side.
 .turn fight:rock
 
+.plate none
 .page 31
 Two of them have run for it. You can hear the cart going, over the ridges, a long way off, with nobody steering.
 
@@ -380,6 +393,7 @@ At the foot of the ladder she stops, with one shoe on the salt.
 
 “It’s very flat,” says Merrin Lisk.
 .set join_merrin 1 sow_done 1 level +1 note_merrin 1
+.item Merrin Lisk | Comes with you, as far as the Ribs.
 .item Level 2 | Two more life for each of you, and a surer hand.
 .turn 40 Give her a minute
 

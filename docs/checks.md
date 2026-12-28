@@ -55,6 +55,7 @@ Then go down the last table by eye. When Josh finds something that no check caug
 | Somebody's head through a tent, a ring behind a head, fog behind the people in it | Lab 0.2.1 and 0.3.2 |
 | As many people in the picture as there are in the party, and the right hour in it | A lamp was lit at noon |
 | Four short sentences in a row, or one strung along on “and”. `tools/rhythm.py` counts them, and only reading aloud says whether they are meant | He asked if the writing was stunted, and it was. Rule 19 |
+| Something that happens to the player with no page to say so: a screen that comes up by itself has to be announced by the page before it | The screens for whoever joined came up after a fight, and Hedra's after the yard, with nothing said. `joining` in `tests/shelf_test.py` |
 | An hour at the top of a page that is later than the hour on the next one | RD43 before LA01, found by a reader |
 | An answer that has been put on the wrong button. After any large rewrite, compare every line with its old version | 1C32 and SK04, while loosening the text for 0.8.0 |
 | A line that could mean two things, or a remark nobody could follow | BU04 and GB05. Rules 11 and 12 of the [house style](house-style.md) |

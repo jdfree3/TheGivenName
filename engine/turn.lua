@@ -14,7 +14,16 @@ local function of(n, s)
   return (s:gsub('^Your ', 'The '):gsub(' your ', ' the '):gsub('costs you ', 'costs '):gsub('You bring a flask of oil of your own', 'A flask of oil of their own comes'):gsub('^You walk', 'They walk'):gsub('^You can', 'They can'):gsub('^Whatever you mend, you mend', 'Whatever they mend, they mend'):gsub('^Whoever you ', 'Whoever they '):gsub('within 3 squares of you', 'within 3 squares of them'))
 end
 Pe.of = of
-local function done() if T.S.pend then table.remove(T.S.pend, 1) end X = {}; B.forget(); L.read() end
+local on = nil                                 -- where the page was going when somebody had to be asked about first
+local function next_one()                      -- another to ask about, or on with the page
+  local q, go = T.S.pend and T.S.pend[1], on
+  X = {}; B.forget()
+  if q and go then L.to(q.k, { n = q.n, old = q.old }) return end
+  on = nil
+  L.read()
+  if go then B.go(go[1], go[2]) end
+end
+local function done() if T.S.pend then table.remove(T.S.pend, 1) end next_one() end
 local function trade(n) return made(n).trade or G().base[n].trade end
 local function sum(a) local s = 0; for _i, v in ipairs(a) do s = s + v end return s end
 local function copy(a) local o = {}; for i, v in ipairs(a) do o[i] = v end return o end
@@ -114,7 +123,7 @@ end
 ------------------------------------------------------------------ two ways to turn, and one thing more
 local function leave(what, first)               -- everybody but you makes up their own mind, so that seven screens need not come one after another
   for i = #(T.S.pend or {}), 1, -1 do local q = T.S.pend[i]; if q.k == what and q.n ~= 'you' then T.grow(q.n, what, first(q.n)); table.remove(T.S.pend, i) end end
-  X = {}; B.forget(); L.read()
+  next_one()
 end
 local function choose(gg, n, head, note, list, fn, what, first)      -- list: { key, name, lines }
   U.head(gg, head, note, nil)
@@ -157,6 +166,18 @@ function L.SCREENS.work(gg)
 end
 function L.turning() return (X.stat or '') .. (X.t or '') .. (X.on or '') .. (X.a and table.concat(X.a) or '') end
 -- whatever is still to be asked comes up when the page is turned, and not before that page has been read
+-- the page that said somebody is with you is being left: their screen comes now, before the fight, the chart or the next page
+function L.hold(to, why)
+  local q = T.S.pend and T.S.pend[1]
+  if not q or q.at ~= B.S.at or L.screen ~= 'read' then return false end
+  on, X = { to, why }, {}
+  L.to(q.k, { n = q.n, old = q.old })
+  return true
+end
+function B.hook.label(p)                       -- and the button on that page says what is coming
+  local q = T.S and T.S.pend and T.S.pend[1]
+  if q and q.k == 'joins' and not q.old and (not q.at or q.at == B.S.at) then local s = T.name(q.n); return (#s > 8 and 'What ' or 'See what ') .. s .. ' can do' end
+end
 function L.asks()
   local S = T.S
   local q = S and S.pend and S.pend[1]

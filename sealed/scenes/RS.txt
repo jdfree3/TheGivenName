@@ -796,10 +796,9 @@ An hour later the captain applies to himself, in writing, for leave to go ashore
 
 He goes back round, to ask why. The ship cannot spare him. He appeals, and is very good on the appeal. There is something in it about a line on the horizon, and something about a man’s knees. He goes round and hears himself out, and is moved.
 
-“Until the longest night,” he says. “And Miss Trewin must sign it as well.”
+“I am to come with you,” he says, “until the longest night. And Miss Trewin must sign it as well.”
 .turn 91
 
-.plate rs
 .page 91
 “You have the ship, Miss Trewin,” says the captain.
 
@@ -807,10 +806,11 @@ He goes back round, to ask why. The ship cannot spare him. He appeals, and is ve
 
 The captain puts one shoe on the bottom of the sea, looks at it, and puts the other one beside it.
 
-“It is level,” says Captain Tull. He does not seem to care for it.
+“It is level,” says Captain Tull. He does not seem to care for it. He offers Hedra his arm, and she looks at it, and walks on.
 .set join_tull 1 rs_done 1 note_tull 1
-* On, then. | 92 | if float_pip | set own_paperboat 1
-* On, then. | 94 | if !float_pip
+.item Captain Tull | Comes with you, until the longest night, and will fight at your side.
+* See what he can do. | 92 | if float_pip | set own_paperboat 1
+* See what he can do. | 94 | if !float_pip
 .covered
 
 .face pip Pip Lacey
@@ -846,6 +846,5 @@ You say you will. He makes you say it again and writes that on his cuff.
 It has gone quiet. “What was the worst of them?” says Merrin, who is only being kind. “The storms?”
 
 He tells you. It takes an hour.
-.item Captain Tull | He is a Pilot. The first die of every round is shown to you before it is thrown.
 * Look at the chart. | chart
 * Go all the way back, for something. | 95 | set hour +1

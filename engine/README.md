@@ -82,7 +82,7 @@ A fight with `small = true` has room for fewer: its own list says who stands in 
 `asks.txt` (who, words, what it sets, text), and the journal is in `journal.txt`. The first line that fits is the answer, so a line with a
 condition goes above those without one. The packer splits the list into three files by who is asked.
 
-`turn.lua` holds the screens for whoever joins: keep or change, the trade, the points, the calling at level 3 and the working at level 4.
+`turn.lua` holds the screens for whoever joins: keep or change, the trade, the points, the calling at level 3 and the working at level 4. They come as the page is left that set `join_who 1`, before whatever it leads to (`L.hold`), and its button says so (`B.hook.label`). `T.D.grows.wait(n)` puts off somebody who is there from the start until a page has said so.
 `trip.lua` keeps what is still to be asked in `T.S.pend`, and what was chosen in `T.S.made`. `L.asks()` puts the next of them on the page after
 the one that made it due. An app that wants them gives `T.D.grows` (trades, attributes, base). `T.D.fire()` says from when on every place has a
 Fire button, `T.D.knows(k)` answers a condition that no page sets, and `T.D.count(n)` writes a number out. A line `-- also wanted: a b c` in

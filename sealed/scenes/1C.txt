@@ -130,17 +130,21 @@ You take one step back. They take one step forward, all three, and all with the 
 Its hand is so cold that for a moment you think it is hot. You pull, and the hand does not mind that at all.
 
 “Now then,” says Hedra, who has come back along the quay a good deal faster than she went. She unbuttons her pocket, takes out the rest of the biscuit, and puts it down somewhere safe. You have not seen her do that since the winter the herring failed.
+.lesson In a fight you can answer a Caller. Choose Talk, and see what there is to say. It works once on each of them.
 .turn 41
 
+.face jory Jory Pask
 .page 41
 .set join_jory 1
 There is a fog bell on a nail by the shed door. It has hung there so long that people have stopped seeing it. Jory Pask, who has come after them all the way from the steps, reaches up without looking, takes the bell down, and stands beside you.
 
 ?t_bell He looks at yours and nods to you, as one bellringer to another.
 
-“They’re not bad,” he says. “They just don’t stop.”
-.lesson You can answer a Caller. Choose Talk in a fight, and see what there is to say. It works once on each of them.
+“They’re not bad,” he says. “They just don’t stop. I’ll stand here with you, if nobody minds.”
+.item Jory Pask | Is with you, and will fight at your side.
 .turn fight:steps Get your arm back
+
+.plate none
 
 .page 18
 Where each of them was, there is a wet place on the stones, in the shape of somebody lying on their side. It is dry before you have got your breath. It always is, now.
@@ -333,4 +337,5 @@ She has said “when.” Hedra has heard it as well, and scratches the side of h
 Then she takes your face by the chin, mask and all, and looks at the mark she put on it last night, and rubs at one edge with her thumb. It did not need it.
 
 “That’s in case anybody asks you whose you are,” says your mother. She means the mark.
+.item On the road | Hedra and Jory are coming with you.
 .turn ON Go out into the town

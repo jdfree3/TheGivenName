@@ -97,16 +97,16 @@ def given():
         if last: F['t_' + last] = None
         F['t_' + t] = 1; last = t; B.S.at = '1A04'; B.forget(); A.H.refresh(True); h.run(1500); o.append(h.shot())
     F.t_tide, F.t_harpoon = None, 1; B.S.at = '1A06'; B.forget(); A.H.refresh(True); h.run(1500); o.append(h.shot())
-    at('HO01')                                   # he has read this one, and sent a photo of it
+    o.append(o[-1])
     import shelf_test as s                       # and what is asked when somebody joins, with people he has met
     o = o[:4] + [o[-1]]; h = s.PC(s.BUILD, native=s.ALL); A = h.api; s.born(h, 2, 'coast', 'bell')
+    A.B.S.at = '1B05'; A.T.join(list(A.T.D.party.values())[1]); A.B.forget(); A.H.refresh(True); h.run(1500); h.trouble(); o[-1] = h.shot()      # the page that says so
     for q in s.JOIN: A.T.join(q)
     s.show(h, s.KNOW['hub'][0])
     def see(name, n): A.L.to(name, h.L.table(n=n)); A.set_screen('read'); A.H.refresh(True); h.run(1500); h.trouble(); o.append(h.shot())
     see('joins', next(k for k in A.T.D.party.values() if k != 'you')); s.press(h, 1); h.tap(330, 252); o.append(h.shot()); s.press(h, -1); o.append(h.shot())
     A.T.rise(2); see('way', s.JOIN[1]); h.tap(200, 100); o[-1] = h.shot()
-    A.L.to('stats', h.L.table(n=s.JOIN[0])); A.H.refresh(True); h.run(1500); h.trouble(); o[3] = h.shot()      # what the five are like
-    save('given', o[:3] + o[4:], 4)              # HO01 as it reads now, where the stats page was in 0.7.1
+    save('given', o[:3] + o[4:], 4)
 
 
 for a in sys.argv[1:] or ('lab', 'given'):

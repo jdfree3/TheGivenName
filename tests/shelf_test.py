@@ -282,6 +282,36 @@ def dressed():
     print('dressed: 6 things on 4 cuts of the eyes, on, off, saved and in a fight; dearest %d' % dear)
 
 
+def joining():
+    """nobody's screen comes up before a page has said that they are with you, and it comes as that page is left, before a fight (he asked, 28 December 2026)"""
+    told = collections.defaultdict(set)
+    for f in sorted((ROOT / 'sealed/scenes').glob('*.txt')):
+        for pg in re.split(r'(?m)^\.page ', f.read_text())[1:]:
+            code = f.stem + pg.split()[0]
+            for m in re.finditer(r'(?m)^(\.set|\* .*?\| (\w+) \|).*?\bjoin_(\w+) 1', pg): told[m[3]].add(f.stem + m[2] if m[2] else code)
+    assert set(told) == {'hedra'} | set(JOIN) | set(KNOW['walk']), sorted(told)
+    n = 0
+    for who, codes in told.items():
+        for code in sorted(codes):
+            h = PC(BUILD, native=ALL); A = h.api; born(h, 2, 'coast', 'bell'); T, B, L = A.T, A.B, A.L
+            if who != 'hedra': T.made('hedra').asked = True
+            T.S.pend = None
+            for q in JOIN:                    # whoever was there before
+                if q == who: break
+                T.join(q); T.made(q).asked = True
+            T.S.pend = None
+            show(h, code); T.join(who); B.forget(); A.H.refresh(True); h.run(1500); h.trouble()
+            p = B.page()
+            assert any(i[1] == 'i' and T.name(who) in i[3] for i in p['items'].values()), (code, 'does not say that %s is with you' % who)
+            go = p.turn.go if p.turn else [c.go for c in p.choices.values()][0]
+            if p.turn: assert B.hook.label(p).lower().endswith('what %s can do' % T.name(who).lower()), code
+            before = B.S.at; assert L.screen == 'read'
+            B.go(go); A.set_screen('read'); assert L.screen == 'joins' and B.S.at == before, (code, L.screen, B.S.at)
+            A.H.refresh(True); h.run(1500); h.trouble(); h.shot(); h.tap(360, 765); h.shot(); n += 1      # Keep
+            assert T.made(who).asked and (A.screen() == 'fight' if go.startswith('fight') else B.S.at != before), (code, A.screen(), B.S.at)
+    print('joining: %d ways, each said on a page before it is asked about' % n)
+
+
 def changes():
     """keeping and changing everybody, and what levels 3 and 4 ask: every trade, both ways it turns, everything that may be learned"""
     n = 0
@@ -785,7 +815,7 @@ def slow(n):
 if __name__ == '__main__':
     q = 'quick' in sys.argv
     t = time.time()
-    parish(); who_does_what(); dressed(); poses(); yard(); by_the_hour(); every_page(); every_screen(); asking(); every_blow(); three_tellings(); who_comes(); ends(); puts_down(); ahead(); said(); changes(); explained(); room()
+    parish(); who_does_what(); dressed(); poses(); yard(); by_the_hour(); every_page(); every_screen(); asking(); every_blow(); three_tellings(); who_comes(); ends(); puts_down(); ahead(); said(); joining(); changes(); explained(); room()
     tellings(24 if q else 150, 1 if q else 4, 8 if q else 30)
     for s in range(1 if q else 4): wild(300 if q else 1000, s)
     slow(80 if q else 200)

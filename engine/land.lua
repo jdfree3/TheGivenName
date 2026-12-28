@@ -108,6 +108,7 @@ end
 ------------------------------------------------------------------ the ways on that are not pages
 B.hook.go = function(where, why)
   if not T.S then return false end
+  if L.hold and L.hold(where, why) then return true end
   local full = where:match('^%d%d$') and B.S.at:sub(1, 2) .. where or where
   if where == 'ON' or (full == T.page(T.D.places[T.S.at].hub) and T.under(T.S.at)) then T.onward(); return true end
   local s = B.S

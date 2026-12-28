@@ -245,9 +245,15 @@ Then she sees Hedra.
 * “We’ll leave you facing the door.” | 35
 
 .page 34
-“I should like to be shown a hill,” says Good Intent, when she has thought. “From the side. I have only ever had them coming at me.”
+“I should like to be shown a hill,” says Good Intent. “From the side. I have only ever had them coming at me. If you are going past one, I shall come with you.”
 
-She does not want helping down. She walks as you would expect of somebody who has never had to. The first step is a very long one, and at the second she says she can see how people get to like it.
+She holds out both her arms, as people do who want lifting down from something. Then she thinks better of it, and puts them back at her sides.
+.item Good Intent | Comes with you, and will fight at your side.
+.turn 36
+
+.page 36
+
+She does not want helping down, though she walks like somebody who has never had to. The first step is a very long one, and at the second she says she can see how people get to like it.
 
 She stops at the door and goes back, and you think she has changed her mind. She bends down, until her nose is nearly on the wall, and says something to the knot.
 .turn ON

@@ -47,4 +47,12 @@ Hedra puts the rest of her biscuit in her pocket and buttons the pocket.
 ?t_pilot “Bring that,” says Hedra, and nods at your boathook.
 ?t_rain “Bring that,” she says, and she means your weathervane. Then both of you look up, out of habit.
 ?t_fist “Bring those,” says Hedra, and nods at your hands.
+.turn 05 Go with her
+
+.page 05
+The two of you go down the lane side by side, with Hedra on the outside, where she has room for the harpoon. She does not hurry, and so you do not either, though you can hear other people running.
+
+“I’ve been wanting somebody on my left,” says Hedra, as if she were talking about a chair for the kitchen. She looks you over, from the boots up. “You’ll do. If it comes to anything this morning, stay where I can see you.”
+.set join_hedra 1
+.item Hedra Cobb | Is with you from now on, and will fight at your side.
 .turn 1C01 Go down to the quay

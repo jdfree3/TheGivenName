@@ -84,6 +84,7 @@ end
 ------------------------------------------------------------------ things
 local G = setmetatable({}, { __index = function(t, k) local b = type(k) == 'string' and k:match('^(%w+)_of_%w+$'); return b and rawget(t, b) end })      -- a second handbell, for somebody who has changed their trade
 D.goods = G
+function C.wait(n) return n == 'hedra' and B.S.at:sub(1, 2) == '1B' and B.value('join_hedra') == 0 end      -- not until she says so, on 1B05
 D.grows = C                                    -- who can be changed, and to what: turn.lua
 G.bell = { name = 'The fog bell', low = 'the fog bell', kind = 'Bell', slot = 'arm', price = 8, pic = 'lbell', skill = 'bell', about = 'Bell: {bell} harm, a shove, and a friend mends {chime}.', short = '{bell} harm, and a shove', facts = { '{bell} harm', 'Reach 1', 'Voice' },
   text = { 'It hung on a nail by the harbor lamp so long that people had stopped seeing it.', 'A blow with it shoves a foe one square, and whichever of you needs it most hears it, and mends {chime}.' } }

@@ -399,7 +399,7 @@ local function draw_bone(gg, o, p, l, leaf, n)
   local face, rows, more = p.face and n == 1, leaf.rows, n < #l.leaves
   Lk.head(gg, p.title, p.note, o.menu)
   local b, late, ys = U.band('page', top, 800 - top), {}, nil
-  local label = not rows and ((more or not p.turn) and 'Turn the page' or p.turn.label)
+  local label = not rows and ((more or not p.turn) and 'Turn the page' or B.hook.label and B.hook.label(p) or p.turn.label)
   local base
   if hub then
     base = Lk.sheet(top, #o.feet(p))
@@ -502,7 +502,7 @@ function B.draw(gg, o)
   end
   if p.kind == 'hub' and o.feet then subs = U.buttons(b, o.feet(p), U.FOOT)
   elseif not leaf.rows then
-    local label = (n < #l.leaves or not p.turn) and 'Turn the page' or p.turn.label
+    local label = (n < #l.leaves or not p.turn) and 'Turn the page' or B.hook.label and B.hook.label(p) or p.turn.label
     subs = U.buttons(b, { { label, function() return B.turn(1, o) end } }, U.FOOT)
   end
   b:draw(gg)

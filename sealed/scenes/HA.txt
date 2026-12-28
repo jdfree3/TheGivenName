@@ -198,7 +198,7 @@ He does not seem to think it was rude. He seems to have wondered about it himsel
 
 ?left_ruan&skins_home “I haven’t got one to hang up,” says Ruan. He says it so that you need not wonder how to.
 * Have him look at everybody. | 26 | if !ruan_mended | set ruan_mended 1 life +30 bag_bandage +1
-* “Is there still room in that bag?” | 58 | if left_ruan | set join_ruan 1 left_ruan 0
+* “Is there still room in that bag?” | 71 | if left_ruan | set join_ruan 1 left_ruan 0
 * Ask about a word. | ask:ruan
 * Leave him to it. | ON
 
@@ -485,7 +485,7 @@ He might be asking you for the loan of a ladder. His bag is already packed, and 
 
 “It’s only to where the tracks go,” says Ruan. “I’m not fast. But I can carry things, and I can put them back, if they come off.”
 .set met_ruan 1 know_gully 1
-* “We’d be glad of you.” | 58 | set join_ruan 1 re_ruan +1
+* “We’d be glad of you.” | 71 | set join_ruan 1 re_ruan +1
 * “It won’t be safe.” | 59
 * “Not this time.” | 60 | set left_ruan 1
 
@@ -493,8 +493,16 @@ He might be asking you for the loan of a ladder. His bag is already packed, and 
 “No,” says Ruan. “I did think of that. It’s what the bag’s for.”
 
 He waits. He is so used to waiting while people make up their minds that he has got out a bandage, and is rolling it.
-* “Then we’d be glad of you.” | 58 | set join_ruan 1 re_ruan +1
+* “Then we’d be glad of you.” | 71 | set join_ruan 1 re_ruan +1
 * “Not this time.” | 60 | set left_ruan 1
+
+.page 71
+“Good,” says Ruan. “Thank you.” He gets the bag up on his shoulder. Then he takes it off again, and gives you a bandage out of it, so that he will not be the only one with something to carry.
+
+He hangs his apron on its nail, and leaves the door lying across the two barrels, in case anybody should want it while he is out.
+.set bag_bandage +1
+.item Ruan | Comes with you, and will fight at your side.
+.turn 58
 
 .plate none
 .page 58
