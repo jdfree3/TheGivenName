@@ -1,6 +1,7 @@
 -- The scene player. Scenes are text files made by tools/scenes.py, one page after another, each with a
 -- code such as 0A03 (scene 0A, page 03). A page that is too long for the paper runs on to another leaf.
 local P, U, H, Lk = require('pics'), require('ui'), require('host'), require('look')
+local R = require('raster')
 local IDX                                      -- where every scene is: file, and the byte it begins at. Read from the package once
 -- hook: what an app adds. get(k), set(k, v, more) for things that are not flags, go(to) for ways that are not pages,
 -- odds(check) for what is added to a die, extra = { name = { pack, unpack } } for tables kept with the save
@@ -205,8 +206,15 @@ function B.page(at)
     elseif k == '!' then p.sets = p.sets and p.sets .. ',' .. t or t end
   end
   p.title = p.tag.title or p.title
+  local x = B.S and B.S.trip and B.S.trip.box
+  if x and x[1] == at then p.items[#p.items + 1] = { 'i', x[3], x[2] } end
   cache = p
   return p
+end
+-- one more box at the foot of the page that is open, for what happened as it was opened. It is kept with the telling
+function B.box(title, text)
+  if B.S.trip then B.S.trip.box = title and { B.S.at, title, text } or nil end
+  if title and cache and cache.code == B.S.at then cache.items[#cache.items + 1] = { 'i', text, title }; B.laid = nil end
 end
 function B.forget() cache = nil; B.laid = nil end
 -- what may be wanted after this page: the pictures of the pages it leads to, and the scene behind a way out. For P.ahead
@@ -276,6 +284,35 @@ function B.d20()
 end
 
 ------------------------------------------------------------------ laying a page out on leaves
+-- in a box, under its words: a line for each of you, with what they had and what is left. On bone the strokes that are gone have a line through them
+local TOLL = 34
+local function tolled(b, gg, late, q, wide)
+  if not q[8] then return end
+  local x, y = 0, q[3] + 40 + #q[6] * q[7] + 6
+  for _i, r in ipairs(q[8]) do x = math.max(x, R.width(26, r[1]) or 80) end
+  x = q[2] + 14 + x + 16
+  for i, r in ipairs(q[8]) do
+    local yy, was, now, most = y + (i - 1) * TOLL, r[2], r[3], r[4]
+    b:write(26, q[2] + 14, yy + 24, r[1])
+    if U.look then
+      local each = (most + 29) // 30
+      Lk.tally(b, x, yy + 4, now, most)
+      for g = (now + each - 1) // each // 5, ((was + each - 1) // each - 1) // 5 do      -- in one piece for each five
+        local from, to = math.max(0, (now + each - 1) // each - g * 5), math.min(5, (was + each - 1) // each - g * 5)
+        if to > from then b:rect(x + g * 28 + from * 6 - 2, yy + 13, (to - from) * 6 + 1, 4) end
+      end
+    else
+      local w = q[2] + wide - 100 - x
+      local a, z = math.max(1, w * now // most), w * was // most
+      late[#late + 1] = function()
+        gg:rect(x, yy + 8, w, 14, { line_width = 1 })
+        gg:rect(x, yy + 8, a, 14, { fill = true })
+        for u = x + a + 3, x + z - 1, 5 do gg:line(u, yy + 8, u, yy + 21, { line_width = 1 }) end
+      end
+    end
+    late[#late + 1] = function() U.right(gg, q[2] + wide - 12, yy + 4, was .. ' to ' .. now, 'small') end
+  end
+end
 -- on bone each answer is a piece of its own, but for the list of a place. The last one keeps room for the code of the page
 local function choice_rows(p, hub, pitch)
   local rows, h = {}, 0
@@ -290,7 +327,7 @@ local function choice_rows(p, hub, pitch)
   return rows, h
 end
 -- a picture that was on the page before gives way, when there is not room for it and the words
-local function lay(p, bone, pitch, GAP, over)      -- over: the thing that is to begin a new leaf
+local function lay(p, bone, pitch, GAP, over, apart)      -- over: the thing that is to begin a new leaf. apart: no paragraph is kept whole
   local LEFT, WIDE, under = U.l, U.w, bone and 26 or 14
   local top = p.plate ~= '' and U.TOP + 300 + under - (bone and 0 or 2) or U.TOP + under
   local hub = p.kind == 'hub'
@@ -329,7 +366,7 @@ local function lay(p, bone, pitch, GAP, over)      -- over: the thing that is to
       local lines = cap and U.wrap(text, WIDE, nil, 76, beside) or by > 0 and U.wrap(text, WIDE, nil, bone and 178 or side, by) or U.wrap(text, WIDE)
       -- a paragraph is not broken over two leaves when it can begin the next one whole
       local left = (floor_turn - y) // pitch
-      if #lines > left and #lines < 16 and by == 0 and y > top and ((y - top) * 3 >= (floor_turn - top) * 2 or left < 3 or #lines - left < 2) then new() end
+      if not apart and #lines > left and #lines < 16 and by == 0 and y > top and ((y - top) * 3 >= (floor_turn - top) * 2 or left < 3 or #lines - left < 2) then new() end
       if cap then leaf[#leaf + 1] = { 'cap', LEFT, y + 4, cap } end
       local y0 = y
       for i, l in ipairs(lines) do
@@ -345,9 +382,10 @@ local function lay(p, bone, pitch, GAP, over)      -- over: the thing that is to
       leaf[#leaf + 1] = { 'field', LEFT, y, 58 }; y = y + 60
     elseif kind == 'i' then
       local l = U.wrap(it[2], WIDE - 28)
-      local h = 40 + #l * pitch + 10
+      local toll = B.hook.toll and B.hook.toll(it[3])      -- who has lost what, a line for each
+      local h = 40 + #l * pitch + 10 + (toll and #toll * TOLL + 4 or 0)
       if y + h > floor_turn then new() end
-      leaf[#leaf + 1] = { 'item', LEFT, y, h, it[3], l, pitch }; y = y + h
+      leaf[#leaf + 1] = { 'item', LEFT, y, h, it[3], l, pitch, toll }; y = y + h
     elseif kind == 'l' then
       local h = U.note_h(it[2], WIDE)
       if y + h > floor_turn then new() end
@@ -377,6 +415,7 @@ function B.layout(p)
     local l = lay(p, bone, pitch - i, 12 - 2 * i)
     if i == 0 or #l == 1 then leaves = l; if #l == 1 then break end end
   end
+  if #leaves > 2 then local l = lay(p, bone, pitch, 12, nil, true); if #l < #leaves then leaves = l end end      -- a third leaf only if there is no other way
   -- when next to nothing would be left for the last leaf, the last paragraph goes with it
   local last = leaves[#leaves]
   local said = false
@@ -434,7 +473,7 @@ local function draw_bone(gg, o, p, l, leaf, n)
   if face then Lk.face(b, p.face:sub(2)); b:write(26, LEFT + 180, 147, p.who) end
   for _i, q in ipairs(leaf) do
     local k = q[1]
-    if k == 'item' then Lk.mark(b, q[2] - 6, q[3] - 4, WIDE + 12, q[4] + 6); b:write(26, q[2] + 14, q[3] + 30, q[5])
+    if k == 'item' then Lk.mark(b, q[2] - 6, q[3] - 4, WIDE + 12, q[4] + 6); b:write(26, q[2] + 14, q[3] + 30, q[5]); tolled(b, gg, late, q, WIDE)
     elseif k == 'note' then late[#late + 1] = (U.note(b, gg, q[2], q[3], WIDE, q[4]))
     elseif k == 'field' then
       b:write(38, q[2] + 4, q[3] + 42, B.name()); b:rect(q[2], q[3] + 55, WIDE, 3)
@@ -498,7 +537,7 @@ function B.draw(gg, o)
     if k == 'item' then
       b:rect(q[2], q[3], WIDE, 3); b:rect(q[2], q[3] + q[4] - 3, WIDE, 3)
       b:rect(q[2], q[3], 1, q[4]); b:rect(q[2] + WIDE - 1, q[3], 1, q[4])
-      b:write(26, q[2] + 14, q[3] + 30, q[5])
+      b:write(26, q[2] + 14, q[3] + 30, q[5]); tolled(b, gg, late, q, WIDE)
     elseif k == 'note' then late[#late + 1] = (U.note(b, gg, q[2], q[3], WIDE, q[4]))
     elseif k == 'field' then
       b:write(38, q[2] + 4, q[3] + 42, B.name()); b:rect(q[2], q[3] + 55, WIDE, 3)

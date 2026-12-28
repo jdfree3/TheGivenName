@@ -227,7 +227,7 @@ def check(scenes, pics=None, start=('0A01',), known=()):
         s, p = pages[c]
         todo += [full(s, e) for e in [x['go'] for x in p['choices']] + [x['fail'] for x in p['choices'] if x.get('fail')] + ([p['turn']] if p['turn'] else [])]
     bad += [(c, 'cannot be reached') for c in sorted(set(pages) - seen)]
-    lost = {a for a in asked - given - set(known) - worked_out() if not re.match(r'(water|hour|day|depth|late|flooded|poorly|wounded|dry|again|camp_back)$|(bag|own|heard|at|been|with|a|k|p|t)_', a)}
+    lost = {a for a in asked - given - set(known) - worked_out() if not re.match(r'(water|hour|day|depth|late|flooded|poorly|wounded|dry|empty|again|camp_back)$|(bag|own|heard|at|been|with|a|k|p|t)_', a)}
     bad += [('flag', 'asked for and never given: %d %s' % (len(lost), ' '.join(sorted(lost)) if SHOW else ''))] if lost else []
     return bad
 

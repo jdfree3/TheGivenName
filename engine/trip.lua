@@ -214,12 +214,8 @@ function T.walk(to)
   if not T.can_walk(to) then return false end
   local h, w = T.leg(S.at, to)
   local dry = S.water < w
-  S.next = {}
-  if dry then                          -- it is never the end, but it is never pleasant
-    S.thirst = D.parched and D.parched * -((S.water - w) // T.heads()) or w - S.water         -- D.parched: life for each hour without
-    T.heal_all(-S.thirst)
-    S.water = 0
-  else S.water = S.water - w end
+  S.next, S.short = {}, dry and w or nil
+  if not dry then S.water = S.water - w end      -- a mile short: it is paid for on the page that says so, in T.parch
   S.left, S.hour = S.hour, S.hour + h
   B.mark_trail()
   S.walks = S.walks + 1
@@ -229,17 +225,49 @@ function T.walk(to)
   if type(e) == 'function' then e = e(S, from, to) elseif S.day == 1 then e = e[S.walks] else e = nil end
   if e then S.next[1] = e end
   if dry then                          -- a mile short: whatever is met on the way comes before it, and what saves you after
-    local a, b = T.page(D.dry)
-    S.next[#S.next + 1] = a
-    if b then S.next[#S.next + 1] = b end
+    S.next[#S.next + 1] = 'dry'
   end
   T.onward()
   return true
+end
+-- how many hours of a walk would be without water, and the life that each would lose by it. D.parched: life for each hour without
+function T.dearth(h, w)
+  local S, D = T.S, T.D
+  local lack = w - S.water
+  if lack <= 0 then return 0, 0 end
+  return min(h, -(-lack * h // w)), D.parched and D.parched * -(-lack // T.heads()) or lack
+end
+-- the water runs out: it is never the end, but it is never pleasant. Returns the page that says it, or nil if there was some on the way
+function T.parch()
+  local S, D = T.S, T.D
+  local w = S.short or 0
+  S.short = nil
+  if S.water >= w then S.water = S.water - w return nil end
+  local _h, life = T.dearth(1, w)
+  S.thirst, S.empty, S.toll = life, S.water == 0 and 1 or 0, {}
+  for i, n in ipairs(D.party) do S.toll[i] = { n, S.hp[n] } end
+  T.heal_all(-life)
+  for _i, r in ipairs(S.toll) do r[3], r[4] = S.hp[r[1]], T.max(r[1]) end
+  S.water = 0
+  local a, b = T.page(D.dry)
+  if b then table.insert(S.next, 1, b) end
+  return a
+end
+-- under the words in a box: who has lost what. For the layout of a page
+B.hook.toll = function(title)
+  if title ~= 'Thirst' or not T.S or not T.S.toll then return nil end
+  local o = {}
+  for i, r in ipairs(T.S.toll) do o[i] = { T.name(r[1]), r[2], r[3], r[4] } end
+  return o
 end
 -- the next page that is due, or the place itself
 function T.onward()
   local S, D = T.S, T.D
   local to = table.remove(S.next, 1)
+  if to == 'dry' then
+    to = T.parch()
+    if not to then return T.onward() end
+  end
   if not to then
     local p = D.places[S.at]
     if T.under(S.at) then to = D.flood
@@ -264,6 +292,7 @@ function T.sleep()
   end
   B.mark_trail()
   S.day, S.hour, S.free, S.dry = S.day + 1, 5, '', not enough or nil
+  B.box(not enough and 'A thirsty night', 'There was not a dram each to drink. You each got four life back, and not twelve.' .. (T.wounded() and S.depth < 3 and ' No wound has closed.' or ''))
 end
 
 ------------------------------------------------------------------ what the pages may ask and change
@@ -272,7 +301,7 @@ function T.note(id)
   T.S.log[#T.S.log + 1] = { id = id, day = select(2, T.now()), hour = (T.now()) }
 end
 function T.learn(id) if T.S and not T.S.learned[id] then T.S.learned[id] = true; return true end return false end
-local PLAIN = { water = true, hour = true, pennies = true, day = true, depth = true, walks = true, level = true, dried = true, thirst = true }
+local PLAIN = { water = true, hour = true, pennies = true, day = true, depth = true, walks = true, level = true, dried = true, thirst = true, empty = true }
 B.hook.get = function(k)
   local S = T.S
   if not S then return nil end

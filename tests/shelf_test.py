@@ -73,7 +73,7 @@ def flags_of():
         for k, t in p['lines']:
             if k == '?': asked |= set(re.findall(r'!?([a-z_]\w*)', t.split('\t')[0]))
         for c in p['choices']: asked |= set(re.findall(r'!?([a-z_]\w*)', c['if']))
-    return sorted(a for a in asked if not re.match(r'(water|hour|day|depth|late|poorly|wounded|dry)$|(bag|own|heard|at|been|with)_', a))
+    return sorted(a for a in asked if not re.match(r'(water|hour|day|depth|late|poorly|wounded|dry|empty)$|(bag|own|heard|at|been|with)_', a))
 
 
 LOOKS = (('medium', False), ('small', False), ('medium', True))      # size of letter, and whether it is the plain page
@@ -295,6 +295,55 @@ def begins():
     assert len(got) > 5, got
     for c in got: assert c in PAGES and c not in led, (c, 'comes after', led.get(c))
     print('begins: %d things that the road may bring, each with its first page' % len(got))
+
+
+def thirsty():
+    """he asked how it could be made clear that walking without water costs life (28 December 2026). The chart says the price before anybody sets out,
+    the life goes on the page that says so and not before, that page shows who has lost what, and a night without water says what it did not give"""
+    sleeps = [c for c in CODES if re.search(r'(?m)^\.set .*\bsleep 1', next(q for q in re.split(r'(?m)^\.page ', (ROOT / 'sealed/scenes' / (c[:2] + '.txt')).read_text())[1:] if q.startswith(c[2:])))]
+    assert len(sleeps) > 8, sleeps
+    n, wrong = 0, set()
+    for size, plain in LOOKS:
+        h = PC(BUILD, native=ALL); A = h.api; A.B.set.plain = plain; A.U.set_size(size); A.B.set.size = size
+        for depth in (1, 2, 3):
+            for more in range(1 + len(JOIN)):
+                born(h, depth, PEOPLE[more % 6], TRADES[more % 10]); T, B = A.T, A.B
+                for q in JOIN[:more]: T.join(q)
+                T.S.pend = None
+                for k in ('jory_mask', 'rd_first', 'rd_drip'): B.S.flags[k] = 1
+                who = list(T.D.party.values())
+                for water in (0, 1, len(who) + 1):
+                    for times in (0, 1, 2):
+                        for q in who: T.S.hp[q] = T.max(q)
+                        T.S.hp[who[-1]] = 2
+                        T.S.at, T.S.hour, T.S.water, T.S.dried = 'hollow', 9, water, times
+                        B.S.flags.rd_pillar = 0           # there is a thing on the road before it, and it must not find them hurt already
+                        was = {q: T.S.hp[q] for q in who}
+                        hours, w = T.leg('hollow', 'sow'); assert w > water, (w, water)
+                        dry, life = T.dearth(hours, w); assert 1 <= dry <= hours and life > 0
+                        if times == 0:
+                            B.S.at = 'HO20'; A.L.to('chart', h.L.table_from({'on': 'sow'})); A.H.refresh(True); h.run(1500); h.trouble(); h.shot()
+                            say = h.words(); assert 'would lose %s life' % T.number(life) in ' '.join(say.split()), say
+                        T.walk('sow')
+                        assert T.S.short == w and T.S.water == water and all(T.S.hp[q] == was[q] for q in who), 'hurt before anything has said so'
+                        B.save(); B.load(); T.wake()
+                        T.onward(); code = B.S.at
+                        assert code == ('RD40', 'RD42', 'RD43')[times], code
+                        assert T.S.water == 0 and not T.S.short and all(T.S.hp[q] == max(1, was[q] - life) for q in who)
+                        show(h, code); leaves = len(list(B.laid.leaves.values())); assert leaves < 3, (code, size, plain, len(who))
+                        show(h, code, leaves); h.shot(); say = h.words()
+                        for q in who: assert '%d to %d' % (was[q], T.S.hp[q]) in say, (code, q, say)
+                        n += 1
+                for c in sleeps:
+                    T.S.water, T.S.hour, T.S.wound[who[1]] = 0, 19, True
+                    B.S.at = 'HO20'; B.go(c); T.S.pend = None; assert B.S.trip.box[1] == c
+                    B.save(); B.load(); T.wake()
+                    show(h, c); leaves = len(list(B.laid.leaves.values()))
+                    if leaves > 2: wrong.add(c)
+                    show(h, c, leaves); h.shot(); assert 'four life back' in ' '.join(h.words().split()), (c, h.words())
+                T.S.water = 30; B.go(sleeps[0]); assert not B.S.trip.box
+    assert not wrong, ('three leaves with the box of a dry night', sorted(wrong))
+    print('thirsty: %d dry walks, and %d pages where a night can be dry, all say what it costs' % (n, len(sleeps)))
 
 
 def joining():
@@ -832,7 +881,7 @@ def slow(n):
 if __name__ == '__main__':
     q = 'quick' in sys.argv
     t = time.time()
-    parish(); who_does_what(); dressed(); poses(); yard(); by_the_hour(); every_page(); every_screen(); asking(); every_blow(); three_tellings(); who_comes(); ends(); puts_down(); ahead(); said(); begins(); joining(); changes(); explained(); room()
+    parish(); thirsty(); who_does_what(); dressed(); poses(); yard(); by_the_hour(); every_page(); every_screen(); asking(); every_blow(); three_tellings(); who_comes(); ends(); puts_down(); ahead(); said(); begins(); joining(); changes(); explained(); room()
     tellings(24 if q else 150, 1 if q else 4, 8 if q else 30)
     for s in range(1 if q else 4): wild(300 if q else 1000, s)
     slow(80 if q else 200)

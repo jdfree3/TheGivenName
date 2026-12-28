@@ -73,7 +73,7 @@ need not say the same words each time you come back to it. After a line with a c
 
 An app gives `T.D`: places, legs, goods, shops, fights and lessons, as in `apps/lab/app/src/day.lua`. It may also give `first` (who is there at
 the start; the rest come with `.set join_who 1`), `make(S)` (builds the people from the save and the level), `cycle` (days come round), `parched`
-(life lost for each hour without water), `way(S, page)` (the hour a page is about, when that is not the hour the day has got to, and a
+(life lost for each hour without water; `T.dearth` works out what a walk would cost, and `T.parch` takes it as the page of `D.dry` comes up, never before), `way(S, page)` (the hour a page is about, when that is not the hour the day has got to, and a
 number to add to the day), and functions for `road`, `camp` and `night`. A place may have `when` (a condition for being on the chart)
 and `roof` (no camp there), and its `hub` may be a function of the save, for a place that is no longer what it was. `left(S)` gives the word for `{left}`.
 Four fight. When more than that are walking, `T.S.four` says which three come with you, and the screen `fire` in `land.lua` asks before every fight.

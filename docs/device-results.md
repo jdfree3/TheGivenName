@@ -337,3 +337,9 @@ What the photo shows besides:
 * The reader's own letters are Bitter, about 25 px high at medium. That is the face the slanted words are taken from.
 
 In 0.9.0 every page of the book is rewritten (house style, rule 20), pages may run to two leaves, everything that changes a number says so in a box, and sounds and ships are in italics. Tested only on the PC.
+
+## How thirst is shown (28 December 2026, 15:28)
+
+He asked how it could be made clearer that people take harm by moving without water. What 0.9.0 did: the chart said “You would get there. You would not be at your best.”, the life was taken before the first page of the walk, something else on the road could come in between, and only the box on the page of the empty jar gave the number.
+
+From 0.9.1 the chart gives the price before anybody sets out, the button says “Go thirsty”, the life goes on the page that says so, and that page shows what each of them had and has left. The heading says “No water” in place of “Water 0”. A night without a dram each says that it gave four life and not twelve. Tested only on the PC.

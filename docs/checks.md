@@ -35,6 +35,7 @@ Then go down the last table by eye. When Josh finds something that no check caug
 | The road brings a page that only makes sense after another one. The code of the second page was in the list where the first should have been | R203, the first thing that everybody met on the road in Act One, 0.7.0 to 0.8.1. Found by two readers of 0.9.0 | `begins` in `shelf_test.py` |
 | A condition on the journal, `note_x`, that is never true | HA14, 0.7.0 to 0.8.1: somebody found out the same thing twice | `trip.lua` answers it now |
 | Answers that go over to the second leaf by themselves, under an empty piece of bone | RS20, while writing 0.9.0, before it was sent | `every_page`, and `B.layout` takes the last paragraph along |
+| Harm that is taken in one place and explained in another, or not at all | Thirst, until 0.9.0: the life was gone before the road had said anything, and the chart only said “You would not be at your best”. Josh asked on 28 December 2026 | `thirsty` in `shelf_test.py` |
 | A lesson that shows something one way when the player has it set to the other | The yard, their turn all at once. Josh asked on 27 December 2026 | `theirs` in `tests/pc.py` plays that page both ways, in both apps |
 | Two people in the same pose | 0.4.2 | `poses` in both tests, and `poses.py` in the workshop |
 | The board says one thing and the rules do another: who is moved, where to, who is hurt, how hard | Lab 0.3.6 | `moved` and `asks` in `lab_test.py` hold what is shown against what happens |

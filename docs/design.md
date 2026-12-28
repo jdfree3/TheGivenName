@@ -374,6 +374,8 @@ Nobody wants coin on a dry sea. The currency is the **dram**, a mouthful of clea
 
 **There is always more, and you are told.** Every chapter has at least three ways to come by water besides the first one, on different roads, and one of them costs nothing but looking. The place itself gives it away: something drips, or somebody stops to listen. When there is not enough left for two hours of walking, one of your own people says where to try. Only on the Flood does nobody say.
 
+**Thirst says what it costs, before and after.** Josh asked on 28 December 2026 how it could be clearer that walking without water does harm. Since 0.9.1 the chart says it before anybody sets out: how much is in the jar, how many hours would be dry, how much life each would lose, and who would be left with one. The way on the chart turns from dashes to dots where the water ends, and the button says “Go thirsty”. The life goes on the page where the jar runs dry and not before, and that page has a line for each of you, with the strokes that are gone and the numbers before and after. A night without water has a box of its own. Nothing in the rules is harder or easier than it was.
+
 In Act Three it starts to rain. Water becomes worthless in a week, and salt, which has been underfoot all game, is suddenly worth having. Anyone who hoarded drams is ruined, some shopkeepers included, and there is a quest in that.
 
 ## The party
@@ -503,7 +505,7 @@ Each stage is a build that Josh plays before the next one is finished. How the w
 | 3, Practice Shore | A whole invented day | Passed 25 December. He stopped five times and was never lost |
 | 4, The first ninety minutes | The true start of the game | Taken as passed on 27 December, when he asked for the next stage |
 | 6, Late rules | Everything the later acts need, in Given Lab | Built early, because none of it needs the story. Given Lab 0.9.0. Still wanted: a few sessions in the drill hall on the reader |
-| **5, Act One** | The rest of the act: eleven scenes, nine fights, levels 2 to 4, about 40,000 words and three to four hours | **Sent on 27 December, in A Name Given 0.7.0, and 0.7.1 the same evening. 0.8.0 has all of its text loosened, in 0.8.1 everybody who joins has a page that says so, and 0.9.0, on 28 December, has every page written again so that it says what happens.** It can be played from end to end, and goes on from his save. It passes when he says so |
+| **5, Act One** | The rest of the act: eleven scenes, nine fights, levels 2 to 4, about 40,000 words and three to four hours | **Sent on 27 December, in A Name Given 0.7.0, and 0.7.1 the same evening. 0.8.0 has all of its text loosened, in 0.8.1 everybody who joins has a page that says so, and 0.9.0, on 28 December, has every page written again so that it says what happens. 0.9.1, the same day, says what thirst costs.** It can be played from end to end, and goes on from his save. It passes when he says so |
 | 7, Act Two | 85,000 words | Not begun |
 | 8, Acts Three and Four | 50,000 words and eight endings | Not begun |
 | 9, The whole book | Balance, the deepest setting, the lock screen, the second telling | Not begun |

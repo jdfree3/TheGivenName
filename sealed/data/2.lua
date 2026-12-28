@@ -69,7 +69,7 @@ function D.road(S, from, to)
   if B.value('jory_mask') == 0 then B.S.flags.rd_first = 1; return 'RD08' end
   if once('rd_first') then return 'RD01' end
   if S.hour >= 17 and once('rd_dusk') then return 'RD30' end
-  if S.water > 0 and S.water < 2 * T.heads() and once('rd_drip') then return 'RD41' end      -- nearly dry. When it is quite dry D.dry says so first
+  if not S.short and S.water > 0 and S.water < 2 * T.heads() and once('rd_drip') then return 'RD41' end      -- nearly dry. When it is quite dry D.dry says so first
   if once('rd_pillar') then return 'RD10' end
   if B.value('sow_done') ~= 0 and once('rd_wardrobe') then return 'RD20' end
   if S.hour >= 15 and once('rd_dusk') then S.hour = math.max(S.hour, 18); return 'RD30' end
@@ -177,7 +177,7 @@ D.fights = C.fights
 local L = {}
 D.lessons = L
 D.lesson_order = { 'water', 'place', 'walking', 'odds', 'stats', 'penny', 'asking', 'shop', 'party', 'camp', 'names', 'fights' }
-L.water = { title = 'Water', words = 'water,dram,drams,money,drink,thirst', text = 'Water is what you walk on, and what you pay with. Every hour of walking costs each of you a dram, and so does a night’s sleep.', more = 'There is always more. Places tell you, and so do people, if you ask how they manage. If it runs out on the way you still arrive, but each of you is the worse for it.' }
+L.water = { title = 'Water', words = 'water,dram,drams,money,drink,thirst', text = 'Water is what you walk on, and what you pay with. The chart says how much a walk takes. If the jar runs dry on the way, each of you loses life.', more = 'A night’s sleep takes a dram for each of you. Without it you get much less life back, and no wound closes. Thirst never kills, but it can leave you with one life. There is always more water somewhere. Places tell you, and so do people, if you ask how they manage.' }
 L.place = { title = 'Reading a place', words = 'place,picture,number,numbers,look', text = 'The numbers on a picture are the numbers in the list. Tap either.', more = 'Party and Chart are always at the foot, and so is Camp, where there is room to put one. The heading of any page opens the rest.' }
 L.walking = { title = 'Walking', words = 'walk,walking,chart,map,distance,hour,hours', text = 'Tap a place to see how far it is and what it costs. Nothing is spent until you walk.' }
 L.odds = { title = 'Odds, and the die', words = 'odds,die,dice,roll,throw,check,number,chance', text = 'What you are good at is added to the die, and so is anybody or anything that helps. The black squares are the numbers that will do.', more = 'A 20 always does, and brings a penny with it. A 1 never does, and costs you 2 Life. No failure is the end of anything. It takes longer, or it costs something, or another door opens.' }
@@ -217,7 +217,7 @@ function D.recap(S)
   if p.who then s = s .. ' You were talking to ' .. p.who .. '.' end
   o[1] = s
   o[2] = T.cap(D.aim(S))
-  o[3] = 'You have ' .. T.number(S.water) .. (S.water == 1 and ' dram' or ' drams') .. ' of water.' .. (T.late() and not D.places[S.at].roof and ' It is dark enough to sleep, once you have camped.' or '')
+  o[3] = (S.water == 0 and 'You have no water, and walking without any costs each of you life.' or 'You have ' .. T.number(S.water) .. (S.water == 1 and ' dram' or ' drams') .. ' of water.') .. (T.late() and not D.places[S.at].roof and ' It is dark enough to sleep, once you have camped.' or '')
   return o
 end
 -- said on the chart when there is not enough left for two hours: one of your own thinks of the nearest that has not been found

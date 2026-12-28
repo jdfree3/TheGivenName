@@ -153,6 +153,7 @@ local function teach(b, gg, y)
   local l = T.D.lessons[due]
   return U.note(b, gg, U.l, y, U.w, l.text, l.title), U.note_h(l.text, U.w)
 end
+local function jar() return T.S.water == 0 and 'No water' or 'Water ' .. T.S.water end
 local function drops(n) return n .. (n == 1 and ' dram' or ' drams') end
 
 ------------------------------------------------------------------ a page
@@ -170,7 +171,7 @@ end
 -- camp: the picture, who is doing what, and the things a night is for
 local function draw_camp(gg, p)
   local S = T.S
-  U.head(gg, p.title, 'Water ' .. S.water, function() aside('menu') end)
+  U.head(gg, p.title, jar(), function() aside('menu') end)
   local bone = U.look
   local y = TOP + (bone and 326 or 308)
   local b = U.sheet(TOP + 300, TOP + 300)
@@ -188,7 +189,7 @@ local function draw_camp(gg, p)
     U.hit(0, yy, W, 42, function() return pick(c, i) end)
   end
   local can = T.can_sleep()
-  U.buttons(b, { { can and 'Sleep, ' .. drops(T.sleep_cost()) or 'Wait for evening', function()
+  U.buttons(b, { { can and (T.S.water < T.sleep_cost() and 'Sleep thirsty' or 'Sleep, ' .. drops(T.sleep_cost())) or 'Wait for evening', function()
     if not can then                            -- nothing left to do today, and it is still light
       T.S.hour = T.D.dusk; B.forget()
       if T.under(T.S.at) then T.onward() end
@@ -208,7 +209,7 @@ local function draw_read(gg)
   if p.kind == 'camp' then draw_camp(gg, p)
   elseif L.kind and L.kind(gg, p) then -- the app has drawn it
   else
-    if T.S and p.note == '' then p.note = 'Water ' .. T.S.water end
+    if T.S and p.note == '' then p.note = jar() end
     B.draw(gg, ACTS)
   end
 end
@@ -305,6 +306,18 @@ local function chart_picture(where, wet)
   end
   return R.bmp(cv)
 end
+-- what it would cost to walk there with what is in the jar, before anybody sets out
+local function parched(h, w)
+  local S, party = T.S, T.D.party
+  local dry, life = T.dearth(h, w)
+  local s = (S.water == 0 and 'You have no water. ' or 'You have only ' .. drops(S.water) .. '. ')
+    .. (S.water == 0 and 'The whole walk' or dry >= h and 'Nearly the whole walk' or 'The last ' .. (dry == 1 and 'hour' or T.number(dry) .. ' hours'))
+    .. ' would be dry, and each of you would lose ' .. T.number(life) .. ' life.'
+  local low = {}
+  for _i, n in ipairs(party) do if S.hp[n] - life <= 1 then low[#low + 1] = T.name(n) end end
+  if #low == 0 then return s end
+  return s .. (#low == #party and ' It would leave nobody with more than one.' or #low == 1 and ' ' .. low[1] .. ' would have one left.' or ' ' .. table.concat(low, ', ', 1, #low - 1) .. ' and ' .. low[#low] .. ' would have one left each.')
+end
 local function draw_chart(gg)
   local S, D = T.S, T.D
   U.head(gg, D.chart_title, T.cap(T.clock()), function() aside('menu') end)
@@ -322,8 +335,11 @@ local function draw_chart(gg)
     local a = D.places[S.at]
     local ax, ay, bx, by = a.x, a.y + TOP, p.x, p.y + TOP
     local d = max(1, math.sqrt((bx - ax) ^ 2 + (by - ay) ^ 2))
+    local _h, w = T.leg(S.at, on)
+    local dry = S.water < w and T.can_walk(on) and d * S.water / w or d      -- the line ends where the water does, and goes on in dots
     for i = 18, d - 22, 15 do
-      gg:line(floor(ax + (bx - ax) * i / d), floor(ay + (by - ay) * i / d), floor(ax + (bx - ax) * (i + 8) / d), floor(ay + (by - ay) * (i + 8) / d), { line_width = 4 })
+      if i >= dry then gg:circle(floor(ax + (bx - ax) * (i + 4) / d), floor(ay + (by - ay) * (i + 4) / d), 3, { fill = true })
+      else gg:line(floor(ax + (bx - ax) * i / d), floor(ay + (by - ay) * i / d), floor(ax + (bx - ax) * (i + 8) / d), floor(ay + (by - ay) * (i + 8) / d), { line_width = 4 }) end
     end
     gg:circle(bx, by, 17, { line_width = 4 })
   end
@@ -334,7 +350,7 @@ local function draw_chart(gg)
   local text, note, late
   if not on or on == S.at then
     text = X.on and p.here or D.thirst and D.thirst(S) or D.chart_text
-    note = 'Water ' .. S.water
+    note = jar()
     if due and not X.on then late = teach(b, gg, y + 44 + down - down // 7); text = nil end
     U.buttons(b, { { D.chart_back or 'Stay here', go_back, true } }, FOOT)
   else
@@ -342,9 +358,9 @@ local function draw_chart(gg)
     local ok, why = T.can_walk(on)
     note = ok and T.cap(T.number(h)) .. (h == 1 and ' hour, ' or ' hours, ') .. drops(w) or why
     text = p.text
-    if ok and S.water < w then text = 'You have ' .. drops(S.water) .. ' for a walk that wants ' .. w .. '. You would get there. You would not be at your best.' end
+    if ok and S.water < w then text = parched(h, w) end
     if ok and S.day == 1 and T.tide() and D.places[on].low and T.tide() - (S.hour + h) == 1 then text = 'You would have an hour there before the sluice is opened.' end
-    U.buttons(b, { { 'Not yet', function() X.on = nil end }, { ok and 'Walk there' or why, function()
+    U.buttons(b, { { 'Not yet', function() X.on = nil end }, { ok and (S.water < w and 'Go thirsty' or 'Walk there') or why, function()
       if not ok then return false end
       read(); T.walk(on)
     end, ok, 1.8 } }, FOOT)
@@ -352,7 +368,10 @@ local function draw_chart(gg)
   b:draw(gg)
   U.right(gg, U.r, y + 11 + down, note, SM)
   if late then late() end
-  if text then for i, l in ipairs(U.wrap(text, U.w)) do U.line(gg, U.l, y + 42 + down + (i - 1) * U.pitch(), l) end end
+  if text then                                 -- a long one is set in small letters
+    local size = #U.wrap(text, U.w) * U.pitch() > FOOT - y - 44 - down and SM or U.size
+    for i, l in ipairs(U.wrap(text, U.w, size)) do U.line(gg, U.l, y + 42 + down + (i - 1) * U.pitch(size), l, size) end
+  end
 end
 
 ------------------------------------------------------------------ people
@@ -364,7 +383,7 @@ end
 function L.party_title() return #T.D.party == 1 and 'You' or 'The ' .. T.number(#T.D.party) .. ' of you' end
 local function draw_party(gg)
   local S = T.S
-  U.head(gg, L.party_title(), 'Water ' .. S.water, nil)
+  U.head(gg, L.party_title(), jar(), nil)
   local b = U.sheet(TOP)
   local late = {}
   local h = min(92, 4 * 92 // #T.D.party)      -- four have room for what they carry. Five or six have room for their life, and seven for their names
@@ -499,7 +518,7 @@ end
 local function draw_mend(gg)
   local S = T.S
   local bn, pn = S.bag.bandage or 0, S.bag.pitch or 0
-  U.head(gg, 'Mending', 'Water ' .. S.water, nil)
+  U.head(gg, 'Mending', jar(), nil)
   local b = U.sheet(TOP)
   local late = {}
   local h = min(84, 440 // #T.D.party)
@@ -582,7 +601,7 @@ end
 local function draw_shop(gg)
   local shop = T.D.shops[X.id]
   local S = T.S
-  U.head(gg, shop.title, 'Water ' .. S.water, nil)
+  U.head(gg, shop.title, jar(), nil)
   local list = {}
   if X.selling then
     for _i, id in ipairs(S.own) do local g = T.good(id); if g.price > 0 then list[#list + 1] = { g.name, drops(T.worth(id)), function() aside('thing', { id = id, sell = true }) end } end end

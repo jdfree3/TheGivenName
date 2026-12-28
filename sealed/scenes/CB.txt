@@ -377,7 +377,7 @@ You did not. It is a mitten, a blue one, small enough for a child of six. It has
 “It was just lying there,” says the stranger. They look at the mitten, and they look at the size of your hand.
 
 “Has it shrunk?” they say.
-.item A child’s mitten | You lost it in the sea when you were six.
+.item A child’s mitten | You lost it when you were six.
 .turn ON Get up
 
 .plate none

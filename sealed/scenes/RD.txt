@@ -278,28 +278,32 @@ It puts on its shoes, one and then the other. Then it walks away in a perfectly 
 
 .plate road3
 .page 40
-With a mile still to go, the water runs out. Hedra holds the jar upside down and shakes it, and all of you watch one last drop gather on the rim. It dries up before it can fall.
+?!empty With a mile still to go, the water runs out. Hedra holds the jar upside down and shakes it, and all of you watch one last drop gather on the rim. It dries up before it can fall.
+
+?empty You set out with an empty jar. After the first mile Hedra holds it upside down and shakes it, all the same, and all of you watch one last drop gather on the rim. It dries up before it can fall.
 
 Nobody talks after that. Your lips have split, and your tongue is sticking to your teeth.
 
 Jory is the only one who is wet. He drowned forty years ago, and seawater still runs out of his sleeves. He wrings one into a cup and holds it out to you, because it is all he has. Salt water would only make it worse. Even so, it takes you a moment to give it back.
-.item Thirst | It has cost each of you {thirst} life. You each need a dram of water for every hour on the road.
+.item Thirst | You walked without water, and it has cost each of you {thirst} life.
 .turn ON Keep walking
 
 .page 42
-The jar runs dry again. This time nobody bothers to shake it.
+?!empty The jar runs dry again. This time nobody bothers to shake it.
+
+?empty The jar was empty when you set out, and it is empty now. This time nobody bothers to shake it.
 
 Hedra hands around pebbles to suck on. It is an old whaler’s trick: with a stone in your mouth, you can believe for a while that there is water coming. Yours works as far as the next ridge. After that it is only a stone.
 
 Jory keeps moving around to the sunny side of you, so that you can walk in his shadow. There is not much of him, and it does not help. Nobody tells him so.
-.item Thirst | It has cost each of you {thirst} life. You each need a dram of water for every hour on the road.
+.item Thirst | You walked without water, and it has cost each of you {thirst} life.
 .turn ON Get there
 
 .page 43
 The water is gone long before the road is, and by now you all know how this goes. You keep your mouths shut and your eyes on your feet. When one of you falls behind the others slow down, without turning around, so that nobody has to ask.
 
 You get there. It hurts more every time.
-.item Thirst | It has cost each of you {thirst} life. You each need a dram of water for every hour on the road.
+.item Thirst | You walked without water, and it has cost each of you {thirst} life.
 .turn ON Get there
 
 .page 41
