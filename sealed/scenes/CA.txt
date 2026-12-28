@@ -30,11 +30,11 @@
 
 .face jory Jory Pask
 .page 10
-Jory has got his boots very nearly in the fire. They steam, and go on steaming, and they do not get any drier.
+Jory has got his boots very nearly in the fire. They steam and go on steaming, and they do not get any drier.
 
 “What did I miss?” says Jory.
 
-He has been saving it up. You can tell, because he has gone a bit formal. He puts his hands on his knees.
+He has been saving it up. You can tell, because he has gone a bit formal, and has put his hands on his knees.
 
 You think about it. It is forty years, and you were only there for about half.
 .set talk_jory 1
@@ -43,11 +43,11 @@ You think about it. It is forty years, and you were only there for about half.
 * “Me.” | 13 | set re_jory +1
 
 .page 11
-“They never,” says Jory. He is so pleased that he takes his feet out of the fire. “What time is it?”
+“They never,” says Jory, so pleased that he takes his feet out of the fire. “What time is it?”
 
 You tell him that it stopped again the year after.
 
-“Oh, good,” says Jory. He thinks that over. “I do not mean good. I only mean I should have liked to be there.” He puts his feet back. “Did it go for the whole year?”
+“Oh, good,” says Jory. He thinks that over. “I don’t mean good. I only mean I should have liked to be there.” He puts his feet back. “Did it go for the whole year?”
 .turn camp Tell him about the year of the clock
 
 .page 12
@@ -55,35 +55,35 @@ You tell him that it stopped again the year after.
 
 He looks at his hands, on his knees, first the backs and then the palms.
 
-“You would think it would be the other way round,” he says. “You would think it would be worse if there had been a lot.”
+“You’d think it would be the other way round,” he says. “You’d think it would be worse if there’d been a lot.”
 .turn camp Put another stick on
 
 .page 13
 “You,” says Jory. He turns round, to look at you properly, as if you had been brought in on a tray.
 
-“That is true,” he says. “I missed all of that. You must have been very small.” He holds a hand out, over the ground, at different heights, until he has one he thinks is right. “I should have been no use,” says Jory. “I would have been thirty eight. But I would have liked to see it.”
+“That’s true,” he says. “I missed all of that. You must have been very small.” He holds a hand out, over the ground, at different heights, until he has one he thinks is right. “I’d have been no use,” says Jory. “I’d have been thirty eight. But I’d have liked to see it.”
 .turn camp Show him how high
 
 .page 16
-Jory has got as far as two hundred. He says they are in the same places, which was kind of somebody.
+Jory has got as far as two hundred stars. He says they are in the same places, which was kind of somebody.
 
-He went out on a Thursday. Mrs Pask would like him not to come to supper on one. There is not going to be a better time to say it.
+He went out on a Thursday, and Mrs Pask would like him not to come to supper on one. There is not going to be a better time to say it.
 ?thursdays<2 You told her that you would ask him.
 ?thursdays>1&thursdays<3 It ought to be her who tells him. But she has had her mouth open to do it, and she could not.
 ?thursdays>2 You never did tell her whether you would.
-* “Jory. It is about Thursdays.” | 17
+* “Jory. It’s about Thursdays.” | 17
 * Count stars with him, and leave it. | 18
 
 .page 17
-You say it as well as you can. He nods, as people do when they are being told the way to somewhere.
+You say it as well as you can, and he nods, as people do when they are being told the way to somewhere.
 
-“I went on a Thursday,” says Jory. “Yes. I see that. She will have had to...” He makes a small, flat shape with his hand, of somebody putting down a plate.
+“I went on a Thursday,” says Jory. “Yes. I see that. She’ll have had to...” He makes a small, flat shape with his hand, of somebody putting down a plate.
 
 He does not say anything for a long time.
 
 “Is Friday all right?” says Jory Pask.
 .set told_thurs 1 re_jory +1
-* “I should think that Friday is fine.” | 19
+* “I should think Friday’s fine.” | 19
 * “I think you could ask her that.” | 19 | set thurs_ask 1
 
 .page 18
@@ -96,16 +96,16 @@ He has stopped counting.
 * “Yes. She did.” | 17
 
 .page 35
-“That is like her,” says Jory.
+“That’s like her,” says Jory.
 
-He does not count any more after that. He lies there, and looks at all the ones he has already done.
+He does not count any more after that, but lies there, and looks at all the ones he has already done.
 .set told_thurs 2
 .turn camp Lie there as well
 
 .page 19
 ?told_thurs<2&!again “Friday,” says Jory, to hear how it sounds. He lies down on his back.
 
-“I am all right,” he says. “I am only lying here. It is the best part.” He moves over, though there is a mile of room on either side of him. “It is so quiet, not being told anything.”
+“I’m all right,” he says. “I’m only lying here. It’s the best part.” He moves over, though there is a mile of room on either side of him. “It’s so quiet, not being told anything.”
 * Ask about a word. | ask:jory
 * Leave him to it. | camp
 
@@ -113,31 +113,31 @@ He does not count any more after that. He lies there, and looks at all the ones 
 .page 20
 There are two black bars on each cheek of Hedra’s mask. They have been there for as long as she has had one, and everybody knows how. She inked them on herself, with a looking glass, and that is not done. You do not mark your own.
 
-She sees you looking. She does not stop working on the line.
+She sees you looking, and does not stop working on the line.
 
-“Go on, then,” says Hedra. “You have been wanting to ask me since you were ten.”
+“Go on, then,” says Hedra. “You’ve been wanting to ask me since you were ten.”
 .set talk_hedra 1
 * “Was there nobody that you could have asked?” | 21
 * “What are they?” | 22
-* “What is your business at the Ribs?” | 23
+* “What’s your business at the Ribs?” | 23
 
 .page 21
-“There were plenty,” says Hedra. “Your mother came round to the house. She had the ink with her.” She pulls a knot tight, with her teeth. “I would not have it. You get what somebody else sees when they look at you. And she would have made it something nice.”
+“There were plenty,” says Hedra. “Your mother came round to the house. She had the ink with her.” She pulls a knot tight, with her teeth. “I wouldn’t have it. You get what somebody else sees when they look at you. And she’d have made it something nice.”
 
-She holds up the line, and looks along it.
+She holds up the line and looks along it.
 
-“It was not a year for something nice,” says Hedra Cobb.
+“It wasn’t a year for something nice,” says Hedra Cobb.
 .set re_hedra +1
 .turn camp Hold the other end for her
 
 .page 22
-“That is how many I have got to say sorry to,” says Hedra.
+“That’s how many I’ve got to say sorry to,” says Hedra.
 
 You count. It is four.
 
 “Oh, there were more than that,” says Hedra. She turns her head, one way and then the other, so that you can see them in the light. “I ran out of face.”
 
-She says it as you would tell somebody the price of a thing. She goes back to the line. You sit there until she wants something held, and then you hold it.
+She says it as you would tell somebody the price of a thing and goes back to the line. You sit there until she wants something held, and then you hold it.
 .set re_hedra +1
 .turn camp Hold the other end for her
 
@@ -146,16 +146,16 @@ She says it as you would tell somebody the price of a thing. She goes back to th
 
 It is hard to know what to say to that. She lets you try, for a bit.
 
-“It was forty years ago, near enough,” she says. “I was a very good shot. I had a rope on it, and the rope parted. I thought, well, that is the last I shall see of that.” She bends down, and bites through the thread. “You would think it would have come out by now. They say they do. They say they work their way out.”
+“It was forty years ago, near enough,” she says. “I was a very good shot. I had a rope on it, and the rope parted. I thought, well, that’s the last I shall see of that.” She bends down, and bites through the thread. “You’d think it would have come out by now. They say they do. They say they work their way out.”
 .set re_hedra +1 left_in 1
 .turn camp Do not ask her in whom
 
 .page 25
 She is asleep, sitting up straight, with the harpoon across her knees and both eyes open behind the mask. She has told you before that this is not asleep. It is resting.
 
-Her lips are moving. You bend down.
+Her lips are moving, and you bend down.
 
-“The Constance,” says Hedra, quite distinctly. It is a ship, by the way she says it. It is not one you have ever heard of. You thought you had heard about all of them.
+“The Constance,” says Hedra, quite distinctly. It is a ship, by the way she says it, and not one you have ever heard of. You thought you had heard about all of them.
 
 Then she says “Left a bit,” and is quiet.
 .set heard_constance 1
@@ -165,14 +165,14 @@ Then she says “Left a bit,” and is quiet.
 .page 30
 Merrin has trimmed the lamp, and the candle, and the end of Hedra’s rope.
 
-“People say it must have been lonely,” says Merrin. “It was not lonely. Nobody came, that is all.” She sits down on her hands. “I used to think about what I would say, if there was anybody. I had about four hours of it. And now there are three of you, and it has all gone.”
+“People say it must have been lonely,” says Merrin. “It wasn’t lonely. Nobody came, that’s all.” She sits down on her hands. “I used to think about what I’d say, if there was anybody. I had about four hours of it. And now there’s three of you, and it’s all gone.”
 .set talk_merrin 1
 * “What was the first thing on the list?” | 31
 * “You could begin in the middle.” | 32
 * Say nothing, and stay there. | 33 | set re_merrin +1
 
 .page 31
-She thinks. She laughs. She puts a hand over the front of her mask, as if it could have got out that way.
+She thinks, and then she laughs and puts a hand over the front of her mask, as if it could have got out that way.
 
 “It was, ‘mind the fourth rung,’” says Merrin.
 .set re_merrin +1
@@ -181,21 +181,21 @@ She thinks. She laughs. She puts a hand over the front of her mask, as if it cou
 .page 32
 “There was a gull,” says Merrin, straight away. “It came every day, for two years. It had a bad foot. I called it Mr Prentice. And then I found out that it was a different gull.” She has turned right round. Her hands have come out. “It was four different gulls. They had been taking it in turns.”
 
-She talks for an hour and ten minutes. It is all like that. Some of it is about bolts. By the end, Hedra has stopped pretending to be asleep.
+She talks for an hour and ten minutes, and it is all like that. Some of it is about bolts. By the end, Hedra has stopped pretending to be asleep.
 .set re_merrin +2
 .turn camp Ask what happened to the foot
 
 .page 33
 You stay there. You do not say anything, and nor does she. Once, she looks round, to see if you have gone.
 
-It must be half an hour. Then she lets out her breath, and leans back on the rock, so that her shoulder is against yours by about the width of a sleeve.
+It must be half an hour. Then she lets out her breath and leans back on the rock, so that her shoulder is against yours by about the width of a sleeve.
 
 “That was on the list,” says Merrin.
 .turn camp Stay a bit longer
 
 .page 34
-?lamp_kept “You cannot see it from down here,” says Merrin. “I have been to look.” She does not say how often.
-?lamp_carried She has the little lamp on her knee, turned down as low as it will go. She has a hand round it, on the side where the wind is.
-?lamp_out “I keep thinking I have left something on,” says Merrin. “And then I think, no.”
+?lamp_kept “You can’t see it from down here,” says Merrin. “I’ve been to look.” She does not say how often.
+?lamp_carried She has the little lamp on her knee, turned down as low as it will go, and a hand round it, on the side where the wind is.
+?lamp_out “I keep thinking I’ve left something on,” says Merrin. “And then I think, no.”
 * Ask about a word. | ask:merrin
 * Say good night. | camp

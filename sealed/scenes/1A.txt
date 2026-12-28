@@ -3,12 +3,12 @@
 .plate office
 
 .page 01 T
-The office has not changed. There is the stove, and the lamp, and the biscuit tin on its shelf. There is still sorrel on the sill, and your mother still waters it out of her own cup. Only you no longer fit under the table.
+The office has not changed. There is the stove, and the lamp, and the biscuit tin on its shelf, and there is still sorrel on the sill, which your mother still waters out of her own cup. Only you no longer fit under the table.
 .turn 10
 
 .plate none
 .page 10
-Everybody is entered in the parish book at twenty one. She finds the page, and you read it upside down. Your name is there already, in ink that has gone brown. The rest of the line has been waiting since the day she wrote it.
+Everybody is entered in the parish book at twenty one. She finds the page, and you read it upside down. Your name is there already, in ink that has gone brown, and the rest of the line has been waiting since the day she wrote it.
 .turn 02 Sit down
 
 .plate none
@@ -20,13 +20,13 @@ Everybody is entered in the parish book at twenty one. She finds the page, and y
 .plate office
 .page 03
 ?p_coast “Coastfolk,” she writes. “Well. It is what I told everybody. It is nice to have been right.”
-?p_selk “Selk,” she writes. “I did wonder. You would never get out of the bath.” She takes a key off her ring, and slides it over the desk. “It is in the chest under my bed. It has had lavender in with it. I ought to have told you sooner.” It is your own skin, folded. You had always thought it was a winter coat, and hers.
+?p_selk “Selk,” she writes. “I did wonder. You would never get out of the bath.” She takes a key off her ring and slides it over the desk. “It is in the chest under my bed, with lavender in it. I ought to have told you sooner.” It is your own skin, folded. You had always thought it was a winter coat, and hers.
 ?p_oak “Figurehead,” she writes. “You were in a fish basket, and the basket was the softer of the two. I had to have you sanded.”
-?p_drowned “Drowned,” she writes, and the pen stops there for a while. “You were as cold as a tap when I picked you up,” she says. “And you looked at me. I thought, well, somebody has to.”
+?p_drowned “Drowned,” she writes, and the pen stops there for a while. “You were as cold as a tap when I picked you up,” she says, “and you looked at me, and I thought, well, somebody has to.”
 ?p_benthe “Benthe,” she writes. “You corrected my spelling when you were four. I had an idea then.”
 ?p_hermit “Hermit,” she writes. “You were in the basket, and you would not come out of the basket. You wore it until you were six.”
 
-She blots the line, and moves her finger along to the next space. It says Trade.
+She blots the line and moves her finger along to the next space. It says Trade.
 .turn 04 Trade
 
 .plate none
@@ -39,12 +39,12 @@ She blots the line, and moves her finger along to the next space. It says Trade.
 .page 05
 ?t_bell “Bellringer,” she writes. “I remember the year they gave you the bell,” she says, and puts a finger in one ear, to show you how well.
 ?t_harpoon “Harpooner,” she writes. “There has been nothing to harpoon for eleven years,” she says. “It does not seem to have put any of you off.”
-?t_lamp “Lampwright,” she writes. She looks at the curtains, which are not the ones you grew up with, and she says no more about it.
+?t_lamp “Lampwright,” she writes. She looks at the curtains, which are not the ones you grew up with, and says no more about it.
 ?t_lead “Breakwater,” she writes. “You always stood in front of the other children,” she says. “I used to think you were shy.”
 ?t_wreck “Salvage,” she writes. You had said “Wrecker.” She blots it. “If anybody asks you,” she says, “it was salvage.”
 ?t_tide “Tidecaller,” she writes. “You stood on the end of the hythe and called it, every night, for a year,” she says. “I used to have to come and carry you in.”
 ?t_bone “Bonesetter,” she writes, with the wrist that you set for her when you were fourteen. It has clicked on the downstrokes ever since.
-?t_pilot “Pilot,” she writes. “There is nothing left out there to bring in,” she says. “But you were always a great one for telling people where to stand.”
+?t_pilot “Pilot,” she writes. “There is nothing left out there to bring in,” she says, “but you were always a great one for telling people where to stand.”
 ?t_rain “Rainmaker,” she writes, and looks up. “Not yet,” you say, before she can ask. She puts “not yet” after it, in small letters, to be fair.
 ?t_fist “Stevedore,” she writes. “I did wonder,” she says, “when I came home and the piano was upstairs.”
 
@@ -64,16 +64,16 @@ Then she turns the book round, so that it is the right way up for you. There are
 
 .plate office
 .page 08
-She reads the line over from the beginning, with her lips moving. Then she signs it.
+She reads the line over from the beginning, with her lips moving, and then she signs it.
 .turn 11
 
 .plate none
 .page 11
-She does not shut the book at once. She turns back through it, a good many pages, to one line, and looks at that as you would look at a stove, to be sure it is out. It is somebody else’s line. You cannot see whose.
+She does not shut the book at once. She turns back through it, a good many pages, to one line, and looks at that as you would look at a stove, to be sure it is out. It is somebody else’s line, and you cannot see whose.
 
-When she notices you watching she shuts the book, and puts her hand on it.
+When she notices you watching she shuts the book and puts her hand on it.
 
-“Well, that is you,” says the Reeve. “Go to bed. Hedra wants you in the yard at eight.”
+“Well, that’s you,” says your mother. “Go to bed. Hedra wants you in the yard at eight.”
 .turn 09 Go to bed
 
 .plate none

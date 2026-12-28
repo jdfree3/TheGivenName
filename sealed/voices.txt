@@ -1,0 +1,9 @@
+# Who shortens their words when they speak, and who does not. tools/rhythm.py holds every line to it. The telling itself never does.
+# plain: they do. full: they do not. A page after a colon is let off, and the reason is beside it.
+plain Hedra Hedra_Cobb Jory Jory_Pask Merrin Merrin_Lisk Mrs_Pask Bram Bram_Pask Mr_Ott Mr_Tidy Mrs_Grice Mrs_Bole Pip Pip_Lacey Mr_Hobb Wenna Ruan Cam Keir Wilmot John_Lisk Annis Annis_Lisk Mrs_Trice Wilf Linkman baker you
+full Reeve Bailiff Bosun stranger Caller Curate Verger Captain_Tull captain Miss_Trewin Mr_Ansty Mr_Carlyon Senara Mr_Sayle Good_Intent Mr_Dray Bride Mr_Bodilly pillar Bailiff_of_the_Shelf
+# Captain Tull shortens three words in his life, and it is when he tells them: RS85
+let RS85
+# said with the weight on it, or said as somebody else would say it
+let RS06 TB20 TO16
+# the Reeve is the office, at her desk as well. She shortens her words only on a page that calls her “your mother” when she says them

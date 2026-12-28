@@ -5,25 +5,25 @@
 .page 01
 “It is weather,” says Mr Dray, who leads the choir.
 
-“It is the reef,” says Mrs Bole.
+“It’s the reef,” says Mrs Bole.
 
-“That is the edge,” says an old man with a goat. “It was always there. None of you ever got up early enough.”
+“That’s the edge,” says an old man with a goat. “It was always there. None of you ever got up early enough.”
 
-“Somebody is building something,” says a man with six spades on his back. He sounds hopeful.
+“Somebody’s building something,” says a man with six spades on his back. He sounds hopeful.
 
 Then they all look at you. People will take a great deal from somebody who got there first.
-* “It is weather.” | 02 | set line_said 1
-* “It is the reef.” | 02 | set line_said 2
-* “It is the edge.” | 02 | set line_said 3
-* “Somebody is building something.” | 02 | set line_said 4
-* “I do not know.” | 02 | set line_said 5
+* “It’s weather.” | 02 | set line_said 1
+* “It’s the reef.” | 02 | set line_said 2
+* “It’s the edge.” | 02 | set line_said 3
+* “Somebody’s building something.” | 02 | set line_said 4
+* “I don’t know.” | 02 | set line_said 5
 
 .page 02
 ?line_said<5 What you said goes away along the rib, from one to the next, faster than you could walk it. By the time it has got to the far end, they have had it from somebody who knows.
 
-?line_said>4 Nobody likes that. What you said goes along the rib all the same, from one to the next. By the time it has got to the far end, you are somebody who knows, and will not say.
+?line_said>4 Nobody likes that. What you said goes along the rib all the same, from one to the next, and by the time it has got to the far end, you are somebody who knows, and will not say.
 
-The thin man who sells buttons puts down his tray. He is one of the drowned, and has had to come up by the outside, because the gate was still shut. He looks at the line for a long time. He drips on the rib, and it runs off down the side.
+The thin man who sells buttons puts down his tray. He is one of the drowned, and has had to come up by the outside, because the gate was still shut. He looks at the line for a long time and drips on the rib, and it runs off down the side.
 
 “It is not going up and down,” he says.
 .turn 03
@@ -35,15 +35,15 @@ Nobody asks him what he means. Nobody here has ever asked the drowned about anyt
 
 They all look at the hand.
 
-“It is standing up,” says the thin man. He seems to find he is still holding the hand up, and puts it in his pocket.
+“It is standing up,” says the thin man. He seems to find he is still holding the hand up and puts it in his pocket.
 .turn 04
 
 .page 04
 After that people go down, one at a time. There are shops to open. Several of them say it looks like being a nice day.
 
-Merrin has not moved. She has one eye shut, and her thumb held up against the line at the end of a straight arm. She keeps a light. She has measured whatever there was to see, every day, since she was sixteen.
+Merrin has not moved. She has one eye shut, and her thumb held up against the line at the end of a straight arm. She has kept a light, and measured whatever there was to see, every day, since she was sixteen.
 
-“It is not very big,” says Merrin. She thinks about it. “Or it is a long way off, and it is.”
+“It’s not very big,” says Merrin. She thinks about it. “Or it’s a long way off, and it is.”
 
 She puts her hand in her pocket, with the thumb inside.
 .turn 09
@@ -51,7 +51,7 @@ She puts her hand in her pocket, with the thumb inside.
 .page 09
 Jory is not looking at the line. He is looking along the ribs, at all of the people who are.
 
-“My mother used to stand like that,” says Jory. “At the fair. When she had lost one of us.”
+“My mother used to stand like that,” says Jory. “At the fair. When she’d lost one of us.”
 
 He gets up on his toes to show you, with a hand up over his eyes, and turns his head very slowly, from one end of the crowd to the other.
 
@@ -60,7 +60,7 @@ He is only being his mother. But all along the ribs, for as far as you can see, 
 
 .plate 2a
 .page 05
-Now there is somebody in the chair. It is a little girl, one of the drowned.
+Now there is somebody in the chair, a little girl, one of the drowned.
 ?!sat_out Her feet do not reach the rib.
 ?sat_out It is the one who leaned on you, on the bench.
 
@@ -74,11 +74,11 @@ You ask her who did.
 
 .plate none
 .page 06
-You do it properly, with your whole arm. You feel a fool. The little girl does it too, and then so does Jory. Merrin has waved at a great many things that went by a long way off, and is the best at it.
+You do it properly, with your whole arm, and feel a fool. The little girl does it too, and then so does Jory. Merrin has waved at a great many things that went by a long way off, and is the best at it.
 
-It does not do anything. You give it a minute. It goes on not doing anything.
+It does not do anything. You give it a minute, and it goes on not doing anything.
 
-“It did that before,” says the little girl. “It was coming along. And then they waved, and it stopped, to see who it was.” She gets down off the chair, backward, the way you get down off a wall. “It has been stopped ever since,” she says.
+“It did that before,” says the little girl. “It was coming along. And then they waved, and it stopped, to see who it was.” She gets down off the chair, backward, the way you get down off a wall. “It’s been stopped ever since,” she says.
 .turn 08
 
 .page 07
@@ -86,17 +86,17 @@ It does not do anything. You give it a minute. It goes on not doing anything.
 
 You tell her it was not moving.
 
-“It was before,” she says. “It was coming along. And then they waved, and it stopped, to see who it was.” She gets down off the chair, backward, the way you get down off a wall. “It has been stopped ever since,” she says.
+“It was before,” she says. “It was coming along. And then they waved, and it stopped, to see who it was.” She gets down off the chair, backward, the way you get down off a wall. “It’s been stopped ever since,” she says.
 
-She looks for somebody to hold her hand on the ladder. Merrin is nearest. You see Merrin find out how cold it is, and keep hold.
+She looks for somebody to hold her hand on the ladder, and Merrin is nearest. You see Merrin find out how cold it is and keep hold.
 .turn 08
 
 .title The Ribs
 .plate ribs
 .page 08
-Down in the market they are taking the covers off the stalls, and people keep going round the same place on the floor. Hedra is there, in her socks, with one hand flat on the boards. There is a cup of tea next to her, going cold.
+Down in the market they are taking the covers off the stalls, and people keep going round the same place on the floor. Hedra is there, in her socks, with one hand flat on the boards, and a cup of tea next to her, going cold.
 
-“I have heard,” says Hedra. “A line. You do not need me for looking at a line.”
+“I’ve heard,” says Hedra. “A line. You don’t need me for looking at a line.”
 
 She has not turned round.
 .turn 10
@@ -105,33 +105,33 @@ She has not turned round.
 .page 10
 ?!again Under her hand the boards come up, by about the thickness of a coin, and go down. Hedra breathes when they do.
 
-?!again Her boots are beside her. She has loosened the laces, to put them on, and has got no further. She means to come. There is something in the way of it.
+?!again Her boots are beside her. She has loosened the laces, to put them on, and has got no further. She means to come, and there is something in the way of it.
 
-?again Hedra has picked up one of the boots. She looks into it, and puts it down again next to the other one.
-* “We cannot do it without you.” | 11 | if !hed_a | set hed_a 1
-* “She will still be here when you come back.” | 12 | if !hed_b | set hed_b 1
-* “Who will sit with her, while you are gone?” | 13 | set re_hedra +1
+?again Hedra has picked up one of the boots. She looks into it and puts it down again next to the other one.
+* “We can’t do it without you.” | 11 | if !hed_a | set hed_a 1
+* “She’ll still be here when you come back.” | 12 | if !hed_b | set hed_b 1
+* “Who’ll sit with her, while you’re gone?” | 13 | set re_hedra +1
 
 .page 11
-“You can,” says Hedra. “I have watched you. You can do nearly all of it.”
+“You can,” says Hedra. “I’ve watched you. You can do nearly all of it.”
 
 She does not say it to be kind. She does not get up, either.
 
-“It is not me I am thinking about,” says Hedra, to the floor.
+“It’s not me I’m thinking about,” says Hedra, to the floor.
 .turn 10
 
 .page 12
-“People say that,” says Hedra. She moves her hand an inch to the left, and settles it. “I have said it myself, about somebody. It is not a thing you know. It is only a thing you say when you have got your coat on.”
+“People say that,” says Hedra. She moves her hand an inch to the left and settles it. “I’ve said it myself, about somebody. It’s not a thing you know. It’s only a thing you say when you’ve got your coat on.”
 
 The boards come up, and go down. It takes a little longer than it did.
 .turn 10
 
 .page 13
-Hedra turns round. It is the first time she has looked at anybody since last night.
+Hedra turns round, and it is the first time she has looked at anybody since last night.
 
-“That is it,” says Hedra. “Who?”
+“That’s it,” says Hedra. “Who?”
 
-There is a cough. Mr Dray, from the choir, is standing by the pickles, with a pencil behind his ear. By the look of him he has been there for some time, and so has the rest of the choir, behind the cheese.
+There is a cough. Mr Dray, from the choir, is standing by the pickles, with a pencil behind his ear. By the look of him he has been there for a good while, and so has the rest of the choir, behind the cheese.
 
 “We did wonder,” says Mr Dray, “if we might.”
 .turn 14
@@ -142,19 +142,19 @@ The choir has a rota before the kettle has boiled. It is two hours each, all day
 
 “What does one do?” says Mr Dray.
 
-“You put your hand there,” says Hedra, “and you do not tell her about the weather.” She thinks. “If she stops, you count. If you get to a hundred you shout.”
+“You put your hand there,” says Hedra, “and you don’t tell her about the weather.” She thinks. “If she stops, you count. If you get to a hundred you shout.”
 
 “What do we shout?” says Mr Dray.
 
-“It will come to you,” says Hedra.
+“It’ll come to you,” says Hedra.
 .turn 15
 
 .page 15
-Hedra has two pairs of boots. She puts on the old ones. The others are her Sunday boots, and she stands them on the floor, side by side, at the place where the boards are worn, with the toes pointing in.
+Hedra has two pairs of boots and puts on the old ones. The others are her Sunday boots, and she stands them on the floor, side by side, at the place where the boards are worn, with the toes pointing in.
 
-“You will want those,” says Merrin.
+“You’ll want those,” says Merrin.
 
-“That is why,” says Hedra. “If I leave behind something I want, I shall be cross about it. Then I come back.” She looks down at the boots. “It is how I do it,” says Hedra Cobb.
+“That’s why,” says Hedra. “If I leave behind something I want, I’ll be cross about it. Then I come back.” She looks down at the boots. “It’s how I do it,” says Hedra Cobb.
 
 Mr Dray walks all the way round them, to get to his place.
 .set boots_left 1
@@ -166,59 +166,59 @@ Mr Dray walks all the way round them, to get to his place.
 ?!p_drowned “Still me,” says Jory, and puts his hand up.
 ?p_drowned “Still us,” says Jory, and puts your hand up along with his.
 
-“There is no toll going out,” says Mrs Grice. “You would be surprised how it upsets people.” She stamps all of you on the back of the hand, all the same. For coming in it is a whale. This is a fish, looking over its shoulder. “That is so we know you again.”
-?slate “As if I should not,” she adds. You are still on the slate.
+“There’s no toll going out,” says Mrs Grice. “You’d be surprised how it upsets people.” She stamps all of you on the back of the hand, all the same. For coming in it is a whale. This is a fish, looking over its shoulder. “That’s so we know you again.”
+?slate “As if I shouldn’t,” she adds. You are still on the slate.
 .set stamp 1
 .turn 17
 
 .page 17
-She does not open the gate. She has her hand on the book, and she is looking past you, through the teeth.
+She does not open the gate. She has her hand on the book, and is looking past you, through the teeth.
 
-“I have thirty one thousand people in here,” says Mrs Grice, not loudly. “I know where they live. I should like to know if I ought to be telling them something.”
+“I’ve got thirty one thousand people in here,” says Mrs Grice, not loudly. “I know where they live. I should like to know if I ought to be telling them something.”
 
 She does not say it as if she were asking. She waits, though.
-* “Not yet. We are going to find out.” | 18 | set told_grice 1
+* “Not yet. We’re going to find out.” | 18 | set told_grice 1
 * “Tell them to go uphill.” | 19 | set told_grice 2
 
 .page 18
 “Not yet,” writes Mrs Grice, and puts the date, and blows on it.
 
-“I will put that it was you who said so,” she says.
+“I’ll put that it was you who said so,” she says.
 
-She does. She turns the book round, to let you see that it is spelled right. You had not known, until you saw it in ink, that you would sooner it had been somebody else.
+She does, and turns the book round, to let you see that it is spelled right. You had not known, until you saw it in ink, that you would sooner it had been somebody else.
 .turn 20
 
 .page 19
-“What for?” says Mrs Grice. “I cannot put ‘a line.’ They have only just got their curtains up.”
+“What for?” says Mrs Grice. “I can’t put ‘a line.’ They’ve only just got their curtains up.”
 
-She waits. You have not got anything. She does not write it down, but she leaves her finger in the place.
+She waits, and you have nothing for her. She does not write it down, but she leaves her finger in the place.
 
-“They will want a reason,” says Mrs Grice. “You bring me one, and I will tell every one of them myself. I have the addresses.”
+“They’ll want a reason,” says Mrs Grice. “You bring me one, and I’ll tell every one of them myself. I’ve got the addresses.”
 .turn 20
 
 .plate none
 .page 20
 You ask her who would know what it is.
 
-“If it was me,” says Mrs Grice, “I should want a better look. There is a warship, the Resolve, five hours east. She has a glass, and they are always glad of somebody for dinner.”
+“If it was me,” says Mrs Grice, “I should want a better look. There’s a warship, the Resolve, five hours east. She’s got a glass, and they’re always glad of somebody for dinner.”
 
 “The selk were in the water until the last minute,” says the thin man, over his buttons. “At the Haul Out. Ask them if it ever stood up before.” Hedra has found something wrong with a bootlace.
 ?p_selk “You will have been too small,” he says to you. He is quite right. You were ten.
 .turn 22
 
 .page 22
-“There is a keeper in the Long Acre,” says Merrin. “A day south. He has had his light for seventy years, and he writes everything down. I write to him. I have never sent any of them.” She says it to her shoes.
+“There’s a keeper in the Long Acre,” says Merrin. “A day south. He’s had his light for seventy years, and he writes everything down. I write to him. I’ve never sent him one of the letters.” She says it to her shoes.
 
 “Newbottom is very nice, at this time of year,” says the man with the spades. Nobody had mentioned Newbottom.
 .set know_line 1 note_line 1
 .turn 21
 
 .page 21
-Outside the teeth it is a fine, bright morning. The line is still there. It is the width of a thread, and it goes all the way across.
+Outside the teeth it is a fine, bright morning. The line is still there, no wider than a thread, and goes all the way across.
 
-“It is {left} days to the longest night,” says Hedra.
+“It’s {left} days to the longest night,” says Hedra.
 
-“I should like to find that stranger again,” says Jory. He looks at the salt, first on one side of the road and then on the other. “Only they do not leave any footprints.”
+“I should like to find that stranger again,” says Jory. He looks at the salt, first on one side of the road and then on the other. “Only they don’t leave any footprints.”
 
 “Very nice, Newbottom,” says somebody behind you, to a goat.
 .lesson There is more on the chart now. Go in any order. Nobody will be late.
@@ -237,9 +237,9 @@ Outside the teeth it is a fine, bright morning. The line is still there. It is t
 * Find a bed for the night | 33 | if late | at 372 176
 
 .page 31
-“She is very regular,” whispers Mr Dray. It is his turn. He has brought a cushion for his knees, and it is the one from the end of the bench. “I had no idea. One sings with somebody for eight years.” He is sitting very straight. “I told her about the weather,” says Mr Dray. “I am afraid it just came out.”
+“She is very regular,” whispers Mr Dray, whose turn it is. He has brought a cushion for his knees, and it is the one from the end of the bench. “I had no idea. One sings with somebody for eight years.” He is sitting very straight. “I told her about the weather,” says Mr Dray. “I am afraid it just came out.”
 
-The Sunday boots are where she left them. They have been polished.
+The Sunday boots are where she left them, and they have been polished.
 .set rota_seen 1
 .turn 30
 
@@ -247,29 +247,29 @@ The Sunday boots are where she left them. They have been polished.
 .page 35
 There are buckets all down the market this morning, one under every rib. The ribs have begun to drip. They have been up there for eleven years, and they never did it before.
 
-It is clean. It is as cold as a key. Mrs Bole has a card out by hers, ready for the price, and has not written anything on it.
+It is clean, and as cold as a key. Mrs Bole has a card out by hers, ready for the price, and has not written anything on it.
 
-“Take it,” says Mrs Bole. “I do not like to charge for a thing when I do not know whose it is.”
+“Take it,” says Mrs Bole. “I don’t like to charge for a thing when I don’t know whose it is.”
 .set rib_water 1 water +26 saw_damp 1
 .turn 30
 
 .face grice Mrs Grice
 .page 32
-?slate “I still have you on the slate,” says Mrs Grice. “I would not rub it out now if you asked me. People come in to look.”
+?slate “I’ve still got you on the slate,” says Mrs Grice. “I wouldn’t rub it out now if you asked me. People come in to look.”
 ?!slate&told_grice<2 “‘Not yet,’” reads Mrs Grice, from the book, and looks at you over the top of it.
 ?!slate&told_grice>1 “Have you got my reason?” says Mrs Grice. She still has a finger in the place.
 * Pay what you owe. | 34 | if slate&water>5 | set water -5 slate 0
-* “I think you have something put by for me.” | 36 | if grice_water | set water +50 grice_water 0
+* “I think you’ve got something put by for me.” | 36 | if grice_water | set water +50 grice_water 0
 * Ask about a word. | ask:grice
 * Go back in. | 30
 
 .page 34
-She rubs you off with her sleeve, slowly. “That was the best one I have had since the bishop,” says Mrs Grice. She gives you a penny out of the drawer. It has a hole in it.
+She rubs you off with her sleeve, slowly. “That was the best one I’ve had since the bishop,” says Mrs Grice, and gives you a penny out of the drawer. It has a hole in it.
 .set pennies +1
 .turn 30
 
 .page 36
-“Fifty,” says Mrs Grice, “in the name of the Reeve of Tolcarrow.” It is in jars, under the bench, in a row. She goes along them with her pen. She has you sign for each. “She came herself,” says Mrs Grice. “She walked it. Four days. I said, you might have sent somebody.”
+“Fifty,” says Mrs Grice, “in the name of the Reeve of Tolcarrow.” It is in jars, under the bench, in a row, and she goes along them with her pen, and has you sign for each. “She came herself,” says Mrs Grice. “She walked it. Four days. I said, you might have sent somebody.”
 
 She blots the last one.
 
@@ -279,7 +279,7 @@ She blots the last one.
 .plate none
 .page 33
 .set sleep 1 water +6
-Mrs Grice goes round with the bell at sundown, and the dead go out. Tonight she walks with them as far as the bench. She has brought out blankets. She does not say what for.
+Mrs Grice goes round with the bell at sundown, and the dead go out. Tonight she walks with them as far as the bench, and she has brought out blankets. She does not say what for.
 
 You sleep over the pepper. All night, whenever you wake, somebody is going down the ladder to take their turn on the floor, and somebody else is coming up it, holding one hand in the other to get it warm.
 .turn ON Get up

@@ -3,7 +3,7 @@
 .plate ha
 
 .page 01 I
-It is a bay, with everything in it but the water. There are steps down to it, and rings to tie up to. Along the top, where the tide used to stop, there is a row of houses, built from old doors, and boats, and half of a chapel.
+It is a bay, with everything in it but the water. There are steps down to it and rings to tie up to, and along the top, where the tide used to stop, stands a row of houses built from old doors, and boats, and half of a chapel.
 
 Sixty people live in them. They are selk. They were seals, for as long as there was anything to be a seal in.
 .turn 02
@@ -25,7 +25,7 @@ Then she gets to you.
 .turn 03
 
 .page 03
-?!p_selk She puts out a thumb, and stops it just short of the ink. “You were held very still for this,” she says. “Well. You are somebody’s.” And she pats your arm, and that is all there is to it. You could move in.
+?!p_selk She puts out a thumb and stops it just short of the ink. “You were held very still for this,” she says. “Well. You are somebody’s.” And she pats your arm, and that is all there is to it. You could move in.
 
 ?p_selk She does not look at your cheek at all. She looks at how you are standing. “Oh,” says the old woman, in quite another voice. “Oh, my dear. How long have you been stood up like that?”
 * She has got you by the sleeve. | 04 | if p_selk
@@ -36,7 +36,7 @@ Then she gets to you.
 .page 04
 You are put straight into the heap.
 
-They are having their rest, in the biggest of the houses, all on the floor, and nobody asks who you are. A leg moves over. There is a gap, and you are in it. There is a head on your shoulder, and your head is on somebody’s back. They all breathe at the same time, in, and out, like a thing coming up a beach.
+They are having their rest, in the biggest of the houses, all on the floor, and nobody asks who you are. A leg moves over, and there is a gap, and you are in it. There is a head on your shoulder, and your head is on somebody’s back, and they all breathe together, in, and out, like a thing coming up a beach.
 
 You are eleven years behind with this. You had not known what it was that you were behind with.
 
@@ -46,7 +46,7 @@ When you do get up, there is a place there the shape of you. Nobody moves into i
 
 .face senara Old Senara
 .page 05
-Hedra has stayed at the bottom of the steps. The old woman looks at the two black bars on each of her cheeks, and at the harpoon, and she begins to hum. It is one low note, and all along the houses people stop what they are doing.
+Hedra has stayed at the bottom of the steps. The old woman looks at the two black bars on each of her cheeks, and at the harpoon, and begins to hum. It is one low note, and all along the houses people stop what they are doing.
 
 “Nobody gave me these,” says Hedra.
 
@@ -59,9 +59,9 @@ She goes on until Hedra has stood the harpoon against the bottom step. “It wil
 .page 10 kind=hub
 ?!ha_night&!again Three people so far have asked you, very politely, what your coat is made of.
 
-?!ha_night&again Nobody here ever knocks. They stand outside your door, and hum, until you notice.
+?!ha_night&again Nobody here ever knocks. They stand outside your door and hum, until you notice.
 
-?ha_night&!skins_home&!again There are cart tracks from the wall to the road. People walk round them, and not over.
+?ha_night&!skins_home&!again There are cart tracks from the wall to the road, and people walk round them, and not over.
 
 ?ha_night&!skins_home&again Keir is sitting under the pegs, facing the door.
 
@@ -93,7 +93,7 @@ She pulls a knot tight.
 
 “It got up, and it went. It went by us like a mother on the stairs, when a child has called out. It was careful. It did not tread on anybody. But it never stopped to say where it was going.”
 
-She holds the net up to the light, and looks at you through it.
+She holds the net up to the light and looks at you through it.
 
 “You do not like to ask,” says Senara, “with a face like that.”
 .set asked_went 1
@@ -108,7 +108,7 @@ You ask her if it found them.
 
 Everybody has turned to look at the line, gray, and level, and all the way across.
 
-?!note_sea “Then that is the sea,” says Merrin. “Out there.”
+?!note_sea “Then that’s the sea,” says Merrin. “Out there.”
 
 ?!note_sea “Who did you think it was?” says old Senara.
 
@@ -122,13 +122,13 @@ Everybody has turned to look at the line, gray, and level, and all the way acros
 .page 15
 There is a boat lying in the bay, on the end of a rope. She belongs to Keir, who minds the big house.
 
-“She has lain on her left side for eleven years,” says Keir. “I painted the other one.”
+“She’s lain on her left side for eleven years,” says Keir. “I painted the other one.”
 
 It is the side with no paint on it that is on top.
 
-“I noticed on Tuesday,” says Keir. “It would take ten people, to turn her over. I have asked everybody. They were all here.”
+“I noticed on Tuesday,” says Keir. “It would take ten people, to turn her over. I’ve asked everybody. They were all here.”
 
-There is a foot of water in the bottom of her, and it is clean. He would like it if you took it, before anybody asks him about that.
+There is a foot of water in the bottom of her, and it is clean, and he would like it if you took it, before anybody asks him about that.
 .set ha_water 1 water +22 saw_damp 1
 .turn ON Fill the jars
 
@@ -140,17 +140,17 @@ The door does not belong to a house. It is lying across two barrels, and there i
 
 “My uncle,” says the boy.
 
-“Was he facing you, at the time?” says the man. He is forty or so, and very tired. He has a scallop shell on one side of his mask, over the ear.
+“Was he facing you, at the time?” says the man. He is forty or so, and very tired, with a scallop shell on one side of his mask, over the ear.
 
-?!t_bone He looks round at you, and chooses. “You have got steady hands,” he says. “You can hold the lamp.”
+?!t_bone He looks round at you, and chooses. “You’ve got steady hands,” he says. “You can hold the lamp.”
 
-?t_bone He looks round, and sees the mallet in your belt. “Oh, thank goodness,” he says. “You can hold the arm.”
+?t_bone He looks round and sees the mallet in your belt. “Oh, thank goodness,” he says. “You can hold the arm.”
 .set met_ruan 1
 .turn 21
 
 .plate none
 .page 21
-“What you want to watch,” says the man to the boy, “is soup. I was given mine in a saucer, and I thought, well, that is a very small sea. Which hand do you write with?”
+“What you want to watch,” says the man to the boy, “is soup. I was given mine in a saucer, and I thought, well, that’s a very small sea. Which hand do you write with?”
 
 “This one,” says the boy, and holds up his good arm, to show him. While he is holding that one up there is a sound like a drawer being shut.
 
@@ -165,13 +165,13 @@ The boy looks at the other arm. He had been going to cry, but it seems late to b
 .page 22
 “I was a very good swimmer,” says Ruan, when the last of them has gone. “I came ashore for a wedding, in Tolcarrow, and hung my skin on a drying line, for the one night. It was a nice line. It had a view.” He is folding a bandage, smaller and smaller. “Somebody took it in. I expect they thought it was going to rain.”
 
-That is fourteen years ago. A selk with no skin is a man, and stays one.
-* “We are from Tolcarrow.” | 23 | set re_ruan +1
+That is fourteen years ago. A selk with no skin is a man and stays one.
+* “We’re from Tolcarrow.” | 23 | set re_ruan +1
 * “Could you ever get another?” | 25
 * Leave him to his bandages. | ON
 
 .page 23
-“I know,” says Ruan. “It is how you say ‘door.’” He does not seem to mind. He has put the bandage down, though.
+“I know,” says Ruan. “It’s how you say ‘door.’” He does not seem to mind, though he has put the bandage down.
 
 “They were very good to me,” says Ruan. “They went round all the houses, asking. A woman came out, with a blue coat on, and stood there, and looked at me. I thought she was going to say something. Then somebody called her in.”
 
@@ -184,19 +184,19 @@ He looks up at you. You see him decide it does not matter now.
 .page 25
 “Another,” says Ruan.
 
-He does not seem to think it was rude. He seems to have wondered about it himself. He holds out one hand, and turns it over.
+He does not seem to think it was rude. He seems to have wondered about it himself, and he holds out one hand and turns it over.
 
-“It is not a coat,” he says. “It would be like asking somebody if they could find you another year.”
+“It’s not a coat,” he says. “It’d be like asking somebody if they could find you another year.”
 .turn 24
 
 .page 24
 ?!ha_night Ruan is always just about to sit down.
 
-?ha_night&!left_ruan Ruan has got his bag on the end of the door. He keeps on taking things out of it, and putting them back in another order.
+?ha_night&!left_ruan Ruan has got his bag on the end of the door and keeps on taking things out of it, and putting them back in another order.
 
 ?left_ruan&!skins_home “How are your feet?” says Ruan. His bag is behind the door, where it was.
 
-?left_ruan&skins_home “I have not got one to hang up,” says Ruan. He says it so that you need not wonder how to.
+?left_ruan&skins_home “I haven’t got one to hang up,” says Ruan. He says it so that you need not wonder how to.
 * Have him look at everybody. | 26 | if !ruan_mended | set ruan_mended 1 life +30 bag_bandage +1
 * “Is there still room in that bag?” | 58 | if left_ruan | set join_ruan 1 left_ruan 0
 * Ask about a word. | ask:ruan
@@ -204,17 +204,17 @@ He does not seem to think it was rude. He seems to have wondered about it himsel
 
 .page 26
 He does it with his eyes shut, by feel. He tells Merrin that she sleeps on her left side.
-?!p_oak He finds something that was out in you, and puts it back in, while he is asking you about soup.
+?!p_oak He finds something that was out in you and puts it back in, while he is asking you about soup.
 ?p_oak He knocks on you, twice, and listens. “That was a branch,” says Ruan, about your elbow. “It still thinks so.”
 
 When it is Hedra’s turn, she is not there. She has gone to see to something on the bottom step.
 
-“She stands very well,” says Ruan. He is looking at the end of his needle. “She has thrown something heavy, with that arm, a great many times.”
+“She stands very well,” says Ruan, looking at the end of his needle. “She’s thrown something heavy, with that arm, a great many times.”
 .turn 24
 
 .plate none
 .page 30
-There is one room in the big house, and there are no beds. All along one wall there are pegs. There is a peg for everybody, sixty of them, with a name over each, done in wool.
+The big house is one room, with no beds in it. Along one wall are the pegs, sixty of them, one for everybody, with a name over each, done in wool.
 
 They are for the skins. A selk who has one could go back into the sea tomorrow, if there was a sea, and be a seal. A selk who has lost it could not.
 
@@ -230,25 +230,25 @@ They are for the skins. A selk who has one could go back into the sea tomorrow, 
 
 .face keir Keir
 .page 31
-?!again Keir dusts the pegs every day. He does the empty ones as well.
+?!again Keir dusts the pegs every day, and does the empty ones as well.
 
-?!again “It was one at a time,” says Keir. “You would hang it out, on the old coast, and go in to your tea. And when you came back there would be two clothes pegs on the grass. Then the water went, and they came here for them, at night.” He does another peg. “I think that is worse. We are all in here, you see. We are asleep.”
+?!again “It was one at a time,” says Keir. “You’d hang it out, on the old coast, and go in to your tea. And when you came back there’d be two clothes pegs on the grass. Then the water went, and they came here for them, at night.” He does another peg. “I think that’s worse. We’re all in here, you see. We’re asleep.”
 
 ?again Keir has got as far as the letter M.
-* “There are some on the wall outside, as well.” | 32 | if !knows_out | check wits notice 12 33
+* “There’s some on the wall outside, as well.” | 32 | if !knows_out | check wits notice 12 33
 * Ask about a word. | ask:keir
 * Leave him to it. | 30
 
 .page 32
 “Those are airing,” says Keir.
 
-You do not say anything. He looks to see who is near, and puts down his duster.
+You do not say anything. He looks to see who is near and puts down his duster.
 
-“I hang them all up in here,” says Keir, very low. “I count. And in the morning there is one on the outside, on a nail, next to the road. It is never the same one.” He looks at the names. “I thought it was children. But children would laugh.”
+“I hang them all up in here,” says Keir, very low. “I count. And in the morning there’s one on the outside, on a nail, next to the road. It’s never the same one.” He looks at the names. “I thought it was children. But children would laugh.”
 
-It is where anybody could take it. That must be why it is there.
+It is where anybody could take it, and that must be why it is there.
 
-“I bring it in again,” says Keir. “I have not said so. I would not know what I was saying.”
+“I bring it in again,” says Keir. “I haven’t said so. I wouldn’t know what I was saying.”
 .set knows_out 1
 .turn 30
 
@@ -264,11 +264,11 @@ He dusts the same peg twice.
 .page 34
 The baker gives you a loaf, and does not let go of it.
 
-“You get about,” she says. “If you should ever come across one. A gray one. It has a notch in it, on the left.” She looks behind her. “I would not be in any hurry for it.”
+“You get about,” she says. “If you should ever come across one. A gray one. It’s got a notch in it, on the left.” She looks behind her. “I wouldn’t be in any hurry for it.”
 
 You ask her how long ago it went.
 
-“Four years,” says the baker. “I had hung it on the wrong side of the wall. I am so careless.” She has looked behind her again. “I have a shop now, with my name on it. You cannot make pastry in the sea.”
+“Four years,” says the baker. “I’d hung it on the wrong side of the wall. I’m so careless.” She has looked behind her again. “I’ve got a shop now, with my name on it. You can’t make pastry in the sea.”
 
 Then she lets go of the loaf.
 .set asked_notch 1 knows_out 1 life +4
@@ -276,11 +276,11 @@ Then she lets go of the loaf.
 
 .face cam Cam
 .page 36
-A boy is lying on his front, along a bench, in his skin, with his arms by his sides. He is holding his breath. A very small girl sits on the floor, and counts.
+A boy is lying on his front, along a bench, in his skin, with his arms by his sides, holding his breath. A very small girl sits on the floor and counts.
 
 “A hundred and nineteen,” she says. “A hundred and twenty.” It all comes out of him at once.
 
-“How was that?” says Cam. He is thirteen. He was two when the water went. His skin is brown, with a white patch at the neck, and has grown as he did.
+“How was that?” says Cam. He is thirteen, and was two when the water went. His skin is brown, with a white patch at the neck, and has grown as he did.
 
 “Your feet want to be closer together,” says Jory. “I had a good look at mine, on the way down.”
 
@@ -289,13 +289,13 @@ Cam puts his feet together.
 .turn 37
 
 .page 37
-“What is it like?” says Cam. He has asked everybody here, and they always tell him about the fish.
+“What’s it like?” says Cam. He has asked everybody here, and they always tell him about the fish.
 
-?p_selk You open your mouth, and you find you would only tell him about the fish. “It is the only place where nobody is standing up,” you say.
+?p_selk You open your mouth, and you find you would only tell him about the fish. “It’s the only place where nobody’s standing up,” you say.
 
-?!p_selk Jory has a think about it. “It is like being carried up to bed, when you are little,” he says. “You are not asleep. You only let them think so.”
+?!p_selk Jory has a think about it. “It’s like being carried up to bed, when you’re little,” he says. “You’re not asleep. You only let them think so.”
 
-Cam lies down again. He puts his chin on the edge of the bench, and looks straight in front of him, at the wall.
+Cam lies down again, puts his chin on the edge of the bench, and looks straight in front of him, at the wall.
 
 “Count,” says Cam, to the very small girl.
 * Ask about a word, between breaths. | ask:cam
@@ -306,16 +306,16 @@ Cam lies down again. He puts his chin on the edge of the bench, and looks straig
 .set till 18
 You stay. Nobody asks you to, and nobody seems surprised.
 
-There is supper. Everybody brings something, and puts it down in the middle, and then they all look to see if you have got enough.
+There is supper. Everybody brings something and puts it down in the middle, and then they all look to see if you have got enough.
 
-When the sun is nearly down they go to the top of the steps, and stand there in a row, leaning on one another, and look at the line. They do not say anything about it. Senara has one hand on the top of a boy’s head. It might be only to rest it.
+When the sun is nearly down they go to the top of the steps, and stand there in a row, leaning on one another, and look at the line, and say nothing about it. Senara has one hand on the top of a boy’s head. It might be only to rest it.
 .turn ON
 
 .page 40
 .set till 21
 Nobody at the Haul Out has a bed. When it is dark they all lie down in one heap, sixty of them, in the middle of the floor. They used to do it on rocks.
 
-They tell you where to put your knees. Merrin says she will be quite all right by the door. In an hour she has somebody’s grandmother across her, and is snoring.
+They tell you where to put your knees. Merrin says she will be quite all right by the door, and in an hour she has somebody’s grandmother across her, and is snoring.
 
 ?met_ruan There is a fire outside, and two people are not sitting at it. Hedra is on the bottom step, minding the harpoon. Ruan is on his door. They have their backs to each other, and it burns away nicely in between.
 
@@ -323,18 +323,18 @@ They tell you where to put your knees. Merrin says she will be quite all right b
 .turn 41 Go to sleep
 
 .page 41
-You wake up, and it is four in the morning. Somebody is crying.
+You wake up. It is four in the morning, and somebody is crying.
 
-It is outside, and a good way off, down where the bay ends. It is not loud. It has the sound of a thing that is done every day.
+It is outside, and a good way off, down where the bay ends. It is not loud, and it has the sound of a thing that is done every day.
 
 Nobody in the heap has moved.
 
-“It is only the widow,” says a voice, near your knee. “She stops at half past.”
+“It’s only the widow,” says a voice, near your knee. “She stops at half past.”
 .turn 42 Get up, and go and see
 
 .plate ha2
 .page 42
-There are two people at the edge, where the stones stop. One of them is crying, with her face to the line. The other is sitting next to her, and not doing anything. They are being so careful not to do anything that you can see it from here.
+There are two people at the edge, where the stones stop. One of them is crying, with her face to the line. The other is sitting next to her, not doing anything, and being so careful not to do anything that you can see it from here.
 
 You know the coat.
 .turn 43
@@ -345,13 +345,13 @@ Her husband was in the water on the night it went, and it took him along. It did
 
 She stops for breath. Then she puts both hands round her mouth.
 
-“Old Marrable,” she calls. “Come in. It is late, and it is dark.”
+“Old Marrable,” she calls. “Come in. It’s late, and it’s dark.”
 
 That is all of his name at once. You can hear that she kept it for when she was cross.
 
-A long way under your feet something turns over. It is very long, and it takes its time. The stones click, all down the beach, and are quiet.
+A long way under your feet something turns over. It is very long, and takes its time about it. The stones click, all down the beach, and are quiet.
 
-At half past four the widow blows her nose, and goes up to bed.
+At half past four the widow blows her nose and goes up to bed.
 .set heard_marrable 1
 .turn 44
 
@@ -361,14 +361,14 @@ They have cut a mouth in their mask since you last saw them. It is very neat, an
 
 “I do not know what I ought to do,” says the stranger, when she has gone. “I sat with her last night as well, and I am not getting any better at it.”
 
-They hold out their hands, and look into both of them.
+They hold out their hands and look into both of them.
 
 “When people are crying,” says the stranger, “do you say something?”
 
 The stranger will believe you.
-* “Yes. You say you are sorry.” | 45 | set sq_cry 1
+* “Yes. You say you’re sorry.” | 45 | set sq_cry 1
 * “No. You stay there.” | 46 | set sq_cry 2
-* “You ask them what they would like.” | 47 | set sq_cry 3
+* “You ask them what they’d like.” | 47 | set sq_cry 3
 
 .page 45
 “I am sorry,” says the stranger, to find out how it goes.
@@ -381,19 +381,19 @@ By the time they get to the last window they have it exactly right. It is just h
 .page 46
 “Only that?” says the stranger. “I thought that was the part you did first, before the part where you do something.”
 
-They go back, and sit down in the same place, on the cold stones. There is nobody there now. They stay there.
+They go back and sit down in the same place, on the cold stones, though there is nobody there now.
 
 When you look round, from the top of the beach, they have not moved. They have left enough room beside them for one person.
 .turn 48
 
 .page 47
-“Can you do that?” says the stranger, and they are off up the beach, at a run. You hear them knock. You hear a window. It is quite a short talk.
+“Can you do that?” says the stranger, and they are off up the beach, at a run. You hear them knock, and you hear a window. It is quite a short talk.
 
 They come back more slowly.
 
 “She would like him to take his boots off before he comes in,” says the stranger. “She has been meaning to tell him. Who do I give it to?”
 
-You do not know. They think about that. Then they turn to face the line, and put their hands round their mouth, and tell it, very politely, about the boots.
+You do not know. They think about that. Then they turn to face the line, put their hands round their mouth, and tell it, very politely, about the boots.
 .turn 48
 
 .plate none
@@ -404,7 +404,7 @@ There is a cart by the wall of the big house, with sacking round the wheels. A s
 
 There are three skins on the outside of the wall tonight, airing. Two men have hold of the first of them by the shoulders, one at each end.
 
-“Mind the fold,” one of them is whispering. “He says we are to mind the fold.”
+“Mind the fold,” one of them is whispering. “He says we’re to mind the fold.”
 .set ha_took 0
 .lesson They want the skins, and not you. Whoever has one makes for the cart. Hit him, or bark at him, and he drops it. Keep fire away from them.
 * Bark. | 49 | check voice menace 13 50 | help p_selk
@@ -413,7 +413,7 @@ There are three skins on the outside of the wall tonight, airing. Two men have h
 .page 49
 You had not planned what sort of bark. It goes right along the shore.
 
-There is a silence. Then, inside the big house, sixty people bark back. They are all asleep. They do it together, one great, deep, sleepy bark, and the wall shakes, and every skin on it jumps on its nail.
+There is a silence. Then, inside the big house, sixty people bark back. They do it together, asleep, one great, deep bark. The wall shakes, and every skin on it jumps on its nail.
 
 One of the men runs into the other. They do not go back for the cart. They do not go back for a boot, either.
 
@@ -430,23 +430,23 @@ It comes out as a cough, with something at the end of it.
 .turn fight:pegs Run at them
 
 .page 51
-The cart is still there, with its sacking on, and nobody to go with it. Keir has come out, in his nightshirt. He looks at what is lying on the ground.
+The cart is still there, with its sacking on, and nobody to go with it. Keir has come out, in his nightshirt, and is looking at what is lying on the ground.
 
 “They were only from up the coast,” says Keir. “I bought a kettle from one of them.”
 
-He goes in to get something to put over them. He stands in front of the pegs, with sixty names on them, and cannot find anything he could use.
+He goes in to get something to put over them and stands in front of the pegs, with sixty names on them, and cannot find anything he could use.
 .set fought_pegs 1
 .turn 55 Count the pegs
 
 .page 52
 They have run for it, without the cart. You can hear them, for a good while, telling each other to mind something.
 
-All of the Haul Out is up by now. They have come out as they were, and they are standing in a crowd, very close together. The nearest of them leans on you a little. It is not that she is faint. It is only what they do.
+All of the Haul Out is up by now. They have come out as they were, and are standing in a crowd, very close together. The nearest of them leans on you a little. It is not that she is faint. It is only what they do.
 .set talked_pegs 1
 .turn 55 Count the pegs
 
 .page 53
-You are lying on something soft. It is most of the Haul Out. They have come out, and found you, and lain down round you to keep you warm until you woke. Somebody’s chin is on your boots.
+You are lying on something soft, and it is most of the Haul Out. They have come out, and found you, and lain down round you to keep you warm until you woke. Somebody’s chin is on your boots.
 
 The cart has gone, and what was on the wall has gone with it.
 
@@ -460,7 +460,9 @@ Keir counts them twice. Three pegs are empty that had something on them last nig
 ?ha_took>0&ha_took<2 There is one more gone, off the wall outside.
 ?ha_took>1 There are {took} more gone, off the wall outside.
 
-Cam is standing under his own name. He has got both hands flat on the wall, on either side of the peg. He is not crying. He is having a good look at the peg.
+?met_cam Cam is standing under his own name, with both hands flat on the wall, on either side of the peg. He is not crying. He is having a good look at the peg.
+
+?!met_cam A boy of thirteen is standing under his own name, which is Cam, with both hands flat on the wall, on either side of the peg. He is not crying. He is having a good look at the peg.
 .set ha_night 1 sleep 1 till 8 water +6
 .turn 56
 
@@ -470,28 +472,28 @@ The cart has left tracks, as plain as print. They go east.
 
 “We do not go after things,” says Senara. “We wait for them to come in. It has always worked.”
 
-She hears what she has said. She looks at the tracks, and at the pegs, and at Cam. She starts to hum, and it is the low one, that means no. But there is nobody there who has asked her for anything.
+She hears what she has said. She looks at the tracks, and at the pegs, and at Cam, and then she starts to hum, the low one, that means no. But there is nobody there who has asked her for anything.
 .turn 57
 
 .face ruan Ruan
 .page 57
 ?met_ruan “I was wondering,” says Ruan, “if you had room for another.”
 
-?!met_ruan It is the man who sets their bones, on a door laid over two barrels. His name is Ruan. He lost his own skin fourteen years ago. “I was wondering,” he says, “if you had room for another.”
+?!met_ruan It is the man who sets their bones, on a door laid over two barrels. His name is Ruan, and he lost his own skin fourteen years ago. “I was wondering,” he says, “if you had room for another.”
 
-He might be asking you for the loan of a ladder. His bag is already packed. There is dust on the strap.
+He might be asking you for the loan of a ladder. His bag is already packed, and there is dust on the strap.
 
-“It is only to where the tracks go,” says Ruan. “I am not fast. But I can carry things, and I can put them back, if they come off.”
+“It’s only to where the tracks go,” says Ruan. “I’m not fast. But I can carry things, and I can put them back, if they come off.”
 .set met_ruan 1 know_gully 1
-* “We would be glad of you.” | 58 | set join_ruan 1 re_ruan +1
-* “It will not be safe.” | 59
+* “We’d be glad of you.” | 58 | set join_ruan 1 re_ruan +1
+* “It won’t be safe.” | 59
 * “Not this time.” | 60 | set left_ruan 1
 
 .page 59
-“No,” says Ruan. “I did think of that. It is what the bag is for.”
+“No,” says Ruan. “I did think of that. It’s what the bag’s for.”
 
 He waits. He is so used to waiting while people make up their minds that he has got out a bandage, and is rolling it.
-* “Then we would be glad of you.” | 58 | set join_ruan 1 re_ruan +1
+* “Then we’d be glad of you.” | 58 | set join_ruan 1 re_ruan +1
 * “Not this time.” | 60 | set left_ruan 1
 
 .plate none
@@ -500,30 +502,30 @@ He has brought his own water. So has Jory, says Jory, in a manner of speaking. Y
 
 Ruan walks along beside you, past the houses, moving his lips. He is counting.
 
-At the last house he stops, and puts his hand flat on the wall. He has not been past it since it was built.
+At the last house he stops and puts his hand flat on the wall. He has not been past it since it was built.
 
 Then he takes his hand away, one finger at a time.
 
 “One,” says Ruan, and he walks out past the end of the wall, and starts again from there.
 
-Hedra has crossed to the other side of the road. She does not say a word for a mile.
+Hedra has crossed to the other side of the road, and does not say a word for a mile.
 .set ha_done 1 note_ruan 1
 * Look at the chart. | chart
 * Go back in, for something. | ON
 
 .face ruan Ruan
 .page 60
-“No, no,” says Ruan, at once. “Of course not. You have quite enough to carry.”
+“No, no,” says Ruan, at once. “Of course not. You’ve got quite enough to carry.”
 
-He puts the bag down behind his door, just where it was before. He does not unpack it.
+He puts the bag down behind his door, just where it was before, and does not unpack it.
 
-“You go along the tracks until you smell soap,” says Ruan. “I have been told that you smell soap.”
+“You go along the tracks until you smell soap,” says Ruan. “I’ve been told that you smell soap.”
 .set ha_done 1
 .turn ON
 
 .plate ha
 .page 61
-You bring the cart in, along the top of the bay, and nobody says anything. They come out of all the houses. They stand in the road, in a crowd, very close together.
+You bring the cart in, along the top of the bay, and nobody says anything. They come out of all the houses and stand in the road, in a crowd, very close together.
 
 Keir has the list. He reads out a name, and somebody comes up, and he puts it into their arms.
 .turn 62
@@ -531,21 +533,21 @@ Keir has the list. He reads out a name, and somebody comes up, and he puts it in
 .plate none
 .page 62
 ?skins>9 It takes the whole morning. There are {skins} of them, and every one is held up, and smelled, and passed from hand to hand to be made sure of.
-?skins<10 There are nine. He reads out all of the other names as well, and leaves a gap after each.
+?skins<10 There are nine. He reads out all of the other names as well and leaves a gap after each.
 
 You had expected clapping, and there is clapping. But not everybody does. Some of them come up, and say thank you, and go and stand at the back, with it over one arm, like people who are minding a coat for a friend.
-?notch_left “It was not there?” says the baker, very loudly. “Well, that is a pity.” She sells out by noon, and gives everybody the wrong change.
+?notch_left “It wasn’t there?” says the baker, very loudly. “Well, that’s a pity.” She sells out by noon, and gives everybody the wrong change.
 ?!notch_left&asked_notch&skins>9 The baker takes hers in both hands. She looks at the notch, and at you, and says it was very good of you to go to the trouble.
 .turn 67
 
 .page 67
 The last one is small, and brown, with a white patch at the neck. Keir does not get as far as the name.
 
-Cam has it on before he is out of the crowd. He does not say thank you. He goes straight down the beach, past the boat, to where the stones stop, and lies down there on his front, with his feet together and his chin up. He is facing the line.
+Cam has it on before he is out of the crowd, and does not say thank you. He goes straight down the beach, past the boat, to where the stones stop, and lies down there on his front, facing the line, with his feet together and his chin up.
 
 “What are you doing?” Merrin calls to him.
 
-“I am letting it see me,” says Cam.
+“I’m letting it see me,” says Cam.
 .set cam_home 1
 .turn 63
 
@@ -556,9 +558,9 @@ Cam has it on before he is out of the crowd. He does not say thank you. He goes 
 It is the first time you have heard her say something she did not want to say, and not hum.
 
 “Each of them thinks it is only them,” says Senara. “I ought to have asked, eleven years ago. If I ask them now, they will have to say it in front of everybody. If I do not, they will go back in, because the rest do.”
-* “Ask them. It is not a thing to be alone with.” | 64 | set ha_end 1
-* “Put some nails in the outside wall, and do not count.” | 65 | set ha_end 2
-* “They will be glad, once they are in.” | 66 | set ha_end 3
+* “Ask them. It’s not a thing to be alone with.” | 64 | set ha_end 1
+* “Put some nails in the outside wall, and don’t count.” | 65 | set ha_end 2
+* “They’ll be glad, once they’re in.” | 66 | set ha_end 3
 
 .plate none
 .page 64
@@ -566,9 +568,9 @@ She asks. You can hear the wool moving on the pegs.
 
 Then the baker puts her hand up, looking at the ground. After her there is a man who teaches the fiddle, and a mother with four small ones. In the end there are nineteen. Not one of them has looked at another.
 
-“But who is going to have your fish?” says somebody, to the baker.
+“But who’s going to have your fish?” says somebody, to the baker.
 
-It is Cam. He really wants to know. Somebody laughs, and then they all do, and nineteen people sit down in the road, just where they are, as if they had been on their feet for eleven years.
+It is Cam, and he really wants to know. Somebody laughs, and then they all do, and nineteen people sit down in the road, just where they are, as if they had been on their feet for eleven years.
 .turn 68
 
 .page 65
@@ -576,7 +578,7 @@ Keir knocks the nails in that same evening, along the outside wall. He says they
 
 In the morning there is a skin on every one.
 
-He goes by them with his duster over his shoulder. He is whistling, and he is looking at the sky, with great attention, the whole way along.
+He goes by them with his duster over his shoulder, whistling, and looking at the sky, with great attention, the whole way along.
 .set till 19
 .turn 68
 
@@ -585,12 +587,12 @@ He goes by them with his duster over his shoulder. He is whistling, and he is lo
 
 She looks at the ones at the back. One of them has put hers down, over the end of the cart, and is holding her own elbows.
 
-Senara begins to hum. It is the low one, that means no. It goes along the road, from one to the next. After a while you cannot tell which of them started it, or who it is that they are saying it to.
+Senara begins to hum. It is the low one, that means no, and it goes along the road, from one to the next. After a while you cannot tell which of them started it, or who it is that they are saying it to.
 .turn 68
 
 .page 68
-They have nothing to give you, so they give you water. Everybody brings a cup of it, and they stand in a line, and pour it into your jar one after another, sixty cups. It takes an hour. You cannot very well tell them it is running over.
-?with_ruan Ruan has gone along the wall, to look at the pegs. His name is there. The wool has been mended. There is nothing on it, and somebody has dusted it. He stands there with his hands in his pockets, and then he comes back, and asks who is carrying the jar.
+They have nothing to give you, so they give you water. Everybody brings a cup of it, and they stand in a line and pour it into your jar one after another, sixty cups. It takes an hour. You cannot very well tell them it is running over.
+?with_ruan Ruan has gone along the wall, to look at the pegs. His name is there. The wool has been mended, and there is nothing on it, and somebody has dusted it. He stands there with his hands in his pockets, and then he comes back and asks who is carrying the jar.
 .set skins_home 1 water +30 bag_bandage +1 note_skins 1
 .turn ON
 
@@ -598,6 +600,6 @@ They have nothing to give you, so they give you water. Everybody brings a cup of
 .set sleep 1 water +6
 There is room in the heap. There always is.
 
-At four you hear her go down to the edge. She calls him in, only by his short name now, the one that everybody uses. At half past she comes up again.
+At four you hear her go down to the edge and call him in, only by his short name now, the one that everybody uses. At half past she comes up again.
 ?skins_home There is a second voice, for a bit, talking quite low. It is the boy’s. He is telling her about his feet.
 .turn ON Get up

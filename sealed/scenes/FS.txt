@@ -3,11 +3,11 @@
 .plate sow
 
 .page 01 F
-Farther Sow used to be an island. Now it is a rock with a lighthouse on it, sixty feet above anything that could possibly run into it. There is a ladder, let down over the edge. Beside it hangs a boat, on its mooring, in the air. Somebody has kept it painted.
+Farther Sow used to be an island. Now it is a rock with a lighthouse on it, sixty feet above anything that could possibly run into it. There is a ladder, let down over the edge, and beside it hangs a boat, on its mooring, in the air, turning a little one way and then a little back. Somebody has kept it painted.
 .turn 35 Look up
 
 .page 35
-Up at the top a person is leaning out over the rail, and cleaning the outside of the glass.
+Up at the top a person is leaning out over the rail with a cloth, cleaning the outside of the glass in small circles, from the middle to the edge.
 
 Nobody can have got up there to make it dirty. She does the whole of it, all the same, and then she breathes on one place, and does that again.
 
@@ -16,7 +16,7 @@ Nobody can have got up there to make it dirty. She does the whole of it, all the
 
 .face merrinup Merrin Lisk
 .page 02
-“You are the first since April,” says Merrin Lisk, “and that was a man who wanted Nearer Sow, and had walked straight past it.”
+“You’re the first since April,” says Merrin Lisk, “and that was a man who wanted Nearer Sow, and had walked straight past it.”
 
 She is twenty seven, and has oil to the elbows, and a kettle on. She has eight cups, and six of them have never had anything in them. You can tell when she gets to the new ones, by how she holds them.
 
@@ -25,11 +25,11 @@ She asks about the ladder. She asks about the weather, which there is none of. S
 
 .face merrin Merrin Lisk
 .page 03
-“You have come from Tolcarrow,” says Merrin.
+“You’ve come from Tolcarrow,” says Merrin.
 
-She sets down the kettle, and puts its lid straight. “Did you see it?” she says. “From there. At night. Could you see the light?”
+She sets down the kettle and puts its lid straight. “Did you see it?” she says. “From there. At night. Could you see the light?”
 
-You could not. The point is in the way. Nobody in Tolcarrow has ever seen it, not on any night in eleven years.
+You could not. The point is in the way, and nobody in Tolcarrow has ever seen it, not on any night in eleven years.
 
 She has got hold of the edge of the table, as you hold a rail.
 * “Yes. Every night.” | 04 | set lied_merrin 1 re_merrin -1
@@ -42,14 +42,14 @@ She has got hold of the edge of the table, as you hold a rail.
 
 You say it is white.
 
-“It is red on that side,” says Merrin. “It is so that they know to keep off.” She lets go of the table, and turns the kettle round so that the spout points the other way. “People are very kind,” she says. It is just how you would say the walls are very damp.
+“It’s red on that side,” says Merrin. “It’s so that they know to keep off.” She lets go of the table, and turns the kettle round so that the spout points the other way. “People are very kind,” she says, just as you would say the walls are very damp.
 .turn 07
 
 .face merrinup Merrin Lisk
 .page 05
 “No,” says Merrin, and breathes out.
 
-“I worked that out,” she says. “It was the second winter. I did it with a ruler.” She lets go of the table, one finger after another. “I wanted to hear how it would sound if somebody said it.” She puts a finger to the side of her mask. “It is not so bad. It was a lot louder in here.”
+“I worked that out,” she says. “It was the second winter. I did it with a ruler.” She lets go of the table, one finger after another. “I wanted to hear how it would sound if somebody said it.” She puts a finger to the side of her mask. “It’s not so bad. It was a lot louder in here.”
 
 She gives you the first biscuit out of a new tin.
 .turn 07
@@ -58,7 +58,7 @@ She gives you the first biscuit out of a new tin.
 .page 06
 “Well,” says Merrin, “I never looked at you, either.”
 
-She lets go of the table. She seems to find that fair. She thinks for a moment, and then she goes and gets the good biscuits out from behind the bad ones.
+She lets go of the table and seems to find that fair. She thinks for a moment, and then she goes and gets the good biscuits out from behind the bad ones.
 .turn 07
 
 .face jory Jory Pask
@@ -67,26 +67,26 @@ She lets go of the table. She seems to find that fair. She thinks for a moment, 
 
 He has been standing by the door, on a cloth she put down for him. There are limpets on his mask that were not there this morning.
 
-“I came home by it,” he says. “It is all one color, where we are, and you cannot tell which way you are facing. And then there was... You know when you have been sent to bed, and they leave the door open at the top of the stairs?” He looks up at the lamp. “We all do.”
+“I came home by it,” he says. “It’s all one color, where we are, and you can’t tell which way you’re facing. And then there was... You know when you’ve been sent to bed, and they leave the door open at the top of the stairs?” He looks up at the lamp. “We all do.”
 
 Merrin was going to fill his cup. She puts the kettle down, carefully, on nothing.
 .turn 08
 
 .face merrindown Merrin Lisk
 .page 08
-It takes a while to find all of the water and get it back into something. Everybody helps. Nobody mentions that it was not on the table.
+It takes a while to find all of the water and get it back into something. Everybody helps, and nobody mentions that it was not on the table.
 
 “How many of you?” says Merrin, from the floor, when there is no more floor left to wipe.
 
-“A good many,” says Jory. “I did not count. I am sorry. I did not know you would want to know.”
+“A good many,” says Jory. “I didn’t count. I’m sorry. I didn’t know you’d want to know.”
 
-“My father used to say it was not for the ships,” says Merrin, and wrings the cloth out into the jar.
+“My father used to say it wasn’t for the ships,” says Merrin, and wrings the cloth out into the jar.
 .set lamp_true 1 re_merrin +1
 .turn 09
 
 .face merrin Merrin Lisk
 .page 09
-Merrin has found everybody somewhere to sit. It has taken some doing, because there is one chair.
+Merrin has found everybody somewhere to sit, which has taken some doing, because there is one chair.
 
 ?!late&!again The light through the big glass goes across the floor, a little at a time. She keeps an eye on where it has got to.
 ?!late&again The light has got as far as the leg of the chair.
@@ -104,12 +104,12 @@ Merrin has found everybody somewhere to sit. It has taken some doing, because th
 
 “Boat by, ten past nine. One lamp. Wind none. Boat home again, twenty to eleven. The one in the stern sat up very straight, and never moved. I thought, that is brave.”
 
-“Tide out, 5.14,” says the next line, and then, in different ink, “Tide still going out.” After that there is one word for each night. It is “Lit.” It goes on for a hundred and thirty pages.
+“Tide out, 5.14,” says the next line, and then, in different ink, “Tide still going out.” After that there is one word for each night, and the word is “Lit,” and it goes on for a hundred and thirty pages.
 .set read_log 1 note_log 1
 .turn 13 Turn back to the ribbon
 
 .page 13
-“I waved,” says Merrin. She is reading it over your shoulder. “I always used to wave. You are not supposed to. And they mostly did not see, or they had other things to think about. But some of them put a hand up.” She puts her finger on the line. “That one was looking right at me, and never moved a hand. I have thought about it since. I hope I did not make it worse.”
+“I waved,” says Merrin, who is reading it over your shoulder. “I always used to wave. You’re not supposed to. And they mostly didn’t see, or they had other things to think about. But some of them put a hand up.” She puts her finger on the line. “That one was looking right at me, and never moved a hand. I’ve thought about it since. I hope I didn’t make it worse.”
 
 She shuts the book, with the ribbon in it.
 .turn 09
@@ -118,9 +118,9 @@ She shuts the book, with the ribbon in it.
 .page 11
 “He went down the ladder to see,” says Merrin. “It was the first morning. He said ten minutes.” She looks out through the glass, to where there is nothing, all the way to the edge. “He had his slippers on.”
 
-It is a good, bright glass. You can see the whole of the floor from up here. If a man in slippers had been coming back across it, at any time, on any day, she would have seen him while he was still an hour away.
+It is a good, bright glass, and you can see the whole of the floor from up here. If a man in slippers had been coming back across it, at any time, on any day, she would have seen him while he was still an hour away.
 
-“So I leave it on for him,” says Merrin. “I do not expect him. I leave it on.”
+“So I leave it on for him,” says Merrin. “I don’t expect him. I leave it on.”
 .set asked_father 1
 .turn 09
 
@@ -130,48 +130,48 @@ It is a good, bright glass. You can see the whole of the floor from up here. If 
 
 The glass is eight feet high and cold all night, and just before morning it runs. There is a gutter round the foot of it, and a row of jars, with dates on. She is three weeks behind.
 
-“I used to get half a jar,” she says. “Lately it is one and a half. I thought I had got better at it.” She fills up yours.
+“I used to get half a jar,” she says. “Lately it’s one and a half. I thought I’d got better at it.” She fills up yours.
 .set dew 1 water +14 saw_damp 1
 .lesson There is always more water somewhere. Places tell you, and so do people, if you ask them how they manage.
 .turn 09
 
 .plate lantern
 .page 14 I
-It takes a quarter of an hour. She trims the wick, and winds the weight that turns the glass. Then she lights a taper, and says something to it, too low to hear.
+It takes a quarter of an hour. She trims the wick and winds the weight that turns the glass, and then she lights a taper, and says something to it, too low to hear.
 
-The light goes out over the salt, and round. It does not find anything. It goes round again.
+The light goes out over the salt, and round, without finding anything, and goes round again.
 
-“That is it,” says Merrin. “That is what I do.”
+“That’s it,” says Merrin. “That’s what I do.”
 .turn 15 Watch it go round
 
 .page 15
-On the ninth time round there is something. There are three small lights out there, low down, and they are coming this way in a line.
+On the ninth time round there is something. There are three small lights out there, low down, coming this way in a line.
 
-“Oh,” says Merrin. “It is tonight.” She takes off her apron and folds it. “They did write,” she says. “They wrote three times. They were very polite letters.”
+“Oh,” says Merrin. “It’s tonight.” She takes off her apron and folds it. “They did write,” she says. “They wrote three times. They were very polite letters.”
 
 “Who did?” says Jory.
 
-“Wreckers,” says Hedra. She spits over the rail, and watches it go all the way down. “What is it they want?”
+“Wreckers,” says Hedra, and spits over the rail, and watches it go all the way down. “What is it they want?”
 
 Merrin looks up. The glass goes round over all your heads, eight feet high, and worth more than Tolcarrow.
 .turn 16
 
 .page 16
-The one in front has a lantern on a pole. People call that sort of man a linkman. He goes ahead, and shows the others where to tread. Behind him are two more, with a cart full of straw.
+The one in front has a lantern on a pole. People call that sort of man a linkman, and he goes ahead and shows the others where to tread. Behind him are two more, with a cart full of straw.
 
-“It is about the glass, Miss Lisk,” calls the Linkman. “We did say.”
+“It’s about the glass, Miss Lisk,” calls the Linkman. “We did say.”
 
 “And I did say no,” says Merrin, higher than she would like.
 .turn 38
 
 .plate none
 .page 38
-“But there are no ships, miss.” He looks round at the whole of the sea floor, as if he might have missed one. “There is nobody that light is for.”
+“But there are no ships, miss.” He looks round at the whole of the sea floor, as if he might have missed one. “There’s nobody that light is for.”
 
-Merrin has got hold of the rail with both hands. Behind you Hedra is counting them, and the cart, and the rungs of the ladder.
-* “She has said no. Go home.” | 17 | check nerve menace 13 18 | help hedra
+Merrin has got hold of the rail with both hands. Behind you Hedra is counting the men, and the cart, and the rungs of the ladder.
+* “She’s said no. Go home.” | 17 | check nerve menace 13 18 | help hedra
 * “Who is it that wants to buy it?” | 19 | check wits notice 11 20
-* “Jory. Tell them who it is for.” | 21 | if lamp_true
+* “Jory. Tell them who it’s for.” | 21 | if lamp_true
 * Go down there, and stop them. | 36
 
 .page 17
@@ -183,41 +183,41 @@ You do not raise your voice. You go down the ladder, one rung after another, tak
 .page 37
 The Linkman counts the boots. Then he looks past you, up at the rail.
 
-“You will have company tonight, miss,” he says. “That is nice. But they will go on in the morning, and you will be up there by yourself again, and you have to sleep some time.” He says it quite softly. “We can count, too.”
+“You’ll have company tonight, miss,” he says. “That’s nice. But they’ll go on in the morning, and you’ll be up there by yourself again, and you’ve got to sleep some time.” He says it quite softly. “We can count, too.”
 .set talked_rock 1
 .turn 24 Watch them go
 
 .page 18
-You go down the ladder to tell them so, and miss the fourth rung from the top.
+You go down the ladder to tell them so and miss the fourth rung from the top.
 
-It is not a long way, as it turns out, if you fall into a cart full of straw. The two with the cart help you out. They pick the worst of it off you. They could not be nicer about it.
+It is not a long way, as it turns out, if you fall into a cart full of straw. The two with the cart help you out and pick the worst of it off you, and could not be nicer about it.
 
-“You see, it is not safe, miss,” says the Linkman, and puts his foot on the ladder.
+“You see, it’s not safe, miss,” says the Linkman, and puts his foot on the ladder.
 .set life_you -2 join_merrin 1
 .turn fight:rock Take hold of his foot
 
 .page 19
-“That is private,” says the Linkman. But the lantern has dipped, and you can see the side of the cart. It has a name on it, painted over, and the paint has gone thin.
+“That’s private,” says the Linkman. But the lantern has dipped, and you can see the side of the cart, where there is a name, painted over, and the paint has gone thin.
 
 “The Clear Water Company,” it says.
 
-“You put a glass like that in the sun,” says the smaller one behind him, all in a rush, “and a pan of brine under it. You would get fifty drams a day. There is a school, down at Newbottom. They are on two each.”
+“You put a glass like that in the sun,” says the smaller one behind him, all in a rush, “and a pan of brine under it, and you’d get fifty drams a day. There’s a school, down at Newbottom. They’re on two each.”
 
 “Shut up, Wilf,” says the Linkman. He does not say it is not so.
 .set know_still 1
 .turn 22
 
 .page 20
-“That is private,” says the Linkman.
+“That’s private,” says the Linkman.
 
-You tell him that if there is somebody he is ashamed of, he can say so. It is not the right thing to have said. You see all three of them stand up straighter. Whatever they have come out here for, it seems, it is not something they are ashamed of.
+You tell him that if there is somebody he is ashamed of, he can say so. It is not the right thing to have said, and you see all three of them stand up straighter. Whatever they have come out here for, it seems, it is not something they are ashamed of.
 
-“She has had her letters,” says the Linkman, and he puts his foot on the ladder.
+“She’s had her letters,” says the Linkman, and he puts his foot on the ladder.
 .set join_merrin 1
 .turn fight:rock Go down and meet him
 
 .page 22
-Merrin has heard. She has both arms through the rail, and she is holding on to it from the outside.
+Merrin has heard. She has both arms through the rail, and is holding on to it from the outside.
 
 “They never put that,” she says. “They put ‘an interested party.’”
 
@@ -225,50 +225,50 @@ The light goes round. It goes over the cart, and the straw, and the three of the
 
 * “Come back on the longest night. You can have an answer then.” | 23 | set promised_glass 1 talked_rock 1
 * “You could have asked her that in the first letter.” | 26 | set talked_rock 1
-* “It is hers, and she has said no.” | 36
+* “It’s hers, and she’s said no.” | 36
 
 .page 23
-“That is five weeks and a bit,” says the small one, Wilf, who has it written on his hand.
+“That’s five weeks and a bit,” says the small one, Wilf, who has it written on his hand.
 
 “I can wait for five weeks,” says Merrin. It is a strange thing to hear, from somebody who has waited for eleven years.
 
-The Linkman takes off his hat to her, and turns the cart. They go away over the salt with their three lights in a line. For the next hour, whenever the big light comes round, they are a little smaller, and the straw is still bright.
+The Linkman takes off his hat to her and turns the cart. They go away over the salt with their three lights in a line. For the next hour, whenever the big light comes round, they are a little smaller, and the straw is still bright.
 .turn 24
 
 .page 26
 The Linkman opens his mouth, and nothing comes. He looks down at the hat, which is in his hand.
 
-“We did not think you would care for it, miss,” he says, up to the rail, “being asked for it for children. We thought it would be harder to say no to. It did not seem right.” He puts the hat on again. “So we put a price. People know where they are, with a price.”
+“We didn’t think you’d care for it, miss,” he says, up to the rail, “being asked for it for children. We thought it would be harder to say no to. It didn’t seem right.” He puts the hat on again. “So we put a price. People know where they are, with a price.”
 
-They leave the straw, for her mattress. They have not got a use for it now.
+They leave the straw, for her mattress. They have no use for it now.
 .turn 24
 
 .page 21
-Jory goes out along the rail, to where the light will come. He waits until it does. It goes right through him, a little, at the edges.
+Jory goes out along the rail, to where the light will come, and waits until it does. It goes right through him, a little, at the edges.
 
-“It is for me,” he says, not loudly. Then he calls it out over the salt. “It is for us.”
+“It’s for me,” he says, not loudly. Then he calls it out over the salt. “It’s for us.”
 
-There is a silence. Then someone answers. It is a long way off, and it is not one of the three.
+There is a silence, and then someone answers, a long way off, and it is not one of the three.
 
 “Here,” it says. And then, over to the left, “Here.” And then they come from all round, near and far, out where the light does not go, one at a time, like a school answering the register.
 .set jory_called 1 re_jory +1
 .turn 25
 
 .page 25
-There must be sixty of them out there. You cannot see any. You can hear where they are, by the dripping.
+There must be sixty of them out there. You cannot see any, but you can hear where they are, by the dripping.
 
-The Linkman stands quite still. The light comes round, and there is nobody there. It goes by, and there is that sound again, on every side of him, and all of it a bit nearer.
+The Linkman stands quite still. When the light comes round there is nobody there, and when it has gone by there is that sound again, on every side of him, all of it a bit nearer.
 
-“I did not know, miss,” he says. He has taken off his hat. “I swear to you. Nobody said.”
+“I didn’t know, miss,” he says. He has taken off his hat. “I swear to you. Nobody said.”
 
-They leave the cart. Up on the gallery Merrin has sat down on the floor, with her back to the lamp. She is counting them, under her breath, and she has got to thirty one.
+They leave the cart. Up on the gallery Merrin has sat down on the floor, with her back to the lamp, counting the voices under her breath. She has got to thirty one.
 .set talked_rock 1 lamp_known 1 re_merrin +2
 .turn 24
 
 .page 36
-You have got as far as the third rung when somebody treads on your hand. It is Merrin. She is coming down after you, with the spare lamp on the end of a boathook, and she is looking at them, and not at the ladder.
+You have got as far as the third rung when somebody treads on your hand. It is Merrin, coming down after you with the spare lamp on the end of a boathook, and she is looking at them, and not at the ladder.
 
-“I have only ever done this to moths,” says Merrin.
+“I’ve only ever done this to moths,” says Merrin.
 
 The Linkman looks up. He sees four of you, one above another, and he puts his hat on, so as to have both hands.
 .set join_merrin 1
@@ -277,7 +277,7 @@ The Linkman looks up. He sees four of you, one above another, and he puts his ha
 .page 31
 Two of them have run for it. You can hear the cart going, over the ridges, a long way off, with nobody steering.
 
-The Linkman has not run. He is lying at the foot of the ladder, and he is dead. His lantern is still burning beside him, so Merrin goes over and puts it out. She does it without thinking. She pinches the wick, and wipes her finger and thumb down her skirt.
+The Linkman has not run. He is lying at the foot of the ladder, and he is dead. His lantern is still burning beside him, so Merrin goes over and puts it out, without thinking, as she would any wick, and wipes her finger and thumb down her skirt.
 
 Then she looks at him, and at the glass, up there, going round.
 
@@ -290,7 +290,7 @@ They go. They go backward for the first part of the way, with the pole held out 
 
 They have left a jar behind them on the rock. It is full of water, and there is a label on it, in chalk.
 
-“For the school,” reads Merrin. She turns it round, to see if it says anything else. She shouts after them, but they are a long way off, and they only go faster.
+“For the school,” reads Merrin, and turns it round, to see if it says anything else. She shouts after them, but they are a long way off, and they only go faster.
 
 You pour it in with your own. It does not taste of anything. You had thought that it might.
 .set talked_rock 1 water +6
@@ -299,7 +299,7 @@ You pour it in with your own. It does not taste of anything. You had thought tha
 .page 33
 When you can see straight again there is no light. That is what is wrong.
 
-“They only got the one pane,” says Merrin. She is sitting on the bottom rung with a towel, and she has been seeing to all of you in order. “It was so heavy that he sat down.” She ties a knot. “I could light it. It would still go round. It would only be a bit...” She does not finish. “I have never missed one,” she says.
+“They only got the one pane,” says Merrin. She is sitting on the bottom rung with a towel, and has been seeing to all of you in order. “It was so heavy that he sat down.” She ties a knot. “I could light it. It’d still go round. It would only be a bit...” She does not finish. “I’ve never missed one,” she says.
 
 Out on the flat somebody is walking, dripping, one way and then the other, as if they had lost their place.
 .set lost_rock 1 pane 1 re_merrin +1
@@ -307,10 +307,10 @@ Out on the flat somebody is walking, dripping, one way and then the other, as if
 
 .face merrindown Merrin Lisk
 .page 24
-In the morning Merrin puts the kettle on. Then she takes it off, and sits down.
+In the morning Merrin puts the kettle on, and then she takes it off and sits down.
 ?fought_rock There is a heap of stones at the foot of the rock, with a hat on it. Hedra and Jory did that in the night.
 
-“They will be back,” she says. “If it is not them it will be somebody else with a cart.” She is looking at her hands. “In three weeks it will be four thousand nights. I was going to have a cake.”
+“They’ll be back,” she says. “If it’s not them it’ll be somebody else with a cart.” She is looking at her hands. “In three weeks it’ll be four thousand nights. I was going to have a cake.”
 
 You say that you are going to the Ribs, and why.
 .set sleep 1 hour 8
@@ -319,8 +319,8 @@ You say that you are going to the Ribs, and why.
 .page 39
 
 “They write everybody down there,” says Merrin. She has put her head on one side. “Coming and going.”
-?asked_father “He would have had to go through there, if he went anywhere. In his slippers.”
-?!asked_father “My father went down the ladder, the first morning, to see where the sea was. He had his slippers on. He would have had to go through there.”
+?asked_father “My father would have had to go through there, if he went anywhere. In his slippers.”
+?!asked_father “My father went down the ladder, the first morning, to see where the sea was. He had his slippers on. He’d have had to go through there.”
 
 She looks at the apron, on its hook.
 .turn 27
@@ -329,66 +329,66 @@ She looks at the apron, on its hook.
 .page 27
 She wants to come. You can see that. You can also see her looking at the lamp, as you would look at a dog that knows you have got your coat on.
 
-“Somebody has to be here,” she says. “Or else, nobody has to be. I do not know which is worse.”
+“Somebody has to be here,” she says. “Or else, nobody has to be. I don’t know which is worse.”
 
 She is asking you. Nobody has asked you a thing that size before.
 * “Bring it with you. The small lamp, not the glass.” | 28 | set lamp_carried 1
 * “Somebody out there would keep it, if they were asked.” | 29 | if lamp_true | set lamp_kept 1
-* “Put it out, Merrin. You have done it.” | 30 | set lamp_out 1
+* “Put it out, Merrin. You’ve done it.” | 30 | set lamp_out 1
 
 .page 28
 It comes out with four screws and a lot of persuading. Inside all that glass there is only a little brass lamp, no bigger than a loaf. She puts it on the end of the boathook, and lights it, in the broad day.
 
-“It does not look like much,” says Merrin.
+“It doesn’t look like much,” says Merrin.
 
-It never did. It was the glass that made it look like more. Now the glass goes round by itself, with nothing in it, and flashes at the sun, until the weight runs down.
+It never did. It was the glass that made it look like more, and now the glass goes round by itself, with nothing in it, and flashes at the sun, until the weight runs down.
 .set re_merrin +1
 .turn 34
 
 .page 29
-Jory goes out on the flat, and talks to nobody. When he comes back there is a line of wet footprints beside his own.
+Jory goes out on the flat and talks to nobody. When he comes back there is a line of wet footprints beside his own.
 
-“This is Mrs Ferris,” says Jory. “She went home, but it was not there. They had put up a shop.” He listens. “She says there were nine in her boat, so there will always be somebody up. She would like to know if you use the round wick, or the flat.”
+“This is Mrs Ferris,” says Jory. “She went home, but it wasn’t there. They’d put up a shop.” He listens. “She says there were nine in her boat, so there’ll always be somebody up. She’d like to know if you use the round wick, or the flat.”
 
 Merrin hangs her apron on the hook by the door. After a moment it comes down again, by itself, and is tied.
 .set re_merrin +2 re_jory +1 mrs_ferris 1
 .turn 34
 
 .page 30
-She has put it out every morning for eleven years. This is not like that. She goes round first, and touches everything. Then she opens the little door, and pinches the wick, and stands there with her finger and thumb shut, holding it.
+She has put it out every morning for eleven years. This is not like that. She goes round first, touching everything, before she opens the little door and pinches the wick, and then she stands there with her finger and thumb shut, holding it.
 
 It does not look any different. The glass goes on round.
 
-“I thought there would be a noise,” says Merrin.
+“I thought there’d be a noise,” says Merrin.
 
-She writes it in the book. It is the first new word in there for eleven years. “Out,” it says. Under that, after a time, she has put, “by hand.”
+She writes it in the book, and it is the first new word in there for eleven years. “Out,” it says. Under that, after a time, she has put, “by hand.”
 .set re_merrin +1
 .turn 34
 
 .page 34
-?lied_merrin “I will come as far as the Ribs,” says Merrin. “But I should like you not to be kind to me. I would sooner have it straight.”
-?!lied_merrin “I will come as far as the Ribs,” says Merrin. “I ought to say I am not used to people. If I start trimming things, just move them.”
+?lied_merrin “I’ll come as far as the Ribs,” says Merrin. “But I should like you not to be kind to me. I’d sooner have it straight.”
+?!lied_merrin “I’ll come as far as the Ribs,” says Merrin. “I ought to say I’m not used to people. If I start trimming things, just move them.”
 
 She packs in four minutes.
-?!lamp_carried She brings the spare lamp, on its boathook. “That is for seeing with,” says Merrin.
+?!lamp_carried She brings the spare lamp, on its boathook. “That’s for seeing with,” says Merrin.
  
-There has been a bag under the bed for eleven years. It has two of everything in it, and one of the two is a man’s.
+There has been a bag under the bed for eleven years, with two of everything in it, and one of the two is a man’s.
 .turn 43 Go down
 
 .page 43
 At the foot of the ladder she stops, with one shoe on the salt.
 
-“It is very flat,” says Merrin Lisk.
+“It’s very flat,” says Merrin Lisk.
 .set join_merrin 1 sow_done 1 level +1 note_merrin 1
 .item Level 2 | Two more life for each of you, and a surer hand.
 .turn 40 Give her a minute
 
 .plate sow
 .page 40 kind=hub
-?lamp_kept&!again Up on the gallery a cloth is going round on the glass, by itself. It stops, and goes back for a bit it missed.
-?lamp_carried&!again The glass turns when the wind takes it, and stops, and turns. There is nothing in it. It is still very clean.
+?lamp_kept&!again Up on the gallery a cloth is going round on the glass, by itself. It stops and goes back for a bit it missed.
+?lamp_carried&!again The glass turns when the wind takes it, stops, and turns, with nothing in it. It is still very clean.
 ?lamp_out&!again The door at the top is shut. It is the first time anybody has seen Farther Sow with nobody at home.
-?again Merrin has salt in her shoe. She is very much interested.
+?again Merrin has salt in her shoe, and is very much interested.
 * Fill your jar again, from hers. | 41 | if dew&!dew2
 * Look at the jars by the glass. | 41 | if !dew&!dew2
 * See what the wreckers left. | 42 | if !cart_done
@@ -401,8 +401,8 @@ The glass runs in the night, and there are jars all round the foot of it, to cat
 .turn 40
 
 .page 42
-There is a coil of good rope, and a flask of oil with a rag in the neck. There is a paper bag with half a sandwich in it. “Wilf,” it says on the bag, in a woman’s writing. “Eat the crusts.”
+There is a coil of good rope, and a flask of oil with a rag in the neck, and a paper bag with half a sandwich in it. “Wilf,” it says on the bag, in a woman’s writing. “Eat the crusts.”
 
-You take the rope, and the oil. Hedra looks at the sandwich for some time. She folds the bag shut again, puts it on top of a rock, where it can be seen from the road, and puts a stone on it.
+You take the rope, and the oil. Hedra stands and looks at the sandwich. Then she folds the bag shut again, puts it on top of a rock, where it can be seen from the road, and puts a stone on it.
 .set cart_done 1 own_rope 1 bag_oil +1
 .turn 40

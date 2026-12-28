@@ -54,11 +54,11 @@ D.stays = {
   hedra = { text = 'Keeps watch. 3 more life each.', does = function(S) for _i, u in ipairs(S.units) do if u.side == 1 then u.max, u.hp = u.max + 3, u.hp + 3 end end end,
     comes = 'Hedra has been standing for some time. “I was coming anyway,” she says.', stays = '“I shall hear it if you shout,” says Hedra, and goes and sits where she would.' },
   jory = { text = 'Lends a blanket. 1 more Breath.', does = function(S) for _i, u in ipairs(S.units) do if u.side == 1 and u.breath then u.breath = u.breath + 1 end end end,
-    comes = 'Jory gets up, and most of the wet gets up with him.', stays = '“I will wait here,” says Jory. “I am quite good at it.”' },
+    comes = 'Jory gets up, and most of the wet gets up with him.', stays = '“I’ll wait here,” says Jory. “I’m quite good at it.”' },
   merrin = { text = 'Fills a flask. 1 more oil.', does = function(S) S.bag.oil = (S.bag.oil or 0) + 1 end,
     comes = 'Merrin already has the lamp lit. She had been hoping you would say so.', stays = 'Merrin puts a light on a stone, on the side that you will be coming back from.' },
   ruan = { text = 'Boils a bandage. 1 more.', does = function(S) S.bag.bandage = (S.bag.bandage or 0) + 1 end,
-    comes = '“Is it far?” says Ruan. He has his bag on his shoulder already.', stays = '“I will put some water on,” says Ruan. He does not say what for.' },
+    comes = '“Is it far?” says Ruan. He has his bag on his shoulder already.', stays = '“I’ll put some water on,” says Ruan. He does not say what for.' },
   intent = { text = 'Looks behind you. 1 more Guard.', does = function(S) for _i, u in ipairs(S.units) do if u.side == 1 then u.splint = (u.splint or 0) + 1 end end end,
     comes = '“I shall go in front,” says Good Intent. “I have had the practice.”', stays = '“Then I will look behind,” says Good Intent, very much pleased.' },
   tull = { text = 'Draws a chart. You start faster.', does = function(S) S.fair = true end,
@@ -127,7 +127,7 @@ local way = D.way
 function D.way(S, at)
   local a, n = at:sub(1, 2), tonumber(at:sub(3))
   if a == '2A' then if n == 33 then return 22, -1 end return nil end
-  if a == 'LA' then return math.max(S.left or 5, S.hour - 2) end      -- it is on the way there
+  if a == 'LA' or a == 'RD' and n >= 40 and n < 44 and n ~= 41 and S.at == 'light2' and B.value('weed_water') == 0 then return math.max(S.left or 5, S.hour - 2) end      -- it is on the way there, and so is a jar that gives out before it
   if a == 'LI' then
     if n == 58 then return 2, 0 elseif n == 36 or n == 37 then return S.hour >= 22 and 2 or nil, S.hour >= 22 and 1 or 0
     elseif n == 48 or n == 55 then return 1, 1 elseif n == 54 then return 23 end
@@ -213,7 +213,7 @@ for id, q in pairs({
   mitten = { 'A blue mitten', 'the mitten', 'It would fit a child of six. It has your name in it, twice.', 'It has been a long way.' },
 }) do G[id] = { name = q[1], low = q[2], kind = 'In your coat', price = 0, facts = { 'Not for sale' }, text = { q[3], q[4] } } end
 D.shops.hobb = { title = 'Mr Hobb’s stores', goods = { 'bandage', 'pitch', 'oil', 'salt', 'rope', 'cork', 'whistle', 'axe' },
-  says = '“Sign for it there,” says Mr Hobb, “and there, and then I shall want the water.”', buys = '“We do not need one,” says Mr Hobb. “But I could write it in. It would be something to write.” It comes to half.', nothing = D.shops.bole.nothing }
+  says = '“Sign for it there,” says Mr Hobb, “and there, and then I shall want the water.”', buys = '“We don’t need one,” says Mr Hobb. “But I could write it in. It would be something to write.” It comes to half.', nothing = D.shops.bole.nothing }
 
 ------------------------------------------------------------------ the middle watch: each has come for one of you
 local function some(S, fn) for _i, u in ipairs(S.units) do if fn(u) then return true end end return false end
@@ -445,17 +445,17 @@ function D.aim(S)
 end
 function D.thirst(S)
   if S.at == 'ribs' and S.depth < 3 and S.water < 3 * T.heads() and B.value('know_line') ~= 0 and B.value('rib_water') == 0 then
-    return '“' .. T.cap(S.water == 0 and 'nothing' or T.number(S.water)) .. ' left,” says Hedra. “There are buckets out, all down the market. Go and see what they are for.”'
+    return '“' .. T.cap(S.water == 0 and 'nothing' or T.number(S.water)) .. ' left,” says Hedra. “There are buckets out, all down the market. Go and see what they’re for.”'
   end
   if S.at == 'resolve' and S.depth < 3 and S.water < 3 * T.heads() and B.value('rs_water') == 0 then
     return '“' .. T.cap(S.water == 0 and 'nothing' or T.number(S.water)) .. ' left,” says Hedra. “Everything on this ship runs down to the one side. I should go and see where it stops.”'
   end
   if S.depth < 3 and S.water < 3 * T.heads() then
     local n = '“' .. T.cap(S.water == 0 and 'nothing' or T.number(S.water)) .. ' left,” says '
-    if S.at == 'haul' and B.value('ha_water') == 0 then return n .. 'Hedra. “There is a boat down in that bay that did not use to be on its other side. I should go and look in it.”' end
+    if S.at == 'haul' and B.value('ha_water') == 0 then return n .. 'Hedra. “There’s a boat down in that bay that didn’t use to be on its other side. I should go and look in it.”' end
     if S.at == 'gully' and B.value('sk_water') == 0 then return n .. 'Merrin. “He must have been washing them in something.”' end
-    if S.at == 'light2' and B.value('li_water') == 0 then return n .. 'Merrin. “There is a gutter round the foot of the glass. There always is.”' end
-    if S.at == 'newbottom' and B.value('tasted_salt') == 0 and S.water > 9 then return n .. 'Hedra. “They have got a pump. I did not care for the look of it. But they have got one.”' end
+    if S.at == 'light2' and B.value('li_water') == 0 then return n .. 'Merrin. “There’s a gutter round the foot of the glass. There always is.”' end
+    if S.at == 'newbottom' and B.value('tasted_salt') == 0 and S.water > 9 then return n .. 'Hedra. “They’ve got a pump. I didn’t care for the look of it. But they’ve got one.”' end
   end
   return thirst(S)
 end

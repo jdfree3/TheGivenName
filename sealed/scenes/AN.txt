@@ -9,21 +9,21 @@ Every ship that ever sheltered here, and had to leave in a hurry, left something
 .page 09
 Merrin has stopped at the first one. She rubs the rust with her thumb until there are some letters.
 
-“Perseverance,” says Merrin. “She used to blink at me. Two long and one short.” She looks along the row. “I have said good night to most of these,” says Merrin. “I only ever saw the lamps. I never knew what was holding them still.”
+“Perseverance,” says Merrin. “She used to blink at me. Two long and one short.” She looks along the row. “I’ve said good night to most of these,” says Merrin. “I only ever saw the lamps. I never knew what was holding them still.”
 .turn 02
 
 .page 02
-There is a chain to each of them, and every link is the size of a sheep. They lie across one another in heaps. You climb over, and climb under, and it takes the whole of the afternoon to go a mile and a half.
+Each of them has a chain, with links the size of sheep, heaped up across all the others. It is climbing over and climbing under the whole way, and a mile and a half takes you the afternoon.
 
-When the light goes you are about in the middle. There will be no more walking today. It is not a bad place to stop. There is a good, big anchor that will keep off the wind.
+When the light goes you are about in the middle, and there will be no more walking today. It is not a bad place to stop. There is a good, big anchor that will keep off the wind.
 
-“Nobody is buried here,” says Hedra. She says it a second time, as though you had asked.
+“Nobody’s buried here,” says Hedra. She says it a second time, as though you had asked.
 .set note_anchors 1 till 18
 .lesson You can stop for the night anywhere that has Camp at the foot of the page. Talk to people, mend them, and then sleep.
 .turn 03 Look for a flat place
 
 .page 03 kind=hub
-?!again The anchors lean all one way, and the wind makes a low note in the rings.
+?!again The anchors lean all one way, and the wind makes a low note in the rings, the same note, up and down the row, as if one of them had begun it and the rest had been brought up to join in.
 ?again The wind has dropped. The rings go on for a while without it.
 * Look for water. | 04 | if !an_water | check wits notice 10 05 | set an_water 1
 * Drag a chain round. | 06 | if !an_chain | check brawn haul 11 07 | set an_chain 1
@@ -32,16 +32,16 @@ When the light goes you are about in the middle. There will be no more walking t
 .page 04
 It is Jory who puts his head on one side, and you who see where. Every one of the big iron rings has a pool in the bottom of it, where the damp has run down in the night. Nobody can have been through here for weeks.
 
-There is a fish in one of them. It is as long as a fingernail, and it is going round and round.
+There is a fish in one of them, as long as a fingernail, going round and round.
 
-Nobody has seen a fish since the week they all died. Merrin gets a cup under it, and carries it over to the biggest ring with both hands. Then all of you fill your jars from the others.
+Nobody has seen a fish since the week they all died. Merrin gets a cup under it and carries it over to the biggest ring with both hands, and then all of you fill your jars from the others.
 .set water +14 saw_fish 1 note_fish 1
 .turn 03
 
 .page 05
 You look in all of the places where you would be, if you were water. There is a cupful at the bottom of a ring, and a spider has put in a claim.
 
-On your way back you see that your boots are wet. You have been standing in it. It is coming up, very slowly, between the ridges, all along the foot of the row. You taste it, and it is salt.
+On your way back you see that your boots are wet. You have been standing in it. It is coming up, very slowly, between the ridges, all along the foot of the row, and when you taste it, it is salt.
 ?p_selk You have not tasted that for eleven years. You have to stop yourself lying down in it.
 
 You do not mention this to the others until you have eaten. Then you find that all of them have wet boots.
@@ -49,7 +49,7 @@ You do not mention this to the others until you have eaten. Then you find that a
 .turn 03
 
 .page 06
-You get your back under one link, and Hedra gets hers under the next. It goes across the salt with a long, hard rattle, and Merrin looks round for the ship. When you have finished there is a wall on three sides, waist high, that will still be here in a thousand years.
+You get your back under one link, and Hedra gets hers under the next. The chain goes across the salt with a long, hard rattle, and Merrin looks round for the ship. When you have finished there is a wall on three sides, waist high, that will still be here in a thousand years.
 
 “You could charge for this,” says Hedra, patting it.
 
@@ -58,7 +58,7 @@ Nobody will have to sleep on the outside tonight.
 .turn 03
 
 .page 07
-You get your back under one link. You count to three.
+You get your back under one link and count to three.
 
 The link does not know that it has been counted at. Something in your back does. You spend the rest of the evening bent over at the waist, like somebody who is looking for a penny, and people are very good about it, and hand you things low down.
 
@@ -69,9 +69,9 @@ You do find a penny.
 .page 08
 From the top, sitting astride the ring, you can see a long way in the last of the light.
 
-?lamp_kept Behind you there is a star that is too low, and it is going round. Merrin has climbed up next to you. She looks at it for so long that you think something is the matter. “So that is what it looks like,” says Merrin.
-?!lamp_kept Behind you is a small black tooth, against the sky, and that is Farther Sow. Merrin has climbed up next to you. She looks for as long as she can still see it. “I never knew it was so little,” she says.
+?lamp_kept Behind you there is a star that is too low, and it is going round. Merrin has climbed up next to you. She looks at it for so long that you think something is the matter. “So that’s what it looks like,” says Merrin.
+?!lamp_kept Behind you is a small black tooth, against the sky, and that is Farther Sow. Merrin has climbed up next to you and looks for as long as she can still see it. “I never knew it was so little,” she says.
 
-In front there are some yellow specks, low down, in two curved rows. Those are the Ribs. They look as if they were breathing.
+In front there are some yellow specks, low down, in two curved rows. Those are the Ribs, and from here you would say that they were breathing.
 .set re_merrin +1
 .turn 03 Climb down

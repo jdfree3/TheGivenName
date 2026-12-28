@@ -39,17 +39,17 @@
 .page 20
 They have each found a place to sit where the fire is exactly in the way. It has been like that since the Haul Out.
 
-Ruan has the pot. It is Hedra’s turn for it. He is holding it out, over to one side, and looking at the pot. Hedra is looking at the pot as well. Nobody has got hold of the other end.
+Ruan has the pot, and it is Hedra’s turn for it. He is holding it out, over to one side, and looking at the pot. Hedra is looking at the pot as well. Nobody has got hold of the other end.
 
-It wants one question, and it is a very plain one. You can see they have both had it ready for a good while.
+It wants one question, and a very plain one, and you can see they have both had it ready for a good while.
 * “Hedra. How many?” | 21
-* “Ruan. You will have to ask her.” | 22
+* “Ruan. You’ll have to ask her.” | 22
 * Take the pot round yourself. | 23
 
 .page 22
 He puts it down first, like something heavy.
 
-“How many?” says Ruan. He says it to the pot.
+“How many?” says Ruan, to the pot.
 .turn 21
 
 .page 21
@@ -57,7 +57,7 @@ He puts it down first, like something heavy.
 
 She does not have to think. She looks at him, straight across the fire, for the first time.
 
-“That is only the seals. I did it for nine winters,” she says. “I was quick. I do not know if that is anything.”
+“That’s only the seals. I did it for nine winters,” she says. “I was quick. I don’t know if that’s anything.”
 
 He feels it over, as he would a bone.
 
@@ -72,11 +72,11 @@ The fire spits.
 .turn 24
 
 .page 24
-He picks up the pot, and holds it out to her, and she takes it. She eats all of it.
+He picks up the pot, and holds it out to her, and she takes it, and eats all of it.
 
-“You have got that shoulder out,” says Ruan, a good while later.
+“You’ve got that shoulder out,” says Ruan, a good while later.
 
-“I know it is out,” says Hedra. “It has been out for years.”
+“I know it’s out,” says Hedra. “It’s been out for years.”
 
 “I could...” says Ruan.
 
@@ -96,9 +96,9 @@ It is a very good stew. You are going to be doing this until the longest night.
 .turn camp
 
 .page 25
-She is asleep, sitting up straight, with the harpoon across her knees and both eyes open behind the mask. Her lips are moving. You bend down.
+She is asleep, sitting up straight, with the harpoon across her knees and both eyes open behind the mask. Her lips are moving, and you bend down.
 
-?!heard_constance “The Constance,” says Hedra, quite distinctly. It is a ship, by the way she says it. It is not one you have ever heard of. Then she says “Left a bit,” and is quiet.
+?!heard_constance “The Constance,” says Hedra, quite distinctly. It is a ship, by the way she says it, and not one you have ever heard of. Then she says “Left a bit,” and is quiet.
 ?heard_constance “Mind your head, Tom,” says Hedra Cobb. It is not a voice you know. It must be the one she had when she was twenty. Whoever Tom was, you do not think he minded it.
 .set heard_constance 1
 .turn camp Put a blanket round her
@@ -107,27 +107,27 @@ She is asleep, sitting up straight, with the harpoon across her knees and both e
 .page 30
 “It was the funniest thing,” says Jory. “I had one boot off, when she went over. I thought, well, I shall look a fool, going in with one boot. So I put it back on. I was doing up the lace, and there was a fish, looking at me, and I said, ‘I beg your pardon.’”
 
-He does the fish. He does himself, and the lace. Merrin has to be hit on the back.
+He does the fish, and he does himself, and the lace, until Merrin has to be hit on the back.
 
-“And I thought, she will like that one,” says Jory. “I will just go up and tell her.”
+“And I thought, she’ll like that one,” says Jory. “I’ll just go up and tell her.”
 
-He is still smiling. He looks down. He undoes his lace, and does it up again.
+He is still smiling. He looks down, undoes his lace, and does it up again.
 .set jory_sea 1 re_jory +1
 .turn camp
 
 .page 32
 “Kettle not boiled yet?” says Jory, to nobody.
 
-He tries it again, with the weight on “kettle.” He tries it with the weight on “yet.” He puts on a voice.
+He tries it again, with the weight on “kettle,” and then with the weight on “yet.” He puts on a voice.
 
-“Which was the funny one?” Jory asks you. “It is for Mrs Pask. I used to say it whenever I came in. She used to throw things.”
+“Which was the funny one?” Jory asks you. “It’s for Mrs Pask. I used to say it whenever I came in. She used to throw things.”
 * “The second one.” | 33 | set told_joke 1
-* “Say it as if you had only been out to the yard.” | 33 | set told_joke 1 re_jory +1
+* “Say it as if you’d only been out to the yard.” | 33 | set told_joke 1 re_jory +1
 
 .page 33
-“As if I had only been out to the yard,” says Jory.
+“As if I’d only been out to the yard,” says Jory.
 
-He gets up, and goes off into the dark. You hear him walk about. He comes back into the light, rubbing his hands.
+He gets up and goes off into the dark, and you hear him walk about. He comes back into the light, rubbing his hands.
 
 “Kettle not boiled yet?” says Jory.
 
@@ -137,15 +137,15 @@ It is so exactly somebody coming in from a yard that you look round for the door
 .turn camp
 
 .page 34
-?again “It is the best part,” says Jory, from the ground.
+?again “It’s the best part,” says Jory, from the ground.
 
-?!again “I can hear it, now,” says Jory. He has one ear to the floor. “It is not saying anything. It is like when you are in bed, and they are all still up.”
+?!again “I can hear it, now,” says Jory. He has one ear to the floor. “It’s not saying anything. It’s like when you’re in bed, and they’re all still up.”
 * Ask about a word. | ask:jory
 * Leave him to it. | camp
 
 .face merrin Merrin Lisk
 .page 36
-It is two in the morning. You can tell, because Merrin is sitting up, with her finger and thumb held out. She has a look at them, and puts them away, under her arms.
+It is two in the morning. You can tell, because Merrin is sitting up, with her finger and thumb held out. She has a look at them and puts them away, under her arms.
 
 “I kept it lit so that he could find his way home,” says Merrin. “And he was using it to tell the time.”
 
@@ -155,7 +155,7 @@ She does not sound angry. She sounds as though she had been handed something lar
 * Sit up with her. | 37 | set re_merrin +1
 
 .page 37
-“No,” says Merrin, when she has thought about it. “I had been getting him wrong. I had got him very tidy.”
+“No,” says Merrin, when she has thought about it. “I’d been getting him wrong. I’d got him very tidy.”
 
 A bit later she says, “What do other people do at two o’clock?”
 
@@ -163,30 +163,30 @@ You tell her they are asleep.
 
 “What, all of them?” says Merrin.
 
-She lies down, to try it. After a while she moves back, until she is up against your arm. She says it is only because she is cold. She is as warm as a loaf.
+She lies down, to try it. After a while she moves back, until she is up against your arm, and says it is only because she is cold. She is as warm as a loaf.
 * Stay just as you are. | camp | set near_merrin 1 re_merrin +1
 * Give her your half of the blanket. | camp
 
 .page 38
-?again She has her thumb up, against the line. She writes down what it comes to.
+?again She has her thumb up, against the line, and writes down what it comes to.
 
-?!again&lit_second “There is one more, over there,” says Merrin. “Look. It goes over, and you count, and it goes over.” She has her chin on her knees. You hear her get to forty.
+?!again&lit_second “There’s one more, over there,” says Merrin. “Look. It goes over, and you count, and it goes over.” She has her chin on her knees. You hear her get to forty.
 
-?!again&!lit_second&lamp_kept “You cannot see it from here,” says Merrin. “I have been to look.” She does not say how often.
+?!again&!lit_second&lamp_kept “You can’t see it from here,” says Merrin. “I’ve been to look.” She does not say how often.
 
-?!again&!lit_second&!lamp_kept “I keep on thinking that I have left something on,” says Merrin. “And then I think, no.”
+?!again&!lit_second&!lamp_kept “I keep on thinking that I’ve left something on,” says Merrin. “And then I think, no.”
 * Ask about a word. | ask:merrin
 * Say good night. | camp
 
 .face tull Captain Tull
 .page 40
-“It is quite a simple game,” says Captain Tull. He has lost all twenty four of his buttons. They are in a heap in front of Jory. “A boy taught it to me. You are not allowed to look at your own cards.”
+“It is quite a simple game,” says Captain Tull, who has lost all twenty four of his buttons. They are in a heap in front of Jory. “A boy taught it to me. You are not allowed to look at your own cards.”
 
-“Then how do you know what you have got?” says Merrin.
+“Then how do you know what you’ve got?” says Merrin.
 
 “You watch how the others look at you,” says the captain.
 
-He puts down a card. Everybody groans. “In this one the captain always loses,” says Captain Tull. “I asked him about that. He said it was how you told which was the captain.”
+He puts down a card, and everybody groans. “In this one the captain always loses,” says Captain Tull. “I asked him about that. He said it was how you told which was the captain.”
 .set cards 1 re_tull +1
 .turn camp
 
@@ -202,7 +202,7 @@ He is standing a little way off, with his hands behind him, looking at the line.
 .page 43
 “It is all in the log,” says Captain Tull.
 
-He tells you about the Archdeacon, instead. It is a very good storm. It has a cow in it. He does the cow. When you have finished laughing you see he has turned his back to the line, without making anything of it, and that he has got you to turn yours.
+He tells you about the Archdeacon, instead. It is a very good storm, with a cow in it, and he does the cow. When you have finished laughing you see he has turned his back to the line, without making anything of it, and that he has got you to turn yours.
 .turn camp
 
 .page 45
@@ -228,43 +228,43 @@ He offers you his arm, to walk back to the fire. He does it beautifully, and his
 .page 46
 “I was on a stair,” says Ruan.
 
-He is sitting up, with the blanket round him. He looks as if he had been running.
+He is sitting up, with the blanket round him, as if he had been running.
 
-“I used to dream about water,” he says, “every night. And now it is stairs. I go up, and there is a landing, and I think, well, that is that. And there is another lot.” He rubs his knees. “I had hold of the banister. I was pleased with it. And I woke up, and I was still pleased.”
+“I used to dream about water,” he says, “every night. And now it’s stairs. I go up, and there’s a landing, and I think, well, that’s that. And there’s another lot.” He rubs his knees. “I had hold of the banister. I was pleased with it. And I woke up, and I was still pleased.”
 
-He looks at his hands. “I do not want to be somebody who dreams about a banister,” says Ruan.
+He looks at his hands. “I don’t want to be somebody who dreams about a banister,” says Ruan.
 .set stairs 1
 * “It might only be a stair.” | 47
 * “What was at the top?” | 50
 
 .page 47
-“Yes,” says Ruan. “That is what I am afraid of.”
+“Yes,” says Ruan. “That’s what I’m afraid of.”
 
-He lies down again. In a while you hear him counting. He is doing it very quietly, so as not to wake anybody, and he is going up.
+He lies down again. In a while you hear him counting, very quietly, so as not to wake anybody, and he is going up.
 .turn camp
 
 .page 50
 He has to think about it.
 
-“A window,” says Ruan. He sounds surprised. “With the sun coming in. And there was something on the floor. I did not want to tread on it.”
+“A window,” says Ruan, and sounds surprised. “With the sun coming in. And there was something on the floor. I didn’t want to tread on it.”
 
-He holds out his hand, over the ground, about as high as a cat. Then he seems to see it, and puts it back in the blanket.
+He holds out his hand, over the ground, about as high as a cat. Then he seems to see it and puts it back in the blanket.
 .set dream_rug 1
 .turn camp
 
 .page 48
-There is a blanket laid out on the ground, to air. Ruan has to get to the other side of it. He goes round. He did it on the ship, and he did it at the light. He walks round the edge of things you put on floors, and he says it is manners.
+There is a blanket laid out on the ground, to air, and Ruan has to get to the other side of it. He goes round. He did it on the ship, and he did it at the light. He walks round the edge of things you put on floors, and he says it is manners.
 * “Ruan. I did find it in the book.” | 51 | set told_rug 1 re_ruan +1
 * Not tonight. | camp
 
 .page 51
 You tell him about the window, and the measles. He goes on looking at the edge of the blanket.
 
-“I thought you had something in your hat,” says Ruan. “You have been walking under it.”
-?tore_page You take out the page, and give it to him, and he turns it to the light. “‘Cried,’” reads Ruan. “I wish I had known that. I thought she was only looking at my feet.”
-?lied_ruan “You said you had not seen it,” says Ruan. He does not say it hard.
+“I thought you had something in your hat,” says Ruan. “You’ve been walking under it.”
+?tore_page You take out the page and give it to him, and he turns it to the light. “‘Cried,’” reads Ruan. “I wish I’d known that. I thought she was only looking at my feet.”
+?lied_ruan “You said you hadn’t seen it,” says Ruan. He does not say it hard.
 
-“Did you sleep well on it?” he asks you, later on, out of the dark. You did. “It is very good for chests,” says Ruan.
+“Did you sleep well on it?” he asks you, later on, out of the dark. You did. “It’s very good for chests,” says Ruan.
 .turn camp
 
 .page 49
@@ -281,7 +281,7 @@ There is a smell of hot varnish. Good Intent has asked to be put where she can s
 
 “They used to talk about it, going out,” she says. “I had no idea that it moved.”
 
-Jory gets hold of her round the middle, and shifts her back by a foot.
+Jory gets hold of her round the middle and shifts her back by a foot.
 
 “What is it for?” says Good Intent.
 
@@ -322,7 +322,7 @@ The stranger will believe you.
 .page 62
 “Thank you,” says the stranger. They get up, to do it properly. “Thank you very much. It was good of you to come.”
 
-They try it with a small bow. They say it to the fire, and to you, and then they turn round and say it to the dark, a little louder, as though there were a great many people out there, and all of them had lanterns.
+They try it with a small bow. They say it to the fire, and to you, and then they turn round and say it to the dark, a little louder, as though it were full of people, all of them with lanterns.
 
 You go back to sleep. When you wake they are gone. You could swear that somebody was still saying it.
 .turn ON Get up
@@ -332,7 +332,7 @@ You go back to sleep. When you wake they are gone. You could swear that somebody
 
 You say it depends who it is.
 
-They had not thought of that. You see them begin to think of it. They pull their feet in, under the coat. They have been sitting with their back to the dark, all this time, and now they move round to the other side of the fire, so that they can see it.
+They had not thought of that, and you see them begin to think of it. They pull their feet in, under the coat. They have been sitting with their back to the dark, all this time, and now they move round to the other side of the fire, so that they can see it.
 
 “How do you know before?” says the stranger.
 
@@ -352,9 +352,9 @@ They stand up, and put a hand over their eyes, because of the fire, and look out
 .set sleep 1 own_mitten 1
 “You left this by the last fire,” says the stranger.
 
-They have been waiting until you woke up by yourself. They are holding out something small and wet.
+They have been waiting until you woke up by yourself, and they are holding out something small and wet.
 
-You did not leave it by the last fire. It is a mitten, and it is blue. It would fit a child of six. It has your name in it, twice. You lost it off the end of the landing, one winter, and you were smacked for it.
+You did not leave it by the last fire. It is a mitten, a blue one, and it would fit a child of six. It has your name in it, twice. You lost it off the end of the landing, one winter, and you were smacked for it.
 
 “It was just lying there,” says the stranger. They look at the mitten, and then they look at your hand.
 
@@ -366,11 +366,11 @@ You did not leave it by the last fire. It is a mitten, and it is blue. It would 
 .set sleep 1 night_rota 1
 Hedra pours the water, last thing. She does it by eye, and there are so many of you now that her eye has to go round twice.
 
-“Somebody else can do it,” says Hedra. She puts down the jar.
+“Somebody else can do it,” says Hedra, and puts down the jar.
 
-Jory would not know when to stop. So it is you. You go round, and at the end there is not quite enough. You put a bit less in your own cup, and hold it so that nobody will see, and look hard at the fire.
+Jory would not know when to stop, so it is you. You go round, and at the end there is not quite enough. You put a bit less in your own cup, hold it so that nobody will see, and look hard at the fire.
 
-“That is how she does it,” says Merrin, softly. “Every night.”
+“That’s how she does it,” says Merrin, softly. “Every night.”
 
 Hedra has found something to look at in the sky.
 .turn ON Get up
@@ -379,7 +379,7 @@ Hedra has found something to look at in the sky.
 .set sleep 1 night_dream 1
 You are under the table again. You can tell by the cat.
 
-There is no sound. She is holding the paper to the lamp, and the light comes through. You could read it from here, backward, if you only leaned out a little.
+There is no sound. She is holding the paper to the lamp, and the light comes through, and you could read it from here, backward, if you only leaned out a little.
 
 You lean out. You put your hand down on the floor, to do it, and the floor is wet.
 
@@ -391,26 +391,26 @@ You wake up with your hand in a puddle. It is only the blankets.
 
 .page 70
 You are a little way in front, and they are talking about you. They think you cannot hear.
-?t_lead “You put that one where you want a thing to stop,” says Hedra. “It is a seawall.”
+?t_lead “You put that one where you want a thing to stop,” says Hedra. “It’s a seawall.”
 ?t_lead “A seawall stays where it is,” says Merrin. “I was behind it. That was a battering ram.”
-?t_harpoon “Anybody can throw,” says Hedra. “It is what you do with the line. That is a lineman.”
+?t_harpoon “Anybody can throw,” says Hedra. “It’s what you do with the line. That’s a lineman.”
 ?t_harpoon “I was looking at the other end of it,” says Jory. “We used to say widowmaker. I mean it nicely.”
-?t_wreck “There is always a light somewhere that I did not light,” says Merrin. “That is a lamplighter.”
+?t_wreck “There’s always a light somewhere that I didn’t light,” says Merrin. “That’s a lamplighter.”
 ?t_wreck “I had a button here this morning,” says Jory. “On our street it was cutpurse. It was a compliment.”
-?t_lamp “That is a keeper,” says Merrin. She does not say it of many people.
-?t_lamp “I saw what was left of that shed,” says Hedra. “There is a word for it, and it is arsonist.”
-?t_bell “We do as we are told, for that one,” says Jory. “My sort. It is what you want in a sexton.”
-?t_bell “They could hear it at the Ribs,” says Hedra. “That is a town crier.”
-?t_tide “All over the floor, and up the walls,” says Hedra. “That is a spring tide.”
-?t_tide “It went where it was told, and not an inch over,” says Merrin. “I would have said neap.”
-?t_bone “It is steady hands, and not minding,” says Merrin. “That is a surgeon.”
-?t_bone “He could not lift his arm after,” says Jory. “I would have said butcher. We had a very good butcher.”
-?t_pilot “We have not been lost once since the Ribs,” says Merrin. “That is a navigator.”
+?t_lamp “That’s a keeper,” says Merrin. She does not say it of many people.
+?t_lamp “I saw what was left of that shed,” says Hedra. “There’s a word for it, and it’s arsonist.”
+?t_bell “We do as we’re told, for that one,” says Jory. “My sort. It’s what you want in a sexton.”
+?t_bell “They could hear it at the Ribs,” says Hedra. “That’s a town crier.”
+?t_tide “All over the floor, and up the walls,” says Hedra. “That’s a spring tide.”
+?t_tide “It went where it was told, and not an inch over,” says Merrin. “I’d have said neap.”
+?t_bone “It’s steady hands, and not minding,” says Merrin. “That’s a surgeon.”
+?t_bone “He couldn’t lift his arm after,” says Jory. “I’d have said butcher. We had a very good butcher.”
+?t_pilot “We haven’t been lost once since the Ribs,” says Merrin. “That’s a navigator.”
 ?t_pilot “I was sitting down,” says Jory. “And then I was over there, with a bell. We used to call that a press gang.”
-?t_rain “You do not want to stand next to it,” says Hedra. “That is a lightning rod.”
-?t_rain “It always knows before we do,” says Merrin. “That is a weatherglass. You want one by the door.”
+?t_rain “You don’t want to stand next to it,” says Hedra. “That’s a lightning rod.”
+?t_rain “It always knows before we do,” says Merrin. “That’s a weatherglass. You want one by the door.”
 ?t_fist “There was nothing on that hand at all,” says Jory. “Bare knuckle. I looked.”
-?t_fist “He went right over,” says Merrin. “All of him. I have only ever seen a crane do that.”
+?t_fist “He went right over,” says Merrin. “All of him. I’ve only ever seen a crane do that.”
 
 Then they all find something to look at. You have turned round.
 .set level +1 called 1
@@ -422,5 +422,5 @@ Then they all find something to look at. You have turned round.
 After that nobody can leave it alone. It goes on for the whole of the next mile. They do Hedra, and they do Merrin, and by the time they have got to Jory he has walked into a post, listening to it.
 ?with_tull They do Captain Tull, who has always been the captain, and has to go and walk by himself for a bit.
 
-You find you are walking differently. You stop. After a minute you are doing it again.
+You find you are walking differently, and you stop, and after a minute you are doing it again.
 .turn ON

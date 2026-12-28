@@ -84,8 +84,8 @@ thief.dazed	{F} has a finger in each ear, and turns round, to see where it came 
 thief.dead	{T} lies down under the pegs, with his yoke across him.
 say.bark	{U} [bark|barks]. {F} lets go of everything he has got. In the big house somebody barks back, asleep.
 say.nobark	{U} [bark|barks]. “Bless you,” says {F}.
-say.whois	{U} [ask|asks] who that is. {F} looks at what he is holding. There is a name over the peg, in wool. He hangs it up again, and does up the peg, and walks off along the shore, and does not go near the cart.
-say.nowhois	{U} [ask|asks] who that is. “It is a gray one,” says {F}.
+say.whois	{U} [ask|asks] who that is. {F} looks at what he is holding. There is a name over the peg, in wool. He hangs it up again, does up the peg, and walks off along the shore, a long way round the cart.
+say.nowhois	{U} [ask|asks] who that is. “It’s a gray one,” says {F}.
 # the washing line
 brother.nears	The Brother comes and stands in front of {T}. He is very large, and he looks at his feet.
 brother.yokes.hit	The Brother pushes {T} off with the end of the yoke. “He told me to,” he says.
@@ -94,8 +94,8 @@ brother.yokes.miss	The Brother swings the yoke, and is careful to miss the washi
 brother.yokes.miss	The Brother swings at {T}, and stops it himself, halfway.
 brother.waits	The Brother looks at the tub. It wants changing.
 brother.dazed	The Brother is wondering if that last one was asleep.
-say.warm	{U} [ask|asks] him if they were warm. He opens his mouth, and shuts it. He puts down the yoke, and dries his hands, one and then the other, and goes and sits on the tub with his back to everybody.
-say.nowarm	{U} [ask|asks] him if they were warm. “It is the soap,” says the Brother. He does not sound sure.
+say.warm	{U} [ask|asks] him if they were warm. He opens his mouth, and shuts it. Then he puts down the yoke, dries his hands, one and then the other, and goes and sits on the tub with his back to everybody.
+say.nowarm	{U} [ask|asks] him if they were warm. “It’s the soap,” says the Brother, not sounding sure.
 skinner.hangs.hit	Mr Sayle snips once, quite lightly, at {T}, and something comes away, and he has it on the line before anybody can think what it was.
 skinner.hangs.hit	“Hold still,” says Mr Sayle to {T}. He has two pegs in his mouth, and then he has one.
 skinner.hangs.miss	Mr Sayle measures {T} by eye, and cuts, and it is a little on the short side.

@@ -106,7 +106,7 @@ def given():
     see('joins', next(k for k in A.T.D.party.values() if k != 'you')); s.press(h, 1); h.tap(330, 252); o.append(h.shot()); s.press(h, -1); o.append(h.shot())
     A.T.rise(2); see('way', s.JOIN[1]); h.tap(200, 100); o[-1] = h.shot()
     A.L.to('stats', h.L.table(n=s.JOIN[0])); A.H.refresh(True); h.run(1500); h.trouble(); o[3] = h.shot()      # what the five are like
-    save('given', o[:4] + o[5:], 4)
+    save('given', o[:3] + o[4:], 4)              # HO01 as it reads now, where the stats page was in 0.7.1
 
 
 for a in sys.argv[1:] or ('lab', 'given'):

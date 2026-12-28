@@ -1,7 +1,7 @@
 {
   "app_id": "givenname",
   "display_name": "A Name Given",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "author": "Josh",
   "description": "A role playing game about names. Early build: the first ninety minutes, and a mask of your own.",
   "entry": "index.lua",

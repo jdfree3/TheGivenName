@@ -5,24 +5,24 @@
 .page 01 Y
 You smell it before you see it. It is soap.
 
-There is a gully, with ropes across it from side to side, and there is a skin on every rope, pegged up by the shoulders. They are gray, and brown, and some of them are nearly white. They are very clean. When the wind gets in they all turn round together, to see who it is.
+There is a gully, with ropes across it from side to side, and there is a skin on every rope, pegged up by the shoulders. They are gray, and brown, and some of them nearly white, and they are very clean. When the wind gets in they all turn round together, to see who it is.
 .turn 02
 
 .plate none
 .page 02
 Each of them has a label, in a neat hand. HEARTH RUG, it says. SLIPPERS, GENTLEMAN’S, FOUR PAIRS. FOR A DRAFT. SEAT OF A CHAIR.
 
-?with_ruan Ruan goes along the first of the ropes with one hand out, and touches every one, just at the neck. He is quick about it. He goes along the second. At the end of the last he looks at his hand, and puts it in his pocket.
-?with_ruan “I did not think it would be,” says Ruan. “It was only that I was passing.”
+?with_ruan Ruan goes along the first of the ropes with one hand out, touching every one, just at the neck. He is quick about it. He goes along the second, and the third, and at the end of the last he looks at his hand and puts it in his pocket.
+?with_ruan “I didn’t think it would be,” says Ruan. “It was only that I was passing.”
 
-?!with_ruan “They have been well done,” says Hedra. She used to do something very like it for a living, and it was out before she thought. She walks the rest of the way up the middle, with her elbows in, looking at the sky.
+?!with_ruan “They’ve been well done,” says Hedra. She used to do something very like it for a living, and it was out before she thought. She walks the rest of the way up the middle, with her elbows in, looking at the sky.
 .turn 03
 
 .face sayle Mr Sayle
 .page 03
 A neat man in an apron steps out from behind a rope. He has a pencil behind one ear, and two clothes pegs in his mouth, and he takes those out.
 
-He tries to say good morning. He gets as far as the beginning, and sticks, and has to go back and take another run at it. You all look at something else.
+He tries to say good morning. He gets as far as the beginning and sticks, and has to go back and take another run at it, while you all look at something else.
 
 “Morning,” he says, at last. “Sayle. I made sails.” He wipes his hand, and shakes yours. “Was it the hearth rug? That is forty drams, with the lining, and I put in the delivery.”
 
@@ -30,7 +30,7 @@ There was nothing wrong with that at all. He can say prices.
 .turn 04
 
 .page 04
-?!again At a tub behind him two very large brothers have their sleeves rolled up. They are doing the washing. One of them has a small brown one under the water, with a white patch at the neck. He has stopped, and is only holding it there.
+?!again At a tub behind him two very large brothers have their sleeves rolled up, and are doing the washing. One of them has a small brown one under the water, with a white patch at the neck. He has stopped, and is only holding it there.
 ?again Mr Sayle straightens a peg that was straight already.
 * “These belong to people.” | 05 | if !sk_a | set sk_a 1
 * “Do you write it all down?” | 06 | if !saw_ledger
@@ -43,7 +43,7 @@ There was nothing wrong with that at all. He can say prices.
 
 It takes him three tries. By the third you have had time to hear what he is saying, and so has he.
 
-“I take what is on a line,” says Mr Sayle. “I have never had one off a person. I would not do that. I am not a...” There he sticks. Everybody waits. One of the brothers is waiting too, with his arms in the tub.
+“I take what is on a line,” says Mr Sayle. “I have never had one off a person. I would not do that. I am not a...” There he sticks. Everybody waits, and one of the brothers is waiting too, with his arms in the tub.
 
 “A thief does not give you a receipt,” says Mr Sayle.
 .turn 04
@@ -52,14 +52,14 @@ It takes him three tries. By the third you have had time to hear what he is sayi
 .page 06
 He is delighted to be asked. It is a handsome book, bound in sailcloth. He puts down where each one came from, and its color, and what it was wanted for, and what he got. He thinks that this is what being honest is.
 
-He turns it round for you on the table, and goes off to see to a peg.
+He turns it round for you on the table and goes off to see to a peg.
 .set saw_ledger 1
 * Look for the summer of fourteen years ago. | 07 | if met_ruan
 * Turn the pages. | 07 | if !met_ruan
 * Shut it. | 04
 
 .page 07
-There is a page with a T at the top of it, for Tolcarrow. It has only one line on it.
+There is a page with a T at the top of it, for Tolcarrow, and it has only one line on it.
 
 “One, gray, for a bedroom floor. Forty drams. Asked me what it was, twice, and then asked how anybody would give one back. I said they do not. Cried. Would not leave without it. Knocked off two.”
 
@@ -69,7 +69,7 @@ It is fourteen years ago, in the summer.
 .page 08
 You know that rug.
 
-It is by your mother’s bed, on the side where she puts her feet down. She has never once let anybody walk on it in boots. You had the measles on it. There is a place at one end where it is softer than the rest, and you used to go to sleep with your face there.
+It is by your mother’s bed, on the side where she puts her feet down, and she has never once let anybody walk on it in boots. You had the measles on it. There is a place at one end where it is softer than the rest, and you used to go to sleep with your face there.
 ?p_selk You never knew why you slept so well.
 .set knows_rug 1 note_rug 1
 * Tell Ruan, now. | 09 | if with_ruan&!told_rug | set told_rug 1 re_ruan +2
@@ -77,7 +77,7 @@ It is by your mother’s bed, on the side where she puts her feet down. She has 
 * Shut the book. | 04
 
 .page 09
-“It is at home,” you say. “It is by my mother’s bed. I did not know.”
+“It’s at home,” you say. “It’s by my mother’s bed. I didn’t know.”
 
 Ruan reads the line, and puts a finger under “cried.”
 
@@ -85,7 +85,7 @@ Ruan reads the line, and puts a finger under “cried.”
 
 It does, you tell him, in the mornings. Nobody has ever walked on it in boots. He nods at each of these.
 
-“I am obliged to you,” says Ruan. He lines the book up with the edge of the table. He walks to the top of the gully, and all the way back. “I should like to think about it,” he says. “I should like nobody to say anything until I have.”
+“I’m obliged to you,” says Ruan. He lines the book up with the edge of the table and walks to the top of the gully, and all the way back. “I should like to think about it,” he says. “I should like nobody to say anything until I have.”
 * Go back to Mr Sayle. | 04 | if !sk_done
 * Go on, and do not say anything. | ON | if sk_done
 .covered
@@ -95,12 +95,12 @@ It makes more noise than you would have thought. You put it in your hat, next to
 ?with_ruan Ruan has looked round. “Was it a good book?” says Ruan.
 ?with_ruan You say it was mostly slippers.
 
-You can feel it up there, through the lining. It is only a piece of paper.
+You can feel it up there, through the lining, though it is only a piece of paper.
 .turn 04
 
 .face sayle Mr Sayle
 .page 15
-“For the {skins}?” says Mr Sayle. His back goes quite straight. “Hearth rugs at forty. Slippers, by the pair. The two white ones I could not do under sixty. Less a tenth, for quantity. It comes to one thousand, one hundred and sixty three.” He did not stick once. It was like hearing somebody sing.
+“For the {skins}?” says Mr Sayle, and his back goes quite straight. “Hearth rugs at forty. Slippers, by the pair. The two white ones I could not do under sixty. Less a tenth, for quantity. It comes to one thousand, one hundred and sixty three.” He did not stick once. It was like hearing somebody sing.
 
 Then he looks at your jar, and at your boots, and is sorry for you.
 
@@ -110,9 +110,9 @@ Then he looks at your jar, and at your boots, and is sorry for you.
 
 .plate none
 .page 16
-He counts it, and writes it down. He has it all down but the last column. That is where he puts what they are wanted for.
+He counts it and writes it down. He has it all down but the last column, which is where he puts what they are wanted for.
 
-He looks at all {skins} of them, turning round on their pegs. He looks at the pencil.
+He looks at all {skins} of them, turning round on their pegs, and then at the pencil.
 
 “To go back,” writes Mr Sayle, slowly, and he shows it to you, to ask if that would be right. He has never sold one for that. You can see him go back up the page, with his finger, line after line after line.
 .turn 40
@@ -120,15 +120,15 @@ He looks at all {skins} of them, turning round on their pegs. He looks at the pe
 .page 20
 “Mine?” says Mr Sayle.
 
-“On the next line,” you say. “It has got everybody else in it.”
+“On the next line,” you say. “It’s got everybody else in it.”
 
 He can see that. It would be neater. “One,” he writes. Then there is the color, and he has to look down at himself for that. Then there is what it is wanted for, and he cannot think of anything. And then there is the name.
 
 He gets as far as the first letter.
 
-You all wait. He does not take another run at it. He puts down the pencil, along the fold of the book.
+You all wait, and he does not take another run at it. He puts down the pencil, along the fold of the book.
 
-“You had better have them,” says Mr Sayle, quite clearly. He says it like a price.
+“You had better have them,” says Mr Sayle, quite clearly, as he would say a price.
 .set sk_end 1 skins 34
 .turn 40
 
@@ -136,7 +136,7 @@ You all wait. He does not take another run at it. He puts down the pencil, along
 .page 21
 “I am not for sale,” says Mr Sayle.
 
-It comes out all in one piece, so he must have said it before, to somebody. He puts the pencil back behind his ear. The shears are on a hook by the tub. He takes them down, and tries them on the air.
+It comes out all in one piece, so he must have said it before, to somebody. He puts the pencil back behind his ear, takes down the shears from the hook by the tub, and tries them on the air.
 
 “And I will thank you,” says Mr Sayle, “to mind the line.”
 .turn 25
@@ -152,9 +152,9 @@ You take hold of the first peg.
 .page 30
 The brothers have sat down against the rock, a long way apart. One of them is rolling his sleeves down.
 
-Mr Sayle is lying under his ropes, quite straight, with the pencil still behind his ear. He is not going to get up. The book is open on the table. Every line in it has a line ruled under it but one, and it is today’s, and he had not got to it.
+Mr Sayle is lying under his ropes, quite straight, with the pencil still behind his ear. He is not going to get up. The book is open on the table. Every line in it has a line ruled under it but one, which is today’s, and he had not got to it.
 
-Jory reads down it, with his finger. Then he shuts the book, and puts a stone on top, because of the wind.
+Jory reads down it, with his finger. Then he shuts the book and puts a stone on top, because of the wind.
 .set sk_end 4 skins 34
 .turn 40
 
@@ -170,51 +170,51 @@ You dig. When you get to him he is sitting in the middle of it, with his arms ro
 .turn 40
 
 .page 33
-You are hanging up by the shoulders of your coat, turning round a little in the wind. So are the others. There is a label on you. It says, RETURNED.
+You are hanging up by the shoulders of your coat, turning round a little in the wind, and so are the others. There is a label on you. It says, RETURNED.
 
 The rest of the ropes are bare. Mr Sayle has gone, and he has taken his stock with him.
 
-One of the brothers is up on a box, unpegging you. “I put some behind the tub,” he says. He does not look at anybody. “He counts them. But he had his hands full.”
+One of the brothers is up on a box, unpegging you. “I put some behind the tub,” he says, and does not look at anybody. “He counts them. But he had his hands full.”
 
 There are nine. The one on the top is small, and brown, with a white patch at the neck.
 .set sk_end 5 skins 9 life -4
 .turn 41
 
 .page 40
-?sk_end<4 One of the brothers helps you with them. He folds each one, and pats it. Mr Sayle has sat down on an empty box, with his back to you, and is looking at his hands.
+?sk_end<4 One of the brothers helps you with them. He folds each one and pats it. Mr Sayle has sat down on an empty box, with his back to you, and is looking at his hands.
 
-?sk_end>3 One of the brothers helps you to take them down. He folds each one, and pats it.
+?sk_end>3 One of the brothers helps you to take them down. He folds each one and pats it.
 
-“I used to say good night to them,” he says. “I thought they were a sort of blanket.” He has stopped with one in his arms. “And then last week I had my face down close, over the tub. And it was warm. The water was cold, and it was warm.”
+“I used to say good night to them,” says the brother. “I thought they were a sort of blanket.” He has stopped with one in his arms. “And then last week I had my face down close, over the tub. And it was warm. The water was cold, and it was warm.”
 
-He takes his sleeves down. He does the buttons up wrong.
+He takes his sleeves down, and does the buttons up wrong.
 
 There are two left, at the end of the last rope. One is small, and brown, with a white patch. The other is gray, and has a notch in it, on the left.
 * Take them both. | 41
 * Leave the gray one where it is. | 42 | if asked_notch | set notch_left 1
 
 .page 42
-It is a good, strong peg. You leave it there, and it turns round, and looks after the cart, for as long as you can see it.
+It is a good, strong peg. You leave it there, and it turns round and looks after the cart, for as long as you can see it.
 
 You will have to say you never found it. There is a baker who will say what a pity that is, and be able to sleep.
 .turn 41
 
 .page 41
-?skins>9 There is a donkey that goes with the cart. She has been waiting all this time with her head down. She knows the way back to the Haul Out, and seems to have been hoping that somebody would ask. She will go when you do.
+?skins>9 There is a donkey that goes with the cart. She has been waiting all this time with her head down. She knows the way back to the Haul Out and seems to have been hoping that somebody would ask, and will go when you do.
 ?skins<10 Nine of them do not weigh much. You could carry them under your arms.
-?with_ruan&knows_rug&!told_rug “Mine was not in the book, then,” says Ruan. He is doing up a strap. It is not quite a question.
+?with_ruan&knows_rug&!told_rug “Mine wasn’t in the book, then,” says Ruan. He is doing up a strap. It is not quite a question.
 .set sk_done 1
-* “It was. I ought to have said. It is at home.” | 09 | if with_ruan&knows_rug&!told_rug | set told_rug 1 re_ruan +1
-* “I did not see it.” | 43 | if with_ruan&knows_rug&!told_rug | set lied_ruan 1
+* “It was. I ought to have said. It’s at home.” | 09 | if with_ruan&knows_rug&!told_rug | set told_rug 1 re_ruan +1
+* “I didn’t see it.” | 43 | if with_ruan&knows_rug&!told_rug | set lied_ruan 1
 * On, then. | ON | if !with_ruan
 * On, then. | ON | if !knows_rug&with_ruan
 * On, then. | ON | if told_rug&with_ruan
 .covered
 
 .page 43
-“No,” says Ruan. “I did not think it would be.” He pulls the strap tight. “It was a nice line. I expect it only blew off.”
+“No,” says Ruan. “I didn’t think it would be.” He pulls the strap tight. “It was a nice line. I expect it only blew off.”
 
-He is a kind man, and he does not want you to feel bad about it. He tells you about a strap that he once had, for quite some way.
+He is a kind man, and does not want you to feel bad about it, and he tells you about a strap that he once had, for quite some way.
 .turn ON
 
 .page 45 kind=hub
@@ -222,7 +222,7 @@ There is nothing on the ropes but pegs. The wind gets in, and goes along them, a
 * The tub, and what is left in it | 46 | if !sk_water
 
 .page 46
-It is the clean one, for rinsing. They must have had it from somewhere. Every spring on the Shelf has been dry for eleven years, and here there is a pipe, coming out of the rock, with a rag round it, and it drips.
+It is the clean one, for rinsing, and they must have had the water from somewhere. Every spring on the Shelf has been dry for eleven years, and here is a pipe, coming out of the rock, with a rag round it, dripping.
 
 The rag is new. The pipe is green right down to the end, and it has been dry for so long that there is an old nest in it. It is a wet nest.
 .set sk_water 1 water +18 saw_damp 1

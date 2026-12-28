@@ -38,14 +38,20 @@ Second person, present tense, dry, and kind underneath. The reader should want t
 
 15. **A number that means something is not used for anything else.** If a count matters in one place, it is not also the count of the spoons.
 
-16. **Speech drops what a mouth would drop.** “I thought it was only me,” and not “I thought that it was only me.” Nobody uses contractions, so every other word has to earn its place.
+16. **Speech drops what a mouth would drop.** “I thought it was only me,” and not “I thought that it was only me.” Plain people shorten their words as well, and so does the player: “It’s for me,” and not “It is for me.” Officials, officers, the sea’s people and anybody who learned to speak out of a book do not, and that is how a reader can tell them apart with the names covered. The telling itself never does. Who does which is in `sealed/voices.txt`, and `python3 tools/rhythm.py` holds every line to it.
 
 17. **True in any order.** Before a page is finished, ask what has not happened yet when somebody comes to it first, and what already has when they come last. Nobody is introduced twice, and nobody is in two places on one day.
 
 18. **Say a thing once in a place.** A joke about the bell is for the first visit. And watch the words that this book is too fond of: “nobody”, “you can see”, “for some time”, “a good many”, “as you would”. One to a page.
 
+19. **Let a sentence run.** Josh asked on 27 December 2026 whether the writing felt short and stunted, and it did. What belongs together goes into one sentence, a description is given its length, and the short line is kept for the end, where it lands. Four short ones in a row are only right when somebody is counting, or frightened. The other fault is as bad: a sentence strung along on “and”. Use “which”, “while”, “until”, “where”, “so that” and “because”, and let some sentences begin with something other than he, she, it or you.
+
+    Stunted: Then the ground drops away, and there they are, in rows. The wind goes along the rows and lifts them, and lets them fall.
+
+    Loosened: Then the ground drops away and there they are, row below row, lifting together as the wind goes along them and settling again behind it.
+
 A secret may stay a secret. The reader should always be able to tell that something has been left out, and how the people in the room feel about it.
 
 ### How a scene gets written
 
-Outline in five lines. Draft. Cut a third. Read it as each speaker in turn, with the names covered, and rewrite any line that could belong to someone else. Read it once more as somebody who has not seen the outline, and mark every line that could mean two things: each of those gets a clue, or goes. Then a script checks facts, flags, length, repeated phrases and dashes. When a stage is finished, all of it is read through once more in the order a player meets it, and every doubt is sorted into two heaps: left out on purpose, or left out by accident. Rim Runner showed the cost of skipping this: text assembled from templates was varied on paper and felt the same in the hand. Here every scene is written out, and conditions choose between written lines.
+Outline in five lines. Draft. Cut what is not needed, and then read it aloud: if it limps, join it (rule 19). Read it as each speaker in turn, with the names covered, and rewrite any line that could belong to someone else. Read it once more as somebody who has not seen the outline, and mark every line that could mean two things: each of those gets a clue, or goes. Then a script checks facts, flags, length, repeated phrases and dashes. When a stage is finished, all of it is read through once more in the order a player meets it, and every doubt is sorted into two heaps: left out on purpose, or left out by accident. Rim Runner showed the cost of skipping this: text assembled from templates was varied on paper and felt the same in the hand. Here every scene is written out, and conditions choose between written lines.

@@ -157,7 +157,7 @@ D.shops = {
   tidy = { title = 'Tidy and Son', goods = { 'bandage', 'pitch', 'oil', 'salt', 'rope', 'cork', 'knife', 'gaff' },
     says = '“Take your time,” says Mr Tidy, keeping an eye on the lane.', buys = '“I could give you half,” says Mr Tidy. He is sorry about it, but he could.', nothing = 'You have nothing loose to sell. What people have on is theirs until they take it off.' },
   bole = { title = 'Mrs Bole’s stall', goods = { 'bandage', 'pitch', 'oil', 'salt', 'whistle', 'axe', 'stays', 'brass' },
-    says = 'It is eggs at the front, and other things at the back. “You buy it, it is yours,” says Mrs Bole.', buys = '“Half,” says Mrs Bole. She does not say half of what.', nothing = 'You have nothing loose to sell. What people have on is theirs until they take it off.' },
+    says = 'It is eggs at the front, and other things at the back. “You buy it, it’s yours,” says Mrs Bole.', buys = '“Half,” says Mrs Bole. She does not say half of what.', nothing = 'You have nothing loose to sell. What people have on is theirs until they take it off.' },
 }
 
 ------------------------------------------------------------------ things that are said aloud
@@ -220,7 +220,7 @@ function D.thirst(S)
   local left = '“' .. T.cap(S.water == 0 and 'nothing' or T.number(S.water)) .. ' left,” says '
   local v = B.value
   if S.at == 'town' then
-    if v('cist_share') == 0 then return left .. 'Hedra. “You have not drawn your share. Loveday will have it down in the book.”' end
+    if v('cist_share') == 0 then return left .. 'Hedra. “You haven’t drawn your share. Loveday will have it down in the book.”' end
     if v('cist_pump') == 0 then return left .. 'Hedra. “That pump sounded wrong to me.”' end
   elseif S.at == 'hollow' then
     if v('rows_done') == 0 then return left .. 'Hedra. “People throw all sorts off a quay. Have a walk along the rows.”' end
@@ -229,8 +229,8 @@ function D.thirst(S)
   elseif S.at == 'anchors' then
     if v('an_water') == 0 then return left .. 'Jory, with his head on one side. “I can hear some.”' end
   end
-  if not D.places[S.at].roof then return left .. 'Hedra, and holds the jar up. “If we sleep here there will be some in the blankets by morning. There always is, lately.”' end
-  if #S.own > 0 then return left .. 'Hedra. “There is always somebody who will buy a thing, if we sell it.”' end
+  if not D.places[S.at].roof then return left .. 'Hedra, and holds the jar up. “If we sleep here there’ll be some in the blankets by morning. There always is, lately.”' end
+  if #S.own > 0 then return left .. 'Hedra. “There’s always somebody who will buy a thing, if we sell it.”' end
 end
 T.D = D
 return D

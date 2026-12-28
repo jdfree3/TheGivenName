@@ -14,7 +14,7 @@ local Y = { title = 'The yard',
     l1 = 'Their turn comes a piece at a time. The ring shows who it is about. Tap All at once to have it in one picture.', b = { { 'Your turn', '7' } } },
   ['7'] = { n = 6, p = { '“You could hit it,” says Hedra. “Think of something else first.”' }, l = 'There is always another way past a foe. Fighting is only the loud one.', labels = true,
     o = { { 'Hit it. (12 in 20)', '8a' }, { 'Say that the barrel feels much better.', '8b' }, { 'Light the oil.', '8c' } } },
-  ['8a'] = { n = 6, die = 14, p = { 'You hit it. It is deeply offended, and also hit. It leaves by the gate, like a person.', '“You will do,” says Hedra, which is not true yet, and is kind.' } },
+  ['8a'] = { n = 6, die = 14, p = { 'You hit it. It is deeply offended, and also hit. It leaves by the gate, like a person.', '“You’ll do,” says Hedra, which is not true yet, and is kind.' } },
   ['8b'] = { n = 6, p = { 'The Curate looks at the barrel. Then it unfolds its hands and goes, like somebody got out of bed for nothing.', '“Well,” says Hedra. She has another biscuit, and she looks at you for the whole of it.' } },
   ['8c'] = { n = 6, p = { 'The yard is very bright for two rounds. Behind the window somebody puts both hands on the glass. Hedra looks at you.', 'The Curate has gone. So have your eyebrows, under there.' } },
 }
