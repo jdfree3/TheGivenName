@@ -4,84 +4,88 @@
 
 .page 01
 .set sleep 1 night_a 1
-The fire goes down. It is so quiet that you can hear the salt tick as it gets cold, all the way to the edge.
+You lie down around the fire. It is so quiet that you can hear the salt tick as it gets cold, all the way out to the edge.
 
-Jory does not sleep. He keeps the fire company. Once, when you wake, he has turned his head, and seems to be listening to something behind him.
+Jory sits up. The drowned do not sleep. Every time you open your eyes he is still there, looking at the fire. The third time, he has turned his head, and seems to be listening to something out in the dark behind him.
 .turn 03 Ask him
 
 .plate none
 .page 03
-“Is it saying anything?” you say.
+“What is it?” you say. “Is it the Callers?”
 
-“No,” says Jory. “It’s just coming along.”
+“No,” says Jory. “Something bigger. It’s a long way off.” He listens. “It isn’t saying anything. It’s just coming along.”
 .turn 02 Go back to sleep
 
 .page 02
-In the morning all the blankets are wet. Hedra wrings them out into the jar, one after another, and does not waste a drop. Then she holds the jar up to look at the level and goes on looking for rather a long time.
+In the morning all the blankets are wet. Hedra wrings them out into the jar, one after another, and does not waste a drop. Then she holds up the jar to see how much there is, and she goes on looking at it for a long time.
 
-“It was never like this,” says Hedra. “Not out here.” Then she puts the lid on. “Well,” she says, “I’m not going to complain of it.”
+“It was never like this before,” says Hedra. “Not out here.” There has been no dew on the salt for eleven years. She puts the lid on. “Well,” she says, “I’m not going to complain.”
 .set water +5 saw_damp 1
+.item Five drams of water | You slept in it.
 .turn ON Get up
 
 .plate night
 .page 05
 .set sleep 1 night_a 1
-“Somebody ought to put that out,” says Hedra. She means Merrin’s small lamp, which is up on its pole, where it can be seen from anywhere, going round a little in the wind.
+Merrin has lit her small lamp, and hung it up on its pole in the middle of the camp, where you could see it for miles.
 
-“It brings things,” says Hedra.
+“Somebody ought to put that out,” says Hedra. “It’ll bring the drowned.”
 .turn 04
 
 .plate none
 .page 04
 “That’s what it’s for,” says Merrin Lisk.
 
-She has not raised her voice, but she has stood up. The two of them look at each other across the fire, and then at Jory, who has become very busy with a boot.
+She has not raised her voice, but she has stood up. The two of them look at each other across the fire. Then they both look at Jory, who is one of the things that it would bring. Jory has suddenly become very busy with his boot.
 
 Then both of them look at you.
-* “Leave it lit.” | 06 | set night_lit 1 re_merrin +1
-* “Put it out.” | 07 | set night_dark 1 re_hedra +1
+* “Leave it lit. They steer by it.” | 06 | set night_lit 1 re_merrin +1
+* “Put it out. We need to sleep.” | 07 | set night_dark 1 re_hedra +1
 * “Turn it down. Halfway.” | 08 | set night_half 1
 
 .page 06
-“On your head be it,” says Hedra, and lies down with her boots on.
+“Don’t blame me, then,” says Hedra, and lies down with her boots on.
 
-You wake at two. There are people all round the camp, twenty or thirty of them, standing just out of the light, dripping, and looking up at it. They do not come any nearer. One has a hat in its hands.
+You wake in the middle of the night. There are people standing all around the camp, just outside the light. There must be thirty of them, all dripping, and all of them looking up at the lamp. They do not come any closer. One of them has taken off his hat.
 
-Merrin is standing in the middle, with her back to the pole. She is shaking all over, and she has her hand up, and she is waving.
+Merrin is standing in the middle, with her back against the pole. She is shaking all over with fright. She has put her hand up, and she is waving to them.
 
 After a while some of them wave back.
 .turn 09
 
 .page 07
-“Thank you,” says Hedra. Merrin takes it down by herself, and will not let you help her.
+“Thank you,” says Hedra. Merrin takes the lamp down by herself, and will not let anybody help her.
 
-You wake at two. Merrin is sitting straight up, fast asleep, with her finger and thumb held out in front of her, trimming a wick that is not there. All round the camp, in the dark, you can hear feet going by, wet ones, a great many, and not together. They go this way and stop, and then they go that way, as people do who have lost the road.
+You wake in the middle of the night. Merrin is sitting up, fast asleep, with her finger and thumb out in front of her, trimming a wick that is not there. And all around the camp, in the dark, there are wet feet going by, a great many of them. They walk one way, and stop, and walk back the other way. The drowned are out there. They were steering by the lamp, and now they cannot find the road.
 
-Hedra is awake too, and is listening to them.
+Hedra is lying awake too. She can hear them as well as you can.
 .turn 09
 
 .page 08
-It is turned down, halfway, and does not please anybody. It is too bright for Hedra, who puts her hat over her face, and too low for Merrin, who gets up four times to look.
+Halfway does not please anybody. It is too bright for Hedra, who puts her hat over her face, and it is too dim for Merrin, who gets up four times to look at it.
 
-You wake at two. There is one of the drowned, just one, standing at the edge of the light. It has a hand up, to shade its eyes, like somebody trying to read a sign from the wrong side of the road.
+You wake in the middle of the night. One of the drowned, only one, is standing at the edge of the light. It is squinting at the lamp, like somebody trying to read a street sign from too far away.
 
-“That way,” says Jory, and points. It thanks him, and goes. He does it seven more times before the morning.
+“The way home’s over there,” says Jory, and points. It thanks him, and goes. He has to do that for seven more of them before the morning.
 .turn 09
 
 .page 09
-In the morning the blankets are all wet, and there is a ring of water, trodden into the ground, right round the camp. You taste it. It is quite fresh, and you fill the jar.
+In the morning all the blankets are wet. There is a ring of puddles right around the camp, where feet have trodden the ground down. You taste one. You had expected salt, and it is fresh water, and you fill the jar.
 
-Nobody mentions the lamp. Hedra makes the tea. She makes four, gives the first of them to Merrin, and stands there until she has tried it.
+Nobody mentions the lamp. Hedra makes four cups of tea. She gives the first one to Merrin, and then she stands there and waits until Merrin has tried it.
 
 “It’s hot,” says Merrin.
 
-“It’s supposed to be,” says Hedra. And that seems to be that.
+“It’s supposed to be,” says Hedra. And with that, it seems, it is over.
 .set water +8 saw_damp 1
+.item Eight drams of water | Hedra and Merrin are speaking to each other again.
 .turn ON Get up
 
 .page 12
 .set sleep 1
-Nothing happens in the night. You had forgotten that it could do that. You lie awake, waiting for it, and then it is morning.
-?!at_ribs The blankets have got wet again, and Hedra wrings them out into the jar.
+Nothing happens in the night. You had forgotten that a night could do that. You lie awake, waiting for something to go wrong, and then it is morning.
+
+?!at_ribs The blankets have got wet again. Hedra wrings them out into the jar.
 .set water +5
+.item Five drams of water | It was in the blankets.
 .turn ON Get up

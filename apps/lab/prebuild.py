@@ -48,6 +48,8 @@ if os.environ.get('FULL'):                           # as big as the finished ga
     sc = full.add(build, pk, sc)
 scenes.pack(build, sc)
 packer.letters(build, 50, '0123456789A')
+for size in (21, 25):                                # sounds and the names of ships
+    packer.letters(build, size, packer.LATIN, 'bitter-italic.ttf')
 for size in (24, 26, 32, 38):
     packer.letters(build, size, packer.LATIN + packer.ACCENTS)
 

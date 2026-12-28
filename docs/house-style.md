@@ -14,7 +14,7 @@ Second person, present tense, dry, and kind underneath. The reader should want t
 
 5. **The swap test.** Change the proper nouns. If the sentence would still work in another fantasy game, it goes.
 
-6. **A page is 60 to 95 words** and ends on something to want.
+6. **A page is as long as it needs, up to two leaves** (about 200 words), and ends on something to want. It was 60 to 95 words until 28 December 2026, and what was cut to keep to it was usually the thing the reader needed.
 
 7. **Choices are things a person would say or do.** No choice is labeled good, evil or sarcastic.
 
@@ -45,6 +45,17 @@ Second person, present tense, dry, and kind underneath. The reader should want t
 18. **Say a thing once in a place.** A joke about the bell is for the first visit. And watch the words that this book is too fond of: “nobody”, “you can see”, “for some time”, “a good many”, “as you would”. One to a page.
 
 19. **Let a sentence run.** Josh asked on 27 December 2026 whether the writing felt short and stunted, and it did. What belongs together goes into one sentence, a description is given its length, and the short line is kept for the end, where it lands. Four short ones in a row are only right when somebody is counting, or frightened. The other fault is as bad: a sentence strung along on “and”. Use “which”, “while”, “until”, “where”, “so that” and “because”, and let some sentences begin with something other than he, she, it or you.
+
+20. **Say what happened, and then be clever.** Josh said on 28 December 2026 that he still did not feel the writing was clear, and sent a page to show it: the water had run out, and the page only said that the jar gave out, that some cuffs were salt, and that there was less of each of you. Every page now answers five questions in plain words, before or beside anything clever:
+    * Where are we, and who is here?
+    * What literally happens? Somebody who was not reading closely could say it back in one sentence.
+    * Why does it matter, and what do these people want?
+    * What has it cost, or changed? If a number moves, an `.item` box says so.
+    * What is it like to be there?
+
+    A picture in words may stand beside the plain thing and never in place of it. Nothing may rest on something said more than a page or two ago without a word to remind the reader: “Jory drowned forty years ago, and seawater still runs out of his sleeves.” A joke whose point the reader has to work out gets the half line that makes it land. When people keep something back, the page shows that they are keeping it back.
+
+21. **Sounds and the names of ships are in italics**: `_tk,_`, `_slap,_`, `the _Resolve_`. A sound that is written out is also named: the reader took the _tk_ of a drip for a misprint.
 
     Stunted: Then the ground drops away, and there they are, in rows. The wind goes along the rows and lifts them, and lets them fall.
 

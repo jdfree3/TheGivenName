@@ -2,6 +2,17 @@
 
 Newest first. What was decided, why, and what it closes off.
 
+* 2026-12-28. 0.9.0. Every page rewritten so that it says what happens (house style, rule 20). What that settled in the story:
+    * The drowned wear thin. After forty years they look like Jory, after a few hundred there are only wet footprints, a drip and a voice, and a shape in water if you look a little to one side. Callers and Mrs Ferris are old ones. Said at 1C10, FS25, FS29. Every one of them that can be seen has been down for less than a hundred years.
+    * The gulls who come for the dying are Curates everywhere (they were also called parsons at LI). One of them is the Verger.
+    * The middle watch is worth resisting because whoever they send to bed sleeps for two days (RS63), and it still costs something to hurt one (RS70, Jory).
+    * The widow's husband is Jack to everybody. Old Marrable is his proper name, said when she was cross.
+    * The clerk at HO saw the boat and somebody sitting in the stern, asked what they had brought, and had no answer. The Bailiff of the Shelf saw the boat and the coat, and did not receive anybody. They agree now.
+    * People in the queue at ED are going down to look for somebody.
+    * Merrin says at LI37 that the line has gone back a bit, once the light has been lit. It was to be left for the player to notice. She has measured it, and may say so. Nobody says that it is worth a day.
+    * 0A03 lets her eyes stop on both things in the window. A reader who is awake has it at 0A10.
+    * The mask with a mark is made at twenty one. Children wear plain ones.
+* 2026-12-28. A condition on `note_x` asks if it is in the journal. Before 0.9.0 it was never true.
 * 2026-12-27, night. All the text loosened after he asked if it was stunted. The narrator never shortens a word. Voices are in `voices.txt`. Three things hang on it that are plot, or nearly. The Reeve speaks in full while she is the office, and shortens only where the page says “says your mother”. The stranger speaks in full, as they learned it from strangers and from a book: the first time they shorten a word, in a later act, it should be one of the player’s own. Captain Tull has never shortened a word before RS85, and does it three times there, while he tells it. The sea’s people all speak in full, but Jory and the little girl do not, because they are still from somewhere.
 * 2026-12-27, night. HO01 ends where the ground drops away, and what they are is said over the leaf.
 * 2026-12-27. Josh asked to be able to change whoever joins. Any trade, points, calling, working. The person does not change: Merrin has kept a light whatever she is on the board, and pages go on saying so. This replaces the older line that nobody but the player is a Rainmaker or a Stevedore. A page must never say what a companion does in a fight.

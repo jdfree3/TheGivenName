@@ -57,14 +57,19 @@ D.places = {
   ribs = { name = 'The Ribs', pic = 'ribs', x = 352, y = 118, side = 'right', roof = true, first = 'RB01', hub = 'RB10', text = 'A market town with a gate, a toll, and a book with everybody in it.', here = 'You are at the Ribs.' },
 }
 D.legs = { ['town hollow'] = 2, ['town sow'] = 4, ['hollow sow'] = 3, ['sow anchors'] = 4, ['anchors ribs'] = 4, ['hollow anchors'] = 7, ['town anchors'] = 8, ['sow ribs'] = 14, ['hollow ribs'] = 16, ['town ribs'] = 18 }
-D.dry = 'RD40'
+function D.dry(S)                              -- not the same page every time
+  S.dried = (S.dried or 0) + 1
+  local page = S.dried < 2 and 'RD40' or S.dried < 3 and 'RD42' or 'RD43'
+  if B.value('rd_drip') == 0 then B.S.flags.rd_drip = 1; return page, 'RD41' end      -- the first time there is a tin under a rock
+  return page
+end
 -- what is met on the way. Each only once
 local function once(k) if B.value(k) == 0 then B.S.flags[k] = 1; return true end return false end
 function D.road(S, from, to)
   if B.value('jory_mask') == 0 then B.S.flags.rd_first = 1; return 'RD08' end
   if once('rd_first') then return 'RD01' end
   if S.hour >= 17 and once('rd_dusk') then return 'RD30' end
-  if S.water < 2 * T.heads() and once('rd_drip') then return 'RD41' end
+  if S.water > 0 and S.water < 2 * T.heads() and once('rd_drip') then return 'RD41' end      -- nearly dry. When it is quite dry D.dry says so first
   if once('rd_pillar') then return 'RD10' end
   if B.value('sow_done') ~= 0 and once('rd_wardrobe') then return 'RD20' end
   if S.hour >= 15 and once('rd_dusk') then S.hour = math.max(S.hour, 18); return 'RD30' end
@@ -184,7 +189,7 @@ L.party = { title = 'Who has what', words = 'party,gear,weapon,armor,wear,hand,b
 L.camp = { title = 'Making camp', words = 'camp,sleep,night,rest,mend,wound,wounds,bandage,heal', text = 'Talk to people, mend them, and sleep once it is getting dark. If it is not, you can wait.', more = 'Sleep gives 12 life back to each of you, and Breath, and closes wounds. Without a dram each it gives 4.' }
 L.names = { title = 'Saying a name', words = 'name,names,say,call,calling', text = 'Some things answer to a name, and to nothing else. You will hear it said once. When you may say something, type it.' }
 L.fights = { title = 'Fighting', words = 'fight,fighting,harm,swell,action,actions,brine,oil,fire,foe', text = 'Life and Breath are carried from one fight to the next, and so is an empty bag. Whoever goes under comes out of it with a wound.', more = 'Under the heading of every fight is a page of how it is done. Hold a finger on anything at all to read about it. How hard a blow lands is thrown too, and leans on what somebody is good at. The question mark beside a name shows how far it can go.' }
-D.depths = { 'For the story. Water goes twice as far, and foes are gentler. One throw in every scene may be thrown again.', 'The game as meant. Everybody drinks, foes press hard, and whoever goes under is hurt by it.', 'For people who like the board. Less water, harder foes, and no names written down for you.' }
+D.depths = { 'For the story. Water goes twice as far, and foes are gentler. One throw in every scene may be thrown again.', 'The game as meant. Everybody needs water, foes press hard, and whoever goes under is hurt by it.', 'For people who like the board. Less water, harder foes, and no names written down for you.' }
 
 ------------------------------------------------------------------ coming back to it
 function D.aim(S)                              -- what for, in a line
@@ -203,11 +208,12 @@ function D.count(n)
 end
 function D.journal(S) return 'Kept by you, in pencil. ' .. D.aim(S) .. (S.seen.town and ' It is ' or '') .. (not S.seen.town and '' or S.day == 1 and 'forty' or tostring(41 - S.day)) .. (S.seen.town and ' days to the longest night.' or '') end
 D.within = { town = 'in Tolcarrow', hollow = 'at the Hollow', sow = 'at Farther Sow', anchors = 'at the Anchors', ribs = 'at the Ribs' }
+local ON_THE_WAY = { RD = true, R2 = true, LA = true }          -- the walk has begun, and S.at is where it leads
 function D.recap(S)
   local o, p = {}, B.page()
   local with = {}
   for i = 2, #D.party do with[#with + 1] = T.name(D.party[i]) end
-  local s = 'It is ' .. T.clock() .. ' on day ' .. T.number(select(2, T.now())) .. ', and you are ' .. (p.kind == 'camp' and 'camped ' or '') .. D.within[S.at] .. ' with ' .. (#with > 1 and table.concat(with, ', ', 1, #with - 1) .. ' and ' or '') .. with[#with] .. '.'
+  local s = 'It is ' .. T.clock() .. ' on day ' .. T.number(select(2, T.now())) .. ', and you are ' .. (p.kind == 'camp' and 'camped ' or '') .. ((ON_THE_WAY[B.S.at:sub(1, 2)] or B.S.at == 'CB70' or B.S.at == 'CB71') and 'on the road to ' .. D.places[S.at].name:gsub('^The ', 'the ') or D.within[S.at]) .. ' with ' .. (#with > 1 and table.concat(with, ', ', 1, #with - 1) .. ' and ' or '') .. with[#with] .. '.'
   if p.who then s = s .. ' You were talking to ' .. p.who .. '.' end
   o[1] = s
   o[2] = T.cap(D.aim(S))

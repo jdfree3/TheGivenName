@@ -1,251 +1,251 @@
 # who, words, what it sets, text
-reeve	[asked_look]line,wall,it,horizon,standing		“I can see it,” says the Reeve. “I have eyes.” She has pulled down the blind. “It looks tired,” she says.
+reeve	[asked_look]line,wall,it,horizon,standing		“I can see it from here,” says the Reeve. “I have eyes.” She has pulled down the blind so as not to. “It looks tired,” she says.
 reeve	[told_coat]scarf,stranger		“It is only a scarf,” says the Reeve.
-reeve	[ruan_rug]rug,ruan,skin		“I ought to have put it on the list,” says the Reeve. “Things that I had not said. I did have a list.”
+reeve	[ruan_rug]rug,ruan,skin		“I ought to have put that on the list,” says the Reeve. “Things that I never told anybody. I did have a list.”
 reeve	sorrel,sorrel hythe,hythe,name,the name		“It is a name,” says the Reeve. “People have them.” She has turned to look out of the window, over the sill, and she stays like that for a while with her back to you.
 reeve	coat,blue coat,blue,good coat,peg,pegs		“I lent it,” says the Reeve. “I expect I shall get it back.” She has said that for eleven years. She has never once said who to.
 reeve	[button]button,buttons,horn button,horn		You hold it out. She shuts your fingers over it, one after another, and keeps her own hand round the outside. “You were always picking at things,” says the Reeve.
 reeve	[!button]button,buttons,horn button,horn		“There was one missing,” says the Reeve. “It was my good coat, and there was one missing. It is funny, the things that you mind.”
-reeve	flower,plant,sill,leaf,leaves,window,red,weed		“It likes to be neglected,” says the Reeve. She waters it every day, out of her own cup.
+reeve	flower,plant,sill,leaf,leaves,window,red,weed		“That is sorrel,” says the Reeve. “It likes to be neglected.” She waters it every day, out of her own cup.
 reeve	tin,biscuit tin,lots,slip,slips,paper,draw,drawing		“It is a good tin,” says the Reeve. “It shuts.” She puts her hand on the lid, as though it might be a thing that could change its mind.
-reeve	boat,giving,the giving,night,that night,arrangement,covenant		“We all saw it,” says the Reeve. It is the third time today that she has said so. She does not seem to be saying it to you.
-reeve	jory,jory pask,pask,drowned,message,envelope		“He was in my class at school,” says the Reeve. “He sat by the door. He put frogs in things.” She is quiet for a bit. “He never told a lie in his life. It would have been a great deal simpler.”
-reeve	hedra,hedra cobb,cobb		“She will tell you she does not need any help,” says the Reeve. “Do not argue. Just be holding the other end.”
-reeve	sea,her,it,water,tide,coming back		“Not indoors,” says the Reeve, and looks at the window. It is only habit. Then she gets up, and she shuts the window, and that is not.
-reeve	basket,fish basket,foundling,landing,found,baby,parents,mother		“You had a label on you,” says the Reeve. “It said ‘Haddock.’” She straightens your collar. “I thought, well, that cannot be right.”
-reeve	love,love me,do you love me,sorry,truth,lie,lied,secret		“Naturally,” says the Reeve, very fast, and drops the pen. It takes her a long time to find it, considering that it is on the desk.
-reeve	callers,caller,why me,me,nearest,quay		“You were nearest,” says the Reeve. She looks you right in the eyeholes, and you have never seen her do a harder thing.
-reeve	book,parish book,ink,line,list,thumb,blot		“I keep it up to date,” says the Reeve. “That is all that I have ever been asked to do.”
-reeve	dream,hats,not that one,that one,asleep		“Hats,” says the Reeve. “I told you.”
-reeve	mark,my mark,mask,outdoors		“I knew what I was going to put on you before you could walk,” says the Reeve. “I used to do it in flour.”
-reeve	otts,ott,you,baby ott,houses,tick		“I have not noticed anything,” says the Reeve. “I have not noticed it since March.”
-reeve	ribs,the ribs,toll,mrs grice		“Count your change,” says the Reeve. “And do not say it is a nice whale. They do not like you to bring it up.”
+reeve	boat,giving,the giving,night,that night,arrangement,covenant		“We all saw it,” says the Reeve. That is the third time she has said so today. She is not really saying it to you.
+reeve	jory,jory pask,pask,drowned,message,envelope		“He was in my class at school,” says the Reeve. “He sat by the door, and he put frogs in things.” She is quiet for a bit. “He never told a lie in his life. If he says that there is a message, then there is a message.”
+reeve	hedra,hedra cobb,cobb		“She will tell you that she does not need any help,” says the Reeve. “Do not argue with her. Just pick up the other end.”
+reeve	sea,her,it,water,tide,coming back		“Not indoors,” says the Reeve, and looks at the window. Nobody in Tolcarrow says that word in a house. Then she gets up and shuts the window. That was not habit. She is afraid it might hear.
+reeve	basket,fish basket,foundling,landing,found,baby,parents,mother		“There was a label on the basket,” says the Reeve. “It said ‘Haddock.’” She straightens your collar. “I looked at you, and I thought, well, that cannot be right.”
+reeve	love,love me,do you love me,sorry,truth,lie,lied,secret		“Naturally,” says the Reeve, very fast, and drops her pen. She looks for it under the desk for a long time. It is on top of the desk.
+reeve	callers,caller,why me,me,nearest,quay		“You were nearest,” says the Reeve. She looks you straight in the eyes to say it. It is not true, and you have never seen her do a harder thing.
+reeve	book,parish book,ink,line,list,thumb,blot		“I keep it up to date,” says the Reeve. “That is all that anybody has ever asked me to do.” She does not take her hand off it.
+reeve	dream,hats,not that one,that one,asleep		“I was dreaming about hats,” says the Reeve. “I told you.”
+reeve	mark,my mark,mask,outdoors		“I knew what I was going to put on you before you could walk,” says the Reeve. “I used to practice it in flour, on the kitchen table.”
+reeve	otts,ott,you,baby ott,houses,tick,check mark,mark on the door		“I have not noticed that they have a baby,” says the Reeve. “I have not been noticing it since March.”
+reeve	ribs,the ribs,toll,mrs grice		“Count your change,” says the Reeve. “And do not tell them that it is a nice whale. They do not like to be reminded that it is one.”
 reeve	?		“I should have to look that up,” says the Reeve. She does not reach for anything.
 reeve	?		“Is that what they are teaching you?” says the Reeve. She taught you.
 reeve	?		She writes the word on her blotter, and looks at it, and crosses it out, in case somebody sees.
-pask	jory,husband,him,boy		“He put a frog in the font,” says Mrs Pask. “I thought, that’s the one.” She has to go and look at the bread.
+pask	jory,husband,him,boy		“When we were at school he put a frog in the font,” says Mrs Pask. “I thought, that’s the one for me.” She has to go and look at the bread.
 pask	bram,brother,second husband		“He asked me every year,” says Mrs Pask. “On my birthday. He’d say, ‘no hurry.’ And I’d say no. And then one year I found I had my coat on.”
-pask	thursday,thursdays,place,table		“I still do the potatoes for three,” says Mrs Pask. “I tell Bram it’s for soup.”
-pask	ring,rings,wedding,harbor,hollow		“I threw it as hard as I could,” says Mrs Pask. “I put my shoulder out. I had to be married in a sling.”
-pask	reeve,mother,my mother,annick		“She was round here the day after,” says Mrs Pask. “After the last one. She wanted to know if I had any net corks. I said, whatever for? She said it was for a cushion. She was gray.” She shakes her head. “She never sewed a cushion in her life.”
-pask	sorrel,sorrel hythe,hythe		“I looked for them, after,” says Mrs Pask. “I thought, there’ll be a mother. Somebody ought to take her a pie. I went to every door in the top lanes.” She turns the dough over. “We ate it in the end.”
-pask	list,tick,tin,number nine		“We forgot,” says Mrs Pask, to the bread, and hits it. “We’re getting on. You forget things.”
+pask	thursday,thursdays,place,table		“It was a Thursday that he drowned,” says Mrs Pask. “I still do the potatoes for three. I tell Bram that it’s for soup.”
+pask	ring,rings,wedding,harbor,hollow		“I threw it as hard as I could,” says Mrs Pask. “I put my shoulder out. I had to marry Bram in a sling.”
+pask	reeve,mother,my mother,annick		“She was around here the day before they gave the last one,” says Mrs Pask. “She wanted to know if I had any corks, off a net. I said, whatever for? She said it was for a cushion. She looked like death.” She shakes her head. “She’s never sewn a cushion in her life.”
+pask	sorrel,sorrel hythe,hythe		“I looked for the family, afterward,” says Mrs Pask. “I thought, there’ll be a mother somewhere. Somebody ought to take her a pie. I knocked on every door in the top lanes, and nobody had ever heard of them.” She turns the dough over. “We ate it ourselves, in the end.”
+pask	list,tick,check mark,tin,number nine		“We forgot to put our names in,” says Mrs Pask, to the bread, and hits it. “We’re getting old. You forget things.”
 pask	frog,frogs,font		“It lived for years,” says Mrs Pask. “The vicar got quite fond of it.”
-pask	sea,her,drowned,lifeboat		“I don’t hold it against Her,” says Mrs Pask, and she goes to shut the door first. “She gave him back. She was only slow.”
+pask	sea,her,drowned,lifeboat		She goes and shuts the door before she will say it. “I don’t hold it against the sea,” says Mrs Pask. “She gave him back to me. She was only slow.”
 pask	?		“You ask Bram that,” says Mrs Pask. Bram, through the wall, says to ask her.
 pask	?		“Have you eaten?” says Mrs Pask. It is what she says when she does not know.
 tidy	son,tidy and son,sign		“I had it done before I’d asked her,” says Mr Tidy. “And then she said no. It was good paint.” He gives the edge of the counter a rub. “I’ve always thought he’d have been called Robert.”
-tidy	cork,corks,net cork,net corks		“I’ve got the one,” says Mr Tidy. “I had two gross of them, and then your mother came in, the night of the last Giving, with the shutters half down, and she took the lot. I said, are you building a boat? She said it was for a cushion.” He shakes his head. “It would have been a very firm cushion.”
-tidy	reeve,mother,my mother,cushion		“She’s always been very good to the shop,” says Mr Tidy. “There was a lot of cork, the one time. I didn’t like to ask.”
-tidy	closed,open,lane,people,neighbors		“They’ll come round,” says Mr Tidy. “They came round about the donkey.”
+tidy	cork,corks,net cork,net corks		“I’ve only got the one left,” says Mr Tidy. “I used to have hundreds. Then your mother came in, the night before they gave the last one, when I’d got the shutters half down, and she bought every cork in the shop. I said, are you building a boat? She said it was for a cushion.” He shakes his head. “It would have been a very hard cushion.”
+tidy	reeve,mother,my mother,cushion		“She’s always been a very good customer,” says Mr Tidy. “She bought a great deal of cork, once. I didn’t like to ask.”
+tidy	closed,open,lane,people,neighbors		“They’ll come around,” says Mr Tidy. He means the neighbors. “They were like this about the donkey, and they came around about that.”
 tidy	donkey		“We don’t talk about the donkey,” says Mr Tidy. He looks up at a place on the ceiling.
-tidy	sorrel,sorrel hythe,hythe		“They never had an account here,” says Mr Tidy. “I looked, the next day. Everybody has an account. I thought, how does a person get to be old enough to go in the tin, and never once need a nail?”
+tidy	sorrel,sorrel hythe,hythe		“They never had an account here,” says Mr Tidy. “I looked, the next day. Everybody in this town’s got an account with me. I thought, how does a person get to be that old, and never once need a nail?”
 tidy	jory,pask,jory pask		“He owes me for a kite,” says Mr Tidy. He opens a drawer, looks into it, and shuts it again. “I shall not bring it up.”
 tidy	sea,her,water,tide		“I’ve kept all of the fishing things,” says Mr Tidy. “They’re in the back. People laugh.” He lowers his voice. “I’ve dusted them.”
-tidy	bucket,mr ott,ott		“He bought that bucket the day before it went,” says Mr Tidy. “He was going shrimping. He’s never been able to put it down.”
+tidy	bucket,mr ott,ott		“He bought that bucket the day before the sea went,” says Mr Tidy. “He was going to go shrimping. He’s never been able to put it down.”
 tidy	?		“I could order it,” says Mr Tidy. He has said that about everything, always, and once it was true.
 tidy	?		“I had one of those,” says Mr Tidy. “I sold it to a man with one arm.”
-crewe	father,chest,clerk		“He tells people I’m helping,” says Loveday. “He counts the spoons, up there. I bring them up to him. He gets them right nearly every time.”
-crewe	red,date,end,run out,numbers,sum,book		“It is the third week of February,” says Loveday. “If nobody has a bath.” Then she looks at you. “You haven’t told anybody,” she says. “Good. They’d only have baths.”
-crewe	water,sea,rain,damp,level		“It’s gone up,” says Loveday, very low. She shows you a pencil mark on the stone, which is under water by the width of a finger. “It hasn’t rained, and it’s gone up. I tasted it.” She wipes her mouth with the back of her hand. “I haven’t put it down in the book. I don’t know what color to use.”
-crewe	jory,drowned,puddle,wet		“I had to make a new column,” says Loveday.
-crewe	sorrel,sorrel hythe,hythe		“They never drew any water,” says Loveday. “I went back and looked, when I got the job. I like to do the old ones. There is everybody else for that year, down to the cats.” She frowns. “I thought it was my mistake.”
+crewe	father,chest,clerk		“He tells people I’m helping him,” says Loveday. “He’s in bed. He counts the spoons, up there. I bring them up to him. He gets them right nearly every time.”
+crewe	red,date,end,run out,numbers,sum,book		“That is the day when the water runs out,” says Loveday. “The third week of February, if nobody has a bath.” Then she looks at you. “You haven’t told anybody,” she says. “Good. They’d all have baths.”
+crewe	water,sea,rain,damp,level		“It’s gone up,” whispers Loveday. She shows you a pencil mark on the wall of the cistern, and it is under water, by the width of a finger. “It hasn’t rained, and there’s more than there was. I tasted it.” She wipes her mouth with the back of her hand. “It’s salty. I haven’t put it down in the book. I don’t know what color to use.”
+crewe	jory,drowned,puddle,wet		“There was no column for people who are dead,” says Loveday. “I had to make a new one.”
+crewe	sorrel,sorrel hythe,hythe		“They never drew any water,” says Loveday. “I went back and looked, when I got the job. I like to do the old books. Everybody else is there for that year, down to the cats. But there was never anybody of that name.” She frowns. “I thought I must have made a mistake.”
 crewe	envelope,pebble,spring,date		“You never know,” says Loveday. She has a whole shelf of them.
 crewe	?		“That is not a number,” says Loveday. She is not being rude. She has only got the one pencil.
 crewe	?		She thinks about it. She carries one. “No,” says Loveday.
 bailiff	ring,rings,property,found		“Eleven hundred and four,” says the Bailiff. “I say good night to them. It is not in the regulations. It is not against the regulations.”
-bailiff	sea,finder,landlord,employer,owner		“I have written,” says the Bailiff. “I have written every week. I put them down at the edge, where the water would be.” It looks at its claws. “They were gone, on Monday. All of them. I expect it was the wind.”
-bailiff	sorrel,sorrel hythe,hythe,last,blank,line,space		“One arrived,” says the Bailiff. “I have the date. I have the weather. I have a very good description of the coat.” It shuts its mouth, with a click, all of the parts of it.
-bailiff	coat,blue coat,blue		“Blue,” reads the Bailiff. “Horn buttons, four. It was sitting up.” It stops. “That is an odd thing for me to have put. ‘It.’”
-bailiff	button,buttons,horn button		“Four,” says the Bailiff. “I counted. I can count.”
+bailiff	sea,finder,landlord,employer,owner		“I have written to it,” says the Bailiff. “I have written every week for eleven years. I leave the letters down at the edge, where the water used to be.” It looks at its claws. “On Monday they were gone. All of them. I expect that it was the wind.”
+bailiff	sorrel,sorrel hythe,hythe,last,blank,line,space		“The boat arrived that night,” says the Bailiff. “I have the date. I have the weather. I have a very good description of the coat.” It has got no further than the coat in eleven years. It shuts its mouth, all of the parts of it, with a click.
+bailiff	coat,blue coat,blue		“Blue,” reads the Bailiff. “Horn buttons, four. It was sitting up.” It stops. “‘It,’” says the Bailiff. “That is an odd thing for me to have written. ‘It.’”
+bailiff	button,buttons,horn button		“There were four buttons on that coat,” says the Bailiff. “I counted them. I can count.”
 bailiff	hat,lantern,lamp		“It is the hat of office,” says the Bailiff. “It came off the Margery. I do not need it to see with. I need it so that I can be seen to be looking.”
-bailiff	jory,home,husband		“I have nothing to say about him,” says the Bailiff. “He is not lost. He is only late.”
+bailiff	jory,home,husband		“I have nothing to say about him,” says the Bailiff. “I only do things that are lost. He is not lost. He is only late.”
 bailiff	advice,boots,socks		“It has made a great deal of difference,” says the Bailiff, under its breath.
 bailiff	?		“Have you a form for that?” says the Bailiff. You have not. It is very disappointed. It has a drawer all ready.
-bailiff	?		It looks that up under three letters. It is not under any of them.
-grice	whale,the whale,dead,alive,breathing,breath,heart		“It’s a building,” says Mrs Grice. “It’s got a rates bill.”
+bailiff	?		It looks that up in three different drawers. It is not in any of them.
+grice	whale,the whale,dead,alive,breathing,breath,heart		“It’s a building,” says Mrs Grice. “We pay rates on it.”
 grice	draft,wind,lanterns,lantern		“It comes in at the one end,” says Mrs Grice, “and it goes out of the other. That’s what a draft is.” She sees you look at the other end, which is shut. “It goes out somewhere,” says Mrs Grice.
-grice	bishop,slate		“He said he’d send it on,” says Mrs Grice. “I’ve dined out on that man.”
-grice	nobody,stranger,coat,oyster,shell,none given		“Very polite,” says Mrs Grice. “They wanted to know whether I liked it here. Nobody asks you that. I thought about it all afternoon.” She looks as if she wished she had not.
-grice	lisk,lampman,slippers,father		“Quiet sort of man,” says Mrs Grice, keeping her voice down. “He came in in his slippers. I sold him some boots. He went out with a woman from Newbottom, who had a spade.” She looks past you, to see who can hear. “He asked me was there a light to be seen from here. I said yes, there was, if you stood on the wall. And he never went up.”
-grice	drowned,dead,bell,wall,damp,pepper		“It’s not me,” says Mrs Grice. She is not looking at the bench by the wall, which she has had a roof put over. She tells you it is for the goats.
+grice	bishop,slate		“He owed me eleven drams, and he said he’d send it on,” says Mrs Grice. “I’ve been telling people about that man for years.”
+grice	nobody,stranger,coat,oyster,shell,none given		“Very polite,” says Mrs Grice. “They asked me if I liked it here. Nobody ever asks you that. I thought about it all afternoon.” She looks as if she wished that she had not.
+grice	lisk,lampman,slippers,father		“A quiet sort of man,” says Mrs Grice, keeping her voice down. “He came in here in his slippers, and I sold him some boots. He went off with a woman from Newbottom, who had a spade.” She looks past you, to see if your friend can hear. “He asked me if you could see a lighthouse from here. I said yes, if you climb up on the wall. And he wouldn’t go up.”
+grice	drowned,dead,bell,wall,damp,pepper		“It’s not me that puts them out,” says Mrs Grice. “It’s the damp.” She is not looking at the bench outside the gate. She has had a roof built over it. She tells you it is for the goats.
 grice	sorrel,sorrel hythe,hythe		“There’s nobody of that name in the book,” says Mrs Grice. “You’re the fifth to ask me. The others had wet feet.”
 grice	two,missed		“One was asleep in a barrel,” says Mrs Grice. “The other one was me. I’d been in here for a year before I thought of it.”
 grice	newbottom,well,wardrobe		“They’ve been coming through all month,” says Mrs Grice. “With furniture. Going up. I ask them why, and they say it’s for the view.”
 grice	?		“Is it on wheels?” says Mrs Grice. “If it’s on wheels it’s a dram.”
 grice	?		“I only do the door,” says Mrs Grice.
-stranger	sorrel,sorrel hythe,hythe		They look round. “Yes?” says the stranger. Then they look sorry. “I look round for most things,” they say. “It seems so rude not to.”
+stranger	sorrel,sorrel hythe,hythe		They look around. “Yes?” says the stranger. Then they look sorry. “I look around whenever anybody calls out anything,” they say. “It seems so rude not to.”
 stranger	name,your name,called		“People have been calling one, all along the road,” says the stranger. “I did wonder. But they sounded as if they wanted somebody in particular.”
-stranger	coat,blue,blue coat,button,buttons,buttonhole		“It does not quite do up,” says the stranger. They show you the five holes. They have been over it a number of times. “I have looked everywhere,” they say. “I went back.”
+stranger	coat,blue,blue coat,button,buttons,buttonhole		“It does not quite do up,” says the stranger, and they show you. There are five holes, and four buttons. “I have looked everywhere for the other one,” they say. “I went all the way back.”
 stranger	mark,mask,outdoors,cheek		“Is there supposed to be something on it?” says the stranger. They put up a hand, and feel. “Who does that?” You tell them. They think. “Oh,” they say. “Then there would have to be somebody first.”
-stranger	family,mother,father,home		“I do not mind what sort,” says the stranger. “I am not fussy. I just thought I would know when I saw them, and I keep on seeing people, and I like them all so much.”
+stranger	family,mother,father,home		“I do not mind what sort,” says the stranger. “I am not fussy. I just thought that I would know them when I saw them. And I keep on seeing people, and I like them all so much.”
 stranger	sea,water,tide,wet,drowned		“Everybody stops talking when I ask about that,” says the stranger. “Was it something to do with them?”
-stranger	cork,corks,pocket		“I have got a lot of it,” says the stranger. “It keeps on coming out of the lining.” They hold out a bit to you, politely, in case you collect it.
-stranger	egg,eggs,shell		“I will never forget this one,” says the stranger. You have an idea that it is no more than the truth.
-stranger	dark,calling,voice,first		“It was not a bad dark,” says the stranger. “It had been looking after me, I think. It was only that it had no idea what I was for.”
+stranger	cork,corks,pocket		“I have got a lot of it,” says the stranger. “The coat was full of it. It keeps on coming out of the lining.” They hold out a piece to you, politely, in case you collect it.
+stranger	egg,eggs,shell		“I will never forget this one,” says the stranger. You have an idea that it is the first thing they have ever had to remember.
+stranger	dark,calling,voice,first		“It was not a bad dark,” says the stranger. “I think that it was looking after me. Only it did not seem to know what I was for.”
 stranger	me,you,family likeness,like,alike,same		They look at you with their head on one side. You find that yours is on one side too, and put it straight, and so do they.
-stranger	friend,friends,help,come with us,come		“Could I?” says the stranger. Then they look back at the market, and all the people in it. “I had better look here first,” they say. “I would hate to have been standing next to them.”
+stranger	friend,friends,help,come with us,come		“Could I come with you?” says the stranger. Then they look back at the market, and all the people in it. “I had better look here first,” they say. “I would hate to have been standing right next to my family, and not known.”
 stranger	?		“I do not know that one,” says the stranger. “Is it nice?” They wait, to be told.
 stranger	?		“Say it again?” says the stranger. You do. They say it over to themselves, several times, to have it for later.
-jory	[line_true]line,wall,horizon		“It’s only standing there,” says Jory. “I know that look. My mother had it. It’s when you’ve called everybody in to tea, and there’s one plate over.”
+jory	[line_true]line,wall,horizon		“It’s only standing there,” says Jory. “I know that look. My mother had it. She’d called us all in to supper, and she’d counted, and there was one plate over.”
 jory	[jory_sea]lace,boot,fish		“It was quite a small fish,” says Jory.
-jory	sea,her,it,down there,under,water		“It’s not dark,” says Jory. “People think so. It’s only that nothing is facing you.” He shifts, to get off a stone. “It was always very good about it. It used to turn us over.”
-jory	message,sorrel,sorrel hythe,envelope		“It’s got heavier,” says Jory. “I think it’s because we’re nearer. I don’t know nearer to what.”
-jory	coming home,longest night,forty days,back		“It’s on its way,” says Jory. “It’s been for ages. It has a long way to come. It went all the way round, you see. Looking.”
+jory	sea,her,it,down there,under,water		“It’s not dark down there,” says Jory. “People think it is. It’s only that nothing is facing you.” He shifts, to get off a stone. “It was always very good to us. It used to turn us over, so we didn’t get stiff.”
+jory	message,sorrel,sorrel hythe,envelope		“It’s got heavier,” says Jory. “I think it’s because we’re getting nearer. I don’t know nearer to what.”
+jory	coming home,longest night,forty days,back		“It’s on its way,” says Jory. “It has been for ages. It’s got a long way to come. It went all the way around the world, you see. Looking.”
 jory	[pask_done]wife,mrs pask,tamsin,her,kitchen,number nine		“She’s moved the table,” says Jory. “It’s better there. I always said it wouldn’t be.”
-jory	[!pask_done]wife,mrs pask,tamsin,her,kitchen,number nine		“‘You needn’t knock,’ he said,” says Jory. He is turning his bell over. “I keep on going back to that. I never did use to knock.”
-jory	bram,brother		“I taught him to swim,” says Jory. He thinks. “I suppose he taught himself, after.”
-jory	callers,caller		“They’re the ones it can spare,” says Jory. “They’re not very clever. But they never mind being asked to go back and look again.”
+jory	[!pask_done]wife,mrs pask,tamsin,her,kitchen,number nine		“‘You needn’t knock,’ he said,” says Jory. He means his brother Bram. He is turning his bell over in his hands. “I keep on thinking about that. I never did use to knock. It was my house.”
+jory	bram,brother		“I was teaching him to swim,” says Jory. He thinks. “I suppose he had to teach himself the rest.”
+jory	callers,caller		“They’re the ones that the sea can spare,” says Jory. “They’re not very clever. But they never mind if you ask them to go back and look again.”
 jory	lifeboat,drown,drowned,drowning,died		“It was just a wave,” says Jory. “There was nothing the matter with it. I had my hand up, to say something.” He puts his hand up to show you. He cannot remember what it was going to be.
 jory	bell,bells,ringing		“You lean back,” says Jory, “and it does it by itself. People think you pull.”
-jory	limpets,limpet,mask,ring		“I haven’t done anything to encourage them,” says Jory.
-jory	?		“I’d have to have been there,” says Jory.
-jory	?		“That’s a new one,” says Jory, with a good deal of interest. A great many are.
+jory	limpets,limpet,mask,ring		“I don’t know why they like me,” says Jory. He puts up a hand to feel how many limpets there are today. “I haven’t done anything to encourage them.”
+jory	?		“That must have been while I was dead,” says Jory.
+jory	?		“That’s a new one,” says Jory, very much interested. He has been away for forty years. A great many things are.
 merrin	[lisk_done]father,lisk,john,two o’clock,ladder,slippers		“He’d kept the slippers,” says Merrin. “They were under the bed. He got them out to show me. There was nothing left of them but the bit you hold.”
-merrin	[knows_lights]light,lights,lamp,eleven		“I thought I was showing somebody the way,” says Merrin. “And I was only standing there with my hand up, saying, that’s far enough.”
-merrin	father,slippers,lisk,newbottom,two		“It’s quite a common name,” says Merrin. She trims the wick, which did not need it, and then she does it again.
-merrin	light,lamp,sow,farther sow,four thousand		“I used to think, if I stop, then I’ll have been silly,” says Merrin. “And if I don’t stop, then I won’t know. It’s a very good way to keep a person at it.”
-merrin	sorrel,sorrel hythe,hythe,boat,brave,log		“You don’t sit like that when you’re brave,” says Merrin. “I’ve been trying it. You lean forward. I don’t know who sits up as straight as that. My aunt did, in church.”
+merrin	[knows_lights]light,lights,lamp,eleven		“I thought I was showing somebody the way home,” says Merrin. “And all that time I was only standing there with my hand up, saying, that’s far enough.”
+merrin	father,slippers,lisk,newbottom,two		“It’s quite a common name,” says Merrin. She means Lisk, in the book at the Ribs. She trims the wick, which did not need it, and then she does it again.
+merrin	light,lamp,sow,farther sow,four thousand		“I used to think, if I stop, then I’ll have been silly to do it for so long,” says Merrin. “And if I don’t stop, I’ll never find out. It’s a very good way to keep a person at it.”
+merrin	sorrel,sorrel hythe,hythe,boat,brave,log		“They wrote that it was brave, to sit up so straight in that boat. I wrote that,” says Merrin. “But I’ve been trying it, and you don’t sit like that when you’re brave. You don’t sit like that at all. Nobody does. Not for a whole hour, without moving a hand.”
 merrin	gull,gulls,mr prentice,prentice		“The third one bit me,” says Merrin, fondly.
-merrin	wreckers,wilf,linkman,glass,school		“Two drams each,” says Merrin. “I keep thinking of it. I had nineteen jars, with dates on.”
-merrin	jory		“He thanked me,” says Merrin. “I went and stood in the oil store for a bit.”
+merrin	wreckers,wilf,linkman,glass,school		“They’ve got two drams a day each, in that school,” says Merrin. “I keep thinking about it. I had nineteen full jars up there, with dates on.”
+merrin	jory		“He thanked me for the light,” says Merrin. “I had to go and stand in the oil store for a bit.”
 merrin	hedra		“She frightens me to death,” says Merrin. “I like her very much.”
-merrin	cake,birthday		“I was going to have a sponge,” says Merrin. “I’d got as far as the egg.”
+merrin	cake,birthday		“I was going to make a sponge cake, for four thousand nights,” says Merrin. “I’d got as far as the egg.”
 merrin	?		“I haven’t heard about that,” says Merrin. “I haven’t heard about most things. Is it recent?”
 merrin	?		She looks as if she would like to write that down.
-all	weather		“There has not been any,” you are told.
+all	weather		“There hasn’t been any,” they tell you. “Not for eleven years.”
 # aboard the Resolve
-tull	sea,line,it,horizon,wall		“We were always on very good terms,” says Captain Tull. “I cannot think what I said.”
-tull	sorrel,sorrel hythe,hythe,stranger,coat,no name		One of his cuffs has come undone. “I do not think I can help you with that,” says Captain Tull, and does it up, and does it up wrong.
+tull	sea,line,it,horizon,wall		“She and I were always on very good terms,” says Captain Tull. “I cannot think what I said to her.”
+tull	sorrel,sorrel hythe,hythe,stranger,coat,no name		“I do not think that I can help you with that,” says Captain Tull, very quickly. He notices that one of his cuffs has come undone, and he does it up, and he does it up wrong.
 tull	mother,button,horn button,sewing,buttons		“A very sound woman, I should think,” says Captain Tull. “They generally are.” He moves the salt a little nearer to you.
-tull	[!tull_told]aground,sand,struck,bank,float,floated,ship,resolve,night		“She was afloat, and then there was no sea,” says the captain. It comes out quite smooth. It has been said a great many times.
-tull	[tull_told]aground,sand,struck,bank,float,floated,ship,resolve,night		“It was ten to four,” says Captain Tull. He says it again. He seems to enjoy being able to.
+tull	[!tull_told]aground,sand,struck,bank,float,floated,ship,resolve,night		“She was afloat, and then there was no sea,” says the captain. It comes out quite smoothly. He has said it a great many times.
+tull	[tull_told]aground,sand,struck,bank,float,floated,ship,resolve,night		“It was ten minutes to four,” says Captain Tull, “and I did it on purpose.” He says it again. He seems to enjoy being able to.
 tull	storm,storms,widow,widow rook,rook,edith,black monday		“One keeps out of her way,” says Captain Tull. He looks to see where his glass is.
-tull	telescope,glass,lens		“It brings things nearer,” says the captain. “I have sometimes wondered if that was wise.”
+tull	telescope,glass,lens		“It brings things closer,” says the captain. “I have sometimes wondered if that was wise.”
 tull	pip,boy,pip lacey		“He wants to be a captain,” says Captain Tull. “I have told him what it is like. He still wants to.”
-tull	trewin,miss trewin,lieutenant,crew		“She has the ship, you know,” says the captain. “She always has had. I have the hat.”
-tull	mask,mustache,moustache,cheeks,red,rouge		“They did it while I was asleep,” says Captain Tull. “I have never been so touched.”
+tull	trewin,miss trewin,lieutenant,crew		“She runs the ship, you know,” says the captain. “She always has. I have the hat.”
+tull	mask,mustache,moustache,cheeks,red,rouge		“They painted it while I was asleep,” says Captain Tull. “I have never been so touched.”
 tull	biscuit,soup,dinner,food,pudding,supper		“One gets to know them,” says the captain, of the biscuit. “That was a thoughtful one.”
 tull	?		“I should have to look that up,” says Captain Tull. He sounds as if he would enjoy it.
 tull	?		“Ah,” says Captain Tull, who has not the least idea, and he tells you about something else.
-trewin	captain,tull,sleep,slippers,wheel		“He is a very good captain,” says Miss Trewin. “There has been nothing to try it on.”
+trewin	captain,tull,sleep,slippers,wheel		“He is a very good captain,” says Miss Trewin. “There has been nothing to try it on, since the sea left.”
 trewin	sea,line,it,horizon,wall		“It has not been reported,” says Miss Trewin. “If it had been reported I should have to do something.”
-trewin	aground,sand,struck,night,ten to four,log,bank		“It is in the log that the water went out from under us,” says Miss Trewin. The log is under her arm. She does not open it. “It is in his hand,” she says. “It is not quite the hand that he generally has.”
-trewin	hobb,mr hobb,biscuit,plate,rats		“I count the biscuit,” says Miss Trewin. “It is four short, every morning. I put down rats.”
-trewin	stranger,sorrel,sorrel hythe,hythe,sunday,egg,coat		“I did not see anybody,” says Miss Trewin. “If I had, they would have had a very good coat on.”
-trewin	watch,bill,middle watch,drowned,hands		“Nobody has ever thanked them,” says Miss Trewin. “I should have to say what for.”
-trewin	level,bubble,mark,lean,hair		“It is a very good level,” says Miss Trewin. She touches it. “I do rather wish that it was not.”
+trewin	aground,sand,struck,night,ten to four,log,bank		“It says in the log that the sea went out from under us,” says Miss Trewin. The log is under her arm. She does not open it. “He wrote that himself,” she says. “It is not quite the handwriting that he generally has.”
+trewin	hobb,mr hobb,biscuit,plate,rats		“I count the biscuits,” says Miss Trewin. “Every morning there are four missing. I write down that it was rats.”
+trewin	stranger,sorrel,sorrel hythe,hythe,sunday,egg,coat		“I did not see anybody that Sunday,” says Miss Trewin. “If I had, then they would have been wearing a very good blue coat.”
+trewin	watch,bill,middle watch,drowned,hands		“Nobody has ever thanked them,” says Miss Trewin. She means the drowned. “I should have to say what for, and then I should have to report it.”
+trewin	level,bubble,mark,lean,hair		“It is a very good level,” says Miss Trewin, and touches it. “It is never wrong. I do rather wish that it was.”
 trewin	?		“That is not my department,” says Miss Trewin.
 trewin	?		“I could find out,” says Miss Trewin. “There is a form.”
 hobb	plate,biscuit,rat,rats		“They’re very clean, for rats,” says Mr Hobb.
-hobb	drowned,watch,hands,callers,brother,brothers,jory,middle watch		“I had four brothers, in four ships,” says Mr Hobb. He moves the plate round, until it is straight. “You put out what you’d like somebody to put out for yours.”
-hobb	egg,sunday,hen		“We’ve got a hen,” says Mr Hobb. “I said I’d eaten it.”
-hobb	whistle,pipe,piping,tune		“There’s one for up, and one for dinner, and one for over the side,” says Mr Hobb. “That last one is the best tune. You don’t like to practice it.”
-hobb	captain,tull,wheel,slippers,sleep		“He comes up for the air,” says Mr Hobb. “I can hear him. I stay where I am. You wouldn’t want to be found getting air.”
-hobb	aground,sand,struck,night,ten to four,bank		“I was on the floor,” says Mr Hobb, “and I could still...” Then he looks round. “No,” he says. “I don’t think I ought to say that one.”
+hobb	drowned,watch,hands,callers,brother,brothers,jory,middle watch		“I had four brothers, in four ships,” says Mr Hobb. “None of them came home.” He moves the plate around, until it is straight. “You put out what you’d like somebody to put out for yours.”
+hobb	egg,sunday,hen		“We’ve got one hen,” says Mr Hobb. “She laid an egg, that Sunday, and I put it out for them. I told everybody I’d eaten it.”
+hobb	whistle,pipe,piping,tune		“There’s one tune for coming aboard, and one for dinner, and one for burying somebody at sea,” says Mr Hobb. “That last one’s the best tune. You don’t like to practice it.”
+hobb	captain,tull,wheel,slippers,sleep		“He comes up on deck at night, for the air,” says Mr Hobb. “I can hear him. I stay where I am. You wouldn’t want anybody to catch you getting air.”
+hobb	aground,sand,struck,night,ten to four,bank		“I was lying on the floor,” says Mr Hobb, “and I could still hear...” Then he looks around, to see who is near. “No,” he says. “I don’t think I ought to say that one.”
 hobb	sea,line,it,horizon,wall		“I haven’t looked,” says Mr Hobb. “I didn’t want it to think we were expecting anything.”
 hobb	?		“You’d have to ask an officer,” says Mr Hobb.
 hobb	?		Mr Hobb thinks about it, and polishes the whistle. After a time it is a very clean whistle.
-pip	[!float_pip]sea,water,float,floating,floated,tide		“Was it wet all the way down?” says Pip. “I can see that the top would be.”
-pip	[float_pip]sea,water,float,floating,floated,tide		“There’s nothing holding it,” says Pip, mainly to himself.
-pip	line,horizon,wall,it		“I’m not to say,” says Pip. He waits. “You could guess,” he says.
-pip	mother,born,birthday,pump		“She’s on the pump,” says Pip. “There’s nothing in it. She does it so that it doesn’t forget.”
+pip	[!float_pip]sea,water,float,floating,floated,tide		“Was it wet all the way down?” says Pip. “I can see the top would be.”
+pip	[float_pip]sea,water,float,floating,floated,tide		“There’s nothing holding it up,” says Pip, mainly to himself.
+pip	line,horizon,wall,it		“I’m not allowed to say what it is,” says Pip. He waits. “You could guess,” he says.
+pip	mother,born,birthday,pump		“She works the pump,” says Pip. “There’s no water in it. She does it so it won’t forget how.”
 pip	captain,tull,storm,storms		“He knows all of their names,” says Pip. “I made one up. I haven’t told him. It’s called Pip.”
-pip	drowned,jory,dripping,water		“Does he know he’s doing it?” whispers Pip Lacey.
-pip	telescope,glass,tomorrow		“If you look through the wrong end,” says Pip, “it’s all still there, but it’s not coming.”
+pip	drowned,jory,dripping,water		“Does he know he’s dripping?” whispers Pip Lacey.
+pip	telescope,glass,tomorrow		“If you look through it the wrong way around,” says Pip, “the line’s still there, but it’s a lot farther off.” He has been doing that a good deal.
 pip	hat,boat,paper,paper boat		“It’s a ship,” says Pip Lacey, coldly.
 pip	rats,rat,plate,hobb,mr hobb		“There aren’t any rats,” says Pip. “I’ve been into everything. I think it’s Mr Hobb.”
-pip	stranger,sorrel,sorrel hythe,hythe,sunday,egg,coat		“Somebody went off across the sand one Sunday, before it was light,” says Pip. “I went down after, to count the footprints. There weren’t any.”
+pip	stranger,sorrel,sorrel hythe,hythe,sunday,egg,coat		“Somebody was on the ship one Sunday, before it was light,” says Pip. “They went off across the salt. I climbed down afterward, to count the footprints. There weren’t any.”
 pip	?		“Nobody has told me about that,” says Pip, and he writes it on his cuff.
 pip	?		“Is it in a book?” says Pip. “We’ve got two books.”
 ansty	ill,sick,sickness,cough,bone,bones,arm,collarbone,nose		“I had a nosebleed in March,” says Mr Ansty. “It was over so soon.”
 ansty	aground,sand,struck,night,ten to four,book,forty one,bank		“I ought not to say so,” says Mr Ansty, “but it was the best night that I ever had.”
-ansty	captain,tull,sleep,sleeps		“He asked me for something to make him sleep,” says Mr Ansty. “I was so pleased. I gave him four kinds. None of them took.”
-ansty	drowned,jory,pulse,dead		Mr Ansty takes hold of Jory’s wrist, and gets out his watch, and waits. It is a long wait. “Well, it is wonderfully steady,” says Mr Ansty.
+ansty	captain,tull,sleep,sleeps		“He asked me for something to make him sleep,” says Mr Ansty. “I was so pleased. I gave him four kinds. None of them worked.”
+ansty	drowned,jory,pulse,dead		Mr Ansty takes hold of Jory’s wrist, and gets out his watch, and waits for a pulse. It is a long wait. “Well, it is wonderfully steady,” says Mr Ansty.
 ansty	saw,saws,seven		“I have only ever wanted the one,” says Mr Ansty. “They send you seven.”
-ansty	sea,line,it,horizon,wall,drowning		“Drowning is hardly mine at all,” says Mr Ansty. “They are well, and then they are not. There is nothing in between to get hold of.”
+ansty	sea,line,it,horizon,wall,drowning		“I cannot do much about drowning,” says Mr Ansty. “They are well, and then they are dead. There is nothing in between to get hold of.”
 ansty	selk,haul out,bonesetter,ruan		“There is a very good man at the Haul Out, for bones,” says Mr Ansty. “He has all the luck. They have cliffs.”
 ansty	?		“Does it hurt?” says Mr Ansty, hopefully.
 ansty	?		“I would need to see it,” says Mr Ansty.
 # at the Second Light
-carlyon	wenna,girl,child,stair,stove,coal		“It is a very good stove,” says Mr Carlyon, to the door. Then he puts out his hand, and presses yours, quite hard.
-carlyon	sea,line,it,she,her,wall		“She used to come right up to the step,” says Mr Carlyon. “You would hear her stop, and think about it. I do miss her thinking about it.”
-carlyon	light,lamp,glass,oil		“It wants winding every four hours, and trimming at two,” says Mr Carlyon. “I could do it with my eyes shut.”
-carlyon	letter,letters,merrin,lisk,farther sow		“She puts what the weather was,” says Mr Carlyon. “There is none. She puts that.”
-carlyon	parson,parsons,dying,die,dead,ill		“They have been by the end of the lane since April,” says Mr Carlyon. “I can hear them being patient.”
-carlyon	fortnight,seventy years,seventy,old,ninety one		“The other man had a cold,” says Mr Carlyon. “They said that he would be back in two weeks.”
-carlyon	sorrel,sorrel hythe,hythe,stranger,coat		“Somebody stood at the foot of the stair, one night, not long ago,” says Mr Carlyon. “They did not come up. They asked me how anybody knew that a place was theirs. I said that you leave a light on in it.”
+carlyon	wenna,girl,child,stair,stove,coal		“It is a very good stove,” says Mr Carlyon, loudly, to the door. Then he puts out his hand, and finds yours, and presses it, quite hard.
+carlyon	sea,line,it,she,her,wall		“She used to come right up to the doorstep,” says Mr Carlyon. “You would hear her stop there, and think about it, and go back. I do miss her thinking about it.”
+carlyon	light,lamp,glass,oil		“It wants winding every four hours, and the wick wants trimming at two,” says Mr Carlyon. “I could do it with my eyes shut.”
+carlyon	letter,letters,merrin,lisk,farther sow		“She tells me what the weather was,” says Mr Carlyon. “There has not been any for eleven years. She tells me that.”
+carlyon	curate,curates,parson,parsons,dying,die,dead,ill		“They have been standing at the end of the lane since April,” says Mr Carlyon. “They are waiting for me. I can hear them being patient.”
+carlyon	fortnight,seventy years,seventy,old,ninety one		“The man before me had a cold,” says Mr Carlyon. “They said that he would be back in two weeks.” That was seventy years ago.
+carlyon	sorrel,sorrel hythe,hythe,stranger,coat		“Somebody came to the foot of the stairs one night, not long ago,” says Mr Carlyon. “They would not come up. They asked me how a person can tell which place is theirs. I said, it is the one where somebody has left a light on for you.”
 carlyon	eyes,blind,see,dark		“I see quite as much as I want to,” says Mr Carlyon.
-carlyon	eleven,lights,list,keepers,row		He says them all through for you, from the ice to the bar, and what color each of them is. He leaves a gap for the ones that are out, and it is just as long as a name.
+carlyon	eleven,lights,list,keepers,row		He says the whole list for you, all eleven lights, with the color of each. When he comes to one that is out, he leaves a gap. The gap is just as long as the name would have been.
 carlyon	?		“I do not get the news,” says Mr Carlyon. “What did it turn out to be?”
 carlyon	?		“It will have been after my time,” says Mr Carlyon, who has not stopped yet.
-wenna	coal,scuttle,ship,stove		“There’s a collier in the weed, on her side,” says Wenna. “She’s full of it. I’ve done as far as the second hatch.”
+wenna	coal,scuttle,ship,stove		“There’s a coal ship in the weed, lying on her side,” says Wenna. “She’s full of it. I’ve been carrying it out in the bucket for two years, and I’m only halfway.”
 wenna	mother,aunt,home,house		“My mother thinks I’ve made a friend,” says Wenna. She thinks about it. “I suppose I have.”
-wenna	carlyon,mr carlyon,him,old man		“He tells me what I’ve missed,” says Wenna. “It’s mostly herring.”
-wenna	sea,line,wall,it		“I was one when it went,” says Wenna. “They held me up to look. I’ve only got the being held up.”
-wenna	parson,parsons		“They came to our gate once, and my gran threw a boot at them,” says Wenna. “She said it does no good, but it’s something to do.”
-wenna	sorrel,sorrel hythe,hythe,stranger,coat		“There was somebody, on a night I was late,” says Wenna. “They’d carried the coal up for me. They’d put it in a row, in order of size.”
+wenna	carlyon,mr carlyon,him,old man		“He tells me all about what I missed, when there was a sea,” says Wenna. “It’s mostly herring.”
+wenna	sea,line,wall,it		“I was one when it went,” says Wenna. “They held me up, so I could see it. I can remember being held up. I can’t remember the sea.”
+wenna	curate,curates,parson,parsons		“They came to our gate once, and my gran threw a boot at them,” says Wenna. “She said it does no good, but it’s something to do.”
+wenna	sorrel,sorrel hythe,hythe,stranger,coat		“There was somebody here, on a night when I was late,” says Wenna. “They’d carried up the coal for me. They’d laid it out in a row, in order of size.”
 wenna	light,lamp,dark,oil		“I used to go to sleep by it,” says Wenna. “It goes over, and you count, and it goes over. After it stopped I used to count anyway.”
 wenna	?		“I’m not to talk to people on the road,” says Wenna. “But you’re indoors.”
 wenna	?		“You had better ask him,” says Wenna. “He knows everything up to about the year I was born.”
 # at the Haul Out
 senara	sea,line,it,wall,horizon		“I would not wave at it,” says Senara. “I would not turn my back on it, either. I would just go on with what I was doing.”
-senara	marrable,old marrable,widow,husband,crying		“There were six more in the water that night,” says Senara. “Their wives stopped, after a year or two. We do not say so to her.”
-senara	hum,humming,no,song		“It is only good manners,” says Senara. “It gives people time to stop asking.”
-senara	skin,skins,pegs,wall,nail,outside		Senara looks at the needle, and not at you. “They want airing,” she says. You did not know that anybody could hum with their mouth open.
+senara	marrable,old marrable,widow,husband,crying		“There were six others in the water that night,” says Senara, “and it took them too. Their wives gave up calling, after a year or two. We do not say so to her.”
+senara	hum,humming,no,song		“It is how we say no,” says Senara. “It is only good manners. It gives people time to stop asking.”
+senara	skin,skins,pegs,wall,nail,outside		Senara looks at her needle, and not at you. “They want airing,” she says. She knows perfectly well who hangs them outside. She has started to hum.
 senara	ruan,bones,bonesetter		“He talks to them until they forget which arm it was,” says Senara. “I wish there was somebody to do it for him.”
-senara	stranger,sorrel,sorrel hythe,hythe,coat		“Nobody’s,” says Senara. “I looked, on both sides. And the best manners of anybody who ever came up those steps. I do not know who does that to a child.”
-senara	hedra,harpoon,whale,seal		“I know what she did,” says Senara. “She knows that I know. You do not have to like people to leave them a stair to sit on.”
-senara	coat,coats,oilcloth		“We have to ask,” says Senara. “There was a gentleman once who had a very nice pair of gloves.”
+senara	stranger,sorrel,sorrel hythe,hythe,coat		“They came here,” says Senara. “I asked them whose they were, and they said, nobody’s. I looked for a mark, on both sides, and there was none. And they had the best manners of anybody who ever came up those steps. I do not know who does that to a child.”
+senara	hedra,harpoon,whale,seal		“I know what she did,” says Senara. “She killed seals, for money. She knows that I know it. You do not have to like people to leave them a step to sit on.”
+senara	coat,coats,oilcloth		“We ask everybody what their coat is made of,” says Senara. “There was a gentleman once who had a very nice pair of gloves.”
 senara	?		“You would have to ask somebody who minds,” says Senara.
 senara	?		She hums, but only a very little.
-keir	skin,skins,pegs,peg,thief,thieves		“They leave the clothes pegs,” says Keir. “They put them in pairs. I think that’s what I can’t get over.”
-keir	nail,outside,wall,airing		“It was the fiddle teacher’s, last night,” says Keir. “I brought it in. He said good morning to me, and I said good morning. That was all that either of us could think of.”
-keir	boat,water		“I’ve tied her at both ends, now,” says Keir.
-keir	name,names,wool		“I don’t take them down,” says Keir. “When the wool goes I do it again. It’s only wool.”
-keir	sea,line,it		“If that comes in,” says Keir, “I’ve got twenty nine who could go out to meet it. I count them, and then I look at them, and I don’t know what it is I’m counting.”
+keir	skin,skins,pegs,peg,thief,thieves		“They leave the clothespins behind,” says Keir. “They put them down in the grass, in pairs. I think that’s what I can’t get over.”
+keir	nail,outside,wall,airing		“Last night it was the fiddle teacher’s skin that was out there,” says Keir. “I brought it in. In the morning he said good morning to me, and I said good morning to him. That was all that either of us could think of.”
+keir	boat,water		“I’ve tied her up at both ends now,” says Keir. “In case she turns over again.”
+keir	name,names,wool		“When the wool wears out, I stitch the name again,” says Keir. “Even if the peg’s empty. I don’t take anybody’s down. It’s only wool.”
+keir	sea,line,it		“If that comes in,” says Keir, “we’ve got twenty nine who could go out to meet it. I look at their faces, when I count them. I don’t think there are twenty nine who want to.”
 keir	?		“That would be before my time with the pegs,” says Keir.
 keir	?		Keir looks along the wall, in case it should be there.
-cam	sea,line,it,swim,swimming,water		“I can do a hundred and twenty,” says Cam. “Is that a lot?”
+cam	sea,line,it,swim,swimming,water		“I can hold my breath for a hundred and twenty,” says Cam. “Is that a lot?”
 cam	skin,patch,white		“It was my dad’s, and then it was mine,” says Cam. “It’s got bigger. Nobody tells you they do that.”
 cam	?		“They only ever tell me about the fish,” says Cam.
-ruan	skin,line,drying line,lost,coat		“It was a gray one,” says Ruan. “I’d know it. But I expect everybody says that.”
-ruan	[told_rug]rug,carpet,bedroom,mother,reeve		“I should think it’s gone flat,” says Ruan. “They do, if you lie on them.” He looks at the back of his own hand. “I have, a bit,” he says.
-ruan	stairs,stair,steps		“You go up,” says Ruan, “and then you’re up. And everything you wanted is down.”
-ruan	soup		“I’ve got used to it,” says Ruan.
+ruan	skin,line,drying line,lost,coat		“It was a gray one,” says Ruan. “I’d know it if I saw it. But I expect everybody says that.”
+ruan	[told_rug]rug,carpet,bedroom,mother,reeve		“I expect it’s gone flat,” says Ruan. “They do, if people lie on them.” He looks at the back of his own hand. “So have I, a bit,” he says.
+ruan	stairs,stair,steps		“I don’t see the point of stairs,” says Ruan. “You go up, and then you’re up. And everything you wanted is down.”
+ruan	soup		“It’s not the sea,” says Ruan. “But I’ve got used to it.”
 ruan	hedra,harpoon,whale,seal,seals		“I’m sure she’s a very nice woman,” says Ruan. He is not looking at her, and he does it in a very particular way.
-ruan	bones,bone,arm,mallet		“You have to know where it wants to go,” says Ruan. “Then you only have to stop it going anywhere else.”
-ruan	blue coat,mother,annick,woman,tolcarrow		“She had something in her hand,” says Ruan. “It was a purse. I’ve thought since, she might have been going to give me something. I wasn’t at my best. I’d only had the legs for an hour.”
-ruan	stranger,sorrel,sorrel hythe,hythe		“They asked if I could set anything,” says Ruan. “I said I could. They asked if I could set a day.” He gives it some thought. “I don’t think they were joking.”
-ruan	sea,line,it		“I used to know what it was thinking,” says Ruan. “It was mostly ‘come on.’”
+ruan	bones,bone,arm,mallet		“You have to know where the bone wants to go,” says Ruan. “Then you only have to stop it from going anywhere else.”
+ruan	blue coat,mother,annick,woman,tolcarrow		“She had something in her hand,” says Ruan, “when she came to the door. It was a purse. I’ve wondered since if she was going to give me something. I wasn’t at my best. I’d only had legs for a day.”
+ruan	stranger,sorrel,sorrel hythe,hythe		“They came and stood in my queue,” says Ruan. “They asked me if I could mend anything, and I said I could. They asked me if I could mend a day.” He gives it some thought. “I don’t think they were joking.”
+ruan	sea,line,it		“I used to know what it was thinking,” says Ruan. “It was mostly thinking, ‘Come on.’”
 ruan	?		“I’d have to feel it,” says Ruan.
 ruan	?		“I came to all of that rather late,” says Ruan.
 # at Newbottom, and at the fire
-bodilly	sea,line,it,wall,horizon		“I have been telling them that it is a sort of weather,” says Mr Bodilly. “They asked me what sort.”
+bodilly	sea,line,it,wall,horizon		“I have been telling them that the line is a sort of weather,” says Mr Bodilly. “They asked me what sort.”
 bodilly	children,older,older ones,desk,school		“They are very good, really,” says Mr Bodilly. “They look at one another. It is before they laugh that I do not care for.”
 bodilly	wilmot,drawing,drawings,girl		“I gave her a star for it,” says Mr Bodilly. “She gave it back. She said that it was not finished.”
-bodilly	[!well_turned]well,water,salt,lid,table		“It is a table,” says Mr Bodilly, much too quickly. “It is for functions.”
-bodilly	[well_turned]well,water,salt,lid,table		“We have put it on the time table,” says Mr Bodilly. “They go and look at it, on Wednesdays.”
+bodilly	[!well_turned]well,water,salt,lid,table		“It is a table,” says Mr Bodilly, much too quickly. “It is for parties.”
+bodilly	[well_turned]well,water,salt,lid,table		“We have made it into a lesson,” says Mr Bodilly. “They go and look at it, on Wednesdays, and write down how high it is.”
 bodilly	stranger,sorrel,sorrel hythe,hythe,coat		“They sat at the back for a whole morning,” says Mr Bodilly. “I was doing the four times table. They cried at the end. I have never had that before.”
 bodilly	swim,swimming		“I never learned,” says Mr Bodilly. He looks at the door. “I have not mentioned it.”
 bodilly	?		“That would be next year’s work,” says Mr Bodilly.
 bodilly	?		“Has anybody got an answer to that?” says Mr Bodilly, to a room with nobody in it.
-wilmot	sea,line,it,drawing,wall		“It’s not cross,” says Wilmot. “I did it cross, at first, and it came out wrong.”
-wilmot	people,arms,hands,looking		“There are four hundred and nine,” says Wilmot. “I counted them when I’d done them. I didn’t know it was going to be that many.”
-wilmot	born,mother,eight		“I was born after,” says Wilmot. “They say it as if I’d been late.”
-wilmot	stranger,sorrel,sorrel hythe,hythe,coat		“I did try,” says Wilmot. “I could do the coat.”
+wilmot	sea,line,it,drawing,wall		“It’s not angry,” says Wilmot. “I drew it angry, at first, and it came out wrong.”
+wilmot	people,arms,hands,looking		“There are four hundred and nine of them,” says Wilmot. “I counted them when I’d finished. I didn’t know it was going to be so many.”
+wilmot	born,mother,eight		“I was born after it went,” says Wilmot. “They always say that as if I’d been late.”
+wilmot	stranger,sorrel,sorrel hythe,hythe,coat		“I did try to draw them,” says Wilmot. “I could do the coat.”
 wilmot	well,water,salt,lid,table		“It’s a well,” says Wilmot. “Everybody knows it’s a well.”
 wilmot	bodilly,teacher,mr bodilly		“He can’t swim,” says Wilmot. “We haven’t told him we know.”
 wilmot	?		“I haven’t drawn that,” says Wilmot. She thinks about how one would.
-wilmot	?		“You could ask a grown up,” says Wilmot. She does not sound as if she thought that it would help.
-intent	letter,letters,message,messages,address		“I am not to say what is in them,” says Good Intent. “Only to whom. That is what makes it a letter.”
-intent	sea,line,it		“So that is what it looks like,” says Good Intent. “I was always so close to.”
-intent	given,boat,passenger,passengers,stern		“I never saw one of them,” says Good Intent. “I should know any of them by the voice.”
-intent	hedra,cobb		“She used to come down to the boat, evenings, with somebody,” says Good Intent. “I will not say who. She has not asked me.”
-intent	sorrel,sorrel hythe,hythe,coat,last		She does not say anything for some time. “I am still thinking about that one,” says Good Intent. Then she asks you if you would turn her a little, to the left.
+wilmot	?		“You could ask a grown up,” says Wilmot. She does not sound as if she thought it would help.
+intent	letter,letters,message,messages,address		“I am not supposed to tell you what is in them,” says Good Intent. “Only who they are for. That is what makes it a letter.”
+intent	sea,line,it		“So that is what it looks like,” says Good Intent. “I was always too close to see.”
+intent	given,boat,passenger,passengers,stern		“I never saw the face of a single one of them,” says Good Intent. “They sat behind me. I should know any of them by the voice.”
+intent	hedra,cobb		“She used to come down to the boat in the evenings, with a young man,” says Good Intent. “I will not say who. She has not asked me.”
+intent	sorrel,sorrel hythe,hythe,coat,last		She does not say anything for some time. “I am still thinking about that one,” says Good Intent. “All the others talked to me.” Then she asks you if you would turn her a little, to the left.
 intent	wall,knot		“One could have done a great deal worse,” says Good Intent.
 intent	crown		“I have never seen it,” says Good Intent. “I am told that it is a good one.”
 intent	thank you,thanks		“Please do not,” says Good Intent. “It was all that anybody ever said to me, and then they did not come back.”
-intent	annick,reeve,mother		“She came down to the boat by herself, the last year,” says Good Intent. “It was before anybody else. I heard her do up some buttons. She was talking to somebody, quite kindly.”
+intent	annick,reeve,mother		“She came down to the boat by herself, that last year, before anybody else,” says Good Intent. “I could not see. I heard her do up some buttons. She was talking to somebody, quite kindly, and nobody answered.”
 intent	?		“That would have been behind me,” says Good Intent.
 intent	?		“Nobody ever mentioned it,” says Good Intent, “and they mentioned most things.”

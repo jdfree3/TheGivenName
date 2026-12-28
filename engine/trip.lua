@@ -216,7 +216,8 @@ function T.walk(to)
   local dry = S.water < w
   S.next = {}
   if dry then                          -- it is never the end, but it is never pleasant
-    T.heal_all(D.parched and -D.parched * -((S.water - w) // T.heads()) or -(w - S.water))   -- D.parched: life for each hour without
+    S.thirst = D.parched and D.parched * -((S.water - w) // T.heads()) or w - S.water         -- D.parched: life for each hour without
+    T.heal_all(-S.thirst)
     S.water = 0
   else S.water = S.water - w end
   S.left, S.hour = S.hour, S.hour + h
@@ -227,7 +228,11 @@ function T.walk(to)
   local e = D.road
   if type(e) == 'function' then e = e(S, from, to) elseif S.day == 1 then e = e[S.walks] else e = nil end
   if e then S.next[1] = e end
-  if dry then S.next[#S.next + 1] = T.page(D.dry) end      -- a mile short: whatever is met on the way comes before it
+  if dry then                          -- a mile short: whatever is met on the way comes before it, and what saves you after
+    local a, b = T.page(D.dry)
+    S.next[#S.next + 1] = a
+    if b then S.next[#S.next + 1] = b end
+  end
   T.onward()
   return true
 end
@@ -267,10 +272,11 @@ function T.note(id)
   T.S.log[#T.S.log + 1] = { id = id, day = select(2, T.now()), hour = (T.now()) }
 end
 function T.learn(id) if T.S and not T.S.learned[id] then T.S.learned[id] = true; return true end return false end
-local PLAIN = { water = true, hour = true, pennies = true, day = true, depth = true, walks = true, level = true }
+local PLAIN = { water = true, hour = true, pennies = true, day = true, depth = true, walks = true, level = true, dried = true, thirst = true }
 B.hook.get = function(k)
   local S = T.S
   if not S then return nil end
+  if k:sub(1, 5) == 'note_' then for _i, l in ipairs(S.log) do if l.id == k:sub(6) then return 1 end end return 0 end      -- written in the journal already
   if PLAIN[k] then return S[k] end
   if k == 'poorly' then return T.poorly() and 1 or 0 elseif k == 'wounded' then return T.wounded() and 1 or 0
   elseif k == 'flooded' then return T.flooded() and 1 or 0 elseif k == 'late' then return T.late() and 1 or 0
@@ -320,6 +326,7 @@ B.hook.word = function(k)
   if k == 'said' then return T.S.said or '' end
   local own = B.hook.words and B.hook.words(k)      -- an app may have more to fill in
   if own then return own end
+  if k == 'thirst' then return T.number(T.S.thirst or 2) end
   if k == 'water' then return T.number(T.S.water) elseif k == 'clock' then return T.clock() elseif k == 'left' and T.D.left then return T.D.left(T.S) end
 end
 

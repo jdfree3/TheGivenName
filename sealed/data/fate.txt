@@ -1,55 +1,55 @@
 # What a 20 or a 1 looks like, by the page the throw leads to. It is read on the page with the die, before the leaf is turned
-0A06	You are so still that the cat looks at you twice, to make sure.
-0A07	You have never in your life wanted so much to sneeze, and that is not even what goes wrong.
-AN04	You can smell it. You had forgotten that it has a smell.
-AN05	You turn over a stone. Something under it had the same idea before you did, and it bites.
-AN06	It comes up off the salt as if it had only been waiting to be asked.
-AN07	Your boots go. They go quite a long way, and you are in them.
-FS17	The wind drops, just as you open your mouth. It has never once done that for you before.
+0A06	You are so still that the cat looks at you twice, to make sure you are alive.
+0A07	You have never in your life wanted so much to sneeze. That is not even what goes wrong.
+AN04	You can smell water. You had forgotten that it has a smell.
+AN05	You turn over a stone to look for water. Something was already under it, for the same reason, and it bites you.
+AN06	The chain comes up off the salt as if it had only been waiting for somebody to ask.
+AN07	Your boots slip. They go quite a long way, and you are in them.
+FS17	Just as you open your mouth, the wind drops. It has never once done that for you before.
 FS18	You do up your top button first, to look like somebody. It comes off in your hand.
-FS19	One of them looks at the cart before he can stop himself, and you see him do it.
-FS20	You can hear that it is the wrong question while it is still on its way across.
-HO11	You cannot think where you read that. It must have been something very dull, and you are grateful to it now.
-HO12	You tell it which law that is, and the number. It is a law about geese.
-RB04	You say it so well that for a moment you are worried about his chest.
-RB05	You hear yourself go on to say that there is a lot of it about.
-RB42	You would not have thought that you had it in you to be so much like pepper.
+FS19	One of them looks at the side of the cart before he can stop himself, and you see him do it.
+FS20	You can hear that it is the wrong thing to say while you are still saying it.
+HO11	You cannot think where you read about that law. It must have been something very dull, and you are grateful to it now.
+HO12	You tell the Bailiff which law it is, and the number. It is a law about geese.
+RB04	You say it so well that for a moment you are worried about his chest yourself.
+RB05	You hear yourself tell her that there is a lot of it about.
+RB42	You would not have thought that you could be so much like a sack of pepper.
 RB43	There is a hole in one of the sacks, and it is exactly the size of a nose.
 RB51	It comes out in Mrs Grice’s voice. You had not known that you could do that.
-RB52	“Called,” says one of them, with interest. It was the one word that you had meant not to say.
-RD04	You take your hat off to them first. It turns out that nobody ever does.
-RD05	You open with a remark about eggs.
-RD12	You find that you have stopped being afraid of it, somewhere on the way, and you did not notice where.
-RD13	You think about blinking. After that there is nothing else to think about.
-RD21	It weighs nothing at all, for just as long as it takes to get it to the top.
-RD22	The knot was one of yours. You know it when you see it go by.
-TO05	The sun comes round the edge of the window just then. You could not have arranged it.
-TO06	You put it up against the glass, and your forehead gets there first.
-TO32	You ask as though it did not matter. Your stomach, at exactly the right moment, says that it does.
-TO33	You were already holding out the jar. It is a thing that children do.
-TO34	You put your ear against it, and it as good as tells you.
+RB52	“You haven’t been called,” you tell them. “Called” was the one word that you had meant not to say.
+RD04	You take off your hat to them first. It turns out that nobody ever does.
+RD05	You begin by saying something about eggs. It is not a good thing to have begun with.
+RD12	Somewhere on the way you have stopped being afraid of it, and you did not notice where.
+RD13	You think about not blinking. After that you cannot think about anything else.
+RD21	The wardrobe weighs nothing at all, for just as long as it takes to get it to the top.
+RD22	It was you who tied that knot. You know it when you see it go by.
+TO05	Just then the sun comes around the edge of the window. You could not have arranged it better.
+TO06	You put the page up against the glass, and your forehead gets there first.
+TO32	You ask as if it did not matter to you. At exactly the right moment, your stomach says that it does.
+TO33	You were holding out the jar before you had even asked. It is a thing that children do.
+TO34	You put your ear against the pump, and it as good as tells you where it hurts.
 TO35	The handle comes up to meet you, quite hard.
 TO45	Your thumb seems to have done this before. You will have to have a word with it.
-TO46	You look over your shoulder first, to see if there is anybody there. There is an elbow there. It is yours.
-RS12	You go up it so fast that Pip has to get out of your way at the top.
-RS13	Your hat comes down over your eyes, and you see to it with the wrong hand.
-RS38	She had been waiting for somebody to ask. You can hear it, in how she breathes in.
+TO46	You look over your shoulder first, to see if anybody is there. Your elbow does not wait for you.
+RS12	You go up the rope so fast that Pip has to get out of your way at the top.
+RS13	Your hat comes down over your eyes, and you let go with the wrong hand to push it up.
+RS38	She has been waiting for somebody to ask her that. You can hear it in the way that she breathes in.
 RS39	You have some biscuit on your chin. She has been looking at that, and not at you.
-RS56	You have no idea where it came from. It arrives with its sleeves already rolled up.
+RS56	You have no idea where it came from. It arrives all at once, with its sleeves already rolled up.
 RS57	You open your mouth, and what comes out of it is a cough, and the cough goes on.
-RS85	You find that you could sit here all day. It is a strange thing to be good at.
-RS86	It is your stomach. It has a good deal to say, and everybody hears it.
+RS85	You find that you could sit here all day and not say a word. It is a strange thing to be good at.
+RS86	It is your stomach that speaks first. It has a good deal to say, and everybody hears it.
 LA07	You have good eyes, and for once there is something at the end of them.
-LA08	The first thing that you put your hand on is Jory.
-LA11	It comes out in just the voice that your mother uses, to get you out of the water.
-LA12	You say it with your teeth chattering. It does not help.
-HA32	You see it in the duster. It stops, for as long as it takes to count to one.
+LA08	You put out your hand, to feel for the rope, and you get hold of Jory’s nose.
+LA11	It comes out in just the voice that your mother used, to get you out of the bath.
+LA12	You say it with your teeth chattering. That does not help.
+HA32	His duster stops moving, for as long as it takes to count to one. You see it.
 HA33	You look at the wall outside for some time. It is a very well made wall.
-HA49	It starts somewhere below your boots, and it is on its way before you can be asked about it.
-HA50	You breathe in, for the bark, and there is a moth in it.
-SK20	It is the plainest way of putting it that anybody ever thought of, and you say it quite kindly.
-SK21	You say it in rather a high voice, and what you say is “book.”
-R212	You have it out, and in again, and you are looking at the view before the hole has noticed.
-R213	You have a good grip of it. What you have not got is a good grip of the ground.
-R224	You sit down as if you had been thinking of doing it all day.
-R225	There is a noise as you sit, and it is not a noise that a bag makes.
+HA49	It starts somewhere down in your boots, and it is on its way before you have decided anything.
+HA50	You take a deep breath, for the bark, and there is a moth in it.
+SK20	It is the plainest way of saying it that anybody ever thought of, and you say it quite kindly.
+SK21	You had a whole sentence ready. In a rather high voice you say, “Book.”
+R212	You have the peg out, and in again, and you are looking at the view before the hole has noticed.
+R213	You have a good grip on the peg. You have not got a good grip on the ground.
+R224	You sit down as if you had been looking forward to it all day.
+R225	As you sit, there is a noise from underneath you, and it is not a noise that a bag makes.

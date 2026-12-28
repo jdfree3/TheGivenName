@@ -503,7 +503,7 @@ Each stage is a build that Josh plays before the next one is finished. How the w
 | 3, Practice Shore | A whole invented day | Passed 25 December. He stopped five times and was never lost |
 | 4, The first ninety minutes | The true start of the game | Taken as passed on 27 December, when he asked for the next stage |
 | 6, Late rules | Everything the later acts need, in Given Lab | Built early, because none of it needs the story. Given Lab 0.9.0. Still wanted: a few sessions in the drill hall on the reader |
-| **5, Act One** | The rest of the act: eleven scenes, nine fights, levels 2 to 4, about 38,000 words and three to four hours | **Sent on 27 December, in A Name Given 0.7.0, and 0.7.1 the same evening. 0.8.0 has all of its text loosened, and in 0.8.1 everybody who joins has a page that says so.** It can be played from end to end, and goes on from his save. It passes when he says so |
+| **5, Act One** | The rest of the act: eleven scenes, nine fights, levels 2 to 4, about 40,000 words and three to four hours | **Sent on 27 December, in A Name Given 0.7.0, and 0.7.1 the same evening. 0.8.0 has all of its text loosened, in 0.8.1 everybody who joins has a page that says so, and 0.9.0, on 28 December, has every page written again so that it says what happens.** It can be played from end to end, and goes on from his save. It passes when he says so |
 | 7, Act Two | 85,000 words | Not begun |
 | 8, Acts Three and Four | 50,000 words and eight endings | Not begun |
 | 9, The whole book | Balance, the deepest setting, the lock screen, the second telling | Not begun |

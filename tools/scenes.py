@@ -204,7 +204,7 @@ def check(scenes, pics=None, start=('0A01',), known=()):
             if re.search('["\']', plain) and k in 'plic=?':
                 bad.append((p['code'], 'straight quote'))
             for v in re.findall(r'\{(\w*)\}', t):
-                if v not in ('name', 'mark', 'roll', 'plus', 'need', 'total', 'water', 'clock', 'said', 'left', 'took', 'skins', 'ott'):
+                if v not in ('name', 'mark', 'roll', 'plus', 'need', 'total', 'water', 'clock', 'said', 'left', 'took', 'skins', 'ott', 'thirst'):
                     bad.append((p['code'], 'unknown {}'))
             if k == '?':
                 asked |= set(re.findall(r'[a-z_]\w*', t.split('\t')[0]))
@@ -214,7 +214,9 @@ def check(scenes, pics=None, start=('0A01',), known=()):
             given |= {x.split(':')[0] for x in c['set'].split(',') if x}
             asked |= set(re.findall(r'[a-z_]\w*', c['if']))
         words = sum(len(t.split()) for k, t in p['lines'] if k == 'p')
-        if words > 110:
+        if any(t.count('_') % 2 for k, t in p['lines'] if k in 'pil'):
+            bad.append((p['code'], 'a slanted word that is not closed'))
+        if words > 230:                          # two leaves, at the most
             bad.append((p['code'], 'is %d words' % words))
     seen, todo = set(), list(start)
     while todo:

@@ -78,11 +78,11 @@ def flags_of():
 
 LOOKS = (('medium', False), ('small', False), ('medium', True))      # size of letter, and whether it is the plain page
 def every_page():
-    dear, fl, capped = [], flags_of(), set()
+    dear, fl, capped, wrong = [], flags_of(), set(), []
     for size, plain in LOOKS:
         h = PC(BUILD, native=ALL); h.api.B.set.plain = plain
         h.api.U.set_size(size); h.api.B.set.size = size
-        more, hubs, crowd = set(), set(), set()
+        more, hubs, crowd, thin = set(), set(), set(), set()
         for n in range(8):
             rnd = random.Random(n)
             born(h, 1 + n % 3, PEOPLE[n % 6], TRADES[n % 10])
@@ -109,7 +109,7 @@ def every_page():
                 L_ = lambda: len(list(B.laid.leaves.values()))
                 if KIND[c] == 'camp':                # all of it is drawn in one piece: the words must end above the first name
                     t = ' '.join(i[2] for i in B.page()['items'].values())
-                    assert len(list(B.page().choices.values())) <= 6 and (plain and 354 + len(list(h.api.U.wrap(t, 440).values())) * h.api.U.pitch() + 6 <= 522 or not plain and 372 + len(list(h.api.U.wrap(t, 424).values())) * h.api.U.pitch() + 3 <= 660 - 42 * len(list(B.page().choices.values())) + 2), (c, n)
+                    if not (len(list(B.page().choices.values())) <= 6 and (plain and 354 + len(list(h.api.U.wrap(t, 440).values())) * h.api.U.pitch() + 6 <= 522 or not plain and 372 + len(list(h.api.U.wrap(t, 424).values())) * h.api.U.pitch() + 3 <= 660 - 42 * len(list(B.page().choices.values())) + 2)): hubs.add(c)
                 leaf = [q for k_, q in B.laid.leaves[1].items() if isinstance(k_, int)] if B.laid else []
                 caps = [q for q in leaf if q[1] == 'cap']
                 if caps:                             # the cut letter and the words beside it are how the page begins. HO01 had a Y for a T
@@ -119,6 +119,10 @@ def every_page():
                     capped.add(c)
                 while B.laid and KIND[c] == '' and i < L_():
                     i += 1; show(h, c, i); h.shot(); more.add(c)
+                    if size == 'medium' and not plain and i == L_():        # a leaf with next to nothing on it
+                        last = B.laid.leaves[i]
+                        if last.rows and not any(isinstance(k_, int) for k_ in last): thin.add(c)          # answers under an empty piece of bone
+                        if not last.rows and sum(1 if q[1] == 'line' else 3 for k_, q in last.items() if isinstance(k_, int)) < 4: thin.add(c)
                 if KIND[c] == '' and L_() > 2: crowd.add(c)
                 if KIND[c] == 'hub' and L_() > 1: hubs.add(c)
                 try: h.shot()
@@ -128,7 +132,8 @@ def every_page():
                     show(h, c, 1, True); h.shot()
                     for i in range(2, L_() + 1): show(h, c, i, True); h.shot()
         print('pages %d, %s%s: run to a second leaf %d: %s. To a third: %s. Places that do not fit: %s' % (len(CODES), size, ', plain' if plain else '', len(more), ' '.join(sorted(more)) if size == 'medium' else '', ' '.join(sorted(crowd)) or 'none', ' '.join(sorted(hubs)) or 'none'))
-        assert not hubs and not crowd and (plain or not more)       # on bone every page is one leaf
+        wrong += [(c, 'does not fit') for c in sorted(hubs)] + [(c, 'a third leaf') for c in sorted(crowd)] + [(c, 'a leaf with next to nothing on it') for c in sorted(thin)]
+    assert not wrong, wrong
     dear.sort(reverse=True)
     print('cut letters: %d pages, each beside its own words' % len(capped)); assert capped == {c for c in CODES if PAGES[c]['cap']}, {c for c in CODES if PAGES[c]['cap']} - capped
     print('dearest pages:', ', '.join('%s %s %d' % (c, s, n) for n, c, s in dear[:4]))
@@ -280,6 +285,16 @@ def dressed():
     assert len(seen) == 7, len(seen)
     assert dear <= 150000, dear
     print('dressed: 6 things on 4 cuts of the eyes, on, off, saved and in a fight; dearest %d' % dear)
+
+
+def begins():
+    """whatever the road may bring must be a first page. R203 was one that follows from an answer, and everybody met it with nothing before it"""
+    led = {(c['go'] if len(c['go']) == 4 else p[:2] + c['go']): p for p, q in PAGES.items() for c in q['choices']}
+    led.update({(q['turn'] if len(q['turn']) == 4 else p[:2] + q['turn']): p for p, q in PAGES.items() if q['turn']})
+    got = [c for c in re.findall(r"\{ '(\w{4})', \d", told('4.lua').split('local MEET')[1].split('function D.road')[0])]
+    assert len(got) > 5, got
+    for c in got: assert c in PAGES and c not in led, (c, 'comes after', led.get(c))
+    print('begins: %d things that the road may bring, each with its first page' % len(got))
 
 
 def joining():
@@ -494,6 +509,8 @@ def asking():
                         if f: h.api.B.S.flags[f.lstrip('!')] = None if f[0] == '!' else 1
         for f, v in extra.items(): h.api.B.S.flags[f] = v
         show(h, who_at[who])
+        last = len(list(h.api.B.laid.leaves.values()))
+        if last > 1: show(h, who_at[who], last)               # the answers are at the foot of the last leaf
         i = next(i for i, r in enumerate(h.api.B.page().choices.values(), 1) if r['go'].startswith('ask:'))
         h.answer(word); press(h, i + 1)
         return h.api.L.about()
@@ -815,7 +832,7 @@ def slow(n):
 if __name__ == '__main__':
     q = 'quick' in sys.argv
     t = time.time()
-    parish(); who_does_what(); dressed(); poses(); yard(); by_the_hour(); every_page(); every_screen(); asking(); every_blow(); three_tellings(); who_comes(); ends(); puts_down(); ahead(); said(); joining(); changes(); explained(); room()
+    parish(); who_does_what(); dressed(); poses(); yard(); by_the_hour(); every_page(); every_screen(); asking(); every_blow(); three_tellings(); who_comes(); ends(); puts_down(); ahead(); said(); begins(); joining(); changes(); explained(); room()
     tellings(24 if q else 150, 1 if q else 4, 8 if q else 30)
     for s in range(1 if q else 4): wild(300 if q else 1000, s)
     slow(80 if q else 200)

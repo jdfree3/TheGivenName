@@ -53,6 +53,19 @@ function U.find_quotes()
   return a > 0 and b > 0 and not (a == no and b == no)
 end
 
+-- a sound, or the name of a ship, stands between two low lines: _tk_. The reader has no slanted letters of its own, so
+-- those are ours, cut to the size of his (Bitter, measured from a photo of 28 December 2026)
+local SLANT = { medium = { 25, 18 }, small = { 21, 15 } }        -- which letters, and how far their feet are below the top of a line
+function U.wide(fname, s)
+  local f = kit.font(fname)
+  if not s:find('_', 1, true) then return kit.width(f, s) end
+  local z, w = (SLANT[fname] or SLANT.medium)[1], 0
+  for plain, it in (s .. '__'):gmatch('([^_]*)_([^_]*)_') do
+    if plain ~= '' then w = w + kit.width(f, plain) end
+    if it ~= '' then w = w + (R.width(z, it) or kit.width(f, it)) + 1 end
+  end
+  return w
+end
 local memo, nmemo = {}, 0
 function U.reset() memo, nmemo = {}, 0 end
 -- lines of s; the first `n1` lines are `less` narrower (they stand beside a cut initial)
@@ -61,10 +74,12 @@ function U.wrap(s, w, fname, less, n1)
   local key = fname .. w .. '|' .. (less or 0) .. '|' .. (less and n1 or 0) .. '|' .. s
   if memo[key] then return memo[key] end
   local f, out, line = kit.font(fname), {}, ''
+  local slant = s:find('_', 1, true)
+  if slant then s = s:gsub('_([^_]+)_', function(t) return '_' .. t:gsub(' ', '_ _') .. '_' end) end      -- each word by itself, as a line may end between them
   for word in U.q(s):gmatch('[^ ]+') do
     local cand = line == '' and word or (line .. ' ' .. word)
     local max = (less and #out < n1) and w - less or w
-    if line ~= '' and kit.width(f, cand) > max then out[#out + 1] = line; line = word else line = cand end
+    if line ~= '' and (slant and U.wide(fname, cand) or kit.width(f, cand)) > max then out[#out + 1] = line; line = word else line = cand end
   end
   if line ~= '' then out[#out + 1] = line end
   if nmemo > 60 then U.reset() end
@@ -75,7 +90,21 @@ end
 function U.line(gg, x, y, s, fname)
   fname = fname or U.size
   if U.wait then U.wait[#U.wait + 1] = function() U.line(gg, x, y, s, fname) end return end
-  gg:text(x, y + (U.pitch(fname) - kit.line_h(fname)) // 2, s, { font = kit.font(fname) })
+  local f, up = kit.font(fname), (U.pitch(fname) - kit.line_h(fname)) // 2
+  if s:find('_', 1, true) then
+    local z, late = SLANT[fname] or SLANT.medium, {}
+    for plain, it in (s .. '__'):gmatch('([^_]*)_([^_]*)_') do
+      if plain ~= '' then late[#late + 1] = { x, plain }; x = x + kit.width(f, plain) end
+      local w = it ~= '' and R.width(z[1], it)
+      if w then
+        local b = U.band('it' .. x .. '.' .. y, y, U.pitch(fname), x - 2, (w + 11) // 8 * 8)
+        b:write(z[1], x, y + up + z[2], it); b:draw(gg); x = x + w + 1
+      elseif it ~= '' then late[#late + 1] = { x, it }; x = x + kit.width(f, it) + 1 end
+    end
+    for _i, q in ipairs(late) do gg:text(q[1], y + up, q[2], { font = f }) end
+    return
+  end
+  gg:text(x, y + up, s, { font = f })
 end
 function U.right(gg, x, y, s, fname) U.line(gg, x - kit.width(kit.font(fname or U.size), U.q(s)), y, U.q(s), fname) end
 function U.mid(gg, x, y, w, s, fname) U.line(gg, x + (w - kit.width(kit.font(fname or U.size), U.q(s))) // 2, y, U.q(s), fname) end

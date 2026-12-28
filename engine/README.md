@@ -95,7 +95,9 @@ as text. `B.hook.plate` can swap a plate for one that is still true.
 A page code is the scene and the page together: `9Z01`. Codes never change once a build has shipped, because
 saves and notes point at them.
 
-A page that does not fit runs on to another leaf by itself. `python3 tools/scenes.py check` finds ways that lead
+Words that are to be slanted are written `_so_`, full stop or comma inside: `the _Resolve_`, `_tk._` Each one is measured and drawn as a small picture by itself (`SLANT` in `engine/ui.lua`), so they are for sounds and ships. Titles, buttons and headings have no slant.
+
+A page that does not fit runs on to another leaf by itself, and the last paragraph goes with it when next to nothing would be left for that leaf. `python3 tools/scenes.py check` finds ways that lead
 nowhere, pages nobody can reach, missing pictures, dashes, straight quotes and exclamation marks. It prints codes only.
 
 ## The stage that is being written

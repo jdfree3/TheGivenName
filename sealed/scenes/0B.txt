@@ -3,12 +3,12 @@
 .plate none
 
 .page 01 kind=eyes
-.tag a It is white out here from edge to edge. A week of it will take your eyes.
-.tag b So everybody wears a mask. In Tolcarrow they call it your outdoors.
-.tag c You cut your own, out of whalebone, of which there is no shortage. How do you cut the eyes?
+.tag a The salt out here is so white that a week of looking at it makes you blind.
+.tag b So everybody wears a mask. Children wear plain ones.
+.tag c At twenty one you make your own, out of whalebone. How do you cut the eyes?
 .tag e And what do you fix to it?
 .tag note Tap one to try it on. Tap a prop a second time to take it off. All of this only changes how you look.
-.tag d The mark is not up to you. Somebody who knows you has to put it on.
+.tag d The mark on it is not up to you. Somebody who knows you has to paint that.
 .turn 02 Hold still
 
 .page 02 kind=draw
@@ -35,15 +35,15 @@
 
 .page 04 kind=out
 .tag head Outdoors
-.tag a It has not been on an hour when you come down the harbor steps, with your mother’s ink still wet on you, and somebody at the bottom moves his bucket.
+.tag a Your mother’s ink is still wet when you wear it down the harbor steps, for the first time. A man at the bottom moves his bucket out of your way.
 .tag b “Mind yourselves,” he says. “Here comes the one with the {mark}.”
 .tag note Nobody out here shows a face. Watch how the mask is held. Up catches the light, and down hides from it.
 .turn 05 Go out
 
 .page 05
-At the bottom of the steps is the end of everything you know. Past it the harbor floor goes out, white, and ribbed like the roof of a mouth, and does not seem to stop.
+At the bottom of the steps is the end of everything you know. The harbor floor goes out from here, white with salt and ribbed like the roof of a mouth, and there is no far side to it. All of this used to be under water.
 
-People go down there every day for bone and salt. You have been as far as the second buoy, which lies on its side, and which somebody keeps hens in.
+People go out every day to dig for salt and whalebone, and they are home before dark. You have never been farther than the second buoy, which lies on its side, and which somebody keeps hens in.
 
-“{name},” your mother calls, from the top. She has the parish book under her arm and holds it up for you to see. “You haven’t been written in yet. Come up, before you go getting ideas.”
+“{name},” your mother calls, from the top of the steps. She holds up the parish book so that you can see it. “You’re twenty one, and you haven’t been written in yet. Come up here, before you go getting ideas.”
 .turn 1A01 Go back up

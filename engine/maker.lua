@@ -100,7 +100,7 @@ function S.draw(gg, p, o)
       end)
     end
   elseif B.set.lessons then late = (U.note(b, gg, U.l, y, U.w, p.tag.note)) end
-  U.buttons(b, { { 'Back', function() M.leave(); return o.go('01') end }, { 'Her six', function() six = not six end, false, 1.2 },
+  U.buttons(b, { { 'Back', function() M.leave(); return o.go('01') end }, { 'Use hers', function() six = not six end, false, 1.2 },
     { p.turn.label, function()
       if #d.list == 0 then said = 'none' return end
       M.leave(); return o.go(p.turn.go)

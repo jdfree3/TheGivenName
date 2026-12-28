@@ -1,25 +1,25 @@
 # the middle watch
-hand.relieves	{F} takes {T} by the elbow, and turns {T} toward the hatch. It is a wet hand, and a kind one. {T} [go|goes].
+hand.relieves	{F} takes {T} by the elbow, and turns {T} toward the stairs down. It is a wet hand, and a kind one. {T} [go|goes] below.
 hand.relieves	“My watch,” says {F}, and stands where {T} stood. {T} [find|finds] that {T} [have|has] gone below.
 hand.misses	{F} holds the hatch open for {T}. {T} [do|does] not go through it.
-hand.misses	{F} says that it is time. {T} [say|says] that it is not, and {F} goes and looks at the sandglass.
+hand.misses	{F} says that it is time to change over. {T} [say|says] that it is not, and {F} goes to look at the sandglass.
 hand.comes	{F} comes along the deck toward {T}, with its feet apart, as you walk at sea.
 hand.comes	{F} comes for {T}, and leaves a wet foot, and then another wet foot.
 hand.signs	{F} signs the watch bill with its thumb. It dries white.
 hand.waits	{F} has come for {T}, and {T} [are|is] below already. It waits, with its hands behind it.
-hand.helps	{F} has the watch, for now, and tells {T} to get off its deck. It hurts.
+hand.helps	{F} is keeping the watch for you, and tells {T} to get off the deck. It hurts.
 hand.idles	{F} looks out over the rail, first the one way and then the other. All is well.
 hand.dazed	{F} is listening to something a long way down.
 hand.dead	{T} lies down on the deck, with its arms at its sides, and is water.
 bosun.relieves	The Bosun puts a hand on {Ts} shoulder. “You have had it long enough,” he says. {T} [go|goes] below like a lamb.
-bosun.relieves	“Relief,” says the Bosun, and stands where {T} stood. You can hear the deck take his weight.
-bosun.misses	The Bosun reaches for {T}, politely. {T} [are|is] not ready to be relieved.
-bosun.misses	“Relief,” says the Bosun. “Not yet,” [say|says] {T}. He looks as if he used to say that himself.
-bosun.comes	The Bosun walks toward {T}, piping something under his breath, and there is water in it.
-bosun.comes	The Bosun comes on toward {T}. He goes round the captain, and touches his hat to him.
+bosun.relieves	“I will take over now,” says the Bosun, and stands where {T} stood. {T} [go|goes] below.
+bosun.misses	The Bosun reaches for {T}, politely. {T} [are|is] not ready to go below.
+bosun.misses	“You can go below,” says the Bosun. “Not yet,” [say|says] {T}. He looks as if he used to say that himself.
+bosun.comes	The Bosun walks toward {T}, whistling under his breath, and there is water in the whistle.
+bosun.comes	The Bosun comes on toward {T}. He goes around the captain, and touches his hat to him.
 bosun.signs	The Bosun signs the watch bill, in full, with a flourish. It runs.
 bosun.waits	The Bosun has come for {T}. He looks at the hatch, and waits.
-bosun.helps	The Bosun has the watch. He tells {T} so, in a voice that used to reach the top of a mast. It hurts.
+bosun.helps	The Bosun is keeping the watch for you. He tells {T} so, in a voice that used to reach the top of a mast. It hurts.
 bosun.idles	The Bosun looks up at the sails. There are none, and he seems to find them all in order.
 bosun.dazed	The Bosun has stopped, to pour the sea out of his whistle.
 bosun.dead	The Bosun lies down at attention. The whistle goes on for a little, by itself, and stops.
@@ -27,24 +27,24 @@ say.r_line	{U} [report|reports] that the line has not moved. {F} looks for itsel
 say.r_hurt	{U} [report|reports] that somebody is hurt. {F} is very sorry to hear it. It writes that down, and goes back over the side.
 say.r_below	{U} [report|reports] that somebody has gone below. {F} says that they will be glad of the sleep, and goes back over the side.
 say.r_sunday	{U} [report|reports] that one Sunday it was somebody else. {F} draws the shape of an egg in the air, to ask. {U} [nod|nods]. It goes over the side quite fast, to tell the others.
-say.untrue_w	“Is it?” says {F}, and looks out at the line. All is not well, and they both know it. The next time there will be no getting out of it.
+say.untrue_w	{U} [say|says] that all is well. “Is it?” says {F}, and looks out at the line. All is not well, and they both know it. The next time {F} will not miss.
 say.look1	{U} [look|looks] at the captain, and [say|says] nothing. He moves his feet, in his slippers.
 say.look2	{U} [look|looks] at him as well. “It is a fine clear night,” says Captain Tull, to nobody. The Bosun has begun to look where everybody else is looking.
-say.look3	{U} [look|looks] at him too. He opens his mouth for a storm, and has not got one.
+say.look3	{U} [look|looks] at him too. He opens his mouth, to talk about a storm, and cannot think of one.
 say.looked	{U} [look|looks] at him, and [do|does] not look away. It goes on for longer than anybody could bear, and the captain is the one who cannot bear it.
-say.struck	{U} [say|says] it, out loud. Nobody moves. The Bosun asks to have it again, slowly, so that he can get it down.
+say.struck	{U} [say|says] it, out loud, that the ship ran aground before the sea left. Nobody moves. The Bosun asks to hear it again, slowly, so that he can write it down.
 say.more	“I can see that,” says the Bosun. “I have been under it. What else?” He is not looking at the line. He is looking at the man at the wheel.
 # in the weed
-wader.leads.hit	{F} takes {T} by the wrist, quite kindly, and off they go. {T} [are|is] as cold as a pump, all the way up.
-wader.leads.hit	“This way, my dear,” says {F}, and {T} [find|finds] that {T} [have|has] gone this way.
+wader.leads.hit	{F} takes {T} by the wrist, quite kindly, and leads {T} away. The cold goes all the way up the arm.
+wader.leads.hit	“This way, my dear,” says {F}, and {T} [find|finds] that {T} [have|has] gone with it.
 wader.leads.miss	{F} reaches for {T}, and lifts one knee very high to do it, and has to wait for the water that is not there.
 wader.leads.miss	{F} takes hold of a leaf, and pats it, and tells it not to worry. {T} [are|is] beside it.
 wader.comes	{F} comes toward {T}, up to the waist in nothing.
 wader.comes	{F} feels for the bottom, and finds it, and takes a step toward {T}.
-wader.waits	{F} looks along all the hands, and cannot see anybody who needs one.
-wader.looks	They have stopped. You are in a ring, and nobody is by themselves. They look at that for some time.
-wader.joins	One of them holds out a hand, to see if it will do. It does. There is room for all of them. When it has gone right round, they look down.
-wader.dazed	{F} looks at the bottom of the sea, and at the shoes, and at the bottom of the sea.
+wader.waits	{F} looks along the ring, and cannot see anybody who is alone.
+wader.looks	They have stopped. You are all standing in a ring, and nobody is alone. They look at that for some time.
+wader.joins	One of them holds out a hand to you, to see if there is room. There is room for all of them. When the ring is closed they look down, and see that there is no water.
+wader.dazed	{F} looks down at the dry floor, and at the shoes, and at the dry floor.
 wader.dead	{T} [sit|sits] down where it is deepest. It is not deep, and that makes it worse.
 say.hand	{U} [hold|holds] out a hand, and {F} takes it, and holds on, and looks down. “Well,” says {F}. After that there is no need to be led anywhere.
 say.nohand	{U} [hold|holds] out a hand. {F} is so glad of it that {U} [are|is] pulled over.
@@ -78,13 +78,13 @@ thief.yokes.hit	{F} swings the yoke round, with a bucket on each end. {T} [get|g
 thief.yokes.hit	{F} puts his shoulder into {T}. He has carried water all his life, and it is a hard shoulder.
 thief.yokes.miss	{F} swings the yoke round, and goes round with it.
 thief.yokes.miss	{F} goes for {T}, and treads on his own bucket.
-thief.runs	{F} has a look at the empty pegs, and at all of you, and runs.
+thief.runs	{F} looks at the empty pegs, and at all of you, and runs for it.
 thief.waits	{F} stands quite still, and hopes that he looks like a skin.
-thief.dazed	{F} has a finger in each ear, and turns round, to see where it came from.
+thief.dazed	{F} has a finger in each ear, and is turning around, to see where the noise came from.
 thief.dead	{T} lies down under the pegs, with his yoke across him.
 say.bark	{U} [bark|barks]. {F} lets go of everything he has got. In the big house somebody barks back, asleep.
 say.nobark	{U} [bark|barks]. “Bless you,” says {F}.
-say.whois	{U} [ask|asks] who that is. {F} looks at what he is holding. There is a name over the peg, in wool. He hangs it up again, does up the peg, and walks off along the shore, a long way round the cart.
+say.whois	{U} [ask|asks] who that is. {F} looks at what he is holding. There is a name over the peg, in wool. He hangs the skin up again, and walks away along the shore, and does not go near the cart.
 say.nowhois	{U} [ask|asks] who that is. “It’s a gray one,” says {F}.
 # the washing line
 brother.nears	The Brother comes and stands in front of {T}. He is very large, and he looks at his feet.
@@ -93,9 +93,9 @@ brother.yokes.hit	The Brother walks into {T}, with his eyes shut.
 brother.yokes.miss	The Brother swings the yoke, and is careful to miss the washing, and misses {T} as well.
 brother.yokes.miss	The Brother swings at {T}, and stops it himself, halfway.
 brother.waits	The Brother looks at the tub. It wants changing.
-brother.dazed	The Brother is wondering if that last one was asleep.
-say.warm	{U} [ask|asks] him if they were warm. He opens his mouth, and shuts it. Then he puts down the yoke, dries his hands, one and then the other, and goes and sits on the tub with his back to everybody.
-say.nowarm	{U} [ask|asks] him if they were warm. “It’s the soap,” says the Brother, not sounding sure.
+brother.dazed	The Brother is wondering if the last skin that he washed was asleep.
+say.warm	{U} [ask|asks] him if the skins were warm, when he washed them. He opens his mouth, and shuts it. Then he puts down the yoke, and dries his hands, and goes and sits on the tub with his back to everybody.
+say.nowarm	{U} [ask|asks] him if the skins were warm, when he washed them. “It’s the soap,” says the Brother. He does not sound sure.
 skinner.hangs.hit	Mr Sayle snips once, quite lightly, at {T}, and something comes away, and he has it on the line before anybody can think what it was.
 skinner.hangs.hit	“Hold still,” says Mr Sayle to {T}. He has two pegs in his mouth, and then he has one.
 skinner.hangs.miss	Mr Sayle measures {T} by eye, and cuts, and it is a little on the short side.
@@ -105,21 +105,21 @@ skinner.waits	Mr Sayle looks for somebody to measure.
 skinner.ties	Mr Sayle ties up what was cut. He was a sailmaker, and it does not take him long.
 skinner.dazed	Mr Sayle has lost his pencil. It is behind his ear.
 skinner.dead	Mr Sayle gets as far as the first letter of something, and lies down under the line.
-say.counts	{U} [count|counts] it out on the table. Mr Sayle counts it after. It is right. It is the only time that you have seen him look sorry about a sale.
-say.signed	{U} [ask|asks] him to put himself in the book. It would be neater. He sees that. He gets as far as the first letter, and there he stays.
-say.nosigned	{U} [ask|asks] him to put himself in the book. “There is no call for me,” says Mr Sayle, without sticking at all.
+say.counts	{U} [count|counts] out the water on the table. Mr Sayle counts it again. It is right. He looks sorry about it. He has never been sorry about a sale before.
+say.signed	{U} [ask|asks] him to write himself in the book, with all the others that are for sale. He gets as far as the first letter of his name, and there he stops.
+say.nosigned	{U} [ask|asks] him to write himself in the book, with all the others that are for sale. “Nobody would want me,” says Mr Sayle, without sticking at all.
 # in Cabbage Street
-rip.floods	The Rip goes down the street at a run, and it has the row where {T} [are|is].
-rip.floods	The Rip gets up on its toes, and goes. It takes everything that is standing where {T} [are|is], quite politely, all the same way.
-rip.missed	The Rip goes down a row with nobody in it, and looks behind a door.
+rip.floods	The Rip runs down the street, along the row where {T} [are|is], and carries {T} off.
+rip.floods	The Rip gets up on its toes, and runs. It takes everything that is standing in the row where {T} [are|is], quite politely, all the same way.
+rip.missed	The Rip runs down a row with nobody in it, and looks behind a door.
 rip.waits	The Rip stands in the road, with a chair in it, and turns round.
 rip.has	The Rip has got everybody that it came for, and it takes them home.
-rip.gives	The Rip goes along the rope, and tries each of the knots, and there is nobody that it can have.
+rip.gives	The Rip goes along the rope, and tries each of the knots, and all of them hold.
 rip.dazed	The Rip has got a hat on, and has stopped to see how it looks.
 rip.dead	{T} comes apart, all at once, and is only a wet street, and a chair, sitting down.
 # sundries
-distrainer.distrains	The Distrainer puts out a claw, and looks at {T} to see if it would be all right.
-distrainer.distrains	The Distrainer hums, and helps itself. It is very careful of {T}.
+distrainer.distrains	The Distrainer puts out a claw, looks at {T} to see if anybody minds, and takes something.
+distrainer.distrains	The Distrainer hums, and helps itself to something of yours. It is very careful of {T}.
 distrainer.fumbles	The Distrainer picks up {Ts} hat, and thinks better of it, and puts it back.
 distrainer.comes	The Distrainer comes along to {T}, sideways, humming the part that it knows.
 distrainer.homeward	The Distrainer has got what it came for. It goes home. You can hear the tune for some time.
@@ -135,16 +135,16 @@ crabman.comes	{F} comes for {T}, sideways, with a finger on the line.
 crabman.waits	{F} is adding something up.
 crabman.dazed	{F} has got a blot on the list, and is trying to lift it off.
 crabman.dead	{F} folds up, with the pencil inside.
-say.sat	{U} [sit|sits] down on a bag, and [stay|stays] there. An article that is being sat upon has to wait. It will want all of you.
-say.sat_all	{U} [sit|sits] down as well. That is everybody. The one with the list looks through it twice, and turns to the back, where the rules are.
+say.sat	{U} [sit|sits] down on a bag, and [stay|stays] there. They cannot take a thing that is being sat upon. All of you will have to do it.
+say.sat_all	{U} [sit|sits] down as well. That is everybody. The one with the list looks through it twice, and turns it over, to where the rules are.
 # those who look back
 bride.keeps	The Bride is standing quite still. {T} [are|is] looking at her.
 bride.comes	Nobody was looking, and the Bride is nearer to {T}. Her dress has not moved.
 bride.falls.hit	Nobody was looking, and the Bride has come down on {T}, like the front of a house.
 bride.falls.miss	There is a great thump where {T} [were|was]. The Bride has walked straight into the road.
 bride.waits	The Bride is looking over her shoulder. It is a long road.
-bride.all	All of them are being looked at. They do not know what to do with their hands.
-bride.given	The Bride gives it up. It is not that sort of looking that she wanted.
+bride.all	All of them are being looked at, and none of them can move.
+bride.given	The Bride gives it up. You are not the one that she wanted to be looked at by.
 bride.dazed	The Bride seems to have heard somebody call.
 bride.dead	The Bride goes, all at once, from the hem up, with a noise like sugar.
 pillar.keeps	{F} is standing quite still. {T} [are|is] looking at it.
@@ -152,22 +152,22 @@ pillar.comes	Nobody was looking, and {F} is nearer to {T} than it was.
 pillar.falls.hit	Nobody was looking, and {F} has fallen on {T}.
 pillar.falls.miss	{F} falls just beside {T}. It must weigh as much as a cart.
 pillar.waits	{F} is looking back at something that is not there.
-pillar.dazed	{F} has the look of somebody who has left the gas on.
+pillar.dazed	{F} looks like somebody who has remembered that they left the stove on.
 pillar.dead	{F} is a heap of salt, with a glove in it.
-pillar.all	All of them are being looked at. They do not know what to do with their hands.
-pillar.given	They give it up. It is not that sort of looking that they wanted.
-say.nobody	{U} [tell|tells] her that there is nobody there. She has known it for some time. She turns her head round to the front, which is hard work, and goes.
-say.nonobody	{U} [tell|tells] her that there is nobody there. She goes on looking, in case he is only late.
+pillar.all	All of them are being looked at, and none of them can move.
+pillar.given	They give it up. You are not the ones that they wanted to be looked at by.
+say.nobody	{U} [tell|tells] her that there is nobody watching her. She has known it for some time. She turns her head to the front, which is hard work, and goes.
+say.nonobody	{U} [tell|tells] her that there is nobody watching her. She goes on looking, in case he is only late.
 # at the desk
 shelf.bills.hit	The Bailiff of the Shelf presents {T} with a bill. It is a heavy one, and he does it by hand.
 shelf.bills.hit	“Sundries,” says the Bailiff of the Shelf, and brings down the book on {T}.
 shelf.bills.miss	The Bailiff of the Shelf holds out a bill to {T}, and then sees a mistake in it, and takes it back.
 shelf.bills.miss	The Bailiff of the Shelf reaches over the desk for {T}. It is a wide desk.
 shelf.comes	The Bailiff of the Shelf comes round the desk toward {T}. There are a great many legs, and he sees to them in order.
-shelf.charges	The Bailiff of the Shelf turns up a page, and rules a line, and charges it to {T}. It is all added up quite correctly.
+shelf.charges	The Bailiff of the Shelf adds up all the harm that you have done to him, and charges it to {T}. It is added up quite correctly.
 shelf.shuts	The Bailiff of the Shelf shuts the book.
 shelf.waits	The Bailiff of the Shelf dips his pen.
 shelf.dazed	The Bailiff of the Shelf has found a penny in the wrong column.
 shelf.dead	The Bailiff of the Shelf puts his head down on the book.
-say.unused1	{U} [put|puts] something down on the desk. It is still in its paper. The Bailiff of the Shelf looks at the paper, and at {U}, and rules a line, and says that it is settled.
-say.unused2	{U} [hand|hands] over a thing that {U} never quite got round to. “Thank you,” says the Bailiff of the Shelf. He says that he can only do two like that. It has to be seen to be fair.
+say.unused1	{U} [put|puts] something down on the desk, a present, never opened. The Bailiff of the Shelf looks at the paper, and at {U}, and rules a line, and says that {U} [have|has] paid.
+say.unused2	{U} [hand|hands] over something that {U} never got around to using. “Thank you,” says the Bailiff of the Shelf. He says that he can only take two of you like that. He has to be fair to the others.

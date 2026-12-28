@@ -48,7 +48,7 @@ s.flare	Set light	oil,brine,fire,fog,swell,covered	Lights any square of oil or b
 s.leave	Night light	under,breath,swell	Leaves a light on for you, or for a friend up to 3 squares away. The next time they would go under they get up again at once, with 1 Life, and the light goes out. 1 Swell.
 s.bell	Bell	shoved,roll,heavy,swell	{bell} harm to somebody beside you. If it lands, they are shoved 1 square, and whichever of you needs it most, within 3 squares, has {chime} Life back. 1 Swell if they move.
 s.toll	Toll	dazed,brine,fog,breath,swell	Every foe standing in brine is dazed, however far away. All the fog on the board settles at once. 1 Swell if anybody was dazed by it.
-s.steady	Steady	under,held,much,breath,swell	{steady} Life back for you, or for a friend up to 3 squares away. It gets them up if they are under, and out of anything that is holding them. It works on oak. 1 Swell.
+s.steady	Steady	under,held,much,breath,swell	{steady} Life back for you, or for a friend up to 3 squares away. It gets them up if they are under, and out of anything that is holding them. It mends oak as well. 1 Swell.
 s.hew	Hew	opened,roll,guard	{hew} harm to somebody beside you. If it lands, they are opened up.
 s.trip	Trip	pinned,reach,roll	{trip} harm from up to 2 squares away. If it lands, they are pinned.
 s.cut	Cut	action,roll,harm	{cut} harm to somebody beside you. The first one to land each turn gives you the action back.
@@ -105,7 +105,7 @@ s.lie	Lie	fooled,roll,swell	Tell a foe something about a friend of theirs, from 
 s.lights	Lights out	hidden,held,fire,swell	All of you are hidden, wherever you are. Nobody is held any more, and every fire goes out.
 s.douse	Douse	tide,brine,roll,swell	{douse} harm from up to 3 squares away. If it lands, the square they are on is brine. It puts out fire, and it puts out a link. 1 Swell if the square was dry.
 s.flood	Flood	brine,breath,swell	Brine on any square up to 4 squares away, and on the four round it. It stays for the whole fight. No roll. 1 Swell.
-s.borrow	Borrow	tide,under,breath,swell	{borrow} Life back for you, or for a friend up to 4 squares away. Then somebody else on the board, friend or foe, loses {lent}. You do not choose who. It works on oak. 1 Swell.
+s.borrow	Borrow	tide,under,breath,swell	{borrow} Life back for you, or for a friend up to 4 squares away. Then somebody else on the board, friend or foe, loses {lent}. You do not choose who. It mends oak as well. 1 Swell.
 s.high	High water	brine,shoved,swell	Every dry square is brine for 2 rounds, and every foe is swept 2 squares away from you, heavy or not.
 s.crack	Crack	weakened,limps,roll,swell	{crack} harm to somebody beside you. If it lands, you choose what goes next. The arm, and they are weakened by 3, which can be done twice. Or the leg, and they limp. 1 Swell.
 s.setit	Set	limps,under,held,oak,breath,swell	You, or a friend beside you, have all your Life back, whatever has happened to it. Whoever it is limps for the rest of the fight. No use to oak. 1 Swell.
@@ -166,7 +166,7 @@ s.volley	Volley	action,roll	One foe. Every friend who can reach it from where th
 s.glare	Glare	dazed,breath,covered,roll	From up to 4 squares away. If it takes, they are dazed.
 s.show	Show	guard,breath,covered	Until your next turn every foe is 3 easier to hit.
 s.candle	Candle	guard,breath,covered	Until your next turn you have {candle} more Guard, and so has every friend within 2 squares.
-s.warm	Warm	limps,bleeds,held,much,breath	{warm} Life back for you, or for a friend up to 3 squares away. They do not limp any more, or bleed, and nothing holds them. It works on oak.
+s.warm	Warm	limps,bleeds,held,much,breath	{warm} Life back for you, or for a friend up to 3 squares away. They do not limp any more, or bleed, and nothing holds them. It mends oak as well.
 s.truth	Truth	deep,rusted,breath,covered	One foe up to 4 squares away, with no roll. For the rest of the fight it is 4 easier to hit, and whatever you say to it is 6 easier.
 s.noon	Noon	deep,dazed,breath,covered	{noon} harm to every foe, and all of them are dazed. Once a fight.
 s.hush	Hush	weakened,breath,roll	From up to 4 squares away. If it takes, they are weakened by 6.

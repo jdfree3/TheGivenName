@@ -24,7 +24,7 @@ Then go down the last table by eye. When Josh finds something that no check caug
 | Text cut off at the end of a panel | Lab 0.6.1 | `all_is_said` says every line there is, with the longest names |
 | A word too wide for its button, or over the edge of the bone | 0.4.1, Lab 0.6.1 | Every shot measures it. A shorter form goes in `LESS` in `engine/board.lua` |
 | Words on the dark, on other words, or under a picture | 0.4.1 | Every shot |
-| A page that runs on to a second leaf, or off the paper when it is opened again after a break | 0.4.3 | `shelf_test.py`, at both sizes of letter, new and reopened |
+| A page that runs on to a third leaf, has next to nothing on its last one, or runs off the paper when it is opened again after a break | 0.4.3 | `shelf_test.py`, at both sizes of letter, new and reopened |
 | The line under a thrown die runs off the bone. On Slack Water a page about a 1 also says that the throw may be tried again, and four lines are all there is room for | 0.6.0, found by a bot before he met it | `falls` in `shelf_test.py` throws a 20 and a 1 at every page at both depths |
 | A list that has no entry for something the player has heard, been given or written down | While writing Stage 5: the page of names stopped | `every_screen` in `shelf_test.py` opens every list with everything in it |
 | Two places with no distance between them on the chart. It says one hour | While writing Stage 5 | `explained` in `shelf_test.py` wants a distance for every two places |
@@ -32,6 +32,9 @@ Then go down the last table by eye. When Josh finds something that no check caug
 | Somebody who has answers and can never be asked | The same: three answers of one person | `asking` in `shelf_test.py` asks everybody in the list, at the page where they are |
 | An answer that belongs to what has just happened, hidden under an older one for the same word | The same | The same. Lines with a condition go first |
 | More things of one kind than there is room for on the screen, once seven people carry some | The same | `every_screen`, with everybody walking and everything in the bag |
+| The road brings a page that only makes sense after another one. The code of the second page was in the list where the first should have been | R203, the first thing that everybody met on the road in Act One, 0.7.0 to 0.8.1. Found by two readers of 0.9.0 | `begins` in `shelf_test.py` |
+| A condition on the journal, `note_x`, that is never true | HA14, 0.7.0 to 0.8.1: somebody found out the same thing twice | `trip.lua` answers it now |
+| Answers that go over to the second leaf by themselves, under an empty piece of bone | RS20, while writing 0.9.0, before it was sent | `every_page`, and `B.layout` takes the last paragraph along |
 | A lesson that shows something one way when the player has it set to the other | The yard, their turn all at once. Josh asked on 27 December 2026 | `theirs` in `tests/pc.py` plays that page both ways, in both apps |
 | Two people in the same pose | 0.4.2 | `poses` in both tests, and `poses.py` in the workshop |
 | The board says one thing and the rules do another: who is moved, where to, who is hurt, how hard | Lab 0.3.6 | `moved` and `asks` in `lab_test.py` hold what is shown against what happens |
@@ -56,6 +59,8 @@ Then go down the last table by eye. When Josh finds something that no check caug
 | As many people in the picture as there are in the party, and the right hour in it | A lamp was lit at noon |
 | Four short sentences in a row, or one strung along on “and”. `tools/rhythm.py` counts them, and only reading aloud says whether they are meant | He asked if the writing was stunted, and it was. Rule 19 |
 | Something that happens to the player with no page to say so: a screen that comes up by itself has to be announced by the page before it | The screens for whoever joined came up after a fight, and Hedra's after the yard, with nothing said. `joining` in `tests/shelf_test.py` |
+| A page that a casual reader cannot say back in one sentence. Give a telling to a fresh reader (`tests/aloud.py`) and have them do it for every page | RD40 did not say that the water had run out. Rule 20. He had asked three times for clearer writing, and the passes before that looked at rhythm |
+| Two pages that follow each other and do not agree about a number at the top | Water stood at 9 on the page where the jar ran dry, because the page that fills it came first |
 | An hour at the top of a page that is later than the hour on the next one | RD43 before LA01, found by a reader |
 | An answer that has been put on the wrong button. After any large rewrite, compare every line with its old version | 1C32 and SK04, while loosening the text for 0.8.0 |
 | A line that could mean two things, or a remark nobody could follow | BU04 and GB05. Rules 11 and 12 of the [house style](house-style.md) |

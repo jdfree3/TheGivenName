@@ -1,53 +1,53 @@
 # the middle watch
-f.hand	A Hand	theirs,drowned	Drowned, out of some other ship. It has come to relieve one of you, and nobody else, and it does you no harm. If that one tells it something true about tonight, it goes back over the side.
-f.bosun	The Bosun	theirs,drowned	He has come to relieve you. There is something about this ship that was never reported, and he will not go until it is. Any of you can see to that, from 3 squares away, and it need not be done in words.
-f.captain	Captain Tull		He is at the wheel, in his dressing gown. He cannot bear it when nobody is talking.
-m.relieves	Relieves	standin	A touch, and no harm. Whoever it came for goes below, and it stands in their square on your side until the end of the next turn. If all of you are below at once you have lost.
-m.signs	Signs		When it changes back it signs the watch bill, and does nothing else that turn.
-t.standin	Standing in		On your side for a turn. It does 8 harm, with no roll, to a foe within 3 squares. Then whoever it relieved comes back with 4 more life.
+f.hand	A Hand	theirs,drowned	One of the drowned, off some other ship. It has come to take over from one of you, and only that one, and it does no harm. If that one tells it something true about tonight, it goes back over the side.
+f.bosun	The Bosun	theirs,drowned	He has come to take over from you. There is something about this ship that nobody ever reported, and he will not go until somebody does. Any of you can do that, from 3 squares away, and there is a way of doing it without words.
+f.captain	Captain Tull		He is at the wheel, in his slippers. He cannot bear it when nobody is talking.
+m.relieves	Takes over	standin	It touches the one that it came for, and does no harm. That one has to go below, and until the end of the next turn it stands in their square and fights on your side. If all of you are below at once, you have lost.
+m.signs	Signs		When it changes back it signs the list, and does nothing else that turn.
+t.standin	Standing in		It fights on your side for a turn. It does 8 harm, with no roll, to a foe within 3 squares. Then the one that it took over from comes back, with 4 more life.
 # in the weed, and on the stair
-f.wader	A Wader	theirs,drowned,ring	It thinks that it is up to its waist in the sea. It takes whoever is by themselves, and walks them farther in, and means it kindly. Stand in a ring and there is nobody for it to take.
-f.weed	Black weed		It is as high as a church. Nobody walks through it, and it can be seen past.
-f.verger	The Verger	theirs	While anybody is poorly he makes room for the other two, with his broom. When nobody is, he waits, and he does not like to be kept. A parson has to tell you the truth.
-f.carlyon	Mr Carlyon	poorly	He is ninety one, and does not get up. If he goes under, the parsons have what they came for, and you have lost.
-m.leads	Leads	ring	About {n} harm, from the cold, to somebody who has not got two others beside them. If it lands, they are walked two squares farther in.
-m.sweeps	Sweeps	shoved	About {n} harm to somebody beside him, and they are shoved two squares.
-t.ring	A ring		Four of you, each with two others beside them, are in a ring. A square of four will do it. If there are fewer than four of you, one beside each is enough. Hold it for a turn or two and nobody has to be fought.
-s.tea	Tea	roll,dazed	Mr Carlyon holds out a cup to somebody up to 2 squares away. No harm in it. After the first cup they sit a turn out. After the second they go home.
-s.list	The list	breath	He says somebody over, the way he used to say the lights. {list} life back, up to 5 squares away.
-s.doze	Doze		{doze} life back, for himself. If he has more than half of his life, the parsons have no business with him.
+f.wader	A Wader	theirs,drowned,ring	It thinks that it is up to its waist in the sea. It takes hold of anybody who is standing alone, and walks them farther in. It means that kindly. Stand in a ring, and there is nobody for it to take.
+f.weed	Black weed		It is as high as a church. Nobody can walk through it, but you can see and throw past it.
+f.verger	The Verger	theirs	As long as anybody here is poorly, he makes room for the other two, with his broom. When nobody is, he only waits. A Curate cannot tell a lie.
+f.carlyon	Mr Carlyon	poorly	He is ninety one, and he does not get up. The Curates have come for him. If his life runs out, you have lost.
+m.leads	Leads	ring	About {n} harm, from the cold, to somebody who does not have two others beside them. If it lands, it walks them two squares farther in.
+m.sweeps	Sweeps	shoved	About {n} harm to somebody beside him, and he shoves them two squares.
+t.ring	A ring		Four of you, each with two others beside them, are in a ring. A square of four will do it. If there are fewer than four of you, one beside each is enough. Hold it for a turn or two, and nobody has to fight.
+s.tea	Tea	roll,dazed	Mr Carlyon holds out a cup to somebody up to 2 squares away. It does no harm. After one cup they sit out a turn. After two they go home.
+s.list	The list	breath	He says your name, as he used to say the names of the lights. It gives somebody {list} life back, up to 5 squares away.
+s.doze	Doze		He gets {doze} life back. When he has more than half of his life, the Curates will not touch him.
 # at the pegs, and on the washing line
-f.thief	A Water Thief	theirs	He is paid by the skin. Whoever has one makes for the cart, off the far side of the board. If you do him any harm at all he drops it, and it is back on its peg.
-f.skin	A peg		There is a skin on it, and it belongs to somebody who is asleep. You need not guard it. You need only see that nobody gets to the cart with it.
-f.brother	The Brother	theirs	He does the washing. He has been wondering about it. If he has had enough he sits down, and nobody has to be hurt.
-f.skinner	Mr Sayle	theirs,line	He takes what is on a line, and he is quite fair about it. He hits 3 harder for each thing of yours that is hanging up. If you have the water he will sell, and the more you have taken down, the less he asks.
-f.corner	A corner	line	One of the four that hold the line up. What he hits off you is hung here.
+f.thief	A Water Thief	theirs	He is paid for every skin. When he has one he carries it to the cart, off the far side of the board. If you do him any harm at all he drops it, and it is back on its peg.
+f.skin	A peg		There is a skin on it, and it belongs to somebody who is asleep indoors. You need not guard it. You only have to see that nobody gets to the cart with it.
+f.brother	The Brother	theirs	He washes the skins, and he has begun to wonder about them. Talk to him, and he may sit down and leave you alone.
+f.skinner	Mr Sayle	theirs,line	He takes your skills from you, and hangs them on his line. He hits 3 harder for each one that is hanging there. If you have enough water he will sell you all the skins, and the more you have taken down, the less he asks.
+f.corner	A corner	line	One of the four corners that hold up the line. What he takes from you hangs here.
 m.unhooks	Takes one	carried	He takes a skin off its peg. He will need another turn, or two, to get it to the cart.
 m.loads	The cart	carried	He puts it in the cart, and it is gone for tonight. Then he comes back for another.
 m.yokes	The yoke		About {n} harm to somebody beside him.
 m.hangs	Hangs it up	line	About 7 harm to somebody beside him, and 3 more for each thing that is hanging. If it lands, one of their three buttons comes off, and is hung on a corner of the line.
-t.carried	Carried off		Every other turn a thief sees to whoever is in his way, and the rest of the time he sees to the pegs. The far side of the board is where the cart is.
-t.line	The line		It is tied up at four corners. Stand beside one to take down what is hanging there, and whoever it came off has it back. A corner with nothing on it can be cut. Cut all four in one turn, and it comes down on him, and that is the end of it. He ties up again whatever was cut before.
+t.carried	Carried off		Every other turn a thief goes for one of you, and the rest of the time he goes for the pegs. The cart is on the far side of the board.
+t.line	The line		It is tied up at four corners. Stand beside a corner to take down what is hanging there, and whoever lost it has it back. When nothing is hanging from a corner you can cut it. Cut all four in one turn, and the line comes down on him, and you have won. If you cut fewer, he ties them up again.
 s.cutline	Cut	line,action	Cut one corner of the line, if you are beside it and nothing is hanging there. There is no roll. Nothing can be hung there until he has tied it up again.
 # Cabbage Street, the road, and the desk
-f.trice	Mrs Trice	tied	She is the chair of Newbottom, and nobody has tied her on.
+f.trice	Mrs Trice	tied	She runs Newbottom, and nobody has tied her on yet.
 f.bodilly	Mr Bodilly	tied	He teaches the school. He cannot swim. He has never told them.
 f.wilmot	Wilmot	tied	She is eight, and does not weigh much.
 f.cow	The other cow	tied	Newbottom has two. The first one went for a walk, with a label on. This one has not noticed anything.
-f.rip	The Rip	theirs,tied	Some of the sea, in a hurry. It runs along one row each turn, and it does not mean any harm by it. It wants all of them where it can see them.
-m.floods	Runs	tied	Everybody in that row who is not tied on goes two squares nearer to the well, on the right. Whoever of the town is there already goes down it. Any of you who are there already take about 8 harm.
-t.tied	Tied on		Stand beside somebody of the town, tap them, and tie them on. There is no roll. When all of them are tied on, or as many as are left, it gives up. If it gets all of them you have lost.
+f.rip	The Rip	theirs,tied	It is some of the sea, in a hurry. Each turn it runs along one row, and carries off whoever is standing there. It does not mean any harm. It wants to have everybody where it can see them.
+m.floods	Runs	tied	Everybody in that row who is not tied on is carried two squares nearer to the well, on the right. If one of the town is there already, they go down it. If one of you is there already, that is about 8 harm.
+t.tied	Tied on		Stand beside somebody of the town, tap them, and tie them on. There is no roll. When everybody who is left is tied on, it gives up. If it gets all of them, you have lost.
 s.tieon	Tie on	tied,action	Put the rope round somebody who is beside you. The Rip cannot have them after that.
-f.crabman	A Bailiff’s Man	theirs	It takes hold, and then it squeezes. Three payments and it goes: a bandage, or a full three of Swell, or a good question.
-f.distrainer	The Distrainer	theirs	It has a chair on its back, and does no harm at all. It takes things. If all of you sit down on what you have, in the same turn, there is nothing that it can do.
+f.crabman	A Bailiff’s Man	theirs	It takes hold of you, and the next turn it squeezes. Pay it three times, and it goes away. You can pay with a bandage, with a full three of Swell, or with a good question.
+f.distrainer	The Distrainer	theirs	It has a chair on its back, and it does no harm at all. It takes your things away. If all of you sit down on your bags in the same turn, there is nothing that it can do.
 m.distrains	Takes	swell	It takes a thing out of the bag, or your Swell, or 2 Breath. When it has three it goes home with them. Whoever strikes it gets the last one back.
-m.homeward	Goes home		It has got three things, and is on its way. Strike it, and it has two.
-f.bride	The Bride	theirs,watched	She turned round to see if he had noticed. She does not move while anybody is looking at her.
+m.homeward	Goes home		It has taken three things, and it is on its way home with them. Strike it, and it drops one.
+f.bride	The Bride	theirs,watched	She turned around to see if he had noticed that she was leaving. She does not move while anybody is looking at her.
 f.pillar	A Pillar	theirs,watched	Somebody who looked back, a long time ago. It is salt all the way through.
 m.falls	Falls on you	watched	About 12 harm to somebody beside it. It can only do that when nobody is looking.
 t.watched	Looked at		Each of you looks at whichever of them is nearest, if there is nothing in the way, and no fog. The dotted lines show who is looking where. Finish three turns with all of them looked at, and they give it up.
-f.shelf	The Bailiff of the Shelf	theirs,account	Nothing hurts him. It is entered in the book. He is quite fair, and that is what is the matter.
+f.shelf	The Bailiff of the Shelf	theirs,account	Nothing hurts him. He writes down all the harm that you do, and makes you pay for it. He is quite fair about it.
 m.bills	A bill		About 10 harm to somebody beside him.
-m.charges	Charges it	account	He charges 12 to whichever of you has the most life and still owes. If you are standing after that you have settled.
-t.account	The account		Harm to him goes down in the book. When there is 12 in it he charges it to one of you. Each of you can also hand over something that you were given and never used, if you are beside him, but he only takes two like that. When all of you have settled he shuts the book.
+m.charges	Charges it	account	He does 12 harm to whichever of you has the most life, and has not paid yet. If you are still standing after that, you have paid.
+t.account	The account		He writes down all the harm that you do to him. When it comes to 12 he charges it to one of you, and that one has paid. If you are beside him you can pay another way: hand over something that you were given and never used. He only takes two like that. When all of you have paid he shuts the book, and you have won.
 s.takedown	Take down	line,action	Take what is hanging there, if you are beside it. There is no roll. Whoever it came off has it back at once.

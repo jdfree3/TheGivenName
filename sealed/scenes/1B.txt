@@ -4,55 +4,64 @@
 
 .page 01
 .set begin 1
-In the yard behind the office there is a barrel, and in front of it is Hedra Cobb, who is sixty one, and was forty years on the whalers. She has a harpoon in one hand and a biscuit in the other.
+At eight in the morning Hedra Cobb is waiting for you in the yard behind the office, beside a barrel. She is sixty one, she hunted whales for forty years, and she has taught half the town how to fight. She has a harpoon in one hand and a biscuit in the other.
 
-“The Reeve asks me every year if you can look after yourself,” says Hedra. “This is the first year she’s come to the window.”
+“The Reeve asks me every year if you can look after yourself,” says Hedra. “This is the first year she’s come to the window to see.”
 
-There is somebody up there, behind the glass, standing well back.
-* Show her that you can. (Five minutes) | fight:yard
-* “I know all this.” | 03
+You look up. Somebody is standing behind the glass, well back, where she thinks you cannot see her.
+* Show them both that you can. (A lesson, five minutes) | fight:yard
+* “I know all this.” (No lesson) | 03
 
 .page 02
-“That’ll do,” says Hedra, and she says it loudly, for the window. Behind the glass somebody lets the curtain fall.
+“That’ll do,” says Hedra, loudly, so that it can be heard upstairs. Behind the glass somebody lets the curtain fall.
 
-“It’s worse when they hit you back,” says Hedra, more quietly, for you. “But you do get used to being hit. That’s the thing nobody’ll tell you. It’s the waiting beforehand that you never get used to.”
+“It’s worse when they hit you back,” she says then, in a lower voice, only to you. “You’ll get used to being hit. What you never get used to is waiting for it. Nobody else is going to tell you that.”
 
-She finishes the biscuit and gives you half of the one after it. From Hedra that is a certificate.
+She finishes her biscuit, takes out another, breaks it, and gives you half. From Hedra that is a certificate.
 .set re_hedra +1
 .turn 04 Eat it
 
 .page 03
 “Everybody knows all this,” says Hedra, “until there’s something in front of them.”
 
-She throws you the end of the harpoon line, and you catch it, and she pulls. When you keep your feet she looks up at the window and nods, and the curtain falls.
+She throws you the end of the harpoon line. You catch it, and without any warning she pulls, as hard as she would pull on a whale. It drags you a yard across the stones, but you dig your heels in, and you stay up.
 
-“You can ask me, if you forget,” she says. “I’d rather be asked than carry you home.”
+She looks up at the window and nods, and behind the glass the curtain falls.
+
+“If you forget, ask me,” says Hedra. “I’d rather be asked than carry you home.”
 .lesson In a fight, tap the heading to read how it is done. Hold a finger on anything at all to read about it.
 .turn 04 Coil the line
 
 .page 04
-Then the harbor bell begins.
+Then the harbor bell begins to ring.
 
-It is rung for fire, and for fog, and for anything that comes up the harbor floor on its own feet. There is no smoke, and you can see quite clearly to the end of the yard.
+They ring it for fire, and for fog, and for anything that comes walking in over the harbor floor. There is no smoke this morning, and there is no fog. Hedra puts the rest of her biscuit in her pocket and buttons the pocket.
 
-Hedra puts the rest of her biscuit in her pocket and buttons the pocket.
+?t_bell “Bring that,” she says, and nods at your bell.
 
-?t_bell “Bring that,” says Hedra, and nods at your bell.
-?t_harpoon “Bring that,” says Hedra, and nods at your harpoon.
-?t_lamp “Bring that,” says Hedra, and she holds the gate well open for your lamp staff.
-?t_lead “Bring that,” says Hedra, and nods at your shield.
+?t_harpoon “Bring that,” she says, and nods at your harpoon.
+
+?t_lamp “Bring that,” she says, and she holds the gate well open for the long staff with your lamp on it.
+
+?t_lead “Bring that,” she says, and nods at your shield.
+
 ?t_wreck “Bring that,” she says, and she means the knife. You had not known that she knew about the knife.
-?t_tide “Bring that,” says Hedra, and nods at your bucket.
+
+?t_tide “Bring that,” she says, and nods at your bucket.
+
 ?t_bone “Bring that,” she says, and she means your mallet. She has seen what it does to a knee.
-?t_pilot “Bring that,” says Hedra, and nods at your boathook.
-?t_rain “Bring that,” she says, and she means your weathervane. Then both of you look up, out of habit.
-?t_fist “Bring those,” says Hedra, and nods at your hands.
+
+?t_pilot “Bring that,” she says, and nods at your boathook.
+
+?t_rain “Bring that,” she says, and she means your weathervane. Then both of you look up at the sky, out of habit.
+
+?t_fist “Bring those,” she says, and nods at your fists.
 .turn 05 Go with her
 
 .page 05
-The two of you go down the lane side by side, with Hedra on the outside, where she has room for the harpoon. She does not hurry, and so you do not either, though you can hear other people running.
+The two of you go down the lane side by side, with Hedra on the outside, where she has room for the harpoon. All around you people are running toward the harbor. Hedra does not run, so you do not either.
 
-“I’ve been wanting somebody on my left,” says Hedra, as if she were talking about a chair for the kitchen. She looks you over, from the boots up. “You’ll do. If it comes to anything this morning, stay where I can see you.”
+“I’ve been wanting somebody on my left,” she says, as if she were talking about a chair for the kitchen. She looks you over, from the boots up. “You’ll do. If it comes to a fight this morning, stay where I can see you.”
 .set join_hedra 1
 .item Hedra Cobb | Is with you from now on, and will fight at your side.
 .turn 1C01 Go down to the quay

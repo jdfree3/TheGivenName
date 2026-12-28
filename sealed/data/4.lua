@@ -72,7 +72,7 @@ D.places.resolve = { name = 'The Resolve', pic = 'rs', x = 420, y = 44, side = '
   text = 'A warship, standing on the bottom. She has a glass, and is glad of somebody for dinner.', here = 'You are aboard the Resolve. She leans.' }
 table.insert(D.order, 'light2')
 D.places.light2 = { name = 'The Second Light', pic = 'li', x = 404, y = 286, side = 'left', roof = true, when = 'know_line', first = 'LA01', hub = 'LI10',
-  text = 'A lighthouse, in the middle of forty miles of black weed. The keeper used to write to Merrin.', here = 'You are at the Second Light. It is warm in here.' }
+  text = 'A lighthouse, in the middle of forty miles of black weed. Merrin has written to the keeper every month for eleven years.', here = 'You are at the Second Light. It is warm in here.' }
 table.insert(D.order, 'haul')
 D.places.haul = { name = 'The Haul Out', pic = 'ha', x = 150, y = 96, side = 'right', roof = true, when = 'know_line', first = 'HA01', hub = 'HA10',
   text = 'The selk live here. They were in the water until the last minute.', here = 'You are at the Haul Out. There is room in the heap.' }
@@ -127,7 +127,7 @@ local way = D.way
 function D.way(S, at)
   local a, n = at:sub(1, 2), tonumber(at:sub(3))
   if a == '2A' then if n == 33 then return 22, -1 end return nil end
-  if a == 'LA' or a == 'RD' and n >= 40 and n < 44 and n ~= 41 and S.at == 'light2' and B.value('weed_water') == 0 then return math.max(S.left or 5, S.hour - 2) end      -- it is on the way there, and so is a jar that gives out before it
+  if a == 'LA' or a == 'RD' and n >= 40 and n < 44 and S.at == 'light2' and B.value('weed_water') == 0 then return math.max(S.left or 5, S.hour - 2) end      -- it is on the way there, and so is a jar that gives out before it
   if a == 'LI' then
     if n == 58 then return 2, 0 elseif n == 36 or n == 37 then return S.hour >= 22 and 2 or nil, S.hour >= 22 and 1 or 0
     elseif n == 48 or n == 55 then return 1, 1 elseif n == 54 then return 23 end
@@ -160,13 +160,9 @@ function D.way(S, at)
   return way(S, at)
 end
 local road = D.road
-function D.dry(S)                              -- not the same page every time
-  S.dried = (S.dried or 0) + 1
-  return S.dried < 2 and 'RD40' or S.dried < 3 and 'RD42' or 'RD43'
-end
 -- once each, and one a walk. { page, how long a walk it wants, whether it may happen yet }
 local MEET = {
-  { 'R203', 3 }, { 'R205', 3 }, { 'R220', 3 }, { 'R209', 2, function() return T.S.water > 0 end }, { 'R201', 4, function() return B.value('told_family') == 0 and B.value('nb_done') == 0 end },
+  { 'R205', 3 }, { 'R220', 3 }, { 'R209', 2, function() return T.S.water > 0 end }, { 'R201', 4, function() return B.value('told_family') == 0 and B.value('nb_done') == 0 end },
   { 'R230', 4 }, { 'R210', 3, function() return B.value('promised_glass') ~= 0 or D.places_done() > 0 end }, { 'R240', 2, function() return D.places_done() > 1 and T.S.water > 0 end }, { 'R242', 2 } }
 function D.road(S, from, to)
   if B.value('know_line') == 0 then return road(S, from, to) end
@@ -433,7 +429,7 @@ end
 local aim, thirst = D.aim, D.thirst
 function D.aim(S)
   local v = B.value
-  if v('ed_done') ~= 0 then return 'You are at the top of the stair, with somebody’s letter in your hat.' end
+  if v('ed_done') ~= 0 then return 'You are at the top of the stairs that go down to the sea.' end
   if v('unsent') ~= 0 then return 'You are going down past the edge, to the sea. Tolcarrow has it written down that you go for them, and so has Newbottom. The stair is at the Drop.' end
   if v('nb_done') ~= 0 then return v('side') < 2 and 'You are going down past the edge, for Tolcarrow, to ask the sea to come home. The stair is at the Drop.' or 'You are going down past the edge, for Newbottom, to ask the sea to stay where it is. The stair is at the Drop.' end
   if D.knows('well_ready') ~= 0 and v('nb_seen') ~= 0 then return 'The line is the sea, and it is waiting for something. ' .. (v('saw_lid') ~= 0 and 'There is a well in Newbottom, with a lid on it, that nobody would talk about.' or 'There is a lane in Newbottom, with a rope across it, that nobody would talk about.') end

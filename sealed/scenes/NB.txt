@@ -3,31 +3,33 @@
 .plate nb
 
 .page 01 T
-There is a signpost, and it has been painted this week. NEWBOTTOM, it says. MIND THE CABBAGES.
+There is a signpost at the edge of the village, freshly painted. NEWBOTTOM, it says. MIND THE CABBAGES.
 
-There are six streets, a school with a bell, and three hundred and twelve people, every one of whom has come out to look at you. This is the bottom of the sea, and it has got net curtains.
+There are six streets, a school with a bell, and three hundred and twelve people. They moved down here after the sea went, to farm the bottom of it. Every one of them has come out to look at you. Behind them, in every window, there are clean lace curtains.
 .turn 02
 
 .face trice Mrs Trice
 .page 02
-“Welcome, welcome,” says a woman in a bonnet with leaves on it. She has a small brass bell and gives it a ring. “Mrs Trice. I’m the chair. Have you eaten? Have you seen the cabbages? People said we were mad, you know, to come down here. And now look.”
+“Welcome, welcome,” says a woman in a bonnet with leaves on it. She has a small brass bell, and she gives it a ring. “I’m Mrs Trice. I run the parish. Have you eaten? Have you seen the cabbages? People said that we were mad, you know, to come down here. And now look.”
 
-You do look. They are very good cabbages.
+You look. They are very good cabbages.
 
-She has got you by the elbow, and she walks you up the street, rather fast, past the end of a lane with a rope across it.
+She takes you by the elbow and walks you up the street. You come to the end of a lane with a rope across it, and there she begins to walk much faster.
 
 “That’s nothing,” says Mrs Trice. Nobody had asked.
 .set nb_seen 1 note_newbottom 1
-.turn ON Have a look round
+.turn ON Have a look around
 
 .plate nb
 .page 10 kind=hub
-?!again People keep coming out on to their steps, to ask if you like it.
+?!again People keep coming out on to their steps to ask if you like it here. They are very anxious for you to like it.
+
 ?again&!tasted_salt&!saw_lid Somebody has polished the signpost.
 
-?again&!tasted_salt&saw_lid Wherever you walk, somebody is walking along beside you, and telling you about cabbages.
-?again&tasted_salt Everybody here carries a cup. They fill it, look at it, and leave it on a wall.
-* Merrin has stopped walking | 20 | if !lisk_done&!late
+?again&!tasted_salt&saw_lid Wherever you walk, somebody walks along next to you, and tells you about cabbages.
+
+?again&tasted_salt Everybody here carries a cup. They fill it, and look at it, and leave it standing on a wall.
+* Merrin has stopped walking, and is staring at somebody | 20 | if !lisk_done&!late
 * The school | 14 | if !late | at 360 110
 * The pump | 11 | at 118 150
 * The square, and who is in the middle of it | 30 | if !sq_it&!late | at 244 160
@@ -38,65 +40,65 @@ She has got you by the elbow, and she walks you up the street, rather fast, past
 
 .plate none
 .page 11
-?!again There is a pump, and a board on it, for changing. A dram is a dram, everywhere on the Shelf, but the board says one of yours is worth two of theirs. You can see the 2 was a 1 last week.
+?!again This is the village pump. Everywhere on the salt, one dram of water is worth another. But there is a board on this pump that says they will give you two drams of theirs for one of yours. You can see that last week it was one for one.
 
-?!again “It’s the time of year,” says the woman at the handle, very cheerfully. “It’s the pipes. It’s only the washers. It’s better for you, really.” That is four reasons, and you had not asked her for one.
+?!again “It’s the time of year,” says the woman at the handle, very cheerfully. “It’s the pipes. It’s only the washers. It’s better for you, really.” She has just given you four different reasons, and you had not asked her for one.
 
-?again “It’s settled down beautifully,” says the woman at the pump. The 2 has become a 3.
-* Give her ten drams, and get twenty. | 12 | if water>9&!tasted_salt | set water +10 life -2 tasted_salt 1
-* Go and see what is behind the rope. | 18 | if !saw_lid
+?again “It’s settled down beautifully,” says the woman at the pump. The board now says three drams for one.
+* Give her ten drams, and get twenty back. | 12 | if water>9&!tasted_salt | set water +10 life -2 tasted_salt 1
+* Go and see what is behind that rope. | 18 | if !saw_lid
 * Leave her to it. | ON
 
 .page 12
-It is cold, and very clear, and you try some. You have hardly put the cup down before you find you would like another.
+The water is cold, and very clear, and you drink some. You have hardly put down the cup before you want another. It has made you thirstier. There is salt in it.
 
-You look up. She is watching you, with both hands on the handle.
+You look up. The woman is watching you, with both hands on the handle.
 
-“You can’t taste it,” says the woman at the pump, as you would tell somebody that they were not limping.
+“You can’t taste it,” she says. She is not asking you. She is begging you.
 .turn 11
 
 .page 18
-NOTHING DOWN HERE, says a card on the rope.
+NOTHING DOWN HERE, says a card on the rope. You climb over it.
 
-There is a big round wooden lid, at the end of the lane, lying flat, on a wall about as high as your knee. It has four stones on it, and a chair, and there is a man on the chair.
+At the end of the lane there is the village well. It has a big round wooden lid on it, held down with four heavy stones. There is a chair on top of the stones, and a man is sitting on the chair.
 
 “This is a table,” says the man.
 
 You say it is a large one.
 
-“It’s for functions,” says the man. Then something goes slap, underneath him. It is quite a small slap, and he starts to whistle, to cover it.
+“It’s for parties,” says the man. Then something hits the lid from underneath, _slap._ He begins to whistle, to cover the noise.
 
-Jory does not say anything until you are round the corner. “That’s not very far down,” says Jory.
+Jory does not say anything until you are around the corner. “That well’s supposed to be a hundred feet deep,” says Jory. “That was right under him.”
 .set saw_lid 1
 .turn ON
 
 .face bodilly Mr Bodilly
 .page 14
-?!again “We are doing the sea,” says Mr Bodilly, who teaches the school. He keeps his desk between himself and the older ones. “None of them remember it, so I asked them to draw it from what they are told at home.”
+?!again “We are doing the sea,” says Mr Bodilly, who teaches the school. The older children frighten him a little, and he keeps his desk between himself and them. “They were all born after it went. So I asked them to draw it, from what they have been told at home.”
 
-?!again The drawings are all along the wall. It is blue. It is a very long cow. It is upstairs. In one of them it has buttons.
+?!again The drawings are pinned up along the wall. In one the sea is blue. In one it is a very long cow. In one it is upstairs, and in one it has buttons.
 
-?again The older ones have moved their chairs forward, and Mr Bodilly has moved his desk back.
-* The gray one, at the end | 15
-* The yard, and who is skipping in it | 16 | if !heard_tam
+?again The older children have moved their chairs forward, and Mr Bodilly has moved his desk back.
+* The gray drawing, at the end | 15
+* The yard, and the children skipping in it | 16 | if !heard_tam
 * Ask about a word. | ask:bodilly
 * Go out again. | ON
 
 .face wilmot Wilmot
 .page 15
-?!again&!seen_drawing It is gray, and it is standing up. There are people in it, a great many, all the way across. The girl who drew it, whose name is Wilmot, is eight, and is still at it with a piece of chalk.
+?!again&!seen_drawing In this drawing the sea is gray, and it is standing up. There are people in it, a great many of them, all the way across. The girl who drew it is eight, and her name is Wilmot. She is still working on it with a piece of chalk.
 
-?!again&!seen_drawing “It’s not finished,” says Wilmot. “It keeps on turning round.”
+?!again&!seen_drawing “It’s not finished,” says Wilmot. “I can’t get it to look the right way. It’s looking for something.”
 
-?!again&!seen_drawing You ask her who told her what it was like.
+?!again&!seen_drawing You ask her who told her it looked like that.
 
-?!again&!seen_drawing “Nobody. They all said it was blue,” says Wilmot. “I listened for the bits where they stopped, and I did those.”
+?!again&!seen_drawing “Nobody. They all said it was blue,” says Wilmot. “I listened for the bits where they stopped talking, and I drew those.”
 
-?again&!seen_drawing Wilmot has rubbed out a row of arms, and is doing them again, higher.
+?again&!seen_drawing Wilmot has rubbed out a whole row of arms, and she is drawing them again, higher up.
 
-?seen_drawing Wilmot has begun another. It is some stairs, going down, and it is all of you, from the back, with a gap left on one of the steps.
+?seen_drawing Wilmot has begun another drawing. It is a staircase going down, and it is all of you, from the back. On one of the steps she has left a gap.
 
-?seen_drawing “That’s where they’re sitting,” says Wilmot.
+?seen_drawing “That’s where they’re sitting,” says Wilmot. She does not say who.
 .set saw_drawing 1
 * Ask about a word. | ask:wilmot
 * Let her get on. | 14 | if !nb_done
@@ -105,77 +107,80 @@ Jory does not say anything until you are round the corner. “That’s not very 
 
 .plate none
 .page 16
-There is a skipping rope in the yard. It is a bit of the net off somebody’s boat.
+The children are skipping. Their rope is a bit of net off somebody’s old fishing boat.
 
-They have got a rhyme. The first verse is about a sailor who went to buy some milk, and the second verse is about how he forgot it. They always stop after that and begin again.
+They have a rhyme to go with it. In the first verse a sailor goes to buy some milk, and in the second he forgets it. They always stop there, and begin again from the beginning.
 
-“There’s a third one,” says a boy with a plaster on his mask. “But your arm gets tired.”
-* Turn the rope for them. | 17 | set hour +1
+“There’s a third verse,” says a boy with a bandage on his mask. “But we’re not supposed to. And your arm gets tired.”
+* Turn the rope for them until they do the third verse. (An hour) | 17 | set hour +1
 * Say that your arm is tired already. | 14
 
 .page 17
-It takes a good hour. They are waiting for something. Then the last of the net curtains drops back into its place, and they all look at one another, and somebody jumps in.
+It takes a good hour. The children are waiting for something. Then the last grown up goes indoors, and the last of the lace curtains drops back into its place. They all look at one another, and somebody jumps in.
 
 “Candle Tam, Candle Tam, who put out the light?
 
 Everybody stand you still, and nobody say good night.”
 
-And they do stand still, and the rope stops in the air. For about as long as you could hold your breath there are no shadows anywhere. You can see the key under the pot, and a man behind a curtain, and what is written on the inside of the bell.
+And they do stand still. The rope stops in the air. For about as long as you could hold your breath, there is light everywhere, from every side, and nothing has a shadow. You can see the key under the flowerpot, and a man hiding behind a curtain, and the words on the inside of the school bell.
 
-Then it is only a yard.
+Then it is only a school yard. The boy with the bandage is grinning at you.
 .set heard_tam 1
 .turn 14
 
 .page 20
-At the end of Cabbage Street they are digging another well. Nobody has said there is anything the matter with the first. There is a man up to his waist in the hole, with a candle on his hat, and he has stopped. He is not looking at Merrin. He is looking at the lamp, on the end of her boathook.
+At the end of Cabbage Street they are digging a second well. Nobody will say what is wrong with the first one.
 
-Merrin has not said who it is. She has got very tidy, all of a sudden, and has put her heels together.
+There is a man up to his waist in the hole, with a candle fixed to his hat, and he has stopped digging. He is staring at the lamp on the end of Merrin’s boathook. Merrin has gone quite stiff, with her heels together, as if somebody were going to inspect her.
 
-He has good boots on, and they are not old. He will have come here in something else.
-* Stay there with her. | 21 | set lisk_met 1
-* Go and look at the cabbages, a good way off. | 22 | set lisk_met 1 lisk_alone 1
+She has not told you who he is. She does not need to. Eleven years ago he went down a ladder in his slippers, and said he would be ten minutes.
+
+He is wearing good boots now, and they are worn in. He has lived here for years.
+* Stay with her. | 21 | set lisk_met 1
+* Leave them alone together, and go and look at the cabbages. | 22 | set lisk_met 1 lisk_alone 1
 
 .face lisk John Lisk
 .page 21
-“You kept it lit,” says the man in the hole.
+“You kept it lit,” says her father, from the hole.
 
-It is the first thing he says to her. He has taken his hat off, and is holding it by the candle.
+It is the first thing that he says to her. He has taken off his hat, and he is holding it by the candle.
 
 ?lamp_kept “I saw it every night,” says John Lisk.
 
-?!lamp_kept “I saw it every night,” says John Lisk. “And then I didn’t. I’ve been digging ever since.”
+?!lamp_kept “I saw it every night,” says John Lisk. “And then last week I didn’t. I’ve been digging ever since.”
 
 “What time did you look?” says Merrin.
 
-“Two o’clock,” says her father. “I used to get up.”
+“Two o’clock,” says her father. “I used to get up for it.”
 
-It wants trimming at two. She has got up to do it, at two o’clock, every night, for eleven years. Neither of them says it.
+Two o’clock in the morning is when the wick has to be trimmed. For eleven years, every night, she got up to do that, by herself. And every night he was standing at a window down here, awake, watching her do it. Neither of them says so.
 
 “You said ten minutes,” says Merrin Lisk.
 .turn 23
 
 .page 23
-“I only went to see,” says John Lisk. “And it was so flat, and there was nobody wanting anything. I thought, I’ll just go as far as that rock. And I looked round, and you’d lit her. And I thought, she can manage.”
+“I only went to see,” says John Lisk. “It was so flat out there, and so quiet, and for once there was nobody who wanted anything. I thought, I’ll just go as far as that rock. Then it got dark, and I looked back, and you’d lit her. All by yourself. And I thought, well, she can manage.”
 
-“Then I was ashamed of that. Then it had been a week. It gets a day harder every day.” He looks up, at last. “You can see her from anywhere on the Shelf,” he says, “but Tolcarrow. There’s a point in the way.”
-?lied_merrin You told Merrin you used to see it every night, from the quay. She turns her head, looks at you, and turns it back.
+He turns the hat around by its brim. “Then I was ashamed of having thought it. And then it had been a week. It gets a day harder every day.” He looks up at her at last. “You can see your light from anywhere out here,” he says. “Anywhere but Tolcarrow. There’s a point in the way.”
+
+?lied_merrin You once told Merrin that you used to see it every night, from the quay. She turns her head, and looks at you, and turns it back.
 .turn 24
 
 .plate none
 .page 22
-There are a hundred and forty in the first row. You count them again, from the other end. Hedra has found a slug.
+There are a hundred and forty cabbages in the first row. You count them again, from the other end. Hedra has found a slug.
 
-When you do look round, they are sitting on the edge of the hole, side by side, with their legs in it. Each of them has a hand up, finger and thumb, and is showing the other one how it ought to be done. They have the same elbows.
+When you do look around, Merrin and her father are sitting side by side on the edge of the hole, with their legs in it. Each of them is holding up a finger and thumb. They are showing each other the right way to trim a wick. They have exactly the same hands.
 
-She gets up, after a time, and comes over the field to you.
+After a while she gets up, and comes over the field to you.
 
-“He used to look at two o’clock,” says Merrin. She tries to say something else and shakes her head.
+“He used to watch it from here,” says Merrin. “At two o’clock. Every night. He got up when I got up. He was ashamed to come home, that’s all it was. He says it got a day harder every day.” She tries to say something else, and she shakes her head.
 .turn 24
 
 .page 24
-Two boys have come out of a house, to see who it is.
+Two boys have come out of a house to see who it is. Merrin’s father has another family now.
 
-“Is it heavy?” says the big one. “Can I hold it?”
+“Is it heavy?” says the big one, looking at her lamp. “Can I hold it?”
 
 She lets him. Then she lets the small one.
 
@@ -183,254 +188,261 @@ She lets him. Then she lets the small one.
 
 “Merrin,” says the small boy.
 
-Nobody can think what to do next. There is a woman on the step, with a cloth in her hand. That is Annis. She has been looking at that light, out of her kitchen window, for ten years.
+Nobody can think what to do next. There is a woman on the step with a cloth in her hand. That is Annis, John Lisk’s wife. For ten years she has been looking at that light out of her kitchen window, and thinking about the girl who lit it.
 
-“It’s my name as well,” Merrin tells him, and he is so delighted that he has to go up the whole street, knocking on doors.
+“That’s my name as well,” Merrin tells him. He is so delighted that he has to run up the whole street, knocking on all the doors.
 .set lisk_done 1 re_merrin +1 note_father 1
 .turn ON
 
 .face strangerb The stranger
 .page 30
-The stranger is standing in the middle of the square, with a hand over their eyes. The whole of the school has gone round behind the houses, and is keeping terribly quiet. It has been keeping quiet since dinner.
+The children of Newbottom are playing hide and seek with the stranger. It is a very long game. All the children have hidden behind the houses, and for three hours not one of them has made a sound. The stranger is standing in the middle of the square, all alone, with a hand over their eyes.
 
-“They have made me It,” says the stranger. “I do not mind. They were all so pleased. But do I have to stay It?”
+“They have made me It,” says the stranger. “I do not mind. They were all so pleased about it. But do I have to stay It?”
 
-The stranger will believe you.
-* “Until you catch somebody.” | 31 | set sq_it 1
+They wait for you to tell them.
+* “Only until you catch somebody.” | 31 | set sq_it 1
 * “You can say you don’t want to be.” | 32 | set sq_it 2
-* “Somebody has to be.” | 33 | set sq_it 3
+* “Well, somebody has to be.” | 33 | set sq_it 3
 
 .page 31
-“Oh,” says the stranger. “You hand it on.”
+“Oh,” says the stranger. “You hand it on to somebody else.”
 
-They take the hand down and look round the square, at every corner that has a bit of sleeve sticking out of it. Then they look at you. You are the nearest.
+They take down the hand and look around the square. There is a bit of sleeve sticking out from behind every corner. Then they look at you. You are the nearest.
 
-They have an arm halfway out.
+They reach out to touch you, and they stop, with the arm halfway.
 
-“Not you,” says the stranger. “You are the one who told me.” They put the hand in their pocket, and you can see it in there, all the rest of that day, holding on to something.
+“Not you,” says the stranger. “You are the one who told me.” They put the hand away in their pocket. You can see it in there, for the whole of the rest of the day, holding on tight to something.
 .turn 34
 
 .page 32
 “Can you do that?” says the stranger.
 
-They take a breath and turn round, so that they are facing the houses. “I would sooner not be It, please,” they say, quite loudly.
+They take a deep breath, and they turn around to face the houses. “I would sooner not be It, please,” they say, quite loudly.
 
 There is a silence. “All right,” says somebody, behind the pump. “I will,” says somebody else.
 
 They come back to you, shaking a little.
 
-“Nobody minded,” says the stranger. They look down Turnip Street, to where it stops, and you can see the line. It has come up over the last roof. “I expect somebody will have told it that it only has to ask,” they say.
+“Nobody minded,” says the stranger. They look along the street to where it stops. The line has come up over the last of the roofs, gray and shining. “I wonder if anybody ever told that,” they say. “That if you do not want to, you only have to say.”
 .turn 34
 
 .page 33
-“Yes,” says the stranger. “I did think it might be that.”
+“Yes,” says the stranger. “I did think that it might be that.”
 
-They pull their shoulders back, put the hand over their eyes again, and begin to count, out loud, from one.
+They stand up straight, and put the hand back over their eyes, and begin to count, out loud, from one.
 
-They are at four hundred the next time you go by. There is nobody behind the houses any more, because they have all gone in. The stranger is standing very straight, in the middle of the square, by themselves.
+The next time you go by they have got to four hundred. There is nobody hiding behind the houses any more. All the children have gone home. The stranger is standing very straight, in the middle of the square, all alone.
 
-Nobody has told them what you count up to.
+Nobody has told them when you stop counting.
 .turn 34
 
 .face jory Jory Pask
 .page 34
-Jory has been standing at the corner of Turnip Street, and has come no nearer than that.
+Jory is standing at the corner of the square. He has come no nearer than that.
 
-“I had my mouth open,” says Jory. “I’d got as far as breathing in.” He holds on to his chest, on the side where he keeps the message. “It’s never been so heavy. But it’ll only go to somebody who says yes to it.”
+“I nearly told them,” says Jory. “I’d got my mouth open. I’d got as far as breathing in.” He is holding on to his chest, on the side where he keeps the message. “It’s never been so heavy. But they’ve got to say yes, they’re Sorrel Hythe. It won’t go to anybody who doesn’t.”
 
-He looks round the corner again.
+He looks around the corner again.
 
-“They would, too,” says Jory. “They’d say yes to anything. That’s what’s the matter with it.”
+“And they would say it, if you told them to,” says Jory. “They’d say yes to anything. So it wouldn’t be true, would it?”
 .turn ON
 
 .plate none
 .page 36
 .set till 18 nb_supper 1
-You have your supper with Annis and John Lisk, and the boys, and as much of the street as can get in. It is cabbage, and they all watch you eat the first mouthful.
+You have supper with John and Annis Lisk, and the two boys, and as many people from the street as can get into the kitchen. It is cabbage. They all watch you eat the first mouthful.
 
-“It’s rather salt,” says Jory, who is only being polite. He has not been able to taste anything for forty years.
-?with_tull Captain Tull is on his third plate. He was brought up on biscuit.
+It is so salty that your eyes water. The water that they cooked it in came out of the well.
+
+“It’s got a lot of taste,” says Jory, who is being polite. He has not been able to taste anything for forty years.
+
+?with_tull Captain Tull is on his third plate. He has lived on biscuit for eleven years.
 
 Everybody has stopped eating.
 
-“It’s how we do them,” says Annis Lisk. She has put down her fork. Under the table the smaller Merrin is feeding his to the cat, and the cat is not having it.
+“It’s how we like them,” says Annis Lisk, and she puts down her fork. Under the table the smaller Merrin is trying to give his to the cat. The cat will not touch it.
 .set life +4
+.item Supper | Four life for each of you, and a thirst.
 .turn ON
 
 .page 38
 .set sleep 1
-They put you in the school, with your feet under one row of desks and your head under another.
-?sq_it>2 Out in the square, in the dark, somebody has got to nine thousand.
+They put you to bed in the school, with your feet under one row of desks and your head under another.
 
-At three in the morning somebody goes by the window, on tiptoe, with a bucket in each hand. They go a long way out, past the last of the houses, and you hear the water go down on the salt. It is a good while before they come back, and then it is somebody else.
+?sq_it>2 Out in the square, in the dark, somebody is still counting, and has got to nine thousand.
 
-In the morning there is toast, and Mrs Trice wants to know if you slept.
+At three in the morning somebody tiptoes past the window with a bucket in each hand. They walk a long way out past the last of the houses, and you hear them pour the water away on the salt. After a while they come back for more, and this time it is somebody else. They are emptying the well. They do it in secret, every night, and it fills up again.
+
+In the morning there is toast. Mrs Trice would like to know if you slept.
 .turn ON Get up
 
 .plate nb2
 .page 40
-It is the small bell, in the middle of the night, and Mrs Trice is ringing it with both hands.
+You are woken up by a bell. It is the middle of the night, and Mrs Trice is standing in the lane, ringing it with both hands.
 
-The cover has come off the well by itself. The water in it is within a hand of the top. It is perfectly clear, and there is a fish in it, a small one, going round.
+The lid has come off the well all by itself, stones and all. The water in it used to be a hundred feet down. Now it is one hand below the top, perfectly clear, with a small fish going around in it. And it is still coming up.
 .set well_turned 1 life +12
+.item A night’s sleep | You had most of it. Twelve life for each of you.
 .turn 41
 
 .plate none
 .page 41
 ?saw_lid All of Newbottom is in the lane, in its nightshirt. The man who had said it was a table is holding the chair.
 
-?!saw_lid All of Newbottom is in the lane, in its nightshirt. There is a lid leaning on the wall, as big as a table.
-
+?!saw_lid All of Newbottom is in the lane, in its nightshirt. The lid of the well is leaning against the wall, as big as a table.
 
 “It’s come up to see us,” says a small voice.
 
-The water gets to the top of the wall, and it has a look over.
+The water gets to the top of the wall, and it stops there, and it looks over.
 
-It does not spill. It gets up, all in one piece, like somebody getting out of a bath, and goes off down Cabbage Street, at a run, and everybody it meets goes along with it.
+It does not spill. It climbs out, all in one piece, like somebody getting out of a bath. Then it runs off down Cabbage Street, and everybody that it touches is swept off their feet and carried along with it, back toward the well.
 .lesson It runs along one row each turn, and takes whoever is there two squares nearer to the well. Go beside somebody, and tie them on. When they are all tied on it has nobody to take.
 .turn fight:rip Take hold of the rope
 
 .page 42
-There is only a wet street, with a chair in it.
+It has gone. There is only a wet street, with a chair in it.
 
-They are all there. You go along the rope and count them, and then Mrs Trice does, and then everybody. Whoever is on it does not care to let go. The other cow has eaten somebody’s hat.
+Everybody is still here. You go along the rope and count them. Then Mrs Trice counts them, and then everybody counts everybody. Nobody who is tied to that rope wants to let go of it.
 .set fought_rip 1
-.turn 50 Go in, out of the wet
+.turn 50 Go indoors, out of the wet
 
 .page 43
-It goes up the street, and down the street, and there is nobody it can have. It tries the knots, all along the rope, quite gently, like somebody going along a row of coats.
+Now that all of them are tied to the rope there is nobody for it to take. It runs up the street, and down the street. It tries the knots, one after another, quite gently, like somebody going along a row of coats.
 
-Then it goes back up the lane, gets in, and pulls the level down after it, by about the length of an arm.
+Then it goes back up the lane, and climbs into the well, and sinks, by about the length of your arm. There it stops.
 
-They are all still holding on to the rope. Nobody likes to be the first to say they could let go.
+They are all still holding on to the rope. Nobody wants to be the first to say they could let go.
 .set roped_rip 1
-.turn 50 Go in, out of the wet
+.turn 50 Go indoors, out of the wet
 
 .page 45
-You come up in the well, holding on to a bucket, with somebody’s chair, and a good many people are up there with you. It has not hurt anybody. It had only wanted you all where it could see you.
+You come up for air inside the well, holding on to a bucket and somebody’s chair. Half of Newbottom is in there with you. It has not hurt anybody. It had only wanted to have you all in one place, where it could look at you.
 
-John Lisk gets you out, one after another, with a rope and a cabbage net. He does Mrs Trice first, who still has the bell.
+John Lisk gets you out, one after another, with a rope and a cabbage net. He takes Mrs Trice first. She still has the bell.
 .set lost_rip 1 life -4
-.turn 50 Go in, out of the wet
+.item Half drowned | It has cost each of you four life.
+.turn 50 Go indoors, out of the wet
 
 .page 50
-The meeting is in the school, because that is where there are enough chairs, and they are made for people of eight. All of Newbottom sits down, very low, with its knees up by its ears, and drips. The drawings are along the wall.
+They hold the meeting in the school, because that is where there are enough chairs. The chairs were made for children of eight. All of Newbottom sits down, very low, with its knees up by its ears, dripping on the floor.
+
 ?sq_it “The one who was It has gone,” says a small voice. “They looked down the well for ever so long, and then they went.” Nobody takes any notice.
 
-Mrs Trice rings the bell. It was quiet already.
+Mrs Trice rings her bell. Nobody had been talking.
 
-“Item one,” says Mrs Trice. She looks at the paper, turns it over, and turns it back.
+“Item one,” says Mrs Trice. She looks at her piece of paper, and turns it over, and turns it back.
 
-“I think we’ve all seen item one,” she says.
+“I think that we’ve all seen item one,” she says.
 .turn 51
 
 .face trice Mrs Trice
 .page 51
-“We’ve known for a month,” says Mrs Trice. “It went salt in October. It’s come up by a finger every day. We put a lid on it. We held a meeting about the lid.” She has taken off the bonnet, and does not seem to know where to put it. “I thought, let’s just get the cabbages in. You were all so happy.”
+“We’ve known for a month,” says Mrs Trice. “The well went salty in October. Every day the water’s been a bit higher. We put a lid on it. We had a meeting about the lid.” She has taken off the bonnet, and she does not seem to know where to put it. “I thought, let’s just get the cabbages in first. You were all so happy.”
 
-Nobody is looking at anybody.
+Nobody is looking at anybody else.
 
-“I’d do it again,” says Mrs Trice, “for the month.” And she sits down, on a chair that was made for somebody of eight.
+“And I’d do it again,” says Mrs Trice, “for the sake of that month.” She sits down, and she puts her hands over her face.
 .turn 52
 
 .face lisk John Lisk
 .page 52
-John Lisk gets up, with the candle still lit, on his hat.
+John Lisk gets up, with the candle still burning on his hat.
 
-He says you could dig a drain, and he puts it very well. It would go from the well to the edge of the Long Acre, as deep as a man, and take the water round the houses. He has drawn it. He has worked out how many spades.
+He says they could dig a drain, and he explains it very well. It would go from the well all the way to the edge of the Long Acre, as deep as a man, and carry the water around the houses. He has made a drawing of it. He has worked out how many spades they would need.
 
-“How long would it hold?” says somebody.
+“How long would that hold it?” says somebody.
 
 “Twelve days,” says John Lisk. “If it doesn’t come up any faster.”
 
 “And after that?”
 
-He looks at the drawing. It is a question he has been asking himself. “It’d be a very good drain,” says John Lisk.
+He looks at his drawing. He has asked himself the same thing. “It’d be a very good drain,” says John Lisk.
 .turn 53
 
 .plate none
 .page 53
-“We could go up,” says a man at the back. “To the old coast.”
+“We could go up,” says a man at the back. “To the old coast. To Tolcarrow.”
 
-There is a silence, like the inside of a cupboard.
+Nobody answers him at first.
 
-?!told_family “We tried,” says a woman by the door. You know her, and the wardrobe. They have come back. “We got as far as the steps. There was a notice.”
+?!told_family “We tried,” says a woman by the door. You know her, and you know her wardrobe. They have come back. “We got as far as the harbor steps. There was a notice up. It said that they were full.”
 
-?told_family “They’ve got nine hundred people up there,” says somebody else, “and one cistern, and a girl with a pencil.”
+?told_family “They’ve got nine hundred people up there already,” says somebody else, “and only one cistern.”
 
-“And there’s thirty thousand of us on the Shelf,” says Annis Lisk. “All the way from here to the Ribs. Where would we all stand?”
+“And there’s thirty thousand of us out here,” says Annis, “all the way from here to the Ribs. Where would we all stand?”
 
 That is when the door opens.
 .turn 54
 
 .page 54
-It is Mr Tidy.
+It is Mr Tidy, who keeps the shop in Tolcarrow. You have never known him to go any farther than the end of the lane. He looks at three hundred people on very small chairs. Then he turns around, and hangs a card on the door that says CLOSED.
 
-He keeps the chandler’s in Tolcarrow, and has never been any farther than the end of the lane. He looks at three hundred people, on very small chairs, and he turns round and changes the card on the door to CLOSED.
+“I’ve got a letter for you,” says Mr Tidy. “From the Reeve. I was to put it into your own hand.” He has carried it inside his coat for so long that it has bent to the shape of him.
 
-“I’ve got a letter,” says Mr Tidy. “From the Reeve. I was to put it into your hand.” He has been holding it for so long that it has bent to the shape of him.
 ?!tb_seen He has walked for three days.
+
 ?tb_seen He must have shut the shop about an hour after you went by it.
 
-?!tb_seen “You can see it from the quay now,” he says to you, more quietly.
+?!tb_seen “You can see the line from the quay now,” he tells you, more quietly.
 
-?tb_seen “You’d only just gone,” he says to you, more quietly.
+?tb_seen “You’d only just gone,” he tells you, more quietly.
 .set tidy_came 1
 .turn 55
 
 .page 55
-They are all waiting, so Mr Tidy has to tell it to the whole room.
+Everybody is waiting to hear, and so Mr Tidy has to say it in front of the whole room.
 
-“We had a vote,” he says. “We’d like somebody to go down, past the edge, and ask it to come home.”
+“Tolcarrow’s had a vote,” he says. “We’d like somebody to go down to it, past the edge of the Shelf. To the sea. We’d like somebody to ask it to come home.”
 
-“Home,” says Mrs Trice. She has stopped smiling. “It would have to come through here, Mr Tidy.”
+“Home,” says Mrs Trice. “It would have to come through here, Mr Tidy. It would have to come straight over the top of us.”
 
-He had not thought of that. You see him look along the rows. “I only do string,” says Mr Tidy.
+He had not thought of that. You see him look along the rows, at all of the faces, and at the children. “I only sell string,” says Mr Tidy.
 
-“Then somebody had better ask it to stop where it is,” says Annis Lisk.
+“Then somebody had better go and ask it to stay where it is,” says Annis Lisk.
 
-There is nodding, all along the rows. It does not seem to strike anybody as odd.
+All along the rows people are nodding.
 .turn 56
 
 .face wilmot Wilmot
 .page 56
-?saw_drawing “It’s finished,” says Wilmot, who has got up on a desk, and she turns her drawing round.
+?saw_drawing “It’s finished,” says Wilmot. She has climbed up on a desk, and she turns her drawing around, so that everybody can see.
 
-?!saw_drawing “It’s finished,” says a girl of eight, whose name is Wilmot. She has got up on a desk and turns round a drawing.
+?!saw_drawing “It’s finished,” says a girl of eight, whose name is Wilmot. She has climbed up on a desk. She has made a drawing of the sea, and she turns it around, so that everybody can see.
 
-It is gray, and standing up, and it has people in it, all the way across. They have each got a hand up over their eyes.
+It is gray, and it is standing up, and there are people in it, all the way across. Every one of them has a hand up over their eyes.
 
-“I thought they were just being tall,” says Wilmot. “They’re looking for somebody.”
+“I thought they were just being tall,” says Wilmot. “But they’re looking for somebody.”
 
-“Who for?” says her teacher.
+“Who are they looking for?” says her teacher.
 
 “I haven’t met them,” says Wilmot. “I left a gap.”
 
-And then, one after another, three hundred people turn round on their chairs and look at you.
+And then, one after another, three hundred people turn around on their chairs and look at you.
 .set seen_drawing 1 note_meeting 1
 .turn 57
 
 .plate none
 .page 57
-?!read_letter Nobody says why it should be you. They only go on looking, and you find you have stood up.
+?!read_letter Nobody says why it ought to be you. But word gets about, on the salt, and they have all heard who it was the Callers came for. They go on looking, and you notice you have stood up. Tolcarrow wants the sea to come home. If it does, Newbottom will be under it. You cannot ask it for both.
 
-?read_letter They are still all looking at you. Mr Tidy has found a chair, and his knees are up by his ears.
+?read_letter They are still all looking at you. Mr Tidy has found a chair, and his knees are up by his ears. Tolcarrow wants the sea to come home. If it does, Newbottom will be under it. You cannot ask it for both.
 
-“You’ve got to be sent by somebody,” says Hedra, in your ear. “It’s how you get fed.”
+“You’ve got to go for somebody,” says Hedra, in your ear. “You can’t go on a thing like that just for yourself.”
 * Read the letter. | 61 | if !read_letter
-* “I’ll go for Tolcarrow, and ask it to come home.” | 58 | set side 1 re_hedra +1 re_merrin -1
-* “I’ll go for Newbottom, and ask it to stay.” | 59 | set side 2 re_merrin +1 re_hedra -1
+* “I’ll go for Tolcarrow, and ask the sea to come home.” | 58 | set side 1 re_hedra +1 re_merrin -1
+* “I’ll go for Newbottom, and ask the sea to stay away.” | 59 | set side 2 re_merrin +1 re_hedra -1
 * “I’m not going for anybody.” | 60 | if read_letter | set side 1 unsent 1
 * “I’m not going for anybody.” | 60 | if !read_letter | set side 2 unsent 1
 
 .page 61
-It is six lines long, in her best writing.
+It is six lines long, in your mother’s best writing.
 
 “They have voted, and I am to ask you to do this for the coast.
 
 You need not.
 
-Fifty drams are put by for you at the Ribs. Mrs Grice has it down.
+Fifty drams are put by for you at the Ribs. Mrs Grice has them.
 
 Let Hedra carry things. Do not let her carry all of it.
 
@@ -438,50 +450,53 @@ If anybody says anything to you about me, I would sooner you asked me.
 
 Wear something warm.”
 
-She has blotted the second line with her thumb, and you can see every line of that as well.
+On the line that says “You need not,” the ink was still wet when she put her thumb on it. You can see every line of the thumb as well.
 .set read_letter 1 grice_water 50
 .turn 57
 
 .page 58
-“Oh, thank goodness,” says Mr Tidy. He gives you her second best pen, in a cork, for writing down what it says. He has carried forty drams, on his back, all the way from the old coast, and has not touched one of them. He tells you so twice.
+“Oh, thank goodness,” says Mr Tidy. He has carried forty drams of water on his back, all the way from the old coast, for whoever said yes. He has not touched one of them, and he tells you so twice. He gives you your mother’s second best pen, too, to write down what the sea says.
 
-Mrs Trice puts it in the minutes. She is very fair and asks you how you spell your name.
+Mrs Trice writes it in the minutes of the meeting. She is very fair about it. She asks you how to spell your name.
 
-Merrin has not said anything. Two small boys have gone to sleep across her feet.
+Merrin has not said anything. Two small boys have gone to sleep across her feet. They are her brothers, and they live here.
 .set water +40 own_pen 1
+.item Forty drams of water | You are going for Tolcarrow, to ask the sea to come home.
 .turn 62
 
 .page 59
-“All in favor,” says Mrs Trice, and she is not able to count them, because everybody has put up both hands.
+“All in favor,” says Mrs Trice. She cannot count them, because everybody has put up both hands.
 
-They give you a key. It fits every house in Newbottom, because they bought the locks in one lot. They give you a cabbage. John Lisk puts his hat on, with the candle, and when he goes out sixty people pick up their spades and go after him, so that the drain is begun before you have found your coat.
+They give you a key. It fits every house in Newbottom, because they bought all the locks together. They give you a cabbage. John Lisk puts on his hat, with the candle, and when he goes out sixty people pick up their spades and go after him. They have begun digging the drain before you have found your coat.
 
-Mr Tidy is winding a bit of string round his fingers.
+Mr Tidy is winding a bit of string around his fingers.
 
-“I’ll have to tell her,” he says. “She’ll say, ‘Well.’”
+“I’ll have to tell your mother,” he says. “She’ll say, ‘Well.’”
 .set drain 1 own_key 1 own_cabbage 1 water +20
+.item Twenty drams of water | You are going for Newbottom, to ask the sea to stay away.
 .turn 62
 
 .page 60
 “You can’t do that,” says Hedra. “There’s no such thing.”
 
-And there is not. Mrs Trice has her pencil out. “For Newbottom,” she writes, and she turns the page a little, so that it will not catch anybody’s eye. Mr Tidy has got the back of an envelope. “For the coast,” writes Mr Tidy.
+And it turns out that there is not. Mrs Trice has got out her pencil. “For Newbottom,” she writes, and she turns the page a little, so that nobody will notice. Mr Tidy has got the back of an envelope. “For Tolcarrow,” writes Mr Tidy.
 
-They look up, both at once, and they are both so pleased with you.
+They both look up at the same moment, and they are both so pleased with you.
 
-You will not find out which of them you are going for until you get there, says Jory, kindly. He was sent by the sea, and it was just the same.
+“You don’t have to know yet,” says Jory kindly. “I didn’t know what I’d come for until I saw the harbor.”
 .set water +20
+.item Twenty drams of water | You have not said who you are going for.
 .turn 62
 
 .face tidy Mr Tidy
 .page 62
-“I don’t think I’ll go back tonight,” says Mr Tidy.
+“I don’t think I’ll go home tonight,” says Mr Tidy.
 
-He has a look at the room. Somebody is crying, and somebody is making tea, and a number of people are holding one end of something and waiting for somebody to take the other.
+He looks around the room. Somebody is crying, and somebody is making tea. A number of people are holding up one end of something, and waiting for somebody to take the other.
 
 “Is there anything I could carry?” says Mr Tidy.
 
-The last you see of him he has got both arms full. At the door he stops, leans down, and turns the card round with his chin.
+The last you see of him, he has both arms full. At the door he stops, and bends down, and turns the card around with his chin.
 
 OPEN, it says.
 * Read the letter, now that it is quiet. | 64 | if !read_letter
@@ -489,13 +504,13 @@ OPEN, it says.
 
 .plate none
 .page 64
-It is six lines long, in her best writing.
+It is six lines long, in your mother’s best writing.
 
 “They have voted, and I am to ask you to do this for the coast.
 
 You need not.
 
-Fifty drams are put by for you at the Ribs. Mrs Grice has it down.
+Fifty drams are put by for you at the Ribs. Mrs Grice has them.
 
 Let Hedra carry things. Do not let her carry all of it.
 
@@ -503,34 +518,36 @@ If anybody says anything to you about me, I would sooner you asked me.
 
 Wear something warm.”
 
-She has blotted the second line with her thumb, and you can see every line of that as well.
+On the line that says “You need not,” the ink was still wet when she put her thumb on it. You can see every line of the thumb as well.
 
-You have said it by now, to a whole room, and it is in the minutes.
+“You need not,” she says. But they have written it down by now, with your name next to it.
 .set read_letter 1 grice_water 50
 .turn 63
 
 .page 63
 .set sleep 1 nb_done 1 know_drop 1 level +1 note_side 1
-In the morning the children want to know what each of you does. You have to say it in short words, and they ask you why, and then why again. By the end Hedra is showing three of them how, with a broom.
+In the morning the children want to know what each of you does in a fight. When it is time to go Hedra is showing three of them how, with a broom.
 
-“Where does it stop?” you ask Mr Bodilly. “The Shelf?”
+You ask Mr Bodilly how to get down to the sea, and he draws it for you on the board. All of this land is called the Shelf. South of here it ends in a cliff, and that is called the Drop. There is a staircase going down it.
 
-He draws it for you, on the board. South of here there is a cliff, and that is the Drop. A stair goes down it.
+“Who built the staircase?” says Merrin.
 
-“Who cut the stair?” says Merrin.
+“That is the sort of thing that they ask me,” says Mr Bodilly.
 
-“That is the sort of thing they ask me,” says Mr Bodilly.
+John Lisk walks with her as far as the signpost. There he stops, and does not know what to do with his hands.
+
+“I’ll only be ten minutes,” says Merrin.
 .turn ON
 
 .plate nb
 .page 90 kind=hub
-?!again&drain The drain goes out across the fields, as straight as a ruler. There is a row of hats moving along in it.
+?!again&drain The drain goes out across the fields, as straight as a ruler. All that you can see of the people digging it is a row of hats.
 
-?!again&!drain They are taking down the net curtains, and folding them, and putting them in boxes marked CURTAINS.
+?!again&!drain They are taking down the lace curtains, and folding them, and putting them into boxes marked CURTAINS.
 
-?again&!with_ruan Nobody asks you if you like it. They tell you things.
+?again&!with_ruan Nobody asks you any more if you like it here. They tell you the truth about things.
 
-?again&with_ruan There is a queue at the end of Cabbage Street, for Ruan. It is backs, mostly, from the digging.
+?again&with_ruan At the end of Cabbage Street there is a queue for Ruan. It is mostly bad backs, from the digging.
 * The Lisks | 91 | if !lisk_late | at 118 150
 * The school | 92 | at 360 110
 * The well | 93 | at 244 160
@@ -538,14 +555,15 @@ He draws it for you, on the board. South of here there is a cliff, and that is t
 
 .plate none
 .page 91
-Annis Lisk has got the big pan down, and has nothing to put in it, and is washing it.
+Annis Lisk has got out her biggest pan, and she has nothing to put in it, and so she is washing it.
 
-?side<2&!drain “You do what you have to,” says Annis, not unkindly. She does the inside again. “He’s out there with a spade. I told him nobody had asked for it now. He says he’d sooner be digging.”
-?drain “He sings while he does it,” says Annis. “I’d forgotten that he did that.”
+?side<2&!drain “You did what you had to,” says Annis, not unkindly. You are going to ask the sea to come home, and her house is in the way. “He’s out there with a spade. I told him nobody had asked for his drain now. He says he’d sooner be digging.”
+
+?drain “He sings while he does it,” says Annis. “I’d forgotten he used to do that.”
 
 She looks at Merrin, who has come in behind you.
 
-“I used to put the blind down,” says Annis Lisk. “When he got up at two. I didn’t want him to think I’d seen.” She dries the pan. “I ought to have written to you. I had the paper out.”
+“I always pretended to be asleep,” says Annis, “when he got up at two to look at your light. I didn’t want him to think I’d noticed.” She dries the pan. “I ought to have written to you, and told you where he was. I had the paper out.”
 
 Merrin takes the cloth from her and dries the lid.
 .set lisk_late 1 re_merrin +1
@@ -553,22 +571,27 @@ Merrin takes the cloth from her and dries the lid.
 
 .face bodilly Mr Bodilly
 .page 92
-?side<2 “They want to know if they will have to learn to swim,” says Mr Bodilly. “I said I would ask.”
-?side>1 “They have written to it,” says Mr Bodilly. He has thirty envelopes. “I did not know how to tell them where to put the stamp.”
+?side<2 “They want to know if they will all have to learn to swim,” says Mr Bodilly. “I said that I would ask.”
+
+?side>1 “The children have written to the sea,” says Mr Bodilly. He has thirty envelopes. “They have asked it very politely to stay where it is. I did not know how to tell them that there is no post.”
 * Ask about a word. | ask:bodilly
 * Talk to Wilmot. | 15
 * Go out again. | ON
 
 .plate none
 .page 93
-The lid is leaning on the wall, and nobody sits on it now. The water is an arm’s length down, and there is a mark round the inside, for each day, in John Lisk’s chalk. They are all the same distance apart but the last one.
+?saw_lid The lid is leaning against the wall of the well, and nobody pretends any more that it is a table.
 
-The fish is still going round. Somebody has let down a crust to it, on a string.
+?!saw_lid The big wooden lid is leaning against the wall of the well. There is nothing it could cover up any more.
+
+The water is an arm’s length down. Every day John Lisk marks how high it has come, in chalk, on the inside of the wall. The marks are all the same distance apart, except for the last one. That one was a bigger step.
+
+The fish is still going around. Somebody has let down a crust to it, on a string.
 .turn ON
 
 .page 94
 .set sleep 1 water +6
-They have given you the best room there is. It is over the shop, and has a carpet.
+They have given you the best room in the village. It is over the shop, and it has a carpet.
 
-Nobody tiptoes by with a bucket. They do it with their boots on, now, and a lantern, and call out to each other, and you are kept awake half the night. It is much more comfortable than it was.
+All night long people go by with buckets, emptying the well. They used to do that on tiptoe. Now they do it with their boots on, and with lanterns, and they shout to each other, and you are awake for half the night. It is a comfort to hear them.
 .turn ON Get up

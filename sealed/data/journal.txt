@@ -1,33 +1,33 @@
-message	Jory Pask	He walked in at breakfast, forty years late, with a message for Sorrel Hythe, and he can’t say what it is. Three Callers came in behind him. They walked past the whole town to get to me.
-road	The road down	A dram an hour for each of us, and Hedra pours. She won’t let anybody say they don’t want it.
-hollow	The hollow	Everything that ever went off the end of the quay has washed to one place, two hours out. Mrs Pask has a ring in it. She doesn’t want it back, but she’d like to know that it got there.
-rings	Eleven hundred and four	They are all on pegs, with labels. Mrs Pask’s went fourteen yards. “J. to T. I will be late.”
-blank	The other book	There is a line in it for everybody who was given, and what they had on them. The last line is empty, and the Bailiff minds about that.
-log	The light at Farther Sow	“One lamp out. One lamp back. The one in the stern sat up very straight, and never moved. I thought, that is brave.”
-merrin	Merrin Lisk	She’s coming with us as far as the Ribs. Her father went down the ladder in his slippers, eleven years ago, and said ten minutes.
-anchors	The Anchors	It takes a whole afternoon to get through them. Merrin knew most of the ships.
-fish	A fish	It was as long as a fingernail. We gave it the biggest ring.
-nobody	The book at the Ribs	No Hythe, not of any sort. There was one, a week ago, who couldn’t give a name, and had no water, and one good coat. They paid with an oyster, and it was fresh.
-lisk	Out: two	“Lisk, J. In: one. Out: two.” Merrin says it is quite a common name.
-stranger	Somebody at the egg stall	They’re looking for their family. They have nothing on their mask at all, and the coat is the one that went out in the boat. They’ll believe anything I tell them.
-bass	The choir	There are eleven of them, and a cushion for the twelfth. Nobody has ever seen the bass, but he always comes in at the third verse.
-draft	A draft	We are to say it is a draft.
-line	A line	It’s on the horizon, all the way across. Everybody at the Ribs knows what it is, and no two of them agree. One of the drowned says it ought to be going up and down.
-hour	Ten minutes to four	The surgeon has the time of every bone that was broken on the night the Resolve went aground. The first was at ten to four, and the water went at a quarter past five. She was on the sand before it left.
-sea	The sea	It isn’t a line. It has a top, with gulls asleep on it. It was coming, at a walk, and one morning it stopped. The captain says it’s waiting for something, and that this is not an observation.
-bill	The middle watch	Nobody stands it, and somebody signs for it every night. One Sunday it was a wet hand that has never dried, and a drawing of an egg.
-told	Reported	He told them himself, standing up. He had a reason, and it is somebody else’s. All ninety of them had thought they were the only one who knew.
-stayed	The captain’s door	I said it, and it was true, and they all knew. He shook my hand. He isn’t coming with us, but he’ll put up a lamp at night, and I can answer it or not.
-tull	Captain Tull	He’s coming with us, until the longest night. He applied to himself for leave, and refused, and appealed. Miss Trewin has the ship.
-lights	What the light is for	There are eleven lights, in a row. They aren’t to show the ships where the rocks are. They’re to show the sea where we are, so that she knows how far she can come. Seven are out, and she has been very good about it.
-lit	The Second Light	It had been out for two years, and now it’s lit. Merrin measured the line with her thumb, twice, when the light had gone over it, and it was not so wide.
-stood	It has done it before	Old Senara says the sea stood up once, in her grandmother’s time, when forty boats went under the ice. It stood up to see over the top. It was looking for them.
-ruan	Ruan	He sets bones. He hasn’t been past the last house since it was built, and he’s coming with us, to where the tracks go. He counts his steps.
-rug	A line in a book	“One, gray, for a bedroom floor.” It’s by my mother’s bed. I had the measles on it.
-skins	The pegs	They have them back. Not everybody clapped.
-newbottom	Newbottom	Everybody is so pleased to see us. There is a lane with a rope across it, and a card on the rope. NOTHING DOWN HERE.
-father	Two o’clock	He’s alive. He digs wells, and has two boys, and the small one is called Merrin. He got up every night, at two, to look at her light.
-meeting	The well	They’ve known for a month. It’s salt, and it comes up a finger a day. Tolcarrow wants somebody to go down and ask it to come home, and Newbottom would like it asked to stop where it is.
-side	Sent	I have to be sent by somebody. It’s how you get fed. South of here there’s a cliff, and a stair that nobody cut.
-intent	Good Intent	She was on the front of the boat, and she’d been looking at a wall for eleven years. She has some letters to deliver, and was never any good with an address.
-received	One line	The Bailiff of the Shelf has one line outstanding. It says “Hythe,” and beside it, in the sea’s own hand, “received.” He was standing there with the pen, and he didn’t receive it.
+message	Jory Pask	He drowned forty years ago, and this morning he walked home with a message for Sorrel Hythe. He can’t say what’s in it. Three Callers came in behind him, looking for the same person. They walked past nine hundred people and came straight to me.
+road	The way to the Ribs	Hedra says everybody who crosses the salt gets written down in a book at the Ribs. If Sorrel Hythe is alive, the name will be in it. It’s three days’ walk. We each drink a dram an hour, and Hedra pours.
+hollow	The hollow	Everything that was ever thrown off the end of the quay washed to one place, two hours out. Mrs Pask’s wedding ring is in it. She doesn’t want it back. She’d only like to know that it got somewhere.
+rings	Eleven hundred and four	A Bailiff looks after them, all on pegs, with labels. Mrs Pask’s is there. “J. to T. I will be late.”
+blank	The other book	The Bailiff writes down everybody who was sent out in the boat, and what they had with them. On the night they sent Sorrel Hythe he asked what they had brought, and nobody answered. He left the space empty.
+log	The night of the boat	Merrin saw it from the lighthouse. She wrote it in the log. The one in the stern sat up very straight, and never moved. Not a hand.
+merrin	Merrin Lisk	She’s coming with us as far as the Ribs. Her father went down the ladder in his slippers, eleven years ago, to see where the sea had got to. He said ten minutes. She wants to look for him in the book.
+anchors	The Anchors	It takes a whole afternoon to climb through them. Merrin knew most of the ships by their lamps.
+fish	A fish	They all died when the sea went. This one was alive, in a pool, as long as a fingernail. We gave it the biggest ring.
+nobody	The book at the Ribs	There’s no Hythe in it. But a week ago somebody came in who couldn’t give a name. They had no water, and one good coat, and they paid with an oyster. It was fresh. There are no fresh oysters.
+lisk	In at one, out at two	Merrin’s father got as far as the Ribs, the day the sea went. He stayed for an hour, and he didn’t go home. She says that it’s quite a common name.
+stranger	Somebody at the egg stall	They’re wearing the coat that went out in the boat. They have no mark on their mask, and they don’t know their own name. They’re looking for their family. Whatever I tell them, they believe it.
+bass	The choir	There are eleven of them. A twelfth voice joins in, very low, from under the floor. They’ve never met him.
+draft	It isn’t a draft	The whale isn’t dead. The whole town is living inside her, and she’s still breathing. They all know. They’d be so much obliged to us if it was a draft.
+line	A line	It’s on the horizon, all the way across, and it wasn’t there yesterday. Three people might know what it is: the captain of the Resolve, the selk at the Haul Out, and the old keeper in the Long Acre.
+hour	Ten minutes to four	Everybody thinks that the Resolve ran aground because the sea left. But the first bone was broken at ten to four, and the sea didn’t go until a quarter past five. Somebody put her on the sand first.
+sea	The line is the sea	I saw it through the captain’s telescope. It’s standing up, like a wall, with gulls asleep along the top. It was coming this way, and then it stopped. He thinks that it’s waiting for something.
+bill	The middle watch	Nobody on the Resolve will keep watch from midnight to four. The drowned have been doing it for them, and signing the list. One Sunday it was somebody else. They left a wet hand that never dried, and a drawing of an egg.
+told	The captain told them	He stood up at breakfast and said it. He ran the ship aground himself, on purpose. He won’t say why, because it’s somebody else’s secret. Every one of the ninety had known, and had thought that they were the only one.
+stayed	The captain’s door	I said it in front of everybody, that the ship was aground before the sea left. It was true, and they all knew it. He shook my hand and shut his door. He isn’t coming with us. He’ll put up a lamp at night.
+tull	Captain Tull	He’s coming with us, until the longest night. He asked himself for leave, and refused, and appealed. Miss Trewin has the ship.
+lights	What the lights are for	There used to be eleven lighthouses. They aren’t there to show the ships where the rocks are. They’re there to show the sea where we live, so that she knows how far she can come. If they’re out, she doesn’t know.
+lit	The Second Light	It had been out for two years, and now it’s lit. Merrin measured the line with her thumb. When the light had gone over it, the line was thinner. It went back a little.
+stood	It has done this before	Old Senara says that the sea stood up once, in her grandmother’s time. Forty boats had gone under the ice, and it stood up to see over the top. It was looking for them. So who is it looking for now?
+ruan	Ruan	He’s a selk, and he sets bones. Somebody took his skin off a clothes line in Tolcarrow, fourteen years ago, and he can’t go back to the sea without it. He’s coming with us, to follow the tracks.
+rug	A line in a book	Ruan’s skin was sold to a lady in Tolcarrow, for her bedroom floor. She cried, and wouldn’t go home without it. It’s my mother’s rug. I had the measles on it.
+skins	The skins	They have them back. Not everybody was glad.
+newbottom	Newbottom	Everybody here is very anxious that we should like it. There’s a lane with a rope across it, and a card on the rope. NOTHING DOWN HERE.
+father	Two o’clock	Merrin’s father is alive. He digs wells in Newbottom, and he has two boys, and the small one is called Merrin. Every night, at two, he got up to look at her light. He was ashamed to go home.
+meeting	What they want	The sea is coming up the well at Newbottom. Tolcarrow wants somebody to go down and ask it to come home. If it does, it’ll come straight over Newbottom, and thirty thousand people. They want it to stay away.
+side	Going down	I’ve told them that I’ll go and ask it. South of here the Shelf ends in a cliff, called the Drop, and there’s a staircase. Nobody knows who built it.
+intent	Good Intent	She was the figurehead of the boat that took people out to the sea. They gave her things to tell their families, and she never found out where anybody lived.
+received	One line	The Bailiff of the Shelf has one line that he can’t close. Somebody was sent, and nobody arrived. But next to the name the sea has written “Received.” He’s never known it to write a thing that wasn’t true.

@@ -326,3 +326,14 @@ The Given Name 0.5.0, still in Stage 4. He says it is awesome, and sent a photo 
 **The letter.** Two faults at once. The letter was written by hand in the page, and the scene format let a line with a condition swallow the plain line under it. So on HO01 the opening paragraph was left out for everybody who had not done one thing first, and its letter stood beside the second paragraph. Three more pages had something of the kind: 0A01 and FS10 the wrong letter, HO33 some words missing in one case. From 0.6.0 the letter is taken from the words that are really shown, the checker refuses a plain line straight under a condition, and `tests/shelf_test.py` compares every cut letter with the words beside it, with eight different sets of flags.
 
 **The rest** is in Given Lab 0.8.0 and The Given Name 0.6.0, tested only on the PC. The rules are in [design](design.md) under Trades and Numbers, and in [late rules](late-rules.md).
+
+## A photo of RD40, and the writing again (28 December 2026, 13:19)
+
+A Name Given 0.8.1, on the road, by day, medium letters. He still does not feel that the writing is clear, wants it much stronger, and says that RD40 does not make sense. He took the _tk_ on RD41 for a misprint, and asks for italics for sounds.
+
+What the photo shows besides:
+
+* Water stands at 9 at the top of the page where the jar runs dry. RD41 fills the jar, and it came before RD40. From 0.9.0 the empty jar comes first, and the drip after it.
+* The reader's own letters are Bitter, about 25 px high at medium. That is the face the slanted words are taken from.
+
+In 0.9.0 every page of the book is rewritten (house style, rule 20), pages may run to two leaves, everything that changes a number says so in a box, and sounds and ships are in italics. Tested only on the PC.

@@ -63,7 +63,7 @@ function L.SCREENS.joins(gg)
   b:draw(gg)
   local yy = y + 62
   for _i, s in ipairs(what_for(n, t)) do yy = U.para(gg, U.l, yy, U.w, s) + 10 end
-  if yy + 90 < U.low then U.para(gg, U.l, yy + 4, U.w, 'You can change this now, and not again. What the story says of ' .. T.name(n) .. ' stays as it was.', SM) end
+  if yy + 90 < U.low then U.para(gg, U.l, yy + 4, U.w, 'You can change this now, and not again. Only the fights will be different. The story stays the same.', SM) end
   shows(gg, n, a)
 end
 function L.SCREENS.trade(gg)

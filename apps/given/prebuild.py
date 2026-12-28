@@ -87,6 +87,8 @@ scenes.pack(build, sc)
 for size in (24, 26, 32, 38):
     packer.letters(build, size, packer.LATIN + packer.ACCENTS)
 packer.letters(build, 50, '0123456789A')
+for size in (21, 25):                                # sounds and the names of ships
+    packer.letters(build, size, packer.LATIN, 'bitter-italic.ttf')
 packer.bends(build, ['you'], packer.ready_marks())
 n = pk.write(build)
 m = build / 'src/main.lua'
