@@ -3,8 +3,8 @@
 -- T.S.made, and an app that wants to be asked gives T.D.grows: TRADE, TRADES, ATTR, base[who] = { trade, a }.
 local P, R, U, B, T, F, L, Rd = require('pics'), require('raster'), require('ui'), require('book'), require('trip'), require('fight'), require('land'), require('read')
 local Pe = require('people')
+local FOR = Pe.FOR
 local SM, floor, max, min = 'small', math.floor, math.max, math.min
-local FOR = { brawn = 'Lifting, and being hit', grace = 'Not being hit, or heard', wits = 'What it is, and how it opens', nerve = 'Staying where you are', voice = 'Being listened to' }
 local X = {}                                   -- what has been tapped, and not said yet
 local function G() return T.D.grows end
 local function made(n) return T.made(n) end
@@ -35,6 +35,7 @@ local function shows(gg, n, a)
     U.later(function() for q = 1, 8 do gg:circle((U.look and 290 or 300) + q * 19, y + 13, 7, q <= a[i] and { fill = true } or { line_width = 2 }) end end)
   end
   if not (L.face and L.face(gg, n, fx, up + 10)) then P.pic(gg, 'face', T.D.faces[n], fx, up + 10) end
+  L.ask_five(gg, n, 204, { U.r - 16, up + 206 }, 276, 222, up)
 end
 local function what_for(n, t) local q = G().TRADE[t]; local k = F.KIND[n]; return { F.tell(k, q.first_blow .. ' ' .. q.rest), of(n, F.tell(k, q.only)) } end
 
@@ -67,7 +68,7 @@ function L.SCREENS.trade(gg)
   end
   local y = y0 + 5 * 48 + 8
   b:rect(U.l, y, U.w, 3)
-  U.buttons(b, { { 'Back', L.back }, { 'Points', function() X.a = X.a or usual(n, X.t); L.aside('points', { n = n }) end, true, 1.4 } }, U.FOOT)
+  U.buttons(b, { { 'Back', L.back }, { 'Points', function() X.stat = nil; X.a = X.a or usual(n, X.t); L.aside('points', { n = n }) end, true, 1.4 } }, U.FOOT)
   b:draw(gg)
   y = y + 14
   for _i, s in ipairs(what_for(n, X.t)) do y = U.para(gg, U.l, y, U.w, s) + 10 end
@@ -83,8 +84,9 @@ function L.SCREENS.points(gg)
     local yy, v = y + (i - 1) * 74, a[i]
     b:write(26, U.l, yy + 28, T.cap(w))
     b:rect(U.l, yy + 70, U.w, 1)
-    U.pick(b, U.r - 120, yy + 6, 56, 54, nil, false, function() if v <= 2 then return false end a[i] = v - 1 end)
-    U.pick(b, U.r - 56, yy + 6, 56, 54, nil, false, function() if left <= 0 or v >= 8 then return false end a[i] = v + 1 end)
+    U.pick(b, U.r - 120, yy + 6, 56, 54, nil, false, function() if v <= 2 then return false end X.stat = nil; a[i] = v - 1 end)
+    U.pick(b, U.r - 56, yy + 6, 56, 54, nil, false, function() if left <= 0 or v >= 8 then return false end X.stat = nil; a[i] = v + 1 end)
+    U.hit(0, yy, U.r - 126, 70, function() X.stat = X.stat ~= w and w or nil end)      -- the name: more about it, below
     b:rect(U.r - 102, yy + 32, 20, 3); b:rect(U.r - 38, yy + 32, 20, 3); b:rect(U.r - 30, yy + 24, 3, 20)
     late[i] = function()
       for q = 1, 8 do gg:circle((U.look and 126 or 128) + q * (U.look and 21 or 22), yy + 20, 7, q <= v and { fill = true } or { line_width = 2 }) end
@@ -92,18 +94,21 @@ function L.SCREENS.points(gg)
     end
   end
   local y2 = y + 5 * 74 + 6
-  b:write(26, U.l, y2 + 26, left == 0 and 'All of them placed' or left == 1 and 'One to place' or T.cap(T.number(left)) .. ' to place')
-  U.buttons(b, { { 'The usual', function() X.a = usual(n, X.t) end }, { 'Done', function()
+  b:write(26, U.l, y2 + 26, X.stat and T.cap(X.stat) or left == 0 and 'All of them placed' or left == 1 and 'One to place' or T.cap(T.number(left)) .. ' to place')
+  U.buttons(b, { { 'The usual', function() X.stat = nil; X.a = usual(n, X.t) end }, { 'Done', function()
     if left > 0 then return false end
     T.remake(n, X.t, X.a); made(n).asked = true
     done()
   end, left == 0, 1.2 } }, U.FOOT)
   b:draw(gg)
   for _i, f in ipairs(late) do f() end
+  if X.stat then U.para(gg, U.l, y2 + 40, U.w, Rd.text('t.' .. X.stat)) return end
   local t, me, does = G().TRADE[X.t], {}, {}
   for i, w in ipairs(G().ATTR) do me[w] = a[i] end
   for _i, id in ipairs(t.does) do local s = F.tell(me, '{' .. id .. '}'); if s:sub(1, 1) ~= '{' then does[#does + 1] = F.SKILL[id].name .. ' ' .. s end end
-  if #does > 0 then U.para(gg, U.l, y2 + 40, U.w, table.concat(does, ', ') .. '. ' .. t.leans .. ' move ' .. (#does > 1 and 'these.' or 'this.')) end
+  local y3 = y2 + 40
+  if #does > 0 then y3 = U.para(gg, U.l, y3, U.w, table.concat(does, ', ') .. '. ' .. t.leans .. ' move ' .. (#does > 1 and 'these.' or 'this.')) + 8 end
+  if y3 + 26 < U.low then U.para(gg, U.l, y3, U.w, 'Tap a name to read about it.', SM) end
 end
 
 ------------------------------------------------------------------ two ways to turn, and one thing more
@@ -150,7 +155,7 @@ function L.SCREENS.work(gg)
   for i, id in ipairs(Pe.offer(trade(n))) do l[i] = { id, F.SKILL[id].name .. (F.SKILL[id].breath and ', Breath ' .. F.SKILL[id].breath or ''), { words(n, id) } } end
   choose(gg, n, n == 'you' and 'What did you learn?' or T.name(n) .. ' has learned', 'Level 4', l, function(w) T.grow(n, 'work', w) end, 'work', function(m) return Pe.offer(trade(m))[1] end)
 end
-function L.turning() return (X.t or '') .. (X.on or '') .. (X.a and table.concat(X.a) or '') end
+function L.turning() return (X.stat or '') .. (X.t or '') .. (X.on or '') .. (X.a and table.concat(X.a) or '') end
 -- whatever is still to be asked comes up when the page is turned, and not before that page has been read
 function L.asks()
   local S = T.S

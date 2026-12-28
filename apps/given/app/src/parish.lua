@@ -1,6 +1,6 @@
 -- The parish book: four pages on which the player says what they are, and one that asks how deep.
 -- What is chosen is kept as flags, so it is saved with the telling. The words come from the pages and from cast.lua.
-local U, B, C, T, F = require('ui'), require('book'), require('cast'), require('trip'), require('fight')
+local U, B, C, T, F, Pe, Rd = require('ui'), require('book'), require('cast'), require('trip'), require('fight'), require('people'), require('read')
 local Q = {}
 local on = {}                                  -- what was tapped last
 local function flag(k) return B.S.flags[k] or 0 end
@@ -71,7 +71,7 @@ function S.trade(gg, p, o)
   y3 = U.para(gg, U.l, y3, U.w, F.tell(k, 'It leans on ' .. q.leans .. '. ' .. q.only), 'small') + 6
   U.para(gg, U.l, y3, U.w, F.tell(k, q.first_blow .. ' ' .. q.rest), 'small')
 end
-local FOR = { brawn = 'Lifting, and being hit', grace = 'Not being hit, or heard', wits = 'What it is, and how it opens', nerve = 'Staying where you are', voice = 'Being listened to' }
+local FOR = Pe.FOR
 function S.points(gg, p, o)
   local y = top(gg, p, o)
   if on.kept ~= Q.trade() .. Q.people() then
@@ -84,8 +84,9 @@ function S.points(gg, p, o)
     local yy, v = y + (i - 1) * 74, math.max(2, flag('a_' .. a))
     b:write(26, U.l, yy + 28, T.cap(a))
     b:rect(U.l, yy + 70, U.w, 1)
-    U.pick(b, U.r - 120, yy + 6, 56, 54, nil, false, function() if v <= 2 then return false end B.S.flags['a_' .. a] = v - 1 end)
-    U.pick(b, U.r - 56, yy + 6, 56, 54, nil, false, function() if n <= 0 or v >= 8 then return false end B.S.flags['a_' .. a] = v + 1 end)
+    U.pick(b, U.r - 120, yy + 6, 56, 54, nil, false, function() if v <= 2 then return false end on.stat = nil; B.S.flags['a_' .. a] = v - 1 end)
+    U.pick(b, U.r - 56, yy + 6, 56, 54, nil, false, function() if n <= 0 or v >= 8 then return false end on.stat = nil; B.S.flags['a_' .. a] = v + 1 end)
+    U.hit(0, yy, U.r - 126, 70, function() on.stat = on.stat ~= a and a or nil end)      -- the name: more about it, below
     b:rect(U.r - 102, yy + 32, 20, 3); b:rect(U.r - 38, yy + 32, 20, 3); b:rect(U.r - 30, yy + 24, 3, 20)
     late[i] = function()
       for q = 1, 8 do gg:circle((U.look and 126 or 128) + q * (U.look and 21 or 22), yy + 20, 7, q <= v and { fill = true } or { line_width = 2 }) end
@@ -95,17 +96,20 @@ function S.points(gg, p, o)
   local y2 = y + 5 * 74 + 6
   local t = C.TRADE[Q.trade()]
   local pe = C.PEOPLE[Q.people()]
-  b:write(26, U.l, y2 + 26, n == 0 and 'All of them placed' or n == 1 and 'One to place' or T.cap(T.number(n)) .. ' to place')
-  U.buttons(b, { { 'The usual', function() suggest() end }, { p.turn.label, function() if n > 0 then return false end return o.go(p.turn.go) end, n == 0, 1.2 } }, U.FOOT)
+  b:write(26, U.l, y2 + 26, on.stat and T.cap(on.stat) or n == 0 and 'All of them placed' or n == 1 and 'One to place' or T.cap(T.number(n)) .. ' to place')
+  U.buttons(b, { { 'The usual', function() on.stat = nil; suggest() end }, { p.turn.label, function() if n > 0 then return false end on.stat = nil; return o.go(p.turn.go) end, n == 0, 1.2 } }, U.FOOT)
   b:draw(gg)
   for _i, f in ipairs(late) do f() end
+  if on.stat then U.para(gg, U.l, y2 + 38, U.w, Rd.text('t.' .. on.stat), 'small') return end
   local br, gr = math.max(2, flag('a_brawn')), math.max(2, flag('a_grace'))
   -- what the points come to: the first line, and how hard each thing is done
   local me, does = {}, {}
   for _i, a in ipairs(C.ATTR) do me[a] = math.max(2, flag('a_' .. a)) end
   for _i, id in ipairs(t.does) do local s = F.tell(me, '{' .. id .. '}'); if s:sub(1, 1) ~= '{' then does[#does + 1] = F.SKILL[id].name .. ' ' .. s end end
   U.para(gg, U.l, y2 + 38, U.w, 'Life ' .. 12 + 2 * br + (t.life or 0) + (pe.life or 0) .. ', Guard ' .. 11 + gr + (pe.guard or 0) .. ' in a coat' .. (t.craft and ', Breath ' .. 3 + math.max(2, flag('a_nerve')) or '') .. '.', 'small')
-  if #does > 0 then U.para(gg, U.l, y2 + 66, U.w, table.concat(does, ', ') .. '. ' .. t.leans .. ' move ' .. (#does > 1 and 'these.' or 'this.'), 'small') end
+  local y3 = y2 + 66
+  if #does > 0 then y3 = U.para(gg, U.l, y3, U.w, table.concat(does, ', ') .. '. ' .. t.leans .. ' move ' .. (#does > 1 and 'these.' or 'this.'), 'small') + 2 end
+  if y3 + 26 < U.low then U.para(gg, U.l, y3, U.w, 'Tap a name to read about it.', 'small') end
 end
 function S.knack(gg, p, o)
   local y = top(gg, p, o)

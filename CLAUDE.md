@@ -51,5 +51,6 @@ Josh does not know the plot and wants it kept from him until he has finished one
 * The six things a player can fix to their mask (starfish, whelk, coral, bone hooks, urchin, fork) belong to the player. Never give one to anybody else, in either game.
 * A picture has as many people in it as there are in the party: `B.hook.plate` swaps it.
 * `python3 tests/aloud.py OUT people trade seed` writes a telling out as words. Give one to a cold reader at the end of every stage, outside the repository.
+* What Brawn, Grace, Wits, Nerve and Voice are like is described and never counted out: no “2 Life a point” in any text he sees in the game (27 December 2026). The words are `t.brawn` and the rest in `engine/terms.txt`. Totals and ranges that move while points are placed are fine.
 * An empty picture must look meant. He took the bare line on 0A15 for a fault.
 * Ambiguous lines need context clues: a gesture, a look, something put down (rules 11 and 12 in `docs/house-style.md`). He asked for this on 25 December 2026, after a dry remark left him asking what a page meant. Check every new page for it. On the same day he asked for all of the text to be read through for saliency and clarity before he played, to an award standard: mystery is welcome, but only when it is meant. Do that read on every stage before he gets it (rules 13 to 16).

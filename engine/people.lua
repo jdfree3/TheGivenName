@@ -5,6 +5,9 @@ require('trades')
 local P = {}
 local LEAN = { lead = { 'brawn', 'nerve' }, harpoon = { 'brawn', 'grace' }, wreck = { 'grace', 'wits' }, lamp = { 'wits', 'nerve' }, bell = { 'voice', 'nerve' }, tide = { 'wits', 'nerve' }, bone = { 'brawn', 'wits' }, pilot = { 'wits', 'voice' }, rain = { 'nerve', 'grace' }, fist = { 'brawn', 'voice' } }
 P.LEAN = LEAN
+-- the five, and a line for each. What more there is to say of them is in terms.txt, under t.brawn and the rest
+P.ATTR = { 'brawn', 'grace', 'wits', 'nerve', 'voice' }
+P.FOR = { brawn = 'A heavy hand, and a thick skin', grace = 'A quick blade, and a quiet foot', wits = 'Seeing what a thing is for', nerve = 'Standing there, and breathing', voice = 'Whether people turn round' }
 local BODY = { lead = { life = 4, guard = 2, soak = true }, pilot = { reads = true }, fist = { life = 4 }, bone = { life = 3 }, wreck = { life = 3 } }      -- what a trade does to somebody
 P.BODY = BODY
 local RISE = { 3, 6, 9 }

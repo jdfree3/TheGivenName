@@ -150,9 +150,9 @@ def parish():
             at('1A06'); left = A.Q.left(); assert left == (1 if p == 0 else 0), left
             press(h, -1); assert B.S.at == ('1A06' if left else '1A07')
             at('1A06')
-            for i in (2, 4, 6, 2, 2, 8): press(h, i); h.shot()      # take some away, put some back
-            for i in (3, 3, 3, 3, 3, 3, 3, 5, 7, 9, 11, 11): press(h, i); h.shot()
-            assert A.Q.left() == 0; press(h, -2); assert A.Q.left() == left; press(h, 3); press(h, -1); assert B.S.at == '1A07'
+            for i in (2, 5, 8, 2, 2, 11): press(h, i); h.shot()      # take some away, put some back
+            for i in (3, 3, 3, 3, 3, 3, 3, 6, 9, 12, 15, 15): press(h, i); h.shot()
+            assert A.Q.left() == 0; press(h, -2); assert A.Q.left() == left; a = h.shot().tobytes(); press(h, 4); assert h.shot().tobytes() != a; press(h, 4); assert h.shot().tobytes() == a; press(h, 3); press(h, -1); assert B.S.at == '1A07'      # a name is read about, and put away; then a point is moved
             press(h, -1); assert B.S.at == '1A07'
             for i in (2 + p, 8 + t % 4): press(h, i); h.shot()
             press(h, -1); assert B.S.at == '1A08', B.S.at
@@ -223,7 +223,7 @@ def every_screen():
                 T.S.at = at
                 for on in (None,) + tuple(T.D.order.values()): see('chart', on=on)
             for n in list(T.D.party.values()):
-                see('who', n=n)
+                see('who', n=n); see('stats', n=n)
                 for s in ('arm', 'worn', 'cord'): see('swap', n=n, slot=s)
             for g in T.D.goods:
                 see('thing', id=g); see('thing', id=g, buy=True); see('thing', id=g, sell=True)
@@ -367,6 +367,10 @@ def explained():
     lost |= {(a, b) for a, b in itertools.combinations(A.D.order.values(), 2) if not way(a, b)}      # every two places, or it would be an hour
     lost |= {n for n in KNOW['heard'] if not A.D.names[n]}
     lost |= {'t.' + g for f in A.D.fights.values() if f.ground for g in f.ground if 't.' + g not in has}
+    five = {l.split('\t')[0]: l.split('\t')[3] for l in (Path(BUILD) / 'data/terms.txt').read_text().split('\n') if l.startswith('t.') and l.split('\t')[0][2:] in ('brawn', 'grace', 'wits', 'nerve', 'voice')}
+    assert len(five) == 5 and not any(re.search(r'\d|\bpoint', t) for t in five.values()), 'what the five are like is said without sums'
+    A.B.go(KNOW['hub'][0]); A.L.read(); A.L.aside('who', h.L.table(n='you')); A.set_screen('read'); A.H.refresh(True); h.run(1500)
+    h.tap(300, 120); assert A.L.screen == 'stats' and A.T.S.learned.stats; h.shot(); press(h, -1); assert A.L.screen == 'who'
     assert not lost, lost
     for id in A.D.fights:                            # and a finger held on every square of every board opens something, or nothing, and never closes the app
         if id in ('steps', 'hollow'): continue

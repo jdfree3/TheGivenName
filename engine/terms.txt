@@ -191,3 +191,9 @@ m.turns	At its own		It has been told something, and means to take it up with a f
 s.aloud	A name aloud	action	You type a name, and say it. If something answers to it, it comes, once a fight. That is an action. A name that nobody answers to costs nothing. On the Flood and below it, it has to be spelled right, and nothing is kept for you.
 s.climb	The stair	action,under	There is room for one. Going up takes a whole turn, from the foot of it. When everybody who can has gone up, the fight is over, and anybody still under is left behind.
 t.wall	Building		Nobody walks through it, and nothing is thrown, aimed or said through it. How far it is to somebody is counted round it.
+# what each of the five is like to have. No numbers here: he asked for that (27 December 2026)
+t.brawn	Brawn		How hard a blow lands, and how many it takes to put somebody down. Doors do not argue with it.
+t.grace	Grace		A quick blade and a quiet foot, and not being there when the blow comes down.
+t.wits	Wits		Seeing what a thing is for, and what is wrong with it. Lamps, tides, knots, other people’s bones.
+t.nerve	Nerve		Staying, when the feet have a better idea. It is breath as well, and craft is nothing but breath.
+t.voice	Voice		Whether people turn round. It carries bells, orders and excuses, and brings people back from under.

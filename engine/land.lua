@@ -1,7 +1,7 @@
 -- The screens of a day's walking: pages, the die, the chart, people and what they carry, the stall, camp,
 -- the journal, and where you were when you put the reader down. The rules are in trip.lua.
 local H, P, R, U, B, T, F, Lk = require('host'), require('pics'), require('raster'), require('ui'), require('book'), require('trip'), require('fight'), require('look')
-local Fa = require('fate')
+local Fa, Rd, Pe = require('fate'), require('read'), require('people')
 local L = { screen = 'read' }
 local W, TOP, FOOT = 480, U.TOP, U.FOOT
 local SM = 'small'
@@ -402,6 +402,41 @@ local function draw_party(gg)
   for _i, f in ipairs(late) do f() end
 end
 local ATTR = { 'brawn', 'grace', 'wits', 'nerve', 'voice' }
+-- a ring with a question mark in it, as beside a name in a fight. Whatever is under it opens the page about the five
+function L.ask_five(gg, n, x, y, w, h, up)
+  U.hit(x, up, w, h, function() aside('stats', { n = n }) end)
+  U.later(function() gg:circle(y[1], y[2], 13, { line_width = 2 }); gg:text(y[1] - kit.width(kit.font(SM), '?') // 2, y[2] - 11, '?', { font = kit.font(SM) }) end)
+end
+local function draw_stats(gg)                  -- what the five are like, and how much of each there is in this one. No sums
+  local n = X.n or 'you'
+  local k = F.KIND[n]
+  T.learn('stats')
+  U.head(gg, T.name(n), 'What it means', nil)
+  local lean, said = Pe.LEAN[k.of or ''], {}
+  for i, a in ipairs(ATTR) do said[i] = Rd.text('t.' .. a) end
+  local foot = lean and 'A ' .. k.trade .. ' leans on ' .. T.cap(lean[1]) .. ' and ' .. T.cap(lean[2]) .. '.'
+  local size, pitch, gap
+  for _k, z in ipairs({ { U.size, U.pitch(), 10 }, { U.size, U.size == 'medium' and 28 or 25, 6 }, { U.size, U.size == 'medium' and 27 or 24, 3 }, { SM, 25, 10 }, { SM, 23, 6 } }) do
+    local h = foot and 30 or 0
+    for i in ipairs(ATTR) do h = h + 34 + #U.wrap(said[i], U.w, z[1]) * z[2] + z[3] end
+    size, pitch, gap = z[1], z[2], z[3]
+    if h <= U.low - U.y - 12 then break end
+  end
+  local b, late, y = U.sheet(TOP), {}, U.y + 6
+  for i, a in ipairs(ATTR) do
+    b:write(26, U.l, y + 25, T.cap(a))
+    local yy, l = y, U.wrap(said[i], U.w, size)
+    late[i] = function()
+      for q = 1, 8 do gg:circle(U.r - 7 - (8 - q) * 19, yy + 18, 7, q <= k[a] and { fill = true } or { line_width = 2 }) end
+      for j, t in ipairs(l) do gg:text(U.l, yy + 34 + (j - 1) * pitch + (pitch - kit.line_h(size)) // 2, t, { font = kit.font(size) }) end
+    end
+    y = y + 34 + #l * pitch + gap
+  end
+  if foot then late[#late + 1] = function() U.line(gg, U.l, y + 4, foot, SM) end end
+  U.buttons(b, { { 'Back', go_back } }, FOOT)
+  b:draw(gg)
+  for _i, f in ipairs(late) do f() end
+end
 local SLOT = { arm = 'In hand', worn = 'Worn', cord = 'On the cord' }
 local function draw_who(gg)
   local n, S = X.n, T.S
@@ -415,6 +450,7 @@ local function draw_who(gg)
   end
   U.line(gg, 212, up + 170, 'Life ' .. floor(S.hp[n]) .. ' of ' .. T.max(n) .. ', Guard ' .. k.guard, SM)
   U.line(gg, 212, up + 194, 'Moves ' .. k.move .. (S.breath[n] and ', Breath ' .. S.breath[n] or ''), SM)
+  L.ask_five(gg, n, 204, { U.r - 16, up + 206 }, W - 204, 222, up)
   local y0 = up + 226
   local b = U.sheet(y0)
   b:rect(U.l, y0, U.w, 3)
@@ -675,6 +711,7 @@ local function draw_lessons(gg)
   end
   U.buttons(b, { { 'Back', go_back }, { 'Ask about a word', function()
     ask('Ask about what?', function(s)
+      for _i, a in ipairs(ATTR) do if T.hears(s, a) then L.screen, X = 'stats', { n = 'you' } return end end
       for _i, id in ipairs(D.lesson_order) do if T.hears(s, D.lessons[id].words) then L.screen, X = 'lesson', { id = id, said = s } return end end
       L.screen, X = 'lesson', { said = s }
     end)
@@ -689,7 +726,7 @@ local function draw_lesson(gg)
   y = U.para(gg, U.l, y, U.w, l and l.text or 'There is nothing under \u{201C}' .. short(X.said, 16) .. '\u{201D}. Try one of the words from the list, or a smaller one.') + 14
   if l and l.more then U.para(gg, U.l, y, U.w, l.more) end
   local b = U.sheet(700)
-  U.buttons(b, { { 'Back', function() if X.said then to('lessons') else go_back() end end } }, FOOT)
+  U.buttons(b, { { 'Back', function() if X.said then to('lessons') else go_back() end end }, l and l.show and { 'Show me', function() aside(l.show, { n = 'you' }) end, true, 1.4 } or nil }, FOOT)
   b:draw(gg)
 end
 
@@ -756,7 +793,7 @@ end
 ------------------------------------------------------------------ wiring
 ACTS = { menu = function() aside('menu') end, pick = pick, feet = hub_feet, field = function() return false end }
 local DRAW = { read = draw_read, roll = draw_roll, chart = draw_chart, party = draw_party, who = draw_who, swap = draw_swap, mend = draw_mend, thing = draw_thing, hand = draw_hand, shop = draw_shop,
-  journal = draw_journal, names = draw_names, lessons = draw_lessons, lesson = draw_lesson, answer = draw_answer, menu = draw_menu, depth = draw_depth, recap = draw_recap, fire = draw_fire }
+  journal = draw_journal, names = draw_names, lessons = draw_lessons, lesson = draw_lesson, answer = draw_answer, menu = draw_menu, depth = draw_depth, recap = draw_recap, fire = draw_fire, stats = draw_stats }
 L.SCREENS = DRAW
 function L.draw(gg) if L.asks then L.asks() end DRAW[L.screen](gg) end
 function L.press_back()

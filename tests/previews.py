@@ -105,6 +105,7 @@ def given():
     def see(name, n): A.L.to(name, h.L.table(n=n)); A.set_screen('read'); A.H.refresh(True); h.run(1500); h.trouble(); o.append(h.shot())
     see('joins', next(k for k in A.T.D.party.values() if k != 'you')); s.press(h, 1); h.tap(330, 252); o.append(h.shot()); s.press(h, -1); o.append(h.shot())
     A.T.rise(2); see('way', s.JOIN[1]); h.tap(200, 100); o[-1] = h.shot()
+    A.L.to('stats', h.L.table(n=s.JOIN[0])); A.H.refresh(True); h.run(1500); h.trouble(); o[3] = h.shot()      # what the five are like
     save('given', o[:4] + o[5:], 4)
 
 

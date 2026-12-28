@@ -170,11 +170,12 @@ D.fights = C.fights
 ------------------------------------------------------------------ how it is done
 local L = {}
 D.lessons = L
-D.lesson_order = { 'water', 'place', 'walking', 'odds', 'penny', 'asking', 'shop', 'party', 'camp', 'names', 'fights' }
+D.lesson_order = { 'water', 'place', 'walking', 'odds', 'stats', 'penny', 'asking', 'shop', 'party', 'camp', 'names', 'fights' }
 L.water = { title = 'Water', words = 'water,dram,drams,money,drink,thirst', text = 'Water is what you walk on, and what you pay with. Every hour of walking costs each of you a dram, and so does a night’s sleep.', more = 'There is always more. Places tell you, and so do people, if you ask how they manage. If it runs out on the way you still arrive, but each of you is the worse for it.' }
 L.place = { title = 'Reading a place', words = 'place,picture,number,numbers,look', text = 'The numbers on a picture are the numbers in the list. Tap either.', more = 'Party and Chart are always at the foot, and so is Camp, where there is room to put one. The heading of any page opens the rest.' }
 L.walking = { title = 'Walking', words = 'walk,walking,chart,map,distance,hour,hours', text = 'Tap a place to see how far it is and what it costs. Nothing is spent until you walk.' }
 L.odds = { title = 'Odds, and the die', words = 'odds,die,dice,roll,throw,check,number,chance', text = 'What you are good at is added to the die, and so is anybody or anything that helps. The black squares are the numbers that will do.', more = 'A 20 always does, and brings a penny with it. A 1 never does, and costs you 2 Life. No failure is the end of anything. It takes longer, or it costs something, or another door opens.' }
+L.stats = { title = 'What you are good at', words = 'stat,stats,good,five,dots,skill,strong', show = 'stats', text = 'There are five things, and nobody has all of them. The dots on somebody’s page say how much they have of each.', more = 'Tap the dots, on anybody’s page, to read what the five are like. A trade leans on two of them.' }
 L.penny = { title = 'Pennies', words = 'penny,pennies,again,luck', text = 'A penny buys one more throw of the die, after a bad one. You can carry three.' }
 L.asking = { title = 'Asking about a word', words = 'ask,asking,word,words,type,question', text = 'Anybody who lets you can be asked about anything. Type one word, or a name. Small slips are forgiven, but not on the Flood.', more = 'What one person will not say, another one might.' }
 L.shop = { title = 'Buying and selling', words = 'shop,buy,sell,stall,price,gear', text = 'Tap a thing to see what it does. Things go in the bag. Hand them out from the Party page.' }
