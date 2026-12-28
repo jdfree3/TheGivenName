@@ -27,6 +27,11 @@ Then go down the last table by eye. When Josh finds something that no check caug
 | A page that runs on to a second leaf, or off the paper when it is opened again after a break | 0.4.3 | `shelf_test.py`, at both sizes of letter, new and reopened |
 | The line under a thrown die runs off the bone. On Slack Water a page about a 1 also says that the throw may be tried again, and four lines are all there is room for | 0.6.0, found by a bot before he met it | `falls` in `shelf_test.py` throws a 20 and a 1 at every page at both depths |
 | A list that has no entry for something the player has heard, been given or written down | While writing Stage 5: the page of names stopped | `every_screen` in `shelf_test.py` opens every list with everything in it |
+| Two places with no distance between them on the chart. It says one hour | While writing Stage 5 | `explained` in `shelf_test.py` wants a distance for every two places |
+| Somebody or something on a board with no entry to read, or a hand that can do something nobody explains. Holding a finger on it closed the app | The same | The same |
+| Somebody who has answers and can never be asked | The same: three answers of one person | `asking` in `shelf_test.py` asks everybody in the list, at the page where they are |
+| An answer that belongs to what has just happened, hidden under an older one for the same word | The same | The same. Lines with a condition go first |
+| More things of one kind than there is room for on the screen, once seven people carry some | The same | `every_screen`, with everybody walking and everything in the bag |
 | Two people in the same pose | 0.4.2 | `poses` in both tests, and `poses.py` in the workshop |
 | The board says one thing and the rules do another: who is moved, where to, who is hurt, how hard | Lab 0.3.6 | `moved` and `asks` in `lab_test.py` hold what is shown against what happens |
 | A number in a text that the rules no longer agree with | When harm began to be thrown | Texts name the skill and not the number, and `terms` works out every one of them |
@@ -51,6 +56,8 @@ Then go down the last table by eye. When Josh finds something that no check caug
 | A line that could mean two things, or a remark nobody could follow | BU04 and GB05. Rules 11 and 12 of the [house style](house-style.md) |
 | A page that remembers something this player has not done, or speaks of a trade or people that this player is not | The cold read before 0.4.4 |
 | The same words on every visit to a place | The same |
+| Four people counted on a page when five or six are walking | While writing Stage 5 |
+| Bright day on a page that says it is not light yet | The same. `D.way` gives a page its hour |
 | A thing the player needs and was never pointed at | Water, in Lab 0.3.5 |
 | A button that he cannot find. Say in the message where it is | Room, in Lab 0.6.0 |
 | The new screens in both looks, by day and after dark, at both sizes of letter | Most faults of layout were in the look that was not being looked at |

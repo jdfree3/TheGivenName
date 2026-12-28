@@ -79,7 +79,14 @@ and `roof` (no camp there), and its `hub` may be a function of the save, for a p
 Four fight. When more than that are walking, `T.S.four` says which three come with you, and the screen `fire` in `land.lua` asks before every fight.
 `T.D.stays` says what each of them does if they stay, and what they say either way. `heads(S)` says how many drink, when that is not everybody.
 A fight with `small = true` has room for fewer: its own list says who stands in it, and nobody is asked. `guests` are people who are in that fight and in no other. What people know is in
-`asks.txt` (who, words, what it sets, text), and the journal is in `journal.txt`.
+`asks.txt` (who, words, what it sets, text), and the journal is in `journal.txt`. The first line that fits is the answer, so a line with a
+condition goes above those without one. The packer splits the list into three files by who is asked.
+
+`turn.lua` holds the screens for whoever joins: keep or change, the trade, the points, the calling at level 3 and the working at level 4.
+`trip.lua` keeps what is still to be asked in `T.S.pend`, and what was chosen in `T.S.made`. `L.asks()` puts the next of them on the page after
+the one that made it due. An app that wants them gives `T.D.grows` (trades, attributes, base). `T.D.fire()` says from when on every place has a
+Fire button, `T.D.knows(k)` answers a condition that no page sets, and `T.D.count(n)` writes a number out. A line `-- also wanted: a b c` in
+the data names pictures that only code asks for.
 
 A picture that was on the page before gives way to the words when there is not room for both, so a scene shows its plate once and then reads
 as text. `B.hook.plate` can swap a plate for one that is still true.
@@ -102,6 +109,12 @@ Josh has, so nothing unfinished can reach him. When the stage is done, everythin
 
 A fight may have `stays(S)` (called once, when it begins), `after(S)` (called when it is over, to carry something back to the pages), and
 `talked` may be a function of the save. Somebody on the board who is on no side is a kind with `side = 0`, `person` and `there`, which is what is said of them.
+
+`F.hand(S, t)` says what can be done to somebody by hand, from beside them (Take down, Cut, Tie on), and `take` on the kind does it. A kind may
+have `struck` (it has been hurt) and `yields` (it sits down and does not die). In `boss.lua`, besides those of the Lab: `B.led` takes whoever is by
+themselves for a walk, `B.carry` wants the things that stand about (a kind with `carried`), `B.current` runs along a row and takes whoever is not
+tied on (`B.folk`, `B.tie`), `B.distrain` takes things and does no harm (`B.sit` is everybody's answer to it), and a line with four `corner`s
+comes down when all of them are cut in one turn. `words = 'words2.txt'` on a fight reads a second file of captions for as long as it lasts (`W.more`).
 
 A place can leave squares out: `shape` is five rows of six, with `#` for floor, and `slab` is the name of its picture (`SHAPES` in `boards.py` in the workshop, and `packer.boards`). A building is a unit called `wall`, one for each square.
 
@@ -131,7 +144,7 @@ or `depth3` to narrow it. The verb in `[have|has]` goes with whoever was named l
 `python3 tests/given_test.py`, `python3 tests/lab_test.py` and `python3 tests/day_test.py` run on `tests/pc.py`, a pretend reader with the
 device's font sizes, one reader at a time, at most eight pictures, and a panel that can be slow and lose redraws.
 Text that leaves the paper, lies on other text or lies under a picture stops the test.
-`python3 tests/aloud.py OUT people trade seed` plays one telling and writes down everything the paper shows, for a cold reader. It is all plot: write it
+`python3 tests/aloud.py OUT people trade seed` plays one telling and writes down everything the paper shows, for a cold reader. `6 home` after it makes six parts of it, and goes by way of the first town. It is all plot: write it
 outside the repository.
 `python3 tests/shelf_test.py` does the same for the game from the first morning on, and plays whole tellings. `python3 tests/shelf_fights.py 200` plays
 bots through its fights with whoever would be there by then. Both print codes and numbers only.

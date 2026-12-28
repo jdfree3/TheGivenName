@@ -117,6 +117,18 @@ They are in the drill hall, on the second page. The rules are in `engine/boss.lu
 | The Treasurer | Nothing hurts him. Harm goes into his book, and when there is 10 in it he charges 10 to whichever of you has the most life and still owes. Whoever is standing after that has settled | Settle all four accounts. He also takes a bandage or a bag of salt, twice |
 | The Stone Guests | What is looked at does not move. Each of you looks at the nearest one you can see, and nobody sees round a house or through fog. A dotted line shows who is looking where | Finish three turns with all four of them looked at. Or kill them, slowly |
 
+### Five more, in Given Lab 0.9.0
+
+The same page, under Six more places. They are the rules that Act One uses, with other people in them.
+
+| In the Lab | Its rule | Without killing anybody |
+| --- | --- | --- |
+| The Awning | Mr Lend again. Now he hangs things on the four corners of an awning. A corner with nothing on it can be cut | Cut all four in one turn, and it comes down on him. What you cut one at a time he ties up again |
+| The Sleepwalkers | They take whoever is by themselves for a walk, two squares off, into the fog | Stand so that each of you has two others beside them, for a turn or two. A square of four will do it |
+| Lost Property | Two men want what is hanging on the pegs, and not you. Whoever has one makes for the cart. Any harm at all, and he drops it | Ask to see the ticket |
+| The Overflow | It runs along one row a turn, and takes whoever stands there two squares to the right. Three people who are not fighting have to be tied on. If it gets all three you have lost | Tie them on. That is the whole of it |
+| The Collector | It does no harm. It takes things: from the bag, then Swell, then Breath. With three of them it goes home. Strike it, and it gives the last one back | Everybody sits down on what they have, in the same turn |
+
 The Treasurer was changed after the bots had played him. At first he charged whoever had the most life, settled or not, and a player who did not plan could be charged for ever.
 
 ## The fire
@@ -216,5 +228,6 @@ On 26 December the late rules were left out of the game, and the day out was lef
 * Whether each boss's rule is understood in the first two rounds, the four new ones most of all.
 * Whether anybody misses a square behind a house. Its ring is drawn a little higher than usual.
 * Whether it is worth going to the fire before every fight, or only sometimes.
+* The five in 0.9.0: whether it is clear what to do without reading the page about it.
 * Twelve taps on the bigger board.
 * How long a board takes to draw when everybody on it moves at once. On the PC it is up to 535,000 steps, on The Last Stair, against 385,000 for the dearest tap before, and that one took 826 ms on the reader.

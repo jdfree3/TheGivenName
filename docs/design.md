@@ -155,7 +155,7 @@ The drawing is kept as the path your finger took, about 1 KB, and not as a pictu
 
 ### Trades
 
-Ten trades, all of them there to be chosen from the first evening. Eight have a companion as well. Nobody else in the book is a Rainmaker or a Stevedore, which came in on 26 December 2026 because Josh asked for one more mage who hits areas and one more brawler. Every trade splits into two callings at level 3. At level 5 you may take up a second trade and learn from both, slower.
+Ten trades, all of them there to be chosen from the first evening. Eight have a companion as well. The other two, the Rainmaker and the Stevedore, came in on 26 December 2026, because Josh asked for one more mage who hits areas and one more brawler. Nobody in the book is one, but anybody who joins can be made into one: see [the party](#whoever-joins-can-be-changed). Every trade splits into two callings at level 3. At level 5 you may take up a second trade and learn from both, slower.
 
 | Trade | In a fight | Leans on | Callings |
 |---|---|---|---|
@@ -390,6 +390,16 @@ There are eight companions, one for each of the first eight trades. Four fight a
 
 - **Leaving.** At minus 4 a companion goes, and says why. They turn up again. One turns up across the board from you.
 
+### Whoever joins can be changed
+
+Josh asked for this on 27 December 2026. When somebody joins, a screen shows their trade and their five attributes, and you keep them or change them.
+
+- **Trade.** Any of the ten. The weapon that goes with it is in their hand, and the old one goes into the bag.
+- **Attributes.** The points of the trade are laid out for you, and you can move them, by the same rules as your own.
+- **Later.** At level 3 you choose the calling for each of them, and at level 4 one working out of three or four.
+- **Once.** It is asked when they join and not again. The three who were with him already are each asked about once, when he opens his save in 0.7.0.
+- **What does not change.** Their people, their mask, and what the story says of them. Somebody who has kept a light goes on having kept it.
+
 ### The walk home
 
 Nobody stays dead near the sea, and nobody comes back whole. On the Drowned depth, a companion who dies in a fight is gone. On the third evening they walk into camp, wet through.
@@ -489,19 +499,21 @@ Each stage is a build that Josh plays before the next one is finished. How the w
 | 1, First pages | The opening and the mask | Passed 24 December |
 | 2, Fights | The yard, and two invented fights | Passed 25 December. Fun, and the right length |
 | 3, Practice Shore | A whole invented day | Passed 25 December. He stopped five times and was never lost |
-| 4, The first ninety minutes | The true start of the game | A Name Given 0.6.2. He began on 26 December. On the 27th he asked for the next stage, which is taken as passed |
-| 6, Late rules | Everything the later acts need, in Given Lab | Built early, because none of it needs the story. Given Lab 0.8.0. Still wanted: a few sessions in the drill hall on the reader |
-| **5, Act One** | The rest of the act. 45,000 words, levels 2 to 4, nine fights, eleven new scenes, about three and a half hours | **Being built since 27 December.** Four of eleven scenes and three of nine fights are written and tested on the PC, about 15,000 words, and so is choosing who comes. It is sent when the act can be played from end to end, so that nobody reads half of a scene |
+| 4, The first ninety minutes | The true start of the game | Taken as passed on 27 December, when he asked for the next stage |
+| 6, Late rules | Everything the later acts need, in Given Lab | Built early, because none of it needs the story. Given Lab 0.9.0. Still wanted: a few sessions in the drill hall on the reader |
+| **5, Act One** | The rest of the act: eleven scenes, nine fights, levels 2 to 4, about 38,000 words and three to four hours | **Sent on 27 December, in A Name Given 0.7.0.** It can be played from end to end, and goes on from his save. It passes when he says so |
 | 7, Act Two | 85,000 words | Not begun |
 | 8, Acts Three and Four | 50,000 words and eight endings | Not begun |
 | 9, The whole book | Balance, the deepest setting, the lock screen, the second telling | Not begun |
 
-Stage 5 in order, with the game kept playable after each step:
+What Stage 5 brought besides the story, in case one of these is what he wants to talk about:
 
-1. What the act needs from the game: a bigger chart, levels 3 and 4, callings that somebody gives you, choosing who comes, and fights with a rule of their own. Each is added when the first scene needs it. Done: choosing who comes, five on the road, three fights with a rule of their own, somebody who joins for one fight only. Three of those rules have not been through the Lab yet, and go there before the act is sent. Still to do: levels 3 and 4, callings, pictures of the camp and the road for more than four.
-2. Eleven scenes, the hardest first, each with its fight. A cold read after the first large one, to see whether the tone holds.
-3. Camp and the road last, when it is known who has said what.
-4. The checker over every path, bots through nine fights at three depths, three cold readers, and every screen looked at.
+- **Any order.** The chart opens, and most of the act can be done in whatever order you like. Everybody else goes on with their lives, and one or two things can only happen if you come early, or late.
+- **More people.** Up to seven walk. Four fight, and the fire asks who. The rest stay behind and do something for the fight.
+- **A fire anywhere.** From the start of this stage there is a fire at every place, and everybody is at it.
+- **Levels 3 and 4,** with a calling at 3 and one working at 4.
+- **Nine fights,** each with a rule of its own, and a way through each that kills nobody. All but one of those rules are in Given Lab first, under other names.
+- **Water.** There is some at every place, once, for whoever finds it. If you are nearly out, somebody says where to look.
 
 ### What playing has changed
 
@@ -520,6 +532,7 @@ The first plan was written on 24 December 2026. These came out of playing it.
 | Houses, and boards of other shapes | Built. Bigger boards are parked |
 | Two more trades, criticals, and balance | Ten trades, a 20 and a 1 that count, and tournaments between them |
 | Trades less alike, numbers that are thrown, attributes that count | One thing that only each trade can do, ranges that move with every point, and hits that ask a question |
+| Say who somebody is when they join | Keep them or change them: trade, points, calling, working |
 | An app has 5 MB of memory and a package may be 10 MB | Memory is cleared while you read, and what the next page needs is fetched early |
 
 What goes wrong again and again, and how each build is checked for it, is in [checks](checks.md).

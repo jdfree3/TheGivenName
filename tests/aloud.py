@@ -1,7 +1,7 @@
 """A telling as words, for somebody who has never seen the game (a cold reader, docs/build-process.md). A bot plays from Begin
 to the last page there is, and everything the paper shows is written down in order, with what it chose.
 
-    python3 tests/aloud.py OUT people trade seed [parts]        OUT/01.txt, 02.txt ... of about the same length
+    python3 tests/aloud.py OUT people trade seed [parts] [home]        OUT/01.txt, 02.txt ... of about the same length
 
 Write OUT outside the repository: it is the plot.
 """
@@ -36,7 +36,7 @@ class Loud(pc.PC):
         if A.screen() == 'read' and B.S and (not L or L.screen in (None, 'read')) and B.page().kind not in ('people', 'trade', 'points', 'knack', 'depth', 'eyes', 'draw', 'six', 'word', 'name'):
             p = B.page(); o = ['[page %s]  %s%s' % (p.code, p.title or '', '  /  ' + A.T.clock() if L and A.T.S else '')]
             if p.face: o.append('(The mask of %s is beside the words.)' % p.who)
-            elif p.plate: o.append('(Picture: %s)' % ALT[p.plate])
+            elif p.plate: o.append('(Picture: %s)' % next((ALT[k] for k in (p.plate, p.plate.rstrip('0123456789'), p.plate[:-1]) if k in ALT), 'the place'))
             for i in p['items'].values(): o.append({'l': 'HOW IT IS DONE: ', 'n': '', 'i': ''}.get(i[1], '') + i[2])
             o += ['   %d. %s' % (n, c.text) for n, c in p.choices.items()]
             if p.turn: o.append('   [%s]' % p.turn.label)
@@ -88,6 +88,7 @@ def start(people, trade, rnd):
 def main():
     out, people, trade, seed = Path(sys.argv[1]), sys.argv[2], sys.argv[3], int(sys.argv[4])
     parts = int(sys.argv[5]) if len(sys.argv) > 5 else 4
+    shelf.HOMING = 'home' in sys.argv      # by way of the first town, once
     shelf.PC = Loud; out.mkdir(parents=True, exist_ok=True)
     h = start(people, trade, random.Random(seed))
     f = {k: v for k, v in h.api.B.S.flags.items()}

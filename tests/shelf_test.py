@@ -42,6 +42,9 @@ def pictured():
 NEW = pictured()
 
 
+HOMING = False                                   # tests/aloud.py: a telling that goes home once, in Act One
+
+
 def born(h, depth=2, people='coast', trade='bell', knacks=('persuade', 'notice'), button=True, asks=False):
     """a telling that stands on the first morning, without reading the pages before it"""
     A = h.api
@@ -319,6 +322,22 @@ def changes():
     print('changes: %d screens, everybody can be kept or changed' % n)
 
 
+def room():
+    """the later fights with less memory than the reader has: nothing may be lost, and nothing may fail to open"""
+    for cap in (0, 4500, 4000, 3500):
+        h = PC(BUILD, native=ALL, room=cap); A = h.api; born(h, 2, 'coast', 'rain'); T = A.T; rnd = random.Random(cap)
+        for n in JOIN + KNOW['walk']: T.join(n)
+        for row in KNOW['fights'][4:]:
+            id = row.split('/')[0]
+            for n in T.D.party.values(): T.S.hp[n] = 40; T.S.wound[n] = None
+            show(h, KNOW['hub'][0]); A.L.fight(id, True); A.H.refresh(True); h.run(1500); h.trouble(); assert A.screen() == 'fight', id
+            for _ in range(12):
+                if A.screen() != 'fight' or not A.G.S or A.G.S.over: break
+                h.tap(*rnd.choice([(int(r[1] + r[3] / 2), int(r[2] + r[4] / 2)) for r in A.U.hits.values()])); h.trouble(); assert not A.P.why, (id, cap, A.P.why)
+            A.G.S = None; T.S.fighting = None; A.set_screen('read')
+        print('room for %s KB: %d at most, cleared %d times, tried again %s' % (cap or 'any', h.peak, h.collects, A.P.again or 0))
+
+
 def explained():
     """whoever is on a board, whatever they do, and whatever can be done to them by hand has its entry"""
     h = PC(BUILD, native=ALL); A = h.api; born(h)
@@ -521,6 +540,7 @@ def telling(k, seen, real=False, first_time=False, h=None):
             elif ok:
                 near = sorted((p for p in new if p != 'drop'), key=lambda p: first(T.leg(S.at, p)))      # somebody who reads goes to the nearest that they have not seen, and then to where they are wanted
                 to = near[0] if near and rnd.random() < .8 else 'newbottom' if first_time and B.value('nb_done') == 0 and B.value('well_ready') == 1 and 'newbottom' in ok else 'drop' if 'drop' in ok else None
+                if HOMING and B.value('li_done') == 1 and B.value('tb_seen') == 0: to = next((x for x in ('town', 'hollow', 'sow', 'anchors') if x in ok), to)
                 p = T.D.places[to if first_time and to else rnd.choice(new) if new else ok[-1] if rnd.random() < .5 else rnd.choice(ok)]      # sooner or later they go on
                 h.tap(int(p.x), int(p.y) + 46); taps += 1; continue
             else: h.key('back', 1500); h.trouble(); taps += 1; done -= {x for x in done if x[1] == 'chart'}; continue
@@ -744,7 +764,7 @@ def slow(n):
 if __name__ == '__main__':
     q = 'quick' in sys.argv
     t = time.time()
-    parish(); who_does_what(); dressed(); poses(); yard(); by_the_hour(); every_page(); every_screen(); asking(); every_blow(); three_tellings(); who_comes(); ends(); puts_down(); ahead(); said(); changes(); explained()
+    parish(); who_does_what(); dressed(); poses(); yard(); by_the_hour(); every_page(); every_screen(); asking(); every_blow(); three_tellings(); who_comes(); ends(); puts_down(); ahead(); said(); changes(); explained(); room()
     tellings(24 if q else 150, 1 if q else 4, 8 if q else 30)
     for s in range(1 if q else 4): wild(300 if q else 1000, s)
     slow(80 if q else 200)
