@@ -256,6 +256,7 @@ It is clean. It is as cold as a key. Mrs Bole has a card out by hers, ready for 
 ?!slate&told_grice<2 “‘Not yet,’” reads Mrs Grice, from the book, and looks at you over the top of it.
 ?!slate&told_grice>1 “Have you got my reason?” says Mrs Grice. She still has a finger in the place.
 * Pay what you owe. | 34 | if slate&water>5 | set water -5 slate 0
+* “I think that you have something put by for me.” | 36 | if grice_water | set water +50 grice_water 0
 * Ask about a word. | ask:grice
 * Go back in. | 30
 
@@ -264,9 +265,17 @@ She rubs you off with her sleeve, slowly. “That was the best one I have had si
 .set pennies +1
 .turn 30
 
+.page 36
+“Fifty,” says Mrs Grice, “in the name of the Reeve of Tolcarrow.” It is in jars, under the bench, in a row. She goes along them with her pen. She has you sign for each. “She came herself,” says Mrs Grice. “She walked it. Four days. I said, you might have sent somebody.”
+
+She blots the last one.
+
+“She said that she had,” says Mrs Grice.
+.turn 30
+
 .plate none
 .page 33
-.set sleep 1
+.set sleep 1 water +6
 Mrs Grice goes round with the bell at sundown, and the dead go out. Tonight she walks with them as far as the bench. She has brought out blankets. She does not say what for.
 
 You sleep over the pepper. All night, whenever you wake, somebody is going down the ladder to take their turn on the floor, and somebody else is coming up it, holding one hand in the other to get it warm.

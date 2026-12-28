@@ -223,7 +223,7 @@ function W.note(S, l)
   if l.what == 'dragged' then return fill(l.n == 1 and '{A} [come|comes] a square nearer.' or '{A} [come|comes] {n} squares nearer.', S, { A = a, n = l.n }) end
   if l.what == 'burned' and (l.n or 0) == 0 then return nil end
   local t = PLAIN[l.what]
-  return t and fill(t, S, { A = a, B = b, n = l.n, m = l.m, s = l.s and F.SKILL[l.s].name }) or nil
+  return t and fill(t, S, { A = a, B = b, n = l.n, m = l.m, s = l.s and (F.SKILL[l.s] and F.SKILL[l.s].name or l.s) }) or nil
 end
 function W.notes(S, log)
   local o, burned = {}, {}

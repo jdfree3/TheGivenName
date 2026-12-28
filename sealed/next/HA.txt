@@ -70,6 +70,7 @@ She goes on until Hedra has stood the harpoon against the bottom step. “It wil
 * Ruan, at his door | 24 | if met_ruan&!with_ruan | at 110 176
 * The big house | 30 | at 262 124
 * The boat, down in the bay | 15 | if !ha_water
+* Stay until it gets dark | 39 | if !late&!ha_night
 * Find somewhere to sleep | 40 | if late&!ha_night
 * Find somewhere to sleep | 70 | if late&ha_night
 * Hang up what you have brought | 61 | if skins&!skins_home&!late
@@ -286,9 +287,19 @@ Cam puts his feet together.
 Cam lies down again. He puts his chin on the edge of the bench, and looks straight in front of him, at the wall.
 
 “Count,” says Cam, to the very small girl.
-.turn 30
+* Ask about a word, between breaths. | ask:cam
+* Leave them to it. | 30
 
 .plate none
+.page 39
+.set till 18
+You stay. Nobody asks you to, and nobody seems surprised.
+
+There is supper. Everybody brings something, and puts it down in the middle, and then they all look to see if you have got enough.
+
+When the sun is nearly down they go to the top of the steps, and stand there in a row, leaning on one another, and look at the line. They do not say anything about it. Senara has one hand on the top of Cam’s head. It might be only to rest it.
+.turn ON
+
 .page 40
 .set till 21
 Nobody at the Haul Out has a bed. When it is dark they all lie down in one heap, sixty of them, in the middle of the floor. They used to do it on rocks.
@@ -472,15 +483,17 @@ He waits. He is so used to waiting while people make up their minds that he has 
 
 .plate none
 .page 58
-He walks along beside you, past the houses, moving his lips. He is counting.
+He has brought his own water. So has Jory, says Jory, in a manner of speaking. You will have to pour for three.
 
-At the last house he stops. He puts his hand flat on the end wall. He has not been any farther than this in fourteen years. You all find something to do with your boots.
+Ruan walks along beside you, past the houses, moving his lips. He is counting.
+
+At the last house he stops, and puts his hand flat on the wall. He has not been past it in fourteen years.
 
 Then he takes his hand away, one finger at a time.
 
 “One,” says Ruan, and he walks out past the end of the wall, and starts again from there.
 
-Hedra has crossed to the other side of the road. She walks along it, level with you, all that morning, and does not say a word to anybody.
+Hedra has crossed to the other side of the road. She does not say a word all morning.
 .set ha_done 1 note_ruan 1
 .turn ON
 
@@ -568,7 +581,7 @@ They have nothing to give you, so they give you water. Everybody brings a cup of
 .turn ON
 
 .page 70
-.set sleep 1
+.set sleep 1 water +6
 There is room in the heap. There always is.
 
 At four you hear her go down to the edge. She calls him in, only by his short name now, the one that everybody uses. At half past she comes up again.

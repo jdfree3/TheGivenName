@@ -392,13 +392,13 @@ It is six lines long, in her best writing.
 
 “They have voted, and I am to ask you to do this for the coast.
 You need not.
-Sixty drams are put by for you at the Ribs. Mrs Grice has the list.
+Fifty drams are put by for you at the Ribs. Mrs Grice has it down.
 Let Hedra carry things. Do not let her carry all of it.
 If anybody says anything to you about me, I would sooner that you asked me.
 Wear something warm.”
 
 She has blotted the second line with her thumb. You can see every line of the thumb.
-.set read_letter 1 grice_water 60
+.set read_letter 1 grice_water 50
 .turn 57
 
 .page 58
@@ -502,7 +502,7 @@ The fish is still going round. Somebody has let down a crust to it, on a string.
 .turn ON
 
 .page 94
-.set sleep 1
+.set sleep 1 water +6
 They have given you the best room there is. It is over the shop, and has a carpet.
 
 Nobody tiptoes by with a bucket. They do it with their boots on, now, and a lantern, and call out to each other. You are kept awake half the night. It is a good deal more comfortable than it was.

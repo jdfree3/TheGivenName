@@ -129,7 +129,7 @@ def every_page():
     dear.sort(reverse=True)
     print('cut letters: %d pages, each beside its own words' % len(capped)); assert capped == {c for c in CODES if PAGES[c]['cap']}, {c for c in CODES if PAGES[c]['cap']} - capped
     print('dearest pages:', ', '.join('%s %s %d' % (c, s, n) for n, c, s in dear[:4]))
-    assert dear[0][0] <= 150000
+    assert dear[0][0] <= 150000, dear[:6]
 
 
 def parish():
@@ -242,7 +242,7 @@ def every_screen():
     seen = {}
     for n, c, s in dear: seen.setdefault(c, n)
     print('screens, dearest of each:', ', '.join('%s %d' % x for x in seen.items()))
-    assert dear[0][0] <= 150000
+    assert dear[0][0] <= 150000, dear[:6]
 
 
 def dressed():
@@ -317,6 +317,33 @@ def changes():
             before = A.B.save_text(); h.G.on_leave()
             h2 = PC(BUILD, native=ALL, store=h.store, start=h.now); assert h2.api.B.save_text() == before
     print('changes: %d screens, everybody can be kept or changed' % n)
+
+
+def explained():
+    """whoever is on a board, whatever they do, and whatever can be done to them by hand has its entry"""
+    h = PC(BUILD, native=ALL); A = h.api; born(h)
+    has = {l.split('\t')[0] for l in (Path(BUILD) / 'data/terms.txt').read_text().split('\n') if l}
+    K, M = A.F.KIND, h.L.eval('GOT and GOT.read or nil')
+    moves = re.findall(r"MOVES\.(\w+)", told('act.lua')) + ['bailiff', 'caller', 'curate', 'wrecker', 'linkman']
+    lost, n = set(), 0
+    for f in A.D.fights.values():
+        for u in f.units.values():
+            k = K[u[1]]
+            if not k or k.side == 1 or u[1] in ('rock', 'barrel', 'wall', 'watcher'): continue
+            n += 1
+            if 'f.' + u[1] not in has: lost.add('f.' + u[1])
+            if k.term and k.term not in has: lost.add(k.term)
+            if k.side == 2 and u[1] not in moves: lost.add('moves of ' + u[1])
+            if k.take and 's.takedown' not in has: lost.add('s.takedown')
+    said_ = {l.split('\t')[0].split('.')[0] for p in ('words.txt', 'words2.txt') if (Path(BUILD) / 'data' / p).exists() for l in (Path(BUILD) / 'data' / p).read_text().split('\n') if l}
+    for f in A.D.fights.values():
+        for u in f.units.values():
+            if K[u[1]] and K[u[1]].side == 2 and u[1] not in said_: lost.add('words of ' + u[1])
+    way = lambda a, b: A.D.legs[a + ' ' + b] or A.D.legs[b + ' ' + a]
+    lost |= {(a, b) for a, b in itertools.combinations(A.D.order.values(), 2) if not way(a, b)}      # every two places, or it would be an hour
+    lost |= {n for n in KNOW['heard'] if not A.D.names[n]}
+    assert not lost, lost
+    print('explained: %d on the boards, each with its entry' % n)
 
 
 def poses():
@@ -440,7 +467,7 @@ def telling(k, seen, real=False, first_time=False, h=None):
     A = h.api; T, B, L = A.T, A.B, A.L
     words = taps = fights = dry = 0
     log, low, scared = [], 99, 0
-    for step in range(900):
+    for step in range(2200 if scenes.NEXT else 900):
         if A.screen() == 'fight':
             fights += 1
             if real:
@@ -492,7 +519,9 @@ def telling(k, seen, real=False, first_time=False, h=None):
             new = [p for p in ok if not S.seen[p]]
             if L.about().on and first(T.can_walk(L.about().on)): r = foot[-1]
             elif ok:
-                p = T.D.places[rnd.choice(new) if new else ok[-1] if rnd.random() < .5 else rnd.choice(ok)]      # sooner or later they go on
+                near = sorted((p for p in new if p != 'drop'), key=lambda p: first(T.leg(S.at, p)))      # somebody who reads goes to the nearest that they have not seen, and then to where they are wanted
+                to = near[0] if near and rnd.random() < .8 else 'newbottom' if scenes.NEXT and first_time and B.value('nb_done') == 0 and B.value('well_ready') == 1 and 'newbottom' in ok else 'drop' if 'drop' in ok else None
+                p = T.D.places[to if first_time and to else rnd.choice(new) if new else ok[-1] if rnd.random() < .5 else rnd.choice(ok)]      # sooner or later they go on
                 h.tap(int(p.x), int(p.y) + 46); taps += 1; continue
             else: h.key('back', 1500); h.trouble(); taps += 1; done -= {x for x in done if x[1] == 'chart'}; continue
         elif at in ('joins', 'trade', 'points', 'way', 'work'):      # keep them, or change them; which way, and what else
@@ -715,7 +744,8 @@ def slow(n):
 if __name__ == '__main__':
     q = 'quick' in sys.argv
     t = time.time()
-    parish(); who_does_what(); dressed(); poses(); yard(); by_the_hour(); every_page(); every_screen(); asking(); every_blow(); three_tellings(); who_comes(); ends(); puts_down(); ahead(); said()
+    parish(); who_does_what(); dressed(); poses(); yard(); by_the_hour(); every_page(); every_screen(); asking(); every_blow(); three_tellings(); who_comes(); ends(); puts_down(); ahead(); said(); changes()
+    if scenes.NEXT: explained()
     tellings(24 if q else 150, 1 if q else 4, 8 if q else 30)
     for s in range(1 if q else 4): wild(300 if q else 1000, s)
     slow(80 if q else 200)

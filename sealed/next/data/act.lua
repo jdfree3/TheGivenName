@@ -44,8 +44,7 @@ function C.make(me, level)
 end
 function D.heads()                             -- from five on, Jory goes without. He says so himself (RS93)
   local n = #D.party
-  if n > 4 and T.with('jory') then n = n - 1 end
-  return T.with('intent') and n - 1 or n       -- she is oak, and never did
+  return n > 4 and 3 or n                       -- Ruan and the captain bring their own (HA58, RS93), and she who is oak never did
 end
 D.kit.tull = { arm = 'boathook2', worn = 'coat5' }
 D.kit.ruan = { arm = 'mallet2', worn = 'coat6' }
@@ -87,12 +86,13 @@ D.places.newbottom = { name = 'Newbottom', pic = 'nb', x = 120, y = 392, side = 
 table.insert(D.order, 'drop')
 D.places.drop = { name = 'The Drop', pic = 'ed', x = 330, y = 400, side = 'left', roof = true, when = 'know_drop', first = 'ED01', hub = 'ED06',
   text = 'Where the Shelf stops. There is a stair. Once you are on it you do not come back this way for some time.', here = 'You are at the top of the stair.' }
-D.legs['hollow newbottom'], D.legs['light2 newbottom'], D.legs['town newbottom'], D.legs['ribs newbottom'], D.legs['anchors newbottom'], D.legs['sow newbottom'], D.legs['haul newbottom'], D.legs['resolve newbottom'], D.legs['gully newbottom'] = 4, 6, 6, 7, 6, 7, 8, 9, 9
+D.legs['hollow newbottom'], D.legs['light2 newbottom'], D.legs['town newbottom'], D.legs['ribs newbottom'], D.legs['anchors newbottom'], D.legs['sow newbottom'], D.legs['haul newbottom'], D.legs['resolve newbottom'], D.legs['gully newbottom'] = 4, 6, 6, 7, 6, 7, 7, 9, 8
 D.legs['newbottom drop'], D.legs['light2 drop'], D.legs['ribs drop'], D.legs['town drop'], D.legs['anchors drop'], D.legs['resolve drop'], D.legs['haul drop'], D.legs['sow drop'], D.legs['hollow drop'] = 6, 4, 9, 11, 7, 9, 12, 11, 9
 D.legs['haul gully'] = 2
+for k, h in pairs({ ['town resolve'] = 16, ['town light2'] = 13, ['town gully'] = 7, ['hollow resolve'] = 13, ['hollow light2'] = 8, ['hollow gully'] = 8, ['sow resolve'] = 12, ['anchors gully'] = 7, ['light2 haul'] = 9, ['light2 gully'] = 8, ['gully drop'] = 13 }) do D.legs[k] = h end
 D.legs['ribs gully'], D.legs['sow gully'], D.legs['resolve gully'] = 4, 4, 6
 D.legs['ribs haul'], D.legs['sow haul'], D.legs['town haul'], D.legs['resolve haul'], D.legs['hollow haul'], D.legs['anchors haul'] = 5, 3, 5, 7, 6, 6
-D.legs['ribs light2'], D.legs['anchors light2'], D.legs['resolve light2'], D.legs['sow light2'] = 6, 6, 8, 10
+D.legs['ribs light2'], D.legs['anchors light2'], D.legs['resolve light2'], D.legs['sow light2'] = 6, 6, 7, 10
 D.legs['ribs resolve'] = 5
 D.legs['anchors resolve'] = 9
 D.places.town.hub = function() return B.value('know_line') == 0 and 'TO02' or B.value('tb_seen') == 0 and 'TB01' or 'TB10' end
@@ -343,6 +343,7 @@ C.fights.pegs = { id = 'pegs', title = 'Mind the fold', soft = 1.15, lost = 'HA5
   after = function(S) B.S.flags.ha_took = S.carried or 0 end,
   units = { { 'you', 0, 2 }, { 'hedra', 0, 3 }, { 'jory', 1, 4 }, { 'merrin', 0, 1 }, { 'skin', 2, 0 }, { 'skin', 3, 0 }, { 'skin', 4, 0 }, { 'thief', 3, 1 }, { 'thief', 4, 1 }, { 'rock', 2, 4 } },
   ground = { brine = { 1, 2 } } }
+D.names.tam = 'Candle Tam. He is in the third verse of a skipping rhyme, at Newbottom. When they got to him the light held still, and so did everything in it.'
 D.names.marrable = 'Old Marrable. The widow at the Haul Out calls him in, at four every morning. Something turned over, a long way down.'
 
 ------------------------------------------------------------------ the washing line: what he hits comes off, and is hung up

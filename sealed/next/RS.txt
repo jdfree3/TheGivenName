@@ -549,7 +549,7 @@ She shuts the book. “I should like to know who is standing my watch,” she sa
 
 .plate none
 .page 58
-.set sleep 1
+.set sleep 1 water +6
 Below decks there are ninety hammocks, in rows. The ship leans, and the hammocks do not. They all hang straight down. It is the one time in the day when anybody on the Resolve is upright.
 
 You lie there and listen to them breathe. Sometime after midnight you hear somebody go by, on the deck over your head, in slippers. He walks to the wheel, and he stops there. You are asleep before he walks back.
@@ -822,15 +822,18 @@ You say that you will. He makes you say it again, and he writes that on his cuff
 
 .plate none
 .page 93
-“Five of us,” says Hedra. She is looking into the jar.
+?!with_ruan “Five of us,” says Hedra. She is looking into the jar.
+?with_ruan “Six of us,” says Hedra. She is looking into the jar.
 
 “I do not need mine,” says Jory. “It only runs out again.”
 
-“I eat very little,” says Captain Tull. He has brought a carpet bag, a chair that folds up, and a barometer. He is still walking at a slant.
+“I have my own,” says Captain Tull. He has brought a barrel on wheels, a chair that folds up, and a barometer. He is still walking at a slant.
+
+“Then it is three,” says Hedra, and puts the lid on.
 
 It has gone quiet. “What was the worst of them?” says Merrin, who is only being kind. “The storms?”
 
-He tells you. It takes an hour, and that is only the first of the two called Edith.
+He tells you. It takes an hour.
 .item Captain Tull | He is a Pilot. The first die of every round is shown to you before it is thrown.
 * Look at the chart. | chart
 * Go back on board, for something. | 95

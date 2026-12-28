@@ -50,3 +50,4 @@ f.shelf	The Bailiff of the Shelf	theirs,account	Nothing hurts him. It is entered
 m.bills	A bill		About 10 harm to somebody beside him.
 m.charges	Charges it	account	He charges 12 to whichever of you has the most life and still owes. If you are standing after that you have settled.
 t.account	The account		Harm to him goes down in the book. When there is 12 in it he charges it to one of you. Each of you can also hand over something that you were given and never used, if you are beside him, but he only takes two like that. When all of you have settled he shuts the book.
+s.takedown	Take down	line,action	Take what is hanging there, if you are beside it. There is no roll. Whoever it came off has it back at once.

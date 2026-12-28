@@ -296,9 +296,10 @@ local function chart_picture(where, wet)
     R.write(cv, 26, x, base, p.name)
     for k = -9, 9 do                           -- a diamond, white inside unless you are there
       local n = 9 - math.abs(k)
-      R.rect(cv, p.x - n - 2, p.y + k, 2 * n + 5, 1, true)
-      if id == where then R.rect(cv, p.x - n, p.y + k, 2 * n + 1, 1)
-      else R.rect(cv, p.x - n, p.y + k, 2, 1); R.rect(cv, p.x + n - 1, p.y + k, 2, 1) end
+      local u, y = p.x - n, p.y + k
+      R.span(cv, y, u - 2, u + 2 * n + 2, true)
+      R.span(cv, y, u, u + 2 * n)              -- straight to the rows: eleven places are a good many lines
+      if id ~= where and n > 1 then R.span(cv, y, u + 2, u + 2 * n - 2, true) end
     end
   end
   return R.bmp(cv)
@@ -451,10 +452,11 @@ local function draw_swap(gg)
     list[#list + 1] = { g.name, q.with and T.does(q.with, 'have', 'has') .. ' it' or 'In the bag', function() T.wear(n, s, q.id); go_back() end }
   end
   local b = U.sheet(TOP)
-  local late = rows(b, U.y + 6, 60, list)
+  local h = min(60, (U.low - U.y - 16 - 4 * U.pitch()) // max(1, #list))      -- seven of you have a good deal between you
+  local late = rows(b, U.y + 6, h, list)
   U.buttons(b, { { 'Back', go_back } }, FOOT)
   b:draw(gg); late(gg)
-  local y = U.y + 6 + #list * 60 + 20
+  local y = U.y + 6 + #list * h + 14
   U.para(gg, U.l, y, U.w, #list > (now and 1 or 0) and (now and 'Tap one to change over. If somebody else has it, they take this one.' or 'Tap one.') or 'There is nothing else that would go there. Perhaps somebody sells one.')
 end
 local function draw_mend(gg)

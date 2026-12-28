@@ -429,7 +429,7 @@ It takes until two in the morning, and it comes to a quart.
 .turn 36
 
 .page 58
-.set sleep 1
+.set sleep 1 water +6
 It is warm in here, and it is not dark. Every so often the light goes across the ceiling, through the hatch, and the whole room looks up. At two o’clock you hear somebody go up the stair in slippers, and somebody smaller go up behind, telling them where to put their feet.
 ?carlyon_gone Or you think that you do. In the morning there is only the one cup.
 .turn ON
