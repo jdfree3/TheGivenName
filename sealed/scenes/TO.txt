@@ -18,8 +18,9 @@ One woman does not cross the lane. She stands in the middle of it and waits for 
 She is holding the child’s wrist much too tightly, and Dot is trying not to say so.
 
 “Somebody left you down by the boats,” says the woman, “and we let her keep you. We didn’t have to.”
-* “I’m going today.” | 02 | set told_dot 1
+* “I’m going today.” | 63 | set told_dot 1
 * “It didn’t touch her.” | 61
+* Ask Dot what it said to her. | 62 | set asked_dot 1
 * Walk around her. | 02
 
 .page 61
@@ -28,11 +29,38 @@ She is holding the child’s wrist much too tightly, and Dot is trying not to sa
 “I’m sorry,” she says. “I’m sorry. But I want you to go.”
 
 She does not step out of your way.
+.set dot_sorry 1
 .turn 02 Walk around her
+
+.page 62
+You get down until your mask is level with the child’s. Her mother pulls her back by the wrist, and Dot comes out again on the other side.
+
+“It said ‘excuse me,’” says Dot. “It said I wasn’t the one, and I was to be sure and hold on to somebody’s hand.” She looks up at her own hand, and at who has got hold of it. “It wasn’t cross. It was like Granny, when she’d lost her glasses.”
+
+Nobody says anything. Dot’s mother lets go of the wrist. There is a red mark all the way around it, and it was not a Caller that made it. She looks at that.
+
+Dot feels in her pocket. She gives you half of a currant bun. “It didn’t want any,” says Dot. “But you might.”
+.set own_bun 1
+.item Half a bun | Dot offered it to a Caller first. It is yours if you want it, or anybody’s.
+.turn 02 Thank her
+
+.page 63
+“Good,” says the woman.
+
+She had got ready for an argument, and now she does not know where to put it. She looks at the road, and at your boots, and at your boots again, because they are not new.
+
+“Well, I’ll do your mother’s windows,” she says, quite crossly. “Somebody will have to. She never does.” She lets go of the child’s wrist, and there is a red mark all the way around it. “Say goodbye, Dot.”
+
+“Goodbye,” says Dot. She waves with the bun.
+.turn 02
 
 .plate town
 .page 02 kind=hub
-?day<2&!again Nobody has told you what time you ought to be gone, but people do keep saying goodbye.
+?day<2&walks<1&!again Nobody has told you what time you ought to be gone, but people do keep saying goodbye.
+
+?day<2&walks>0&!again This morning people stood at their doors to see you off. They had not expected to have to look at you again by supper time.
+
+?crew_town&!again There is singing coming out of number nine. There are seven of them in there, and they only know the one song.
 
 ?day<2&again&!met_crewe Behind you, one after another, doors that were shut when you went by are opening again.
 
@@ -104,6 +132,10 @@ You touch her on the shoulder. She is on her feet at once, and has you by both a
 
 “Not that one,” says the Reeve, quite clearly.
 
+?looked_far “You counted them,” says your mother. She is not quite awake. “I saw you. You counted how many were nearer.”
+
+?reeve_seen “It was a perfectly clean mooring post,” says your mother. She is not quite awake.
+
 Then she sees the daylight, and she sees who you are, and she lets go of you, one hand after the other. “I was dreaming about hats,” she says. She lays the pen down straight, and she does not look at you until it is as straight as it will go. “What was it you wanted?”
 .set seen_office 1
 .lesson Anybody can be asked about anything. Type one word, or a name. What one person will not say, another one might.
@@ -127,7 +159,7 @@ He stops a long way back from the door, as you would stand back to look at a pai
 He has been talking ever since you left the quay, about herring, and if anybody ever mended the town clock. Now he has stopped. He is holding his cuffs shut, one in each hand, so that they will not drip on the step.
 * Knock, for him. | 11
 * “Do you want to do this by yourself?” | 12 | set kind_door 1 re_jory +1
-* “We could come back another day.” | 13
+* “We could come back another day.” | 13 | set re_jory -1 pask_later 1
 
 .page 11
 You knock. Jory looks at your hand as though it had done that by itself.
@@ -146,8 +178,10 @@ So you stand just there, and Jory knocks. It is not a proper knock. It is two an
 .page 13
 “That’s what I always said,” says Jory. “Another day. And then I went out in the lifeboat.”
 
-He wipes his hand down his coat, which makes both of them wetter, and he knocks. It is not a proper knock. It is two and then one, like a child who is playing at being a visitor. Inside the house somebody drops something, and it rolls. Then the door opens.
-.turn 14
+But he has turned around already. He walks away down the lane quite fast, dripping. He is relieved, and he is ashamed of being relieved, and he would have liked it if you had not made it so easy.
+
+Behind you the curtain moves in the window of number nine. It moves back.
+.turn 02 Go after him
 
 .face pask Mrs Pask
 .page 14
@@ -261,7 +295,9 @@ Then she puts it away in the drawer, with the string and the candle ends, where 
 
 ?!met_tidy “It’s nothing against you,” says Mr Tidy. “If I’m closed, then I can’t have served you, and nobody can say I did. What would you like?”
 
-?met_tidy Mr Tidy turns the card in the window around to CLOSED, and rubs his hands. “Now,” he says. “There’s nobody here, and I’m not open. What can I sell you?”
+?met_tidy&!again Mr Tidy turns the card in the window around to CLOSED, and rubs his hands. “Now,” he says. “There’s nobody here, and I’m not open. What can I sell you?”
+
+?met_tidy&again “Still closed,” says Mr Tidy happily. “What else?”
 .set met_tidy 1
 .lesson Prices are in drams of water. What you buy goes in the bag. Hand it out from the Party page.
 * See what he has. | shop:tidy
@@ -280,6 +316,7 @@ Then she puts it away in the drawer, with the string and the candle ends, where 
 .set met_crewe 1
 * Draw your share. | 31 | if !cist_share
 * “Could you spare a little over?” | 32 | if !cist_ask | check voice persuade 12 33 | set cist_ask 1
+* Call the water. | 37 | by tide | if !cist_pump | set cist_pump 1
 * Look at the pump. The handle sticks. | 34 | if !cist_pump | check wits tinker 12 35 | set cist_pump 1
 * Ask about a word. | ask:crewe
 * Go away, so that the queue can come back. | 02
@@ -290,7 +327,9 @@ Then she puts it away in the drawer, with the string and the candle ends, where 
 “I don’t need any,” says Jory. “I’m quite wet enough.”
 
 “He gets four,” says Loveday. “It says four for each person. It does not say how wet.” She fills the jar exactly up to the line. Then she looks at the line, and looks around, and lets one more drop fall in.
-.set cist_share 1 water +12
+
+“The water cart from Newbottom is two days late,” says Loveday. “It comes by the Sow road. If you see it, would you tell it that I have written that down?”
+.set cist_share 1 water +12 know_cart 1
 .turn 30 Thank her
 
 .page 32
@@ -307,10 +346,17 @@ You do not say anything. You only wait. It is a thing you learned from your moth
 
 “I haven’t told anybody yet,” says Loveday. “I keep thinking that I might have added it up wrong.”
 .set saw_red 1
-.turn 30 Hand her back the pencil
+* “You haven’t. People ought to be told.” | 36 | set told_red 1
+* “Then don’t tell them yet.” | 30 | set kept_red 1
+
+.page 36
+Loveday looks at you for a while. Then she tears a page out of the back of the book. She has never done that before. She writes the day on it, in red, quite large, and she goes and pins it to the door of the town hall, with her chin up.
+
+By the time that you have crossed the square there are six people standing in front of it. By the time that you look back there are thirty. Nobody is shouting. They are asking her how she worked it out, and she is showing them.
+.turn 30 Leave her to it
 
 .page 34
-There is a pebble stuck under the leather washer, inside the pump. It must have been in there for months. Every time anybody worked the handle, the pump has given them a little less than Loveday wrote down.
+There is a pebble stuck under the leather washer, inside the pump. It must have been in there for months. Every time that anybody has worked the handle, the pump has given them a little less than Loveday wrote down.
 
 She watches you take it out. Then she stands quite still, with her lips moving. “A hundred and ninety four drams,” she says. “That is what the town has been short.” She gives you nine drams for finding it. The pebble she puts in an envelope, and writes the date on that.
 .set water +9 fixed_pump 1
@@ -335,6 +381,7 @@ Loveday looks at the spring, and then she works the handle. It sticks exactly as
 ?met_ott The list is still on the door, and Mr Ott has stopped leaning on it. Anybody who looked would see that three of the houses have no check mark. You do not think many people will look.
 * “You haven’t got a check mark, Mr Ott.” | 41 | if !met_ott | set met_ott 1
 * Lean on the door as well. | 42 | if !met_ott | set met_ott 1
+* The old man on the step, with the pipe | 80 | if !met_penrose | set met_penrose 1
 * Put in a check mark for him, with your thumb. | 45 | if met_ott&!ott_tick | check grace sneak 12 46 | set ott_tick 1
 * Go on. | 02
 
@@ -392,7 +439,7 @@ Your mother comes out with a cloth and stands looking at it. “Well,” says th
 .turn 02 Give her the pot back
 
 .page 47
-“{said},” says Mr Ott. He says it again, more quietly, with his head on one side, to hear how it would sound from another room.
+“{Said},” says Mr Ott. He says it again, more quietly, with his head on one side, to hear how it would sound from another room.
 
 He does not tell you if it will do. But he takes out his handkerchief, ties one knot in the corner of it, and puts it back in his pocket very carefully, as if there were something inside the knot.
 
@@ -416,4 +463,100 @@ The others are on the floor of the office, under every coat in the house. Throug
 
 ?scarf In the morning there is toast, and she has cut it into fingers for you to dip in your egg, as she did when you were six. She has cut Hedra’s as well. Hedra looks at it for a moment, and dips.
 .set sleep 1 water +4 scarf 1
-.turn ON Get up
+* Get up. | 70 | if !callers_back&day<3
+* Get up. | ON | if callers_back
+* Get up. | ON | if !callers_back&day>2
+.covered
+
+.plate day
+.page 70 T
+There is no need for anybody to ring the bell. They are on the harbor steps when it gets light, just as Jory said they would be. There were three of them yesterday, and today there are nine. They go from door to door, very politely, and at every door they knock, and ask if you are in.
+
+?led_callers “They went off after you as good as gold,” says Hedra. “And then they must have turned around and wondered where you’d got to.”
+
+People are talking to them through the wood. You can hear them, all down the lane. “Not here. Not here. Try the office.”
+
+At the end of the lane is a door with scratched paint. It is where Dot lives, the little girl with the bun.
+.set callers_back 1
+* Go out to them, now, and take them away with you. | 71 | set town_glad 1 re_hedra +1
+* Stay where you are until they have gone. | 72 | set dot_cold 1 re_jory -2 re_hedra -1
+* Let the Reeve talk to them. | 73 | set reeve_sent 1
+
+.plate none
+.page 71
+You go down the lane in your nightshirt and your boots, with your coat in your hand. “It’s me you want,” you say.
+
+All nine of them turn around. They look so pleased.
+
+You walk down the harbor steps and out over the salt, and they come after you, in a line, all in step. Behind you the doors open, one after another. When you are past the second buoy you stop, and tell them the truth. You do not know where Sorrel Hythe is. You are going to look.
+
+They talk it over, in a noise like water going down a drain. “Then we shall look over here,” says the first one, “and you shall look over there. It will be quicker.” They shake hands with you on it. It is half an hour before you can feel your fingers.
+
+Hedra has brought your trousers.
+.turn chart Look at the chart
+
+.page 72
+You sit on the bed with your back to the door. It does not take long. The knocking comes along the lane, and stops at the office, and somebody says something through the wood, and it goes on.
+
+Then there is a sound that is not knocking.
+
+When you get there it is over. Dot is standing on her own step in her nightdress. She had opened the door for them, because nobody else would, and they had asked. She had held out her hand. She is quite all right, she says. But she cannot feel the hand, and it is blue, up as far as the elbow, and it does not get any warmer.
+
+Her mother looks at you over the top of Dot’s head. She does not say one word. She would only have to say, “You were in there.”
+
+“I’d have gone,” says Jory. “If you’d said. I’d have just gone and talked to them.”
+.turn 02 Go back up the lane
+
+.page 73
+She goes down in her good black dress with the chain of office on. She stands on the third step with her hands folded, and waits for them to come to her, and they do. All nine of them take off what they have instead of hats.
+
+“There is nobody of that name in this town,” says the Reeve. “There never was. You have been given the wrong address.”
+
+They do not seem to be able to think of an answer to that. They look at each other. Then they go away down the steps and out over the salt, slowly, like people who have been told that the shop is shut for good.
+
+She is a long time coming back up. You have heard her tell one lie in your whole life, and that was yesterday. This did not sound like one. That is what you cannot understand.
+.turn 02 Give her your arm
+
+.page 80
+He is sitting on the step of the hall with the pipe in his mask, and it is not lit. He is the one who knew Jory on the quay. He was in the next seat.
+
+“Penrose,” he says, as if you might have forgotten. He waits until Jory has stopped to look at the clock. “I said that we lost him. That’s true. She went right over, and when we had got her up again, he wasn’t there.” He turns the pipe the other way up. “There was a ship, you see. The _Patience_. She was on the rock, out past the Hollow, with seven of them up in the rigging. We could see their lamp.”
+
+You wait.
+
+“A herring boat took us off,” says Mr Penrose. “We said she’d gone down. All of us said it. It was two o’clock before you couldn’t see the lamp from here.”
+
+He looks over at Jory. “He asked me this morning if we ever got them,” says the old man. “And I said that I should think so. You won’t tell him, will you?”
+.set know_patience 1 know_turned 1
+* “No. I won’t tell him.” | 81
+* “I think he’d sooner know.” | 82 | set penrose_told 1 re_jory +1
+
+.page 81
+“It was a very bad night,” says Mr Penrose. He puts out a hand, and you help him to get up.
+
+He walks home by the back lane, so as not to go past the lifeboat house. He has gone that way for forty years. You had always supposed that it was the hill.
+.item The Patience | The wreck is on your chart, five hours to the south. Jory does not know.
+.turn 40
+
+.page 82
+So Jory is told. He listens to it all, standing very straight, with his hands behind him, dripping on the old man’s boots.
+
+“You had got a wife,” says Jory. “And there was Will’s baby. You couldn’t have gone back.” He thinks. “I’d have said the same.” He gives Mr Penrose his hand to shake, and Mr Penrose has to take the pipe out, because of what his mouth is doing.
+
+But when you go on across the square Jory is walking more slowly. “Seven,” he says. “I wonder if they’re cold.”
+.item The Patience | The wreck is on your chart, five hours to the south. Jory would like to go.
+.turn 40
+
+.plate none
+.page 37
+{By} [lean|leans] over the edge of the cistern, where it is dark, and [say|says] it, not very loudly. Loveday looks around, to see if anybody has heard. It is not a thing that people do any more. It is thought to be in poor taste.
+
+A long way down something says “Yes?”
+
+It is only an echo. But then there is another sound, like somebody running up a great many stairs in wet socks. The water comes up the wall, one stone after another. It comes up past the red line, and past the chalk line, and past the place where she wrote her name when she was six. It stops an inch from the top, and stands there, trembling.
+
+Loveday does not say anything. She turns to a clean page. She writes the date, and then she cannot think of what the column ought to be called. In the end she puts “Weather.”
+
+It is a month’s water. She gives you twenty drams. She says that she can afford it.
+.set water +20 filled_cist 1 sea_heard 1 re_reeve +1
+.turn 30 Say that it may be salt at the bottom

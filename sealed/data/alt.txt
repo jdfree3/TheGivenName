@@ -45,3 +45,12 @@ campe A fire at night. Four people sit round it. A wooden woman with a crown sta
 campf A fire at night, with five people sitting round it, and a wooden woman with a crown standing very near to it
 campg A fire at night. Five people sit round it. A wooden woman with a crown stands near it, and a man in a large hat stands with his back to it
 night5 A small fire, and one person in a dark coat putting a stick on it. A good many people are standing in the dark behind, and one of them has sat down
+ct A cart lying on its side in the open with one wheel in the air, and two large gulls sitting on the wheel. A mule stands beside it on its own rope. There are barrels, some of them broken
+ct0 The same cart, and nobody with it. Beside it there is a heap of stones with a straw hat on top
+ct1 A cart lying on its side in the open with one wheel in the air, and broken barrels
+lb A ship with her back broken over a rock, on the dry floor. One mast stands, and seven people are holding on in the ropes, one above another, the lowest a child, the highest with a lantern
+lb0 The same ship. The mast has come down, and there is nobody
+lb1 The same ship, with her mast standing and nobody in the ropes
+sow0 The same lighthouse by day. Where the lantern was there is an iron ring on three posts, with sky in it
+anchors3 Great anchors standing upright in the ground like trees, some taller than a house, and three people walking among them.
+li1 The white lighthouse in the black weed, with its light going out over the top of it both ways. A small girl with a coal scuttle is at the door

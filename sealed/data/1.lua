@@ -42,7 +42,7 @@ C.TRADE = {
 }
 C.PEOPLE = {
   coast = { fig = 20, gift = true, more = 1, name = 'Coastfolk', text = 'You are from here, or from somewhere so like it that nobody has ever asked. That is the great thing about it.', gives = 'Once a fight, throw a bad roll again. You also have one more point to place.' },
-  selk = { fig = 0, swims = true, mends = true, name = 'Selk', text = 'You were a seal, with somewhere else to be. When the water went you had your skin with you, and no use for it.', gives = 'You cross brine as if it were dry, and mend 2 a round while you stand in it.' },
+  selk = { fig = 0, swims = true, mends = true, name = 'Selk', text = 'You were a seal, once, for a very short time. Nobody has ever told you so. You have only wondered why you like the rain.', gives = 'You cross brine as if it were dry, and mend 2 a round while you stand in it.' },
   oak = { fig = 3, oak = true, name = 'Figurehead', text = 'You were carved for the front of a ship, and you woke up when it was lost. You are very patient, and easy to surprise from behind.', gives = 'Blades do 2 less, and fire does 4 more. You are mended with nails and pitch, not bandages.' },
   drowned = { fig = 20, swims = true, drowned = true, hush = true, name = 'Drowned', text = 'You are cold to touch, and you never quite dry. You do not know whose you were. Some towns shut the door at sundown.', gives = 'You cross brine, and mend 2 a round in it. The sea’s own miss you once, out of politeness.' },
   benthe = { fig = 9, deep = true, name = 'Benthe', text = 'Your people lived at the bottom, and were happy there. You are exact, and long lived, and no good in the mornings.', gives = 'Fog and dark do not hide anybody from you.' },

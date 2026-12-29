@@ -22,7 +22,7 @@ She does not cry out, or anything of that sort. She bends down, and does up the 
 
 “I had some washing out,” says the woman. She looks up at you. “I’m sorry about what I said.”
 .set tb_seen 1
-.turn ON
+.turn 03
 
 .plate town
 .page 10 kind=hub
@@ -34,7 +34,7 @@ She does not cry out, or anything of that sort. She bends down, and does up the 
 * The hall, and the queue | 11 | at 134 130
 * Number nine | 20 | at 140 70
 * The Reeve’s office | 40 | if !late | at 272 62
-* The boathouse, on the quay | 30 | if !with_intent | at 363 200
+* The boathouse, on the quay | 30 | if !with_intent&!left_cross_intent | at 363 200
 * The chandler | 24 | if !late&!tidy_came | at 363 112
 * Go home to bed | 50 | if late | at 272 62
 
@@ -50,6 +50,7 @@ She does not cry out, or anything of that sort. She bends down, and does up the 
 * See who has not joined the queue. | 12 | if !saw_third
 * Go over to Mr Ott. | 13 | if !ott_done
 * Write your name on a piece of paper, and stand in line. | 18 | if !tin_hand
+* Pick up the tin, and empty it off the quay. | 17 | if saw_third&!tin_hand | check nerve endure 13 19 | set tin_hand 1
 * Walk on. | ON
 
 .page 12
@@ -141,6 +142,10 @@ She looks down at her own hand, as if it had done that without asking her. Every
 .page 21
 .set chair_done 1
 Bram has been making a chair for Jory, ever since the day you left.
+
+?thurs_ask “I was going to ask you,” says Jory to his wife, “if Fridays would be all right.” He has been practicing it ever since the camp fire, and it comes out all in one piece.
+
+?thurs_ask “Fridays,” says Mrs Pask. She looks at him for some time. “Fridays would be lovely,” she says.
 
 It is a beautiful chair, with arms, and with holes in the seat to let the water out. He puts it down by the stove, and nobody can open the oven. He puts it down by the window, and nobody can get to the door. He turns it around. He even tries it on top of the table.
 
@@ -273,6 +278,8 @@ When you get to the top of the lane you can still see her, looking out between t
 .page 40
 ?!asked_look “Shut the door,” says the Reeve. “Sit down. No, take your boots off first. You are bringing it in with you.”
 
+?!asked_look&told_dot The windows are clean. Dot’s mother did them, the Reeve says, and would not stay for a cup of tea.
+
 ?!asked_look She has not got up. She has both of her hands flat on the parish book, as if she were afraid it might open.
 
 ?!asked_look “What does it look like,” says your mother, “when you are close to it?”
@@ -309,6 +316,14 @@ Then she goes to the window, where she can see it quite well for herself. The po
 
 .page 43
 “They still come,” says the Reeve. “The Callers. The three of them. They come up the steps at breakfast, and they ask for you, and I say that you are out.” She has her back to you. She does not ask if you have found out who the message is for.
+
+?caller_home “One of them told me that somebody would be out of their mind with worry,” you say. “At home. About whoever it is.”
+
+?caller_home “Yes,” says your mother, to the window. “I expect that somebody is.”
+
+?asked_reeve_out “There was one by itself,” says the Reeve. “At night. It did not ask for you. Somebody had told it to ask whoever it was that wrote the name down.” She straightens the pen. “I said that I would have to look it up.”
+
+?reeve_sent “You told them that there never was anybody of that name,” you say. She does not answer that at all.
 
 “Have you met anybody of your own age?” says the Reeve.
 
@@ -361,6 +376,8 @@ He comes up the stairs one at a time, holding on to the banister, and he stops a
 
 The skin is about as long as he is. He gets down, on one knee and then the other, and he puts out his hand, and lays it on the gray fur, just at the neck.
 
+?dream_rug He looks at the window, with the sun coming in, and then at the floor. “It was here,” says Ruan. “The landing, and then the window. I’ve been coming up these stairs since the summer.”
+
 “It’s warm,” says Ruan.
 
 He does not pick it up.
@@ -389,10 +406,75 @@ You had not known that it could be as short as that. She makes him a cup of tea.
 .page 50
 Your bed has been made up, and the corner is turned down.
 
+?letter_read&!again_home She stands in the door for some time. “I suppose that Mrs Grice read it out,” says your mother. You say that she did. “Yes,” she says. “She would.” And she puts out the light on the stairs.
+
 ?!again_home Somebody has put a lamp beside it, with a new wick in it. In all your life you have never been allowed to have a lamp beside the bed, because of the curtains.
 
 ?again_home Somebody has filled the lamp.
 
-Through the wall you can hear a pen. It writes four or five words, and then it stops, and then you hear a sheet of paper being crumpled up. That goes on until long after midnight. In the morning there is nothing in the wastepaper basket at all. But the stove is warm, and it smells of burned paper. You do not know what it was that she could not write to you.
+Through the wall you can hear a pen. It writes four or five words, and then it stops, and then you hear a sheet of paper being crumpled up. That goes on until long after midnight. In the morning there is nothing in the wastepaper basket at all.
+
+?asked_her There is one scrap in the grate that did not burn. “You asked me once if there was something,” it says, and there the paper stops.
+
+But the stove is warm, and it smells of burned paper. You do not know what it was that she could not write to you.
 .set sleep 1 water +4 again_home 1
 .turn ON Get up
+
+# what has become of the town since
+
+.plate none
+.page 03
+She does not go away. She walks up the lane next to you, and tells you what has been happening. Nobody in Tolcarrow has told you anything in all your life before without being asked.
+
+?town_glad The Callers went off with you like lambs that morning, and they have only come back in threes. People remember that. “You went out in your nightshirt,” says Dot’s mother. “I saw you, through the letter box.”
+
+?dot_cold Dot’s hand has never got warm. She has it inside her coat, against her stomach. Her mother does not say when it happened, and she does not say who was indoors at the time. She only looks up at the window of the office as you go by.
+
+?bess_home The water cart got in. There was a woman on it with a leg like a bolster, and thirty drams, and she would not get down until Loveday had signed for them. She told everybody who had got her out.
+
+?bess_dead The water cart never came. They have been on two drams each since the middle of the month.
+
+?bess_lost The water cart never came. They have been on two drams each since the middle of the month.
+
+?robbed_bess The water cart was robbed. Somebody took twenty drams, and left the woman lying under it. The whole of Tolcarrow has been on two drams each since then. “Who’d do a thing like that?” says Dot’s mother. Jory has begun to walk faster.
+
+.turn 04 Go on
+
+.page 04
+You have come as far as the pump.
+
+?filled_cist There is still water in the cistern. Loveday goes and looks at it twice a day. She has written you down, in the column for the weather.
+
+?told_red Loveday’s sum is still on the door of the hall. They had a meeting about it, and nobody shouted. They have put the lids on the wash tubs, and turned off the fountain, and pushed the red day back by a month.
+
+?kept_red Loveday still has not told anybody about her sum. She looks as if she had not slept since you left.
+
+?told_clock Jory has stopped in front of the town clock. It says twenty to four. “It went for a whole year,” Jory tells Dot. He is as proud of it as if he had mended it.
+
+?crew_town There are seven of the drowned staying at number nine. They sing. Bram has had to put up a shelf.
+.set home_news 1
+.turn ON Thank her
+
+.page 17
+You put both arms around the tin and pick it up. It is heavier than you would think that paper could be.
+
+Nobody stops you. They could. There are three hundred people in that square. You walk across it, and down the lane, and along the quay to the end, and you can hear them all coming after you, not very near. You take off the lid.
+
+There is always a wind, at the end of the quay. The first one goes up, and turns over, and shows you that it is somebody you know. Then they all go. They go out over the harbor floor like a flock of something. It takes a long time, and nobody runs after them.
+
+When you turn around your mother is standing at the front of the crowd. She has a broom. She walks past you, to the end, and she sweeps the last few off the edge.
+
+“There,” says the Reeve. “Now that will have to be done again.” She has never in her life sounded so pleased with anybody.
+.set tin_spilt 1 re_reeve +3 re_hedra +1
+.turn ON Give her the lid
+
+.page 19
+You put both arms around the tin and pick it up. It is heavier than you would think that paper could be.
+
+You get as far as the third step. Then there is a hand on your arm, and another. They do not hurt you. It is Mr Penrose, and the baker, and the woman from the wool shop. They take hold of you as you would take hold of somebody who had got out of bed in a fever.
+
+“If it’s empty,” says the woman from the wool shop, “then what have we got to give it?” She is crying. “It’s got to be somebody. If it’s in the tin then it’s only somebody. It’s not anybody yet.”
+
+They put it back on the table. The queue sorts itself out again, and everybody remembers exactly where they were.
+.set tin_held 1 re_reeve +1
+.turn 11

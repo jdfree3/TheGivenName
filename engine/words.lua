@@ -70,6 +70,7 @@ function W.all(key) return W.bank and W.bank[key] or {} end
 local PLAIN = {
   spared = 'Not this round. {A} [are|is] not touched.',
   lit = '{A} [go|goes] down, and the light is still on, so {A} [get|gets] up again.',
+  stood = '{B} gets in the way of it. {A} [are|is] still up.',
   under = '{A} [go|goes] under.',
   rose = '{A} [get|gets] up.',
   burned = 'Fire: {n} harm to {A}.',

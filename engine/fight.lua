@@ -204,6 +204,9 @@ function F.hurt(S, t, n, from, sort)
   if t.side == 1 then
     let_go(S, t); freed(S, t)
     if t.light then t.light = nil; t.hp = 1; note(S, 'lit', t); return n end
+    if t.friend and not S.stood then             -- once a fight, somebody who thinks a good deal of you gets in the way
+      for _i, u in ipairs(S.units) do if u.kind == t.friend and up(u) and not u.held and u.hp > 1 then S.stood = true; t.hp = 1; u.hp = max(1, u.hp - 3); note(S, 'stood', t, u); return n end end
+    end
     t.under = 3
     t.fell = (t.fell or 0) + 1
     S.fell = (S.fell or 0) + 1
@@ -1129,7 +1132,7 @@ function F.new(def, depth, seed, party)
     S.units[i] = { id = i, kind = q[1], side = k.side or 0, c = q[2], r = q[3], hp = life, max = life, acts = 0, breath = k.breath, swell = k.side == 1 and 0 or nil }
     if k.gift or (k.side == 1 and S.depth == 1) then S.gift[i] = true end
     local p = party and party[q[1]]
-    if p then local u = S.units[i]; u.hp, u.max, u.breath = p.hp, p.max, p.breath; u.light = k.lit end
+    if p then local u = S.units[i]; u.hp, u.max, u.breath = p.hp, p.max, p.breath; u.light = k.lit; u.friend = p.friend end
     end
   end
   for k, l in pairs(def.ground or {}) do for i = 1, #l, 2 do S.ground[key(l[i], l[i + 1])] = { k = k } end end

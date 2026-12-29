@@ -63,21 +63,26 @@ With `trip.lua` a scene can do more:
 * The barrel | 09 | if !barrel_done | at 388 242          the number is put on the picture as well
 * Carry him. | 04 | check brawn haul 15 05 | help tam.rope    attribute, knack, number, page for failing.
                                What is added is worked out on the day. help: people, things, or flags
+* Pick it up. | 42 | by fist    only for somebody who can: a trade (you, or one of your people), a people (you), somebody by name, a thing
+                               you have, or a flag. `by bess_hat Her hat` gives the words in front of it when they are not the name
+                               On the pages after it: {by} {By} {bys} {Bys} {he} {He} {him} {himself} {his} {His}, and [take|takes] for you or them
+.since flag | Because ...      a small line over the paragraphs that are there because of it. `since.txt` in the data does it for every scene but the flag's own
+.set re_hedra +1               what she thinks of you, from minus 5 to 5. The page it leads to says so at its foot. `apart_hedra 1`: she will not fight beside you
 .set water +4 hour +1 own_rope 1 note_pell 1 life_tam -4    not flags, but the real thing. `till 17` waits for an hour that has not come yet. See trip.lua
 ```
 
 Ways on that are not pages: `ON` (whatever is due next, or the place itself), `chart`, `camp`, `ask:who`, `say:where`,
 `shop:whose`, `fight:which`. Conditions can use `water>7`, `hour>17`, `late`, `flooded`, `poorly`, `own_rope`, `at_gate`,
-`been_wreck`, `with_who` and `heard_name`. `again` is true when the page was open before since the last walk or sleep, so that a place
+`been_wreck`, `with_who`, `heard_name`, `can_fist` (somebody can), `trusts_who` and `cross_who` (3 and minus 3), and `apart_who`. `again` is true when the page was open before since the last walk or sleep, so that a place
 need not say the same words each time you come back to it. After a line with a condition there has to be an empty line, or the checker refuses the page. The letter after a page's code only asks for a cut initial: which one it is comes from the first words that are shown. A page may have several `.set` lines, and all of them count. `.covered` says that the conditions on a page's choices leave nobody out.
 
 An app gives `T.D`: places, legs, goods, shops, fights and lessons, as in `apps/lab/app/src/day.lua`. It may also give `first` (who is there at
 the start; the rest come with `.set join_who 1`), `make(S)` (builds the people from the save and the level), `cycle` (days come round), `parched`
 (life lost for each hour without water; `T.dearth` works out what a walk would cost, and `T.parch` takes it as the page of `D.dry` comes up, never before), `way(S, page)` (the hour a page is about, when that is not the hour the day has got to, and a
-number to add to the day), and functions for `road`, `camp` and `night`. A place may have `when` (a condition for being on the chart)
+number to add to the day), and functions for `road`, `camp` and `night`. A place may have `when` (a condition for being on the chart), its `first` may be a function of the save, for a place that does not wait for you,
 and `roof` (no camp there), and its `hub` may be a function of the save, for a place that is no longer what it was. `left(S)` gives the word for `{left}`.
 Four fight. When more than that are walking, `T.S.four` says which three come with you, and the screen `fire` in `land.lua` asks before every fight.
-`T.D.stays` says what each of them does if they stay, and what they say either way. `heads(S)` says how many drink, when that is not everybody.
+`T.D.stays` says what each of them does if they stay, and what they say either way. `heads(S)` says how many drink, when that is not everybody, and `never_drinks` who is never thirsty besides the drowned.
 A fight with `small = true` has room for fewer: its own list says who stands in it, and nobody is asked. `guests` are people who are in that fight and in no other. What people know is in
 `asks.txt` (who, words, what it sets, text), and the journal is in `journal.txt`. The first line that fits is the answer, so a line with a
 condition goes above those without one. The packer splits the list into three files by who is asked.
@@ -87,6 +92,8 @@ condition goes above those without one. The packer splits the list into three fi
 the one that made it due. An app that wants them gives `T.D.grows` (trades, attributes, base). `T.D.fire()` says from when on every place has a
 Fire button, `T.D.knows(k)` answers a condition that no page sets, and `T.D.count(n)` writes a number out. A line `-- also wanted: a b c` in
 the data names pictures that only code asks for.
+
+What companions think of you is in `trip.lua`, under regard: `T.regard`, `T.TRUST` (3), `T.apart`, `T.friend` (whoever gets in the way of a blow, once a fight: `S.stood` in `fight.lua`), and `T.thinks`, which puts it into words. `B.page` keeps three answers with `by` at the most, yours first. `python3 tools/choices.py` finds pages where the answers come to the same thing, `show CODE` says why, and `sealed/data/free.txt` names those that may.
 
 A picture that was on the page before gives way to the words when there is not room for both, so a scene shows its plate once and then reads
 as text. `B.hook.plate` can swap a plate for one that is still true.

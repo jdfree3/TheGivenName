@@ -1,0 +1,2 @@
+# choices that tools/choices.py lets be, and why
+ED21 what is said to him here is carried down the stair: saw_received and told_landing are asked about in the next act

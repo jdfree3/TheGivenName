@@ -17,7 +17,7 @@ function D.way(S, at)
   elseif a == 'NI' then
     if n == 1 or n == 4 or n == 5 then return 22, -1 elseif n ~= 2 and n ~= 9 and n ~= 12 then return 2 end
   elseif a == 'RB' then
-    if n >= 41 and n <= 48 then return math.max(S.hour, 22) elseif n >= 49 and n <= 59 then return 3, 1 end
+    if n >= 41 and n <= 48 then return math.max(S.hour, 22) elseif n >= 49 and n <= 59 or n >= 75 and n <= 79 then return 3, 1 end
   end
 end
 -- the look of pages that do not go by the hour: d by day, n after dark. A whole scene, or a page of one
@@ -48,15 +48,20 @@ function D.born() if B.value('button') ~= 0 then T.give('hornbutton') end end
 ------------------------------------------------------------------ the chart
 D.chart, D.chart_wet, D.chart_title = 'chart', 'chart', 'The Shelf'
 D.chart_text = 'Tap a place to see how far it is, and what it costs to walk there.'
-D.order = { 'town', 'hollow', 'sow', 'anchors', 'ribs' }
+D.order = { 'town', 'hollow', 'cart', 'patience', 'sow', 'anchors', 'ribs' }
 D.places = {
   town = { name = 'Tolcarrow', pic = 'town', x = 66, y = 196, side = 'right', roof = true, first = 'TO01', hub = 'TO02', text = 'Nine hundred people and a tin. You could go home.', here = 'You are in Tolcarrow, where you have always been.' },
   hollow = { name = 'The Hollow', pic = 'hollow', x = 134, y = 284, side = 'right', when = 'know_hollow', first = 'HO01', hub = 'HO20', text = 'Where everything washed to that ever went off the end of the quay.', here = 'You are at the Hollow. You can hear it.' },
-  sow = { name = 'Farther Sow', pic = 'sow', x = 216, y = 164, side = 'right', first = 'FS01', hub = 'FS40', text = 'A lighthouse on a rock. Hedra says there is somebody still up there.', here = 'You are at Farther Sow.' },
-  anchors = { name = 'The Anchors', pic = 'anchors', x = 288, y = 226, side = 'right', when = 'sow_done', first = 'AN01', hub = 'AN03', text = 'Three hundred of them, and a chain to each. It is slow going.', here = 'You are in among the anchors.' },
+  -- two that do not wait: which page they begin with depends on the day
+  cart = { name = 'The water cart', pic = 'ct', x = 150, y = 132, side = 'right', when = 'know_cart&!know_line', first = function(S) return S.day < 3 and 'CT01' or 'CT20' end, hub = 'CT30', text = 'It is two days late, and it comes this way. Loveday would like to know.', here = 'You are at the cart.' },
+  patience = { name = 'The Patience', pic = 'lb', x = 236, y = 326, side = 'right', when = 'know_patience&!know_line', first = function(S) return S.day < 5 and 'LB01' or 'LB30' end, hub = 'LB40', text = 'The wreck that the lifeboat was going out to, on the night that Jory was lost.', here = 'You are at the wreck of the Patience.' },
+  sow = { name = 'Farther Sow', pic = 'sow', x = 216, y = 164, side = 'right', first = function(S) return B.value('sow_missed') ~= 0 and 'FS40' or S.day < 3 and 'FS01' or 'FS50' end, hub = 'FS40', text = function() return T.with('merrin') and 'A lighthouse on a rock. Merrin kept the light there for eleven years.' or 'A lighthouse on a rock. Hedra says there is somebody still up there.' end, here = 'You are at Farther Sow.' },
+  anchors = { name = 'The Anchors', pic = 'anchors', x = 288, y = 226, side = 'right', first = 'AN01', hub = 'AN03', text = 'Three hundred of them, and a chain to each. It is slow going.', here = 'You are in among the anchors.' },
   ribs = { name = 'The Ribs', pic = 'ribs', x = 352, y = 118, side = 'right', roof = true, first = 'RB01', hub = 'RB10', text = 'A market town with a gate, a toll, and a book with everybody in it.', here = 'You are at the Ribs.' },
 }
-D.legs = { ['town hollow'] = 2, ['town sow'] = 4, ['hollow sow'] = 3, ['sow anchors'] = 4, ['anchors ribs'] = 4, ['hollow anchors'] = 7, ['town anchors'] = 8, ['sow ribs'] = 14, ['hollow ribs'] = 16, ['town ribs'] = 18 }
+D.legs = { ['town hollow'] = 2, ['town sow'] = 4, ['hollow sow'] = 3, ['sow anchors'] = 4, ['anchors ribs'] = 4, ['hollow anchors'] = 7, ['town anchors'] = 8, ['sow ribs'] = 14, ['hollow ribs'] = 16, ['town ribs'] = 18,
+  ['town cart'] = 2, ['hollow cart'] = 3, ['cart sow'] = 3, ['cart anchors'] = 6, ['cart ribs'] = 16, ['cart patience'] = 5,
+  ['town patience'] = 5, ['hollow patience'] = 4, ['sow patience'] = 6, ['anchors patience'] = 4, ['patience ribs'] = 6 }
 function D.dry(S)                              -- not the same page every time
   S.dried = (S.dried or 0) + 1
   local page = S.dried < 2 and 'RD40' or S.dried < 3 and 'RD42' or 'RD43'
@@ -67,6 +72,7 @@ end
 local function once(k) if B.value(k) == 0 then B.S.flags[k] = 1; return true end return false end
 function D.road(S, from, to)
   if B.value('jory_mask') == 0 then B.S.flags.rd_first = 1; return 'RD08' end
+  if not T.with('merrin') and to ~= 'town' and to ~= 'sow' and (to == 'ribs' or S.day > 2) then return 'FS70' end      -- you have gone past her, and she has come after you
   if once('rd_first') then return 'RD01' end
   if S.hour >= 17 and once('rd_dusk') then return 'RD30' end
   if not S.short and S.water > 0 and S.water < 2 * T.heads() and once('rd_drip') then return 'RD41' end      -- nearly dry. When it is quite dry D.dry says so first
@@ -144,6 +150,11 @@ G.hornbutton = { name = 'A horn button', low = 'the horn button', kind = 'For th
   text = { 'You pulled it off your mother’s good coat when you were ten, or a little before. You have never told her.', 'It does nothing. Keep it.' } }
 G.egg = { name = 'An egg', low = 'the egg', kind = 'In your hat', price = 2, facts = { 'Brown' }, text = { 'It is still warm. That may be you.', 'You keep on forgetting that it is there.' } }
 G.ring_pask = { name = 'Mrs Pask’s ring', low = 'the ring', kind = 'Not yours', price = 0, facts = { 'Thrown hard' }, text = { '“J. to T. I will be late.” It is done on the inside, with a nail.', 'She said she did not want it back.' } }
+G.letter = { name = 'Your mother’s letter', low = 'the letter', kind = 'Not yours', price = 0, facts = { 'Sealed' }, text = { 'It is for the woman at the gate of the Ribs. It has been sealed with the parish seal, which has a fish on it.', 'She said that it says you are expected.' } }
+G.bun = { name = 'Half a bun', low = 'the bun', kind = 'Food', price = 0, facts = { 'Three currants' }, text = { 'It was Dot’s. A Caller would not take it.', 'It is getting harder. It would still be kind of you to offer it to somebody.' } }
+G.lastrain = { name = 'The last of the rain', low = 'the last of the rain', kind = 'Tied shut', price = 0, facts = { 'Eight drams' }, text = { 'It is the last rain that ever fell on Tolcarrow, in a jar, in a sock.', 'It is not for drinking. It is only that you could.' } }
+G.hedra_ring = { name = 'Hedra’s ring', low = 'Hedra’s ring', kind = 'Not yours', price = 0, facts = { 'Nine days' }, text = { '“Dropped,” said the label. “From a height. On purpose.”', 'She does not know that you have it.' } }
+G.fish = { name = 'A fish', low = 'the fish', kind = 'In a cup', price = 0, facts = { 'It goes around' }, text = { 'It is as long as a fingernail. As far as anybody knows there is not another in the world.', 'Jory is carrying it. His hands are cold in any case.' } }
 G.bandage = { name = 'A bandage', kind = 'For the bag', price = 3, bag = 'bandage', facts = { '{bandage} life' }, text = { 'A sheet, once. It has somebody’s initials on it.', '{bandage} life back in a fight, or 9 out of one, and it closes a wound. No use to anybody made of oak.' } }
 G.pitch = { name = 'Nails and pitch', kind = 'For the bag', price = 3, bag = 'pitch', facts = { '{pitch} life' }, text = { 'For boats, and for people who used to be the front of one.', '{pitch} life back in a fight, or 12 out of one, for anybody made of oak.' } }
 G.oil = { name = 'A flask of oil', kind = 'For the bag', price = 3, bag = 'oil', facts = { 'Reach 3' }, text = { 'Throw it, and five squares are slippery. Put a light to it, and five squares are on fire.' } }
@@ -154,10 +165,20 @@ D.bagged = { bandage = { 'one bandage', '% bandages' }, pitch = { 'nails and pit
 -- a picture that is no longer true
 B.hook.plate = function(p)
   if p == 'hollow' and B.S and (B.S.flags.killed_ho or 0) ~= 0 then return 'hollow0' end
+  local f = B.S and B.S.flags or {}
+  if p == 'anchors' and T.S and not T.with('merrin') then return 'anchors3' end
+  if p == 'lantern' and (f.glass_gone or 0) ~= 0 then return '' end      -- there is no beam without the glass
+  if p == 'sow' and ((f.glass_gone or 0) ~= 0 or B.S and B.S.at == 'FS50') then return 'sow0' end
+  if p == 'ct' and (f.bess_out or f.bess_dead) then return f.bess_dead and 'ct0' or 'ct1' end      -- the cart and the wreck, as you left them
+  if p == 'ct' and T.S and T.S.day > 2 and not f.robbed_bess then return 'ct0' end
+  if p == 'lb' and (f.patience_down or f.patience_missed or T.S and T.S.day > 4 and not f.patience_done and not f.patience_left) then return 'lb0' end
+  if p == 'lb' and f.patience_done then return 'lb1' end
   if T.S and T.with('merrin') then             -- as many people in the picture as there are on the road
     if p == 'road3' then return 'road4' elseif p == 'pillar' then return 'pillar4' end
   end
 end
+D.they = { hedra = 'she', jory = 'he', merrin = 'she', ruan = 'he', tull = 'he', intent = 'she' }
+D.known = { reeve = 'The Reeve', pask = 'Mrs Pask', ott = 'Mrs Ott', tull = 'Captain Tull' }      -- whoever does not walk with you, or not yet
 D.who = { bailiff = 'The Bailiff' }             -- people who can be asked, and have no mask to show
 D.shops = {
   tidy = { title = 'Tidy and Son', goods = { 'bandage', 'pitch', 'oil', 'salt', 'rope', 'cork', 'knife', 'gaff' },
@@ -207,14 +228,14 @@ function D.count(n)
   return TENS[n // 10] .. (n % 10 > 0 and ' ' .. T.WORD[n % 10] or '')
 end
 function D.journal(S) return 'Kept by you, in pencil. ' .. D.aim(S) .. (S.seen.town and ' It is ' or '') .. (not S.seen.town and '' or S.day == 1 and 'forty' or tostring(41 - S.day)) .. (S.seen.town and ' days to the longest night.' or '') end
-D.within = { town = 'in Tolcarrow', hollow = 'at the Hollow', sow = 'at Farther Sow', anchors = 'at the Anchors', ribs = 'at the Ribs' }
+D.within = { town = 'in Tolcarrow', hollow = 'at the Hollow', cart = 'at the water cart', patience = 'at the wreck of the Patience', sow = 'at Farther Sow', anchors = 'at the Anchors', ribs = 'at the Ribs' }
 local ON_THE_WAY = { RD = true, R2 = true, LA = true }          -- the walk has begun, and S.at is where it leads
 function D.recap(S)
   local o, p = {}, B.page()
   local with = {}
   for i = 2, #D.party do with[#with + 1] = T.name(D.party[i]) end
   local s = 'It is ' .. T.clock() .. ' on day ' .. T.number(select(2, T.now())) .. ', and you are ' .. (p.kind == 'camp' and 'camped ' or '') .. ((ON_THE_WAY[B.S.at:sub(1, 2)] or B.S.at == 'CB70' or B.S.at == 'CB71') and 'on the road to ' .. D.places[S.at].name:gsub('^The ', 'the ') or D.within[S.at]) .. ' with ' .. (#with > 1 and table.concat(with, ', ', 1, #with - 1) .. ' and ' or '') .. with[#with] .. '.'
-  if p.who then s = s .. ' You were talking to ' .. p.who .. '.' end
+  if p.who then s = s .. ' You were talking to ' .. p.who:gsub('^The ', 'the ') .. '.' end
   o[1] = s
   o[2] = T.cap(D.aim(S))
   o[3] = (S.water == 0 and 'You have no water, and walking without any costs each of you life.' or 'You have ' .. T.number(S.water) .. (S.water == 1 and ' dram' or ' drams') .. ' of water.') .. (T.late() and not D.places[S.at].roof and ' It is dark enough to sleep, once you have camped.' or '')

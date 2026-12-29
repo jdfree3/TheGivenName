@@ -259,7 +259,7 @@ local function draw_roll(gg)
       S.rolls = (S.rolls or 0) + 1; if win then S.wins = (S.wins or 0) + 1 end
       local n = X.n
       read()
-      B.choose({ go = win and c.go or ck.fail, sets = c.sets }, n .. (win and 'a' or 'b'))
+      B.choose({ go = win and c.go or ck.fail, sets = c.sets, key = c.key }, n .. (win and 'a' or 'b'))
     end, #list == 0, 1.2 }
     U.buttons(f, list, FOOT)
   else
@@ -312,9 +312,9 @@ local function parched(h, w)
   local dry, life = T.dearth(h, w)
   local s = (S.water == 0 and 'You have no water. ' or 'You have only ' .. drops(S.water) .. '. ')
     .. (S.water == 0 and 'The whole walk' or dry >= h and 'Nearly the whole walk' or 'The last ' .. (dry == 1 and 'hour' or T.number(dry) .. ' hours'))
-    .. ' would be dry, and each of you would lose ' .. T.number(life) .. ' life.'
+    .. ' would be dry, and ' .. T.but() .. ' would lose ' .. T.number(life) .. ' life.'
   local low = {}
-  for _i, n in ipairs(party) do if S.hp[n] - life <= 1 then low[#low + 1] = T.name(n) end end
+  for _i, n in ipairs(party) do if T.thirsts(n) and S.hp[n] - life <= 1 then low[#low + 1] = T.name(n) end end
   if #low == 0 then return s end
   return s .. (#low == #party and ' It would leave nobody with more than one.' or #low == 1 and ' ' .. low[1] .. ' would have one left.' or ' ' .. table.concat(low, ', ', 1, #low - 1) .. ' and ' .. low[#low] .. ' would have one left each.')
 end
@@ -357,7 +357,7 @@ local function draw_chart(gg)
     local h, w = T.leg(S.at, on)
     local ok, why = T.can_walk(on)
     note = ok and T.cap(T.number(h)) .. (h == 1 and ' hour, ' or ' hours, ') .. drops(w) or why
-    text = p.text
+    text = T.page(p.text)                       -- it may depend on what has happened there
     if ok and S.water < w then text = parched(h, w) end
     if ok and S.day == 1 and T.tide() and D.places[on].low and T.tide() - (S.hour + h) == 1 then text = 'You would have an hour there before the sluice is opened.' end
     U.buttons(b, { { 'Not yet', function() X.on = nil end }, { ok and (S.water < w and 'Go thirsty' or 'Walk there') or why, function()
@@ -487,7 +487,9 @@ local function draw_who(gg)
     U.hit(0, y, W, 83, function() aside('swap', { n = n, slot = s }) end)
     y = y + 83
   end
-  local l = U.wrap(F.says(k), U.w, SM)
+  local l = {}
+  for _i, t in ipairs(U.wrap(F.says(k), U.w, SM)) do l[#l + 1] = t end
+  if n ~= 'you' and T.D.they then for _i, t in ipairs(U.wrap(T.thinks(n), U.w, SM)) do l[#l + 1] = t end end
   for i, t in ipairs(l) do if y + 8 + i * 26 < U.low + 4 then local yy = y + 8 + (i - 1) * 26; late[#late + 1] = function() U.line(gg, U.l, yy, t, SM) end end end
   local at = 1
   for i, m in ipairs(T.D.party) do if m == n then at = i end end
@@ -635,24 +637,25 @@ local function draw_fire(gg)
   local h = min(86, (U.low - 6 - y0) // (#D.party - 1))
   for i = 2, #D.party do
     local n = D.party[i]
-    local y, on = y0 + (i - 2) * h, T.comes(n)
+    local y, on, off = y0 + (i - 2) * h, T.comes(n), T.apart(n)
     b:frame(U.l, y, U.w, h - 6, on and 4 or 1, on and 4 or 1)
     Lk.small(b, n, U.l + 6, y - 2)
     b:write(26, U.l + 92, y + 32, T.name(n))
     U.hit(0, y, W, h, function()
       local s = D.stays[n]
+      if off then local t = T.name(n) .. ' does not look up.'; if X.said == t then return false end X.said, X.sits = t, nil return end
       if on then if X.said == s.comes then return false end X.said, X.sits = s.comes, nil return end
-      local off = T.choose(n)
-      X.said, X.sits = s.comes, D.stays[off].stays
+      local sits = T.choose(n)
+      X.said, X.sits = s.comes, sits and D.stays[sits].stays or nil
     end)
     late[#late + 1] = function()
-      U.right(gg, U.r - 10, y + 12, on and 'Comes' or 'Stays', SM)
-      U.line(gg, U.l + 92, y + 44, on and life_words(n) or D.stays[n].text, SM)
+      U.right(gg, U.r - 10, y + 12, on and 'Comes' or off and 'Will not come' or 'Stays', SM)
+      U.line(gg, U.l + 92, y + 44, on and life_words(n) or off and 'Not until you have put it right' or D.stays[n].text, SM)
     end
   end
   U.buttons(b, { { 'Think again', go_back }, { 'Go', function() L.fight(X.id, true) end, true, 1.4 } }, FOOT)
   b:draw(gg)
-  local s = X.said and X.said .. (X.sits and ' ' .. X.sits or '') or 'The rest look after the camp, and that helps too. Tap somebody who stays, and they come. Whoever has been up longest sits down.'
+  local s = X.said and X.said .. (X.sits and ' ' .. X.sits or '') or 'Whoever stays behind helps as well. Tap somebody who stays, and they come. Whoever has been up longest sits down.'
   U.para(gg, U.l, U.y + 6, U.w, s, SM)
   for _i, f in ipairs(late) do f() end
 end
@@ -796,7 +799,7 @@ end
 -- the page that makes a second sitting possible: what o'clock, where, what for, what last, what next
 local function draw_recap(gg)
   local S, D = T.S, T.D
-  U.head(gg, 'Where you were', D.cycle and 'Day ' .. T.number(S.day) or T.cap(T.clock()), nil)
+  U.head(gg, 'Where you were', D.cycle and 'Day ' .. T.number((select(2, T.now()))) or T.cap(T.clock()), nil)
   local pic = D.places[S.at].pic
   local b = U.sheet(TOP + 300, TOP + 300)
   U.buttons(b, X.here and { { 'Back', go_back } } or { { 'Journal', function() aside('journal') end }, { 'Go on', function() L.resume() end, true, 1.6 } }, FOOT)

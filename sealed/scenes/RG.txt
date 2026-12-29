@@ -1,0 +1,333 @@
+# What they think of you, when it comes to that (sealed/07.md). The camp asks for these by itself: D.camp and D.night in sealed/data
+.scene RG Camp
+
+.face hedra Hedra Cobb
+.page 11
+Hedra has put her blanket down on the other side of the fire, a good way off. She has not unlaced her boots.
+
+“I’m going to say this once,” says Hedra. “I said I could do with somebody sensible. I’ve been out here with sensible people and I’ve been out here with the other sort, and I’ve buried both. I don’t mind that you’re young. I mind that you do a thing, and then you don’t look at it afterward.”
+
+She waits. She has got her hat on, so she could be going somewhere.
+.set out_hedra 1
+* “You’re right. I didn’t look.” | 12 | check voice persuade 11 13
+* “I’d do it again.” | 13
+
+.page 12
+She thinks about whether you mean it. It takes her as long as it takes to fill a pipe.
+
+“No,” says Hedra. “Well. I’ve done worse.” She does not tell you what. She holds up four fingers, and then a few more, and then she runs out of hand.
+
+She gets up and drags her blanket back around the fire, and drops it next to yours. “You snore,” says Hedra. “I’d got used to it.”
+.set re_hedra +3
+.turn camp Put a stick on
+
+.page 13
+“That’s what I thought,” says Hedra.
+
+She will come as far as you are going, she says, because she said that she would, and because somebody has to look after Jory. But she will not stand next to you when it comes to a fight. You will have to find somebody else to look the other way for.
+
+She turns over. You can see her back, and the harpoon, and they are both quite straight.
+.set apart_hedra 1
+.item Hedra | Walks apart from you. She will not fight at your side until you have put it right.
+.turn camp Let her sleep
+
+.page 14
+Hedra is sitting by herself, mending a line that has nothing the matter with it.
+
+“If you’ve come to talk about it,” says Hedra, “you’ve got the wrong person. I’m no good at it.” She bites off the thread. “I’ve got the middle watch. It’s cold, and nothing happens, and you have to stand up for the whole of it. I’m sixty one.”
+* Take the watch for her. | 15 | set life_you -4
+* Leave her to it. | camp
+
+.page 15
+It is cold, and nothing happens, and you stand up for the whole of it.
+
+When it gets light she comes and looks at you. She looks at your hands, and at the way that you are standing, and she looks at the ground, to see if you have walked about or only leaned.
+
+“You walked,” says Hedra. She puts her hat on your head. It comes down over your ears. “Go and lie down, before you fall on somebody.”
+.set apart_hedra 0 re_hedra +4
+.item Hedra | Will fight at your side again.
+.turn camp Lie down
+
+.face jory Jory Pask
+.page 21
+“I’m not cross,” says Jory. “I’m no good at it. I tried it on the road, and I just got wetter.”
+
+He is sitting a long way from the fire, for once, where nobody will have to look at him. He is wringing out one sleeve and then the other, and there is no point in it.
+
+“It’s only that I thought you’d be somebody who would stop,” says Jory. “When it was somebody who couldn’t. I told Mrs Pask that you were.” He looks up. “I could tell her something else, I suppose.”
+.set out_jory 1
+* “I should have stopped. I’m sorry.” | 22 | check voice persuade 10 23
+* “We can’t stop for everybody, Jory.” | 23
+
+.page 22
+“You needn’t be sorry to me,” says Jory. But he has got up already, and he is so pleased that he has walked through the edge of the fire. It goes out, on that side.
+
+“It’s because of the lifeboat,” he says. “You get so that you can’t go by. It’s a sort of an itch.” He helps you to light it again. He is no use at all. All of the matches are wet.
+.set re_jory +3
+.turn camp Give him the dry end
+
+.page 23
+“No,” says Jory. “I know. I do see that.”
+
+He says it very kindly, and that is the worst of it. He will go on in front, he thinks, if it is all the same to you, or a bit behind. He will still tell you if he hears anything. But when it comes to the bell, he has got to be able to ring it for somebody that he would come home to.
+
+He has left you a dry place by the fire. It is the only one there was.
+.set apart_jory 1
+.item Jory | Walks apart from you. He will not fight at your side until you have put it right.
+.turn camp Sit down in it
+
+.page 24
+Jory is a good way out from the camp, in the dark. He is standing quite still, with his hand behind his ear.
+
+“There’s somebody out there who’s lost,” says Jory. “It’s only one. It’s been going around in a ring since supper.” He looks at your boots. They are beside the fire, and they are nearly dry. “I was going to go,” he says. “It’s a mile or two. You needn’t.”
+* Put your boots on. | 25 | set hour +1 life_you -2
+* “Mind how you go.” | camp
+
+.page 25
+It takes most of an hour. It is one of the old ones, who have worn too thin to see. You would have walked right through it, if Jory had not put his arm out. It has been walking around the same stone for so long that it has made a path.
+
+You tell it the way. You do not know the way, but Jory tells you, and you say it, because he thinks that it will sound better from somebody warm. It thanks you. Its feet go off, and they do not go in a ring.
+
+“There,” says Jory, all the way home. “There.” He does not walk in front of you, and he does not walk behind.
+.set apart_jory 0 re_jory +4
+.item Jory | Will fight at your side again.
+.turn camp Dry your feet
+
+.face merrindown Merrin Lisk
+.page 31
+Merrin has tidied the whole camp. She has tidied your bag, and folded everything in it, and put it on the far side of the fire from hers.
+
+“I don’t know how you’re supposed to do this,” says Merrin. “I only ever had my father to be angry with, and he wasn’t there.” She has both hands tight around the lamp. “I came down off that rock because I thought that you told people the truth. It’s the only thing I asked. If I’d wanted somebody to be nice to me I could have had a cat.”
+.set out_merrin 1
+* Tell her the whole of it, with nothing left out. | 32 | check voice persuade 11 33
+* “I was trying to spare you.” | 33
+
+.page 32
+You tell her. It is not a very good story, and you do not come out of it very well. You had been going to leave out one part, and then you do not leave it out.
+
+Merrin listens as if she were going to have to write it down.
+
+“That’s a good deal worse than I thought,” says Merrin, when you have got to the end. She lets go of the lamp. “Thank you.” She gets up, and picks up your bag, and puts it back where it was, exactly, by the marks in the ground.
+.set re_merrin +3
+.turn camp Say good night
+
+.page 33
+“People do,” says Merrin. “I wish they’d ask.”
+
+She puts the lamp down between the two of you, so that it shines on you and not on her. She will go on lighting the road, she says. It would not be right to stop doing that. But she is not going to stand on it next to you.
+.set apart_merrin 1
+.item Merrin | Walks apart from you. She will not fight at your side until you have put it right.
+.turn camp Say good night
+
+.page 34
+It is two o’clock in the morning. Merrin is sitting up by herself, seeing to the lamp. She has a cloth, and a very small pair of scissors, and a drop of oil in a spoon.
+
+“I can do it with one hand,” says Merrin. She does not look around. “I’ve always done it with one hand. It’s only that it’s easier if somebody holds the spoon.”
+* Hold the spoon. | 35 | set bag_oil -1
+* Go back to bed. | camp
+
+.page 35
+You hold the spoon. She trims the wick, and she wipes the glass, in small circles, from the middle to the edge. She breathes on one spot and does that again. It takes a quarter of an hour, and in all that time neither of you says one word.
+
+When it is done it is very bright.
+
+“You’ve spilled some,” says Merrin. You have. It has gone up your sleeve. She looks at that, and she looks at how you are still holding the spoon out quite straight, and her mouth goes up at one corner, under the mask, where she thinks that it does not show.
+.set apart_merrin 0 re_merrin +4
+.item Merrin | Will fight at your side again.
+.turn camp Go back to bed
+
+.face ruan Ruan
+.page 41
+Ruan has rolled up all of his bandages, and put them in his bag, and done up the strap.
+
+“I’ll be off in the morning,” says Ruan. “I’m not much of a one for a scene. I’ve set a lot of bones, and there’s some that have been put on wrong and left, and they work, more or less. You just know that it’s going to hurt when it rains.” He looks at the bag. “I’d sooner go before it rains.”
+.set out_ruan 1
+* “Stay. Tell me what I did wrong, and I’ll hold still.” | 42 | check voice persuade 13 43
+* “I won’t stop you.” | 43
+
+.page 42
+He laughs. It is a short, rusty sort of laugh, and it seems to surprise him.
+
+Then he does tell you. He goes through it as he would go through a leg, from the top down, saying “Does that hurt?” at every joint. It does. When he has got to the end he undoes the strap.
+
+“It’ll be stiff for a bit,” says Ruan.
+.set re_ruan +4
+.turn camp Say thank you
+
+.page 43
+In the morning there is a place by the fire where somebody has slept, and the blanket is folded on it. On top of the blanket are four bandages, and a note.
+
+“Change them every day,” it says. “Do not let H. do it with string.”
+
+You can see him, a long way off, walking home. He has not looked around. But he keeps stopping, and you know what he is doing. He is counting the steps.
+.set part_ruan 1 left_cross_ruan 1 bag_bandage +4
+.item Ruan | Has gone home.
+.turn camp Read it again
+
+.face tulldown Captain Tull
+.page 51
+“I have written it out,” says Captain Tull. “In case I should be tempted to be amusing.” He puts on his spectacles over his mask, and holds the paper up to the fire.
+
+“‘Sir,’” he reads. “‘A ship is ninety people who cannot get away from each other. One learns what may be put up with. I find that I have come to the end of it. I have the honor to be, and so on.’” He takes the spectacles off again. “It was a good deal longer,” says the captain. “There was a storm in it.”
+.set out_tull 1
+* Stand up, and take off your hat. “Permission to put it right, Captain.” | 52 | check voice persuade 13 53
+* “Then you’d better go, Captain.” | 53
+
+.page 52
+Nobody has asked his permission for anything in a very long time. They only salute, and then they go and ask Miss Trewin.
+
+He looks at you for some time. He gets up, so as to be at the same height. “Granted,” says Captain Tull. He folds up the paper and puts it into the fire, and he watches it burn with a good deal of interest. “It really was a very fine storm,” he says. “I shall have to use it somewhere else.”
+.set re_tull +4
+.turn camp Ask him about the storm
+
+.page 53
+He bows. He goes off to pack, and packing takes him until midnight, because of the hat.
+
+When you wake up he has gone. He has left you his chart of the road, with every rock on it, and a little drawing of a whale spouting in one corner. There are no whales there. He has put it in to cheer you up.
+
+That night, a long way behind you, a lamp goes on, and off, and on again. Merrin reads it out. “‘Arrived safely,’” she reads. “‘No hard feelings.’” She waits. “‘Some.’”
+.set part_tull 1 left_cross_tull 1
+.item Captain Tull | Has gone back to his ship.
+.turn camp Watch the lamp
+
+.face intent Good Intent
+.page 61
+“I have been thinking,” says Good Intent. “I am slow at it. I have been thinking since Tuesday.”
+
+She is standing with her back to the fire, and she is standing with her back to you.
+
+“I was on the front of a boat for sixty years,” she says. “I took people where they were sent, and I never asked. I said to myself that it was not my business, because I was only the front.” The oak creaks. “I would not like to begin again at being the front of something, if I do not care for where it goes.”
+.set out_intent 1
+* “Then you steer. Tell me when I’m wrong.” | 62 | check voice persuade 12 63
+* “Nobody’s making you come.” | 63
+
+.page 62
+She turns around. It takes a little time, and the ground shakes.
+
+“You would let me?” says Good Intent. “I have never been at the back.” She looks at you, and then at everybody else, as if she were trying how it would be to look at people when she was in charge of where they were going.
+
+“Left a bit,” says Good Intent, shyly. You move to the left. “Oh,” she says. “I like that.”
+.set re_intent +4
+.turn camp Move left a bit
+
+.page 63
+“No,” says Good Intent. “That is so. Nobody is.” It seems to be a new idea to her. She turns it over.
+
+Then she thanks you for showing her the hill, and says that she had always wondered. She walks away over the salt with very long steps. You can feel each one of them through the soles of your feet, for a long time after it is too dark to see her.
+
+She does not once look back. She has only just learned how to do it, and she does not want you to think that it was for you.
+.set part_intent 1 left_cross_intent 1
+.item Good Intent | Has gone to look at something by herself.
+.turn camp Feel the ground go quiet
+
+# when they have come to trust you: once for each of them, at the end of an evening
+
+.face hedra Hedra Cobb
+.page 71
+Hedra has something behind her back. She is not a person who has things behind her back, and she is doing it badly.
+
+“It’s only a flask,” says Hedra. “It was Tom’s. I was married to him. It’s been in the bottom of my bag since before you could walk.” She holds it out, a long way out, as if it might go off. “I fill it every time, and I never drink it. I thought you could look after it for a bit.”
+
+?dried>0 “I had it on me when the jar ran out,” says Hedra. She is looking at your left ear. “I ought to have said. I stood there and shook that jar, and I couldn’t.”
+
+She has gone back to her blanket before you have got the top off. It is six drams, and it tastes of tar, and Hedra Cobb has never given anybody anything of Tom’s before.
+.set gift_hedra 1 water +6 know_tom 1
+.item Hedra trusts you | Once a fight, she will get in the way of a blow for you.
+.turn camp Say good night to her back
+
+.face jory Jory Pask
+.page 72
+“Would you hold out your hand?” says Jory.
+
+He has a piece of string, and he measures you with it, all the way around the wrist, and he ties a knot. He measures you from the elbow. He measures the top of your head. He writes nothing down. He has not got a pencil that would work.
+
+“It’s for if you go in,” says Jory. “Under the water. We don’t all look the same, afterward. I’d want to be sure that I’d got the right one.” He puts the string away in his wettest pocket, the one that he never lets anybody touch. “I’d come and get you,” says Jory Pask. “You wouldn’t have to wait forty years.”
+.set gift_jory 1 life_you +6
+.item Jory trusts you | Once a fight, he will get in the way of a blow for you.
+.turn camp Give him back his string
+
+.face merrin Merrin Lisk
+.page 73
+There is a light beside your bed. It is not the big lamp. It is a candle end, in a tin, with holes punched in the side of it. The holes make a ship, on the wall of the tent, and a smaller ship.
+
+“It’s nothing,” says Merrin. “It’s only that you get up in the night, and you walk into things.”
+
+She must have been lying awake, to know that. She has made the ships lean over a little, as if there were some wind. She has been working on it, you find out afterward from Jory, ever since the day that you came up her ladder.
+.set gift_merrin 1 bag_oil +1
+.item Merrin trusts you | Once a fight, she will get in the way of a blow for you.
+.turn camp Leave it burning
+
+.face ruan Ruan
+.page 74
+“Take your boot off,” says Ruan. “No. The left.”
+
+You had not told anybody about the left. You had thought that you were hiding it quite well.
+
+He has your foot in his lap, and he is telling you about his neighbor’s gate. It is a long story. It is about a hinge. Then there is a click, and it goes right up into your teeth, and after that nothing hurts at all. You had forgotten what that was like.
+
+“You’ve been walking on that since the Ribs,” says Ruan, doing up your boot for you. “I’d been waiting for you to say. And then I thought, well, some people don’t.” He ties a double knot. “I’m one of them.”
+.set gift_ruan 1 life +8 wound_you 0
+.item Ruan trusts you | Once a fight, he will get in the way of a blow for you.
+.turn camp Try it out
+
+.face tullup Captain Tull
+.page 75
+“I wonder if you would do something for me,” says Captain Tull. “I am a little out of practice, and one does not like to ask an officer.”
+
+He sits down next to you. He does not say anything. He does not tell you about a storm. He has shut his mouth, and folded his hands, and he is looking at the fire. You can see the sweat run out from under his mask.
+
+You sit there. You count four minutes. It is the longest that anybody has ever heard him manage.
+
+“Thank you,” says the captain, and lets out his breath. “I could not have done that with anybody else. I should have had to be interesting.”
+.set gift_tull 1 life +4
+.item Captain Tull trusts you | Once a fight, he will get in the way of a blow for you.
+.turn camp Say nothing at all
+
+.face intent Good Intent
+.page 76
+“I should like you to have this,” says Good Intent.
+
+She puts something very small down in front of you. It is a splinter of oak, as long as your finger, and it is worn quite smooth.
+
+“It was in my hand when they carved me,” she says. “The carpenter left it. I have been holding it for sixty years. I thought that somebody would come and ask for it back.” She shuts her hand, and opens it. She can shut it all the way now. “So I have been thinking about whose it is,” says Good Intent, “and I have decided that I may say.”
+.set gift_intent 1 life_you +6
+.item Good Intent trusts you | Once a fight, she will get in the way of a blow for you.
+.turn camp Put it somewhere safe
+
+# her ring, if you took it
+
+.face hedra Hedra Cobb
+.page 80
+You hold it out to her, on the flat of your hand. It does not chink, now that there is nothing for it to knock against.
+
+Hedra looks at it. Somewhere behind you Jory has stopped in the middle of a word.
+
+“That was on a peg,” says Hedra.
+* “You remembered which one.” | 81 | if trusts_hedra
+* “You remembered which one.” | 82 | if !trusts_hedra
+* Put it down next to her, and go to bed. | 83
+
+.page 81
+“I did, didn’t I,” says Hedra Cobb.
+
+She takes it. She does not put it on. She turns it over until she can see the inside, and she reads what it says there, and moves her lips. You do not ask, and she does not tell you.
+
+“I’d have knocked your teeth out,” says Hedra, “two weeks ago.” She undoes the top of her shirt. She has a bit of tarred line around her neck, with nothing on it at all. It looks as if it has been there for a very long time. She threads the ring on to it, and ties it, and pulls the knot tight with her teeth. “Nine days,” says Hedra. “Give me a hand up.”
+.set own_hedra_ring 0 ring_hedra 1 re_hedra +2
+.turn camp Give her a hand up
+
+.page 82
+“That’s mine,” says Hedra. “That’s mine to remember. It’s not yours to go and get.”
+
+She takes it off your hand, and she gets up, and walks away out of the light. After a while you hear it. It is a very small sound. She has thrown it as far as she can, and she is sixty one, and she has a very good arm.
+
+When she comes back she sits down in the same place. She does not say anything until everybody else is asleep. “You meant it kindly,” says Hedra. “I do know that. I’m just telling you that I counted to nine before I came back.”
+.set own_hedra_ring 0 ring_thrown 1 re_hedra -2
+.turn camp Say that you are sorry
+
+.page 83
+In the morning the place where you put it is empty. Hedra is packing up, and she is talking to Merrin about knots.
+
+She does not say a word about it to you, not then, and not afterward. But when you stop to eat she cuts the cheese, and gives you the piece with no rind, and looks at you as if she dared you to mention it.
+.set own_hedra_ring 0 ring_hedra 1 re_hedra +1
+.turn camp Eat the cheese

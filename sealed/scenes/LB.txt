@@ -1,0 +1,305 @@
+# The first half, the south road. The wreck that the lifeboat was going out to (sealed/07.md)
+.scene LB The Patience
+.plate lb
+
+.page 01 T
+There is a ship out here, by herself, with her back broken over a rock. One of her masts is still standing. Forty years ago she was on that rock in the worst of a storm, and the lifeboat put out from Tolcarrow to fetch her people off. That was the night that Jory drowned. The lifeboat never got to her.
+
+It is a still, bright day. But up in the rigging, one above another, seven people are holding on as hard as they can.
+.turn 02 Go nearer
+
+.plate none
+.page 02
+They are drowned, all seven of them, and they have worn very thin. You can see the ropes through their arms. The lowest is a boy of about twelve. The one at the top has a lantern, and he is swinging it over his head, slowly, from side to side. There has been nothing in it to burn for forty years.
+
+You can see the rule that they are keeping. If the ship is lost, you get up out of the water, and you show a light, and you hold on until the lifeboat comes.
+
+The boy has seen you. He leans out, on one arm.
+
+“Are you the lifeboat?” he calls.
+.turn 03
+
+.face jory Jory Pask
+.page 03
+?penrose_told Jory knows. You told him what the old man said: a herring boat took the crew home, and nobody went out to the ship again. He had said, “I should think they did.” He has not said much since.
+
+?!penrose_told&know_turned You know something that Jory does not. A herring boat took the rest of the crew home, and nobody ever went out to the ship again. The old man asked you not to say. But Jory is looking up at the seven of them, and you can see him getting there by himself.
+
+?!know_turned “But they got them off,” says Jory. “They must have. I was only the one. They wouldn’t have turned back, just for...” He looks up at the seven of them, and he stops.
+
+“They’ve been up there the whole time,” says Jory Pask. “I was on my way.”
+
+He is the only one of that crew who ever got here.
+* “Then you had better tell them who you are.” | 04 | set re_jory +2
+* Tell them the truth. “You can let go. You’re dead.” | 05 | check voice persuade 14 06
+* “We can’t stop, Jory.” | 07 | set re_jory -3 patience_left 1
+
+.page 04
+Jory looks down at himself. He does up his collar. He goes and stands under the mast, where they can all see him, and puts his heels together.
+
+“Yes,” he shouts. “We’re the lifeboat. I’m sorry we’re late.”
+
+Nobody up there says anything. The man at the top stops swinging the lantern. Then he starts to laugh, or something like it, and puts his face against the mast. “How many of you?” shouts Jory, with his voice cracking.
+
+“Seven,” the boy shouts back, “and a cat.”
+
+And there you all are, with seven people sixty feet up in the air, on ropes that would not hold a coat.
+.set jory_crew 1
+.turn 08
+
+.plate none
+.page 05
+You say it as kindly as you can, which is not very. You say that the storm is over. You say that it was over forty years ago, and that nobody has been cold since, or wet, only used to it.
+
+For a long time there is no sound but the ropes. Then the boy looks at the place where his feet are. He takes one of them off the rope, and nothing happens.
+
+“Oh,” says the boy.
+
+They come down one by one, looking at their hands. They are perfectly polite. Not one of them asks what year it is. The man with the lantern looks for somewhere to put it. “We did see you,” he says to Jory. “You had got very close.”
+
+“Had I?” says Jory. He would like to say something else, and it does not come.
+.set patience_told 1 re_jory -1
+.turn 12
+
+.page 06
+You say it as kindly as you can. You say that the storm is over, and that it was over forty years ago.
+
+“That’s what the last one said,” calls the man at the top. He shuts his eyes and holds on. “That’s how it gets you. It tells you that you can let go.” They all hold on harder. The boy has begun to cry.
+
+“That’s enough,” says Jory. You did not know that he could sound like that. He walks past you, and stands under the mast, and puts his heels together. “Take no notice,” he shouts. “We’re the lifeboat. I’m sorry we’re late.”
+
+It is very quiet. “How many of you?” shouts Jory.
+
+“Seven,” the boy shouts back, “and a cat.”
+.set jory_crew 1 re_jory -1
+.turn 08
+
+.page 07
+“No,” says Jory. “No, of course.”
+
+He walks backward for a long way, so that they will be able to see his face. The boy goes on waving. He thinks that you have gone to get something.
+
+When it is too far to see the ship any longer you can still see the lantern, for some reason, although there is nothing in it. Jory turns around at last. “I did that once already,” he says. “Went and left them.” It is the only time that you have ever heard him sound his age.
+.turn ON Walk on
+
+.page 08
+The way it is done, Jory says, is with a rope. You get a line up to them, and make it fast, and then they come down it, one at a time, women and children first, and the captain last. He has practiced it every Sunday since he was fourteen. He has never actually done it.
+
+The ropes on the ship are rotten. The ones that they are standing on are only there out of habit.
+* Throw them a line. | 09 | by harpoon
+* Climb up with a rope around your waist. | 10 | by rope
+* Talk them down, one foot at a time. | 11 | by pilot
+* Stand underneath, and say “Jump.” | 13 | by fist
+* Ring the bell, the way it is rung when everybody is safe. | 14 | by bell
+* Ask the ship. She is made of the same wood as you are. | 15 | by oak
+* Climb up without one, and bring them down on your back. | 16 | check brawn endure 13 17
+
+.page 09
+{By} [walk|walks] back a good long way, and [look|looks] at the mast for a while, with {his} head on one side. Then {by} [throw|throws].
+
+The harpoon goes up with the line singing out behind it. It goes over the boy’s head, and past the man with the lantern, and into the top of the mast, with a noise like somebody shutting a very good door. Seven people look at it. The mast says something, and decides to stay where it is.
+
+“That’s the lifeboat,” the boy tells the others.
+
+They come down the line hand over hand. Jory stands at the bottom, and takes each of them around the waist, and sets them down on the ground, and counts. “One,” says Jory. “Two.” He has never been so happy in either of his lives.
+.set patience_saved 1 re_jory +1
+.turn 12
+
+.page 10
+You tie the rope around your waist and start to climb. You try every foothold before you stand on it, and about one in three is still there afterward.
+
+The boy gets hold of your collar and pulls you up the last of it. He is very strong, for somebody you can see through. You make the rope fast around the mast, and tie the other knot that Jory showed you. Then you hold it steady, while they go down past you, one after another, and every one of them says “Thank you” as they go by, and “Mind your fingers.”
+
+Jory is at the bottom. He takes each of them around the waist, and sets them down on the ground, and counts. “One,” you can hear him say. “Two.” The rope will have to stay where it is.
+.set patience_saved 1 own_rope 0 re_jory +2
+.item A good rope | You have had to leave it behind.
+.turn 12
+
+.page 11
+“You, with the lantern,” [you shout|shouts {by}]. “You’re the captain, I take it. You’re last. Son, I want you first. There’s a rope by your left foot. The other left.”
+
+It is not a loud voice. It is only a voice that has never once thought that anybody would do anything else. The boy puts his foot where he is told to. So does the next one. Each of them comes down through forty years of rotten rope, by the seven or eight places that would still hold a cat.
+
+The cat comes down by itself.
+
+Jory stands at the bottom, and takes each of them around the waist, and sets them down on the ground, and counts. “Six,” says Jory. “Seven.” He looks up into the empty rigging, to be sure, and he goes on looking for some time.
+.set patience_saved 1 re_jory +1
+.turn 12
+
+.page 13
+{By} [stand|stands] under the mast, and [move|moves] {his} feet apart. “Jump,” [you say|says {by}].
+
+“It’s sixty feet,” calls the boy.
+
+“I’ve caught a piano,” [you tell him|{by} tells him].
+
+He shuts his eyes and lets go. A drowned boy who has worn thin weighs about as much as a wet shirt. {By} [catch|catches] him, and [set|sets] him down, and [hold|holds] out {his} arms for the next. There is a very fat man, who has been worrying about it for some time, and he is the easiest of all.
+
+“Seven,” says Jory, who has been counting them out loud. The cat will not be caught by anybody. It walks down the mast, and sits on the captain’s boots.
+.set patience_saved 1 re_jory +1
+.turn 12
+
+.page 14
+There is a way of ringing a bell that the whole coast used to know. It is three, and then a rest, and then three. It means that the boat is in, and everybody was in it, and you can all go home and get dry.
+
+{By} [ring|rings] it. The sound goes out over the white ground and comes back again from the ship.
+
+Up in the rigging they lift their heads. They know what that is. The man at the top hangs his lantern on a nail, quite carefully. And they come down, all seven of them, not on the ropes, but simply down, as you come down the stairs in your own house. They stand about at the bottom, stamping their feet.
+
+“That’s us, then,” says the boy. He sounds surprised. Jory is counting them, on his fingers, over and over.
+.set patience_saved 1 re_jory +1
+.turn 12
+
+.page 15
+You put your hand flat on her side. She is good oak, and she has been lying on that rock for forty years, holding seven people up out of the wet. Nobody ever told her that it was not wet any more.
+
+You tell her. It takes a while. Ships are slow, and she has been thinking of only one thing.
+
+Then there is a groan that you can feel in your own knees, and the whole of the _Patience_ lies down. She does it as an old dog does, one end at a time, with a great deal of care. The mast comes over, and over, and lays its top on the salt, as gently as anybody ever laid down a spoon. The seven of them step off it on to the ground.
+
+“Thank you, old girl,” says the man with the lantern. And Jory says “Seven,” in a small voice, and sits down.
+.set patience_saved 1 re_jory +1 patience_down 1
+.turn 12
+
+.page 16
+You climb it eight times. The first time is the worst, because you do not know yet which ropes will hold. By the third you do, and by the fifth your arms have stopped belonging to you.
+
+They weigh next to nothing. But they are very cold, and each of them holds on around your neck like somebody who has been let down before. The boy tells you about the cat the whole way. The cat is the eighth, and it does not say anything.
+
+Jory takes each of them off your back, and sets them down on the ground, and counts. When he has got to seven he puts his coat around you. It is soaking wet. You have never been so glad of a coat.
+.set patience_saved 1 life_you -3 re_jory +3
+.item Eight times up a mast | It has cost you three life.
+.turn 12
+
+.page 17
+You get the boy down, and a cook, and a very small man who keeps his eyes shut. On the way up for the fourth the rope goes, and so do you.
+
+You come down through everything. You fetch up in a heap of old sail, with a noise in your head like a kettle. When you can see again there are four faces looking down at you, a long way up, and three more, quite near, looking worried.
+
+“I’ll go,” says Jory. He is already climbing. He goes up like a boy going up an apple tree, on ropes that are not there. He is one of the drowned, and he weighs what they weigh. It had not crossed anybody’s mind. He brings them all down himself.
+
+“Seven,” says Jory. He is shaking. “I was in the boat to do that,” he says.
+.set patience_saved 1 life_you -5 re_jory +2
+.item A long way down | It has cost you five life.
+.turn 12
+
+.page 12
+They stand in a row at the foot of the mast. They have been holding on for such a long time that their hands will not open.
+
+“Where do we go?” says the boy. That is the next thing that a lifeboat does. It takes you home, and somebody gives you soup.
+
+They came from a port a long way up the coast, and you have never heard of it. There will be nobody there now who knows their names. They all look at Jory, because he is the lifeboat, and Jory looks at you.
+.set patience_done 1
+* Send them to Tolcarrow, to Mrs Pask’s kitchen. | 18 | set crew_town 1 re_jory +1
+* Send them to the light. “She keeps it lit for you.” | 19 | if with_merrin&lamp_kept | set crew_light 1 re_merrin +1
+* “The sea’s coming back. Somebody ought to have a lifeboat ready.” | 20 | set crew_boat 1 re_hedra +1
+* “You can go anywhere you like. It’s over.” | 21 | set crew_loose 1
+
+.page 18
+Jory tells them the way. It is number nine, and the door is green now, but it used to be blue. He tells them that there is a step. He tells them not to mind his brother, who is only big.
+
+“And say that Jory sent you,” says Jory. “And say, could she manage soup.”
+
+They go off in a line, each with a hand on the shoulder of the one in front, as if they were still on a deck. The captain goes last. When he gets level with Jory he stops, and takes off his hat, and the water runs out of it. He does not say anything, and Jory goes a dark, wet sort of red.
+
+You think about what Tolcarrow is going to say, when seven of the drowned come up the harbor steps in time for supper. You find that you do not mind.
+.turn ON Watch them go
+
+.page 19
+Merrin tells them where it is. She draws it for them, with her finger, on the salt. When it gets dark they will see it, she says, and all they have to do is walk until it is over their heads.
+
+“Is there somebody up there?” says the boy.
+
+“There’s nine,” says Merrin. “There’s a Mrs Ferris. She’ll be glad of the help.” She thinks. “Mind the fourth rung from the top.”
+
+They go off in a line, each with a hand on the shoulder of the one in front. For forty years they have been showing a light, and hoping that somebody would come to it. Merrin watches them until they are out of sight. “I saw her on the chart,” says Merrin. “This one. There was only a cross. I never thought to ask who was on it.”
+.turn ON Watch them go
+
+.page 20
+Half a mile off there is a long shape lying on its side in the salt, with a white stripe. You had taken it for a rock. It is the lifeboat. Jory walks all the way around her. There are eleven oars, and there ought to be twelve.
+
+“She only wants turning over,” says the man with the lantern. He was a ship’s carpenter before he was a captain. He has put his ear against her, and he is knocking.
+
+“What’s she for?” says the boy. “There isn’t any water.”
+
+“There will be,” says Hedra.
+
+You leave them there. When you look back they have got her up on her keel, and somebody is sitting in the front with a lantern, looking out toward the edge. They have been waiting for the lifeboat for forty years. Now they are going to be it. You can hear the captain, a long way off, asking who is number five.
+.set crew_ready 1 re_jory +1
+.turn ON Leave them to it
+
+.page 21
+They look at each other. Nobody has told them that before.
+
+The fat man says that he always wanted to see a cow. The cook would like to lie down. They shake hands, all seven of them, with each other and then with all of you, and their hands are as cold as taps. Then they go off, one by one, in seven different directions, slowly at first.
+
+The boy goes last. He goes a little way, and comes back.
+
+“Is it all right if I come with you as far as somewhere?” says the boy. But he has seen something interesting by then, away on the left, and he has run off to look at it before anybody can answer.
+.turn ON Watch them go
+
+# from the fifth day there is nobody
+
+.plate lb
+.page 30 T
+There is a ship out here, by herself, with her back broken over a rock. Forty years ago she was on that rock in the worst of a storm, and the lifeboat put out from Tolcarrow to fetch her people off. That was the night that Jory drowned. The lifeboat never got to her.
+
+There is nobody on board. The one mast that was standing has come down. By the look of the break, it came down yesterday.
+.turn 31 Look for the log
+
+.face jory Jory Pask
+.page 31
+It is on a nail in the captain’s cabin. It goes on for forty years after the wreck, and most of it is very short. “Showed a light. Held on.” There are fourteen thousand of those.
+
+Jory turns back to the first page of them, and reads it with his finger. “Lifeboat seen, very close. She has put about.” And under that: “They will be back in the morning.”
+
+The last line of all is in the same hand. It was written the day before yesterday. “Mast going. All hands down, holding on to each other. We are going to look for them.”
+
+There are seven lots of wet footprints on the ground outside, in a line, and a cat’s. They go toward the edge, and the salt has already begun to dry over them.
+
+“That’s us,” says Jory. “They’ve gone to look for us.”
+.set patience_done 1 patience_missed 1
+* “We could go after them.” | 32 | set hour +2 re_jory +1
+* Write in the log, underneath. | 33
+* Take him away from there. | 34 | set re_hedra +1
+
+.plate none
+.page 32
+You follow them for an hour. They kept very well together. At one place somebody small had stopped to look at something, and the rest had waited.
+
+Then there is hard rock, and after the rock there is nothing. Jory stands at the edge of it and calls. He calls in the way that you call from a boat, with his hands around his mouth, and he waits between each one for as long as it would take somebody to answer.
+
+It is a long walk back. “They’ll have heard me,” says Jory. “Won’t they? They’ll have known that it was somebody.”
+.turn ON Walk on
+
+.page 33
+You give Jory the pencil, and he thinks for a long time about what to put. In the end he puts his tongue out at one side, and writes it slowly, with all the letters joined.
+
+“Lifeboat came,” it says. “J. Pask. Very sorry to have missed you.” And he puts the date.
+
+He hangs the log on its nail again, and looks to see if it is straight. “In case they come back for something,” says Jory.
+.set patience_log 1 re_jory +2
+.turn ON Walk on
+
+.page 34
+Hedra has been standing in the doorway for some time. She does not say anything to him. She shuts the book, and hangs it up, and takes hold of his wet sleeve, and walks him out into the sun.
+
+“I left some people too,” says Hedra, when you have gone a mile or so. She is not looking at anybody. “You don’t go back and count them. You go and find somebody that’s still holding on.”
+.turn ON Walk on
+
+.plate lb
+.page 40 kind=hub
+?patience_down The _Patience_ has lain down on her side in the salt. She looks a good deal more comfortable.
+
+?!patience_down&!patience_left The wind goes through the ropes of the _Patience_. There is nobody holding on to them.
+
+?patience_left The boy is still waving. He has changed to the other arm.
+* Look for anything that the sea has left. | 41 | if !patience_search
+* Go back to them. | 03 | if patience_left&!patience_done
+
+.plate none
+.page 41
+There is a galley, with the plates still in the rack. There is a bird cage, and a pair of spectacles. In a locker under the stairs you find two kegs with the ship’s name on them. One has gone to salt. The other is as sweet as the day that it was filled, and that was in a wet spring, in a country that you have never been to.
+.set patience_search 1 water +10
+.item Ten drams of water | It is forty years old, and it is perfectly good.
+.turn 40

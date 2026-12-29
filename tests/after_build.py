@@ -73,7 +73,7 @@ def old_saves(version):
         for mode in ('page', 'road', 'fight'):
             for t in ('harpoon', 'bone', 'pilot', 'tide', 'lead'):
                 h = s.PC(str(old / 'apps/given/build'), native=s.ALL); s.born(h, 2, 'selk', t); A = h.api; A.T.join(s.JOIN[0])
-                if mode == 'fight': s.show(h, s.KNOW['fight'][0]); s.press(h, -1); s.press(h, -1); h.run(1500); assert A.screen() == 'fight'
+                if mode == 'fight': s.brink(h); s.press(h, -1); s.press(h, -1); h.run(1500); assert A.screen() == 'fight'
                 if mode == 'road': s.show(h, s.KNOW['last'][0]) if 'last' in s.KNOW else s.show(h, 'HO01')
                 at = A.B.S.at; h.G.on_leave()
                 g = s.PC(s.BUILD, native=s.ALL, store=h.store, start=h.now); B = g.api
@@ -89,7 +89,7 @@ def old_saves(version):
     finally: shutil.rmtree(old, ignore_errors=True)
 
 
-run('the pages', 'tools/scenes.py', 'check'); run('the rhythm, and who shortens their words', 'tools/rhythm.py'); run('the seal', 'tools/check_seal.py'); twice()
+run('the pages', 'tools/scenes.py', 'check'); run('choices that change nothing', 'tools/choices.py'); run('the rhythm, and who shortens their words', 'tools/rhythm.py'); run('the seal', 'tools/check_seal.py'); twice()
 versions = {a: packed(a) for a in APPS}
 if 'given' in APPS: old_saves(versions['given'])
 if not QUICK:

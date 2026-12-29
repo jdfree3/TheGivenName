@@ -48,6 +48,10 @@ Then go down the last table by eye. When Josh finds something that no check caug
 | Memory runs out in the middle of a fight, and a picture is missing | Lab 0.6.4 | `room` plays fights under a lower ceiling than the reader has |
 | The first page of a fight opens a dozen files | Lab 0.6.5 | `ahead` |
 | Too much code, too many files, a package too large | Lab 0.6.1 | `after_build.py` |
+| A choice that changes nothing: its answers lead to the same words, and nothing is different afterward | He found the game railroaded, 28 December 2026. Eighty pages of 167 had one | `tools/choices.py`, in `after_build.py`, and `choosing` in `shelf_test.py` |
+| More answers than there is room for, once trades, people and things open some of their own | HO07 and SK04, while writing 0.10.0, found by bots | `crowd` in `shelf_test.py` draws every such page with everybody who could be there, and a page has three of those answers at most |
+| A picture that takes the place of another and is not in the package | CT30, while writing 0.10.0: an empty frame | The prebuild takes every name from `B.hook.plate`, and every page in `shelf_test.py` fails when a picture is missing |
+| Somebody who does not come along, and is counted, chosen or spoken to all the same | The page “Who comes?”, while writing 0.10.0. It closed the app | The tellings, and `choosing` |
 | A telling begun in the last version that does not open in this one | Has not happened yet | `after_build.py` builds the last version he has, and opens its saves in the new one: on a page, on the road and in a fight |
 | A name from the plot outside the sealed folder | Has not happened yet | `tools/check_seal.py`, on the files and on the message |
 
@@ -61,6 +65,7 @@ Then go down the last table by eye. When Josh finds something that no check caug
 | Four short sentences in a row, or one strung along on “and”. `tools/rhythm.py` counts them, and only reading aloud says whether they are meant | He asked if the writing was stunted, and it was. Rule 19 |
 | Something that happens to the player with no page to say so: a screen that comes up by itself has to be announced by the page before it | The screens for whoever joined came up after a fight, and Hedra's after the yard, with nothing said. `joining` in `tests/shelf_test.py` |
 | A page that a casual reader cannot say back in one sentence. Give a telling to a fresh reader (`tests/aloud.py`) and have them do it for every page | RD40 did not say that the water had run out. Rule 20. He had asked three times for clearer writing, and the passes before that looked at rhythm |
+| A thing that has been given away, broken, stolen or put right, and is still there on a later page. Go through `sealed/data/since.txt` and the flags of every new choice, and read each later page of that place with the flag set | Two readers of 0.10.0 found thirty of them before it was sent, most where a new way through met an old page |
 | Two pages that follow each other and do not agree about a number at the top | Water stood at 9 on the page where the jar ran dry, because the page that fills it came first |
 | An hour at the top of a page that is later than the hour on the next one | RD43 before LA01, found by a reader |
 | An answer that has been put on the wrong button. After any large rewrite, compare every line with its old version | 1C32 and SK04, while loosening the text for 0.8.0 |

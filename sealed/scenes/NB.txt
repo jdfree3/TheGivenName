@@ -6,6 +6,10 @@
 There is a signpost at the edge of the village, freshly painted. NEWBOTTOM, it says. MIND THE CABBAGES.
 
 There are six streets, a school with a bell, and three hundred and twelve people. They moved down here after the sea went, to farm the bottom of it. Every one of them has come out to look at you. Behind them, in every window, there are clean lace curtains.
+
+?glass_given Something on the roof of the school is flashing in the sun, so that you cannot look at it. Merrin looks at it for as long as she can.
+
+?glass_gone&!glass_given&!glass_broken Something on the roof of the school is flashing in the sun, so that you cannot look at it. Merrin looks at it for as long as she can. She knows what it is.
 .turn 02
 
 .face trice Mrs Trice
@@ -32,11 +36,18 @@ She takes you by the elbow and walks you up the street. You come to the end of a
 * Merrin has stopped walking, and is staring at somebody | 20 | if !lisk_done&!late
 * The school | 14 | if !late | at 360 110
 * The pump | 11 | at 118 150
+* The house with the blue gate | 70 | if dibble_fed&!nb_gate
+* The house with the blue gate | 71 | if dibble_ring&!nb_gate
+* The house with the blue gate | 72 | if dibble_sad&!nb_gate
+* A yard with a mule in it | 73 | if bess_known&!nb_yard&nb_gate
+* A yard with a mule in it | 73 | if bess_known&!nb_yard&!dibble_fed&!dibble_ring&!dibble_sad
+* A yard with no mule in it | 74 | if bess_hat&!nb_yard&nb_gate
+* A yard with no mule in it | 74 | if bess_hat&!nb_yard&!dibble_fed&!dibble_ring&!dibble_sad
 * The square, and who is in the middle of it | 30 | if !sq_it&!late | at 244 160
 * Stay to supper | 36 | if !nb_supper&lisk_done
 * A bed for the night | 38 | if late&!well_ready
 * A bed for the night | 40 | if late&well_ready&lisk_done
-* A bed for the night | 20 | if late&well_ready&!lisk_done
+* Look for somewhere to sleep | 20 | if late&well_ready&!lisk_done
 
 .plate none
 .page 11
@@ -44,7 +55,7 @@ She takes you by the elbow and walks you up the street. You come to the end of a
 
 ?!again “It’s the time of year,” says the woman at the handle, very cheerfully. “It’s the pipes. It’s only the washers. It’s better for you, really.” She has just given you four different reasons, and you had not asked her for one.
 
-?again “It’s settled down beautifully,” says the woman at the pump. The board now says three drams for one.
+?again “It’s settled down beautifully,” says the woman at the pump. She has turned the board around, with its face to the wall.
 * Give her ten drams, and get twenty back. | 12 | if water>9&!tasted_salt | set water +10 life -2 tasted_salt 1
 * Go and see what is behind that rope. | 18 | if !saw_lid
 * Leave her to it. | ON
@@ -80,6 +91,10 @@ Jory does not say anything until you are around the corner. “That well’s sup
 
 ?again The older children have moved their chairs forward, and Mr Bodilly has moved his desk back.
 * The gray drawing, at the end | 15
+* The thing on the roof, that shines | 75 | if glass_given&!seen_still
+* The thing on the roof, that shines | 75 | if glass_gone&!glass_given&!glass_broken&!seen_still
+* Show them the fish. | 76 | by fish A fish | set own_fish 0 fish_school 1
+* Let them taste it. | 77 | by lastrain The last of the rain | set own_lastrain 0
 * The yard, and the children skipping in it | 16 | if !heard_tam
 * Ask about a word. | ask:bodilly
 * Go out again. | ON
@@ -129,6 +144,8 @@ Then it is only a school yard. The boy with the bandage is grinning at you.
 .turn 14
 
 .page 20
+?late You are looking for somewhere to sleep when Merrin stops walking.
+
 At the end of Cabbage Street they are digging a second well. Nobody will say what is wrong with the first one.
 
 There is a man up to his waist in the hole, with a candle fixed to his hat, and he has stopped digging. He is staring at the lamp on the end of Merrin’s boathook. Merrin has gone quite stiff, with her heels together, as if somebody were going to inspect her.
@@ -188,7 +205,7 @@ She lets him. Then she lets the small one.
 
 “Merrin,” says the small boy.
 
-Nobody can think what to do next. There is a woman on the step with a cloth in her hand. That is Annis, John Lisk’s wife. For ten years she has been looking at that light out of her kitchen window, and thinking about the girl who lit it.
+Nobody can think what to do next. There is a woman on the step with a cloth in her hand. That is Annis, John Lisk’s wife. For ten years she looked at that light out of her kitchen window, and thought about the girl who lit it.
 
 “That’s my name as well,” Merrin tells him. He is so delighted that he has to run up the whole street, knocking on all the doors.
 .set lisk_done 1 re_merrin +1 note_father 1
@@ -251,15 +268,17 @@ He looks around the corner again.
 .plate none
 .page 36
 .set till 18 nb_supper 1
-You have supper with John and Annis Lisk, and the two boys, and as many people from the street as can get into the kitchen. It is cabbage. They all watch you eat the first mouthful.
+You have supper with John and Annis Lisk, and the two boys, and as many people from the street as can get into the kitchen. It is cabbage, and they all watch you eat the first mouthful.
 
-It is so salty that your eyes water. The water that they cooked it in came out of the well.
+It is so salty that your eyes water. They cooked it in what came out of the well.
 
 “It’s got a lot of taste,” says Jory, who is being polite. He has not been able to taste anything for forty years.
 
 ?with_tull Captain Tull is on his third plate. He has lived on biscuit for eleven years.
 
-Everybody has stopped eating.
+?with_tull Everybody else has stopped eating.
+
+?!with_tull Everybody has stopped eating.
 
 “It’s how we like them,” says Annis Lisk, and she puts down her fork. Under the table the smaller Merrin is trying to give his to the cat. The cat will not touch it.
 .set life +4
@@ -281,7 +300,7 @@ In the morning there is toast. Mrs Trice would like to know if you slept.
 .page 40
 You are woken up by a bell. It is the middle of the night, and Mrs Trice is standing in the lane, ringing it with both hands.
 
-The lid has come off the well all by itself, stones and all. The water in it used to be a hundred feet down. Now it is one hand below the top, perfectly clear, with a small fish going around in it. And it is still coming up.
+The lid has come off the well all by itself, stones and all. The water in it used to be a hundred feet down. Now it is one hand below the top, perfectly clear, with a small fish going around in it. It is the first that anybody in Newbottom has seen for eleven years. And the water is still coming up.
 .set well_turned 1 life +12
 .item A night’s sleep | You had most of it. Twelve life for each of you.
 .turn 41
@@ -368,7 +387,7 @@ Nobody answers him at first.
 
 ?!told_family “We tried,” says a woman by the door. You know her, and you know her wardrobe. They have come back. “We got as far as the harbor steps. There was a notice up. It said that they were full.”
 
-?told_family “They’ve got nine hundred people up there already,” says somebody else, “and only one cistern.”
+?told_family “The people with the wardrobe have gone up there,” says somebody else. “They’ll be in the line for the one cistern, with nine hundred others.”
 
 “And there’s thirty thousand of us out here,” says Annis, “all the way from here to the Ribs. Where would we all stand?”
 
@@ -483,9 +502,9 @@ And it turns out that there is not. Mrs Trice has got out her pencil. “For New
 
 They both look up at the same moment, and they are both so pleased with you.
 
-“You don’t have to know yet,” says Jory kindly. “I didn’t know what I’d come for until I saw the harbor.”
+“You don’t have to know yet,” says Jory kindly. “I only came up to give somebody a message.”
 .set water +20
-.item Twenty drams of water | You have not said who you are going for.
+.item Twenty drams of water | Ten from each of them. You have not said who you are going for.
 .turn 62
 
 .face tidy Mr Tidy
@@ -526,15 +545,15 @@ On the line that says “You need not,” the ink was still wet when she put her
 
 .page 63
 .set sleep 1 nb_done 1 know_drop 1 level +1 note_side 1
-In the morning the children want to know what each of you does in a fight. When it is time to go Hedra is showing three of them how, with a broom.
+In the morning the children want to know what each of you does in a fight. By breakfast time Hedra is showing three of them how, with a broom.
 
-You ask Mr Bodilly how to get down to the sea, and he draws it for you on the board. All of this land is called the Shelf. South of here it ends in a cliff, and that is called the Drop. There is a staircase going down it.
+You ask Mr Bodilly, who teaches the school, how to get down to the sea, and he draws it for you on the board. All of this land is called the Shelf. South of here it ends in a cliff, and that is called the Drop. There is a staircase going down it.
 
 “Who built the staircase?” says Merrin.
 
 “That is the sort of thing that they ask me,” says Mr Bodilly.
 
-John Lisk walks with her as far as the signpost. There he stops, and does not know what to do with his hands.
+John Lisk asks Merrin how long she will be gone. He does not know what to do with his hands.
 
 “I’ll only be ten minutes,” says Merrin.
 .turn ON
@@ -573,7 +592,7 @@ Merrin takes the cloth from her and dries the lid.
 .page 92
 ?side<2 “They want to know if they will all have to learn to swim,” says Mr Bodilly. “I said that I would ask.”
 
-?side>1 “The children have written to the sea,” says Mr Bodilly. He has thirty envelopes. “They have asked it very politely to stay where it is. I did not know how to tell them that there is no post.”
+?side>1 “The children have written to the sea,” says Mr Bodilly. He has eighty envelopes. “They have asked it very politely to stay where it is. I did not know how to tell them that there is no post.”
 * Ask about a word. | ask:bodilly
 * Talk to Wilmot. | 15
 * Go out again. | ON
@@ -595,3 +614,121 @@ They have given you the best room in the village. It is over the shop, and it ha
 
 All night long people go by with buckets, emptying the well. They used to do that on tiptoe. Now they do it with their boots on, and with lanterns, and they shout to each other, and you are awake for half the night. It is a comfort to hear them.
 .turn ON Get up
+
+# people who were met on the road
+
+.plate none
+.page 70
+There is a man in the yard with a bucket, and when he sees you he puts it down.
+
+“It’s them,” shouts Mr Dibble, into the house. “It’s the three drams.”
+
+Five children come out, and a tall woman with her sleeves rolled up. She looks you over. “He told me there was a person who gave him water, and didn’t want anything for it,” she says. “I said that he’d been in the sun.”
+
+He never did think of anything to pay the Bailiff with. But he told her about it, she says, how he had sat there for four days, trying to find one thing that she had given him that he had not used. “I’d never heard him make a list before,” says Mrs Dibble. She has gone rather pink. “It was a very long list.”
+
+You are given a jar out of the good barrel, from the back. They look up and down the street before they give it to you. “Don’t drink from the pump,” says Mrs Dibble, very quietly. “I haven’t said that.”
+.set nb_gate 1 water +9 warned_pump 1
+.item Nine drams of water | It came out of the well while the well was still good.
+.turn ON Say that you have not heard it
+
+.page 71
+?dibble_wise “She’s got it on,” says Mr Dibble, before you have even got through the gate. “Look. She’s got it on.”
+
+?!dibble_wise “I told her how I got it,” says Mr Dibble. “I thought I’d better.” He is not wearing his hat. He has been hoeing, very fast, as people do when they have been told to go and do it.
+
+His wife is a tall woman with her sleeves rolled up. She holds out her left hand to show you, at the end of a long arm, as if it had a wasp on it.
+
+?dibble_wise “He listened to me for an hour and a half,” says Mrs Dibble. “When he got back. He sat down on that step, and he said, ‘Go on, then.’ I’d got through most of it by dinner time.” She looks at the ring. “I ran out,” she says. “I’d never thought what I’d do if I ran out.”
+
+?!dibble_wise “It’s stolen, is it?” says Mrs Dibble. “My own ring?” She thinks about that. “He’s never stolen anything in his life,” she says. It is not at all clear that she is annoyed. “He walked for four days,” says Mrs Dibble.
+
+She gives you a jar out of the good barrel, from the back. “Don’t drink from the pump,” she says, very quietly. “I haven’t said that.”
+.set nb_gate 1 water +9 warned_pump 1
+.item Nine drams of water | It came out of the well while the well was still good.
+.turn ON Say that you have not heard it
+
+.page 72
+The gate is blue, and it is shut. There are five hats on the wall, in order of size.
+
+He comes as far as the gate. He does not open it. He has got the bucket with him, and he holds it in front of him in both arms.
+
+“I told her,” says Mr Dibble. “I said, ‘You were right. I don’t listen.’ And she said, ‘What’s the use of telling me that now?’” He nods, as if it had been a perfectly good question. “She’s at her mother’s,” says Mr Dibble. “She’ll be back. It’s only that she’s waiting to see if I’ll go and ask.”
+
+You look at him.
+
+“Is that what she wants?” says Mr Dibble. “Me to go and ask?” He puts the bucket down. He takes his apron off. You can see him going up Turnip Street with it still in his hand, not running, but only just.
+.set nb_gate 1 dibble_wise 1
+.turn ON Shut the gate for him
+
+.page 73
+?bess_lost “It went home,” says Bess Tarry. “I told you to point it at Tolcarrow, and you pointed it at Tolcarrow, and it went home. I was four days on that mule. I sang to it.” She has her leg up on a box. The barrel is standing in the corner of the yard, and it is still full. Tolcarrow never got it. “I’ll go again Thursday,” says Bess. “They’ll have had to manage.”
+
+?bess_home “They rang the bell for me,” says Bess Tarry. “In Tolcarrow. I came around the end of that quay, and somebody rang the bell. I thought that the place was on fire.” She has her leg up on a box. The mule is looking over her shoulder at your hat. “Nine years I’ve been bringing them water. It’s the first time that anybody’s come out to see what I look like.”
+
+?bess_alone She has got a crutch, and it is made out of a cart spoke. “I went back for it,” says Bess Tarry. “I said that I would. I got it there. It took me three days, and it was half empty, and I had to go in at the gate backward.” She looks at you without any expression at all. “That girl gave me her own chair,” says Bess.
+
+“It’s all one to them, I dare say, once it’s in the jug,” says Bess. She scratches the mule between the ears. “You’ll take something for the road.”
+.set nb_yard 1 water +6
+.item Six drams of water | It is on the house, says Bess Tarry. It is generally on the cart.
+.turn ON Scratch the mule
+
+.page 74
+There is a yard, and a trough with nothing in it. A boy of about fifteen is sitting on the edge of the trough, with his back to the road. He has very big hands.
+
+He does not get up. He has seen the hat.
+
+Hedra takes it off. She had it on over her own the whole way. She holds it out to him, and he looks inside it, and finds the ticket from the laundry, and the very small pencil.
+
+“She said that I ate too much,” says the boy. “I wanted to come.”
+
+Hedra Cobb sits down on the trough next to him. She does not put an arm around him or anything like that. After a time she asks him if he can drive, and he says that he can, and then she asks him if he knows the way. He knows the way.
+
+When you go out of the yard he is putting on the hat. It is too small for him. “They’ll be waiting for it,” he says, “won’t they?”
+.set nb_yard 1 bess_hat 0 re_hedra +1 bess_boy 1
+.turn ON Tell him that it was forty
+
+.page 75
+?!glass_half There are sixteen great panes of glass on the roof of the school, propped up on bricks, with a row of pans underneath them. The sun goes in, and you cannot look at it.
+
+?glass_half There are eight great panes of glass on the roof of the school, propped up on bricks, with a row of pans underneath them, and there is room left for eight more. The sun goes in, and you cannot look at it.
+
+“You fill it up from the well,” says a small man, coming down the ladder backward with chalk on his sleeves. It is Wilf, who used to be a wrecker. “It’s salt. But the salt won’t boil. It’s only the water that goes up. And it goes up there, and it’s cold, and it thinks better of it.” He holds a cup under the end of a pipe. There is a drop, and another drop.
+
+Eighty children have been counting the drops, in shifts, and they have got it up on the wall. It was fifty one drams yesterday.
+
+Merrin puts her hand flat on the glass, and it is warm. In all those years it never once got warm.
+
+“It’s very clean,” says Merrin to him severely, and she blows her nose.
+.set seen_still 1 water +12 re_merrin +1
+.item Twelve drams of water | The children voted on it.
+.turn 14 Look at the wall
+
+.page 76
+Jory puts the cup down on the front desk, and takes off the lid.
+
+They do not push. They have been told so often not to that they have forgotten how. They come up one at a time, and look into the cup, and then they go around again to the back of the line.
+
+“It’s got no legs,” says somebody.
+
+“What does it do?” says somebody else.
+
+They all look at Mr Bodilly. He has read about this. He opens his mouth. “It goes about,” says Mr Bodilly. His voice is not quite steady. “In the sea. There were a great many of them. It was full of them. You could not put your hand in.”
+
+It is quiet for some time, and then you hear a rubbing noise. All along the wall they are putting fish into the drawings.
+.set re_jory +1
+.item The fish | You have given it to the school. It is to be called Mr Bodilly.
+.turn 14 Leave it on the desk
+
+.page 77
+You untie the string. It is eight drams, and there are eighty of them, and Mr Bodilly has a teaspoon.
+
+They have never tasted rain. It fell out of the sky, you tell them. No, all by itself. No, on everybody, whether they had paid or not. They do not believe that part. But they shut their eyes, one after another, and hold out their tongues, and they get a spoon each. It tastes of slate roofs, and chimneys, and somebody’s washing.
+
+“It tastes of outside,” says a girl in the second row.
+
+When everybody has had some there is one spoonful left. They all look at Hedra.
+
+“I had mine,” says Hedra Cobb. “I had fifty years of it. I complained the whole time.” She takes the spoon, all the same.
+.set rain_school 1 re_hedra +2
+.turn 14 Give them the jar

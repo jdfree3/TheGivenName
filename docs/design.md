@@ -230,7 +230,7 @@ One roll does everything: **a d20, plus an attribute, plus a knack, plus help, a
 
 - **Failure moves the story.** No failed check says that nothing happens. It costs time, water, regard or blood, or it opens a worse door.
 
-- **Some lines need no roll.** Being drowned, being a Lampwright or having Salt 6 is enough. Those lines are marked with the reason.
+- **Some lines need no roll.** Being drowned, being a Lampwright, carrying the right thing or having the right person beside you is enough. Those answers are marked with the reason, in the lettering of the book: “Bonesetter”, or “Hedra, harpooner”. There are at most three of them on a page, and what you can do yourself goes first.
 
 - **You can ask.** Any conversation takes a typed word. Common words get a real answer from everyone. Rare ones get an answer from the one person who knows.
 
@@ -374,15 +374,34 @@ Nobody wants coin on a dry sea. The currency is the **dram**, a mouthful of clea
 
 **There is always more, and you are told.** Every chapter has at least three ways to come by water besides the first one, on different roads, and one of them costs nothing but looking. The place itself gives it away: something drips, or somebody stops to listen. When there is not enough left for two hours of walking, one of your own people says where to try. Only on the Flood does nobody say.
 
+**The drowned are not thirsty.** They do not lose life on a dry road, a drowned player as little as anybody else who is. The chart and the page say who is left out.
+
 **Thirst says what it costs, before and after.** Josh asked on 28 December 2026 how it could be clearer that walking without water does harm. Since 0.9.1 the chart says it before anybody sets out: how much is in the jar, how many hours would be dry, how much life each would lose, and who would be left with one. The way on the chart turns from dashes to dots where the water ends, and the button says “Go thirsty”. The life goes on the page where the jar runs dry and not before, and that page has a line for each of you, with the strokes that are gone and the numbers before and after. A night without water has a box of its own. Nothing in the rules is harder or easier than it was.
 
 In Act Three it starts to rain. Water becomes worthless in a week, and salt, which has been underfoot all game, is suddenly worth having. Anyone who hoarded drams is ruined, some shopkeepers included, and there is a quest in that.
+
+## Choices
+
+On 28 December 2026 Josh said that the game felt railroaded, without much real choice in what to do. It was counted, and he was right: three pages in four had one button, half of the answers led back to the same place with nothing changed, no answer asked who the player was, companions' regard was moved in ninety places and read in one, and the first half of Act One was a corridor. He asked for all six of the things that were proposed. From 0.10.0:
+
+1. **Problems, and not replies.** Every main scene has at least three ways through, which end differently and are remembered later.
+2. **Answers that only you get.** Each trade and each people opens some, and so do people who are with you and things that you carry. No people or trade has fewer than two in Act One.
+3. **Companions act on what they think of you.** See The party.
+4. **The chart opens at once.** There are two roads through the first half and not time for all of both. Some places do not wait: what you find depends on when you come, and what you did not go to has happened without you.
+5. **You are told what came of it.** Where a paragraph is only there because of an earlier choice, a small line above it says which: “Because of what you told them”.
+6. **A check.** `tools/choices.py` goes through every page after every build, and nothing is sent while there is one where the answers come to the same thing.
+
+A choice need not be large. It has to be true: something is different afterward, and somebody says so.
 
 ## The party
 
 There are eight companions, one for each of the first eight trades. Four fight at a time, you included. The rest stay at camp and have a life there.
 
-- **Regard** runs from minus 5 to 5 for each companion, and also between each pair of them. You are never shown the number. You see it in what they call you, where they sit and whether they save you the crust.
+- **Regard** runs from minus 5 to 5 for each companion. You are never shown the number. When a choice moves it, the next page says so in small letters at its foot: “Hedra thinks better of you.” The page about each of them says how things stand.
+
+- **At 3 they trust you.** They come to you at a fire with something of their own. They are worth 1 on your throws, and once a fight each of you has a friend who will step in front of a blow that would have put you down.
+
+- **At minus 3 they have had enough,** and say so at the next fire. You can put it right, or fail to, or not try. Somebody you have not put it right with walks apart: they come along, and will not fight beside you or do anything for you until you have. Those who do not belong on the road at all go home.
 
 - **Camp** has the best writing in the game. Every night offers two or three scenes out of a pool of about 90, chosen by who is there, what happened that day and who is not speaking to whom.
 
@@ -392,7 +411,7 @@ There are eight companions, one for each of the first eight trades. Four fight a
 
 - **Romance.** Four companions, all adults, can fall in love with you, slowly and not on a schedule. Scenes close the tent flap. One of them will turn you down for a good reason and it is still worth pursuing.
 
-- **Leaving.** At minus 4 a companion goes, and says why. They turn up again. One turns up across the board from you.
+- **Leaving.** A companion who goes says why. They turn up again. One turns up across the board from you.
 
 ### Whoever joins can be changed
 
@@ -505,7 +524,7 @@ Each stage is a build that Josh plays before the next one is finished. How the w
 | 3, Practice Shore | A whole invented day | Passed 25 December. He stopped five times and was never lost |
 | 4, The first ninety minutes | The true start of the game | Taken as passed on 27 December, when he asked for the next stage |
 | 6, Late rules | Everything the later acts need, in Given Lab | Built early, because none of it needs the story. Given Lab 0.9.0. Still wanted: a few sessions in the drill hall on the reader |
-| **5, Act One** | The rest of the act: eleven scenes, nine fights, levels 2 to 4, about 40,000 words and three to four hours | **Sent on 27 December, in A Name Given 0.7.0, and 0.7.1 the same evening. 0.8.0 has all of its text loosened, in 0.8.1 everybody who joins has a page that says so, and 0.9.0, on 28 December, has every page written again so that it says what happens. 0.9.1, the same day, says what thirst costs.** It can be played from end to end, and goes on from his save. It passes when he says so |
+| **5, Act One** | The rest of the act: eleven scenes, nine fights, levels 2 to 4, about 40,000 words and three to four hours | **Sent on 27 December, in A Name Given 0.7.0, and 0.7.1 the same evening. 0.8.0 has all of its text loosened, in 0.8.1 everybody who joins has a page that says so, and 0.9.0, on 28 December, has every page written again so that it says what happens. 0.9.1, the same day, says what thirst costs, and 0.10.0 gives it real choices: three ways through every main scene, answers for who you are, companions who act on it, and two roads through the first half.** It can be played from end to end, and goes on from his save. It passes when he says so |
 | 7, Act Two | 85,000 words | Not begun |
 | 8, Acts Three and Four | 50,000 words and eight endings | Not begun |
 | 9, The whole book | Balance, the deepest setting, the lock screen, the second telling | Not begun |
@@ -537,6 +556,7 @@ The first plan was written on 24 December 2026. These came out of playing it.
 | Two more trades, criticals, and balance | Ten trades, a 20 and a 1 that count, and tournaments between them |
 | Trades less alike, numbers that are thrown, attributes that count | One thing that only each trade can do, ranges that move with every point, and hits that ask a question |
 | Say who somebody is when they join | Keep them or change them: trade, points, calling, working |
+| Choices that count | Everything under [Choices](#choices), and a check that stops a build with a choice that changes nothing |
 | An app has 5 MB of memory and a package may be 10 MB | Memory is cleared while you read, and what the next page needs is fetched early |
 
 What goes wrong again and again, and how each build is checked for it, is in [checks](checks.md).

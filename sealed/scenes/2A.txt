@@ -1,6 +1,6 @@
 # Stage 5. The top of the ribs, and who is coming
 .scene 2A The seventh rib
-.plate none
+.plate 2a
 
 .page 01
 People have begun to argue about what the line is.
@@ -13,13 +13,14 @@ People have begun to argue about what the line is.
 
 “Somebody’s building something,” says a man with six spades on his back. He would like to sell them.
 
-Then they all turn around and look at you. You were up here first, and so you must know.
+Then they all turn around and look at you. You were up here before any of them, and so you must know.
 * “It’s weather.” | 02 | set line_said 1
 * “It’s only the reef.” | 02 | set line_said 2
 * “It’s the edge of the world.” | 02 | set line_said 3
 * “Somebody’s building something.” | 02 | set line_said 4
 * “I don’t know.” | 02 | set line_said 5
 
+.plate none
 .page 02
 ?line_said<5 They pass it along from one rib to the next, faster than you could walk it. By the time it has got to the far end, they have heard it from somebody who knows.
 
@@ -60,7 +61,6 @@ He gets up on his toes to show you. He puts one hand up over his eyes and turns 
 He is only being his mother. But you look past him, at the line, standing there at the end of the world as if it had got up on its toes, and the back of your neck goes cold.
 .turn 05
 
-.plate 2a
 .page 05
 Everybody else has gone down to breakfast, and there is somebody in Mrs Grice’s chair. It is the little girl who went out last night with the rest of the dead.
 
@@ -97,9 +97,19 @@ She wants somebody to hold her hand going down the ladder, and Merrin is the nea
 .title The Ribs
 .plate ribs
 .page 08
-Down in the market they are taking the covers off the stalls. There is one place in the middle of the floor that everybody is walking around. Hedra is sitting there, in her socks, with one hand flat on the boards. She has been there all night. Somebody has brought her a cup of tea, and it has gone cold.
+Down in the market they are taking the covers off the stalls. There is one place in the middle of the floor that everybody is walking around.
 
-You tell her what you saw from the top of the ribs, and that somebody will have to go and find out more.
+?fought_raft There are still feathers blowing about under the stalls. People step over them, and they step around you. They have seen what you do when you are woken up.
+
+?sang_raft Somebody is humming the one about the girl and the pilot, and somebody else has come in with the second part. Nobody will let you pay for your breakfast.
+
+?whale_rain There is a wet place on the boards, and somebody has put a chair on each side of it, so that it will not be trodden on. When you go by a man takes off his hat, and you look behind you to see who it is for.
+
+?raft_heard There is a queue of people who would like their chests listened to. They have been there since six.
+
+?raft_stood The place where you stood has been swept. A child is standing on it, with a tray held up in front of him, and will not let anybody by.
+
+Hedra is sitting next to it, in her socks, with one hand flat on the boards. She has been there all night. You tell her what you saw from the top of the ribs, and that somebody will have to go and find out more.
 
 “A line,” says Hedra. She does not turn around. “You don’t need me for looking at a line.”
 .turn 10
@@ -206,7 +216,7 @@ She waits, and you have nothing else to give her. She does not write it down. Bu
 .page 20
 You ask her who would know what the line is.
 
-“If it was me,” says Mrs Grice, “I’d want a closer look at it. There’s an old warship, the _Resolve,_ five hours east of here. The captain’s got a telescope, and he’s always glad of somebody for dinner.”
+“If it was me,” says Mrs Grice, “I’d want a closer look at it. There’s an old warship, the _Resolve_, five hours east of here. The captain’s got a telescope, and he’s always glad of somebody for dinner.”
 
 “You should ask the selk,” says the thin man, over his buttons. “They were in the water until the last minute. They are at the Haul Out. Ask them if they ever saw it stand up before.”
 

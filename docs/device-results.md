@@ -343,3 +343,11 @@ In 0.9.0 every page of the book is rewritten (house style, rule 20), pages may r
 He asked how it could be made clearer that people take harm by moving without water. What 0.9.0 did: the chart said “You would get there. You would not be at your best.”, the life was taken before the first page of the walk, something else on the road could come in between, and only the box on the page of the empty jar gave the number.
 
 From 0.9.1 the chart gives the price before anybody sets out, the button says “Go thirsty”, the life goes on the page that says so, and that page shows what each of them had and has left. The heading says “No water” in place of “Water 0”. A night without a dram each says that it gave four life and not twelve. Tested only on the PC.
+
+## How much choice there is (28 December 2026, 16:13)
+
+In his words: “So far, the game feels pretty railroaded without a lot of authentic choice in action.” Asked what he would like done about it, he said to work on all six suggestions.
+
+What was counted in 0.9.1: about three quarters of the pages had one button. Of 167 pages with an answer to choose, 20 were lists of questions, on 80 the answers differed by one page at the most, and 44 left no trace at all. No answer depended on a trade, 4 on a people, 14 on a thing in the bag. What companions think of you was moved in 91 places and read in one. In twelve tellings by bots the first half was the same places in the same order.
+
+What 0.10.0 did is under Choices in [design](design.md). Counted the same way: no page is left where the answers come to the same thing, 61 answers are only for somebody who can, every trade and every people has at least two, and eight bots that go to whatever is nearest took seven different roads through the first half. Tested only on the PC.

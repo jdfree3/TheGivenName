@@ -107,7 +107,7 @@ The ink does not wash out for a week. You do not try very hard.
 .turn 15
 
 .page 14
-As the boat passes under the harbor lamp you count the buttons on the coat. Four. There ought to be five.
+There is still enough light from the harbor lamp to count the buttons on the coat. Four. There ought to be five.
 
 You know where the fifth one is, because it is in your pocket. You pulled it off last winter, to see if it would come, and you have been meaning to say so ever since.
 .item A horn button | It does nothing. Keep it.

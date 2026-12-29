@@ -18,7 +18,7 @@ You look up. Somebody is standing behind the glass, well back, where she thinks 
 “It’s worse when they hit you back,” she says then, in a lower voice, only to you. “You’ll get used to being hit. What you never get used to is waiting for it. Nobody else is going to tell you that.”
 
 She finishes her biscuit, takes out another, breaks it, and gives you half. From Hedra that is a certificate.
-.set re_hedra +1
+.set re_hedra +1 met_gull 1
 .turn 04 Eat it
 
 .page 03

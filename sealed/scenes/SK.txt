@@ -36,8 +36,11 @@ He did not stick at any of that. He can always say prices.
 ?again Mr Sayle straightens a peg that was straight already.
 * “These belong to people. You stole them.” | 05 | if !sk_a | set sk_a 1
 * “Do you write down where you got them?” | 06 | if !saw_ledger
-* “How much do you want, for all of them?” | 15
+* “How much, for all of them?” | 15
 * “Will you write your own name in the book?” | 20 | if saw_ledger&!sk_b | check voice persuade 14 21 | help knows_rug | set sk_b 1
+* Come back when it is dark. | 11 | by wreck
+* “One of those is mine.” | 12 | by selk
+* Call some more water into the tub. | 13 | by tide
 * Start to take them down. | 25
 
 .page 05
@@ -63,7 +66,7 @@ He opens it for you on the table, and goes away to see to a peg.
 .page 07
 There is a page with Tolcarrow at the top of it, and there is only one line on it. It is dated fourteen years ago, in the summer.
 
-“One skin, gray,” it says. “Sold to a lady of the same town, for a bedroom floor. Forty drams. She asked me what it was. When I told her she asked how anybody would go about giving one back. I said that nobody does. Cried. Would not go home without it. I took off two drams.”
+“One skin, gray,” it says. “Sold to a lady of the same town, for a bedroom floor. Two pounds ten. She asked me what it was. When I told her she asked how anybody would go about giving one back. I said that nobody does. Cried. Would not go home without it. I took off the ten.”
 .turn 08
 
 .page 08
@@ -73,7 +76,7 @@ It is at home, on the floor by your mother’s bed, on the side where she puts h
 
 ?p_selk You never knew why it made you sleep so well.
 
-It is Ruan’s skin. She has known whose it was for fourteen years.
+It is Ruan’s skin. For fourteen years she has known that it was somebody’s.
 .set knows_rug 1 note_rug 1
 * Tell Ruan, now. | 09 | if with_ruan&!told_rug | set told_rug 1 re_ruan +2
 * Tear out the page. | 10 | if !tore_page | set tore_page 1
@@ -157,7 +160,7 @@ You take hold of the first peg.
 .page 30
 The two brothers have sat down against the rock, a long way apart. One of them is rolling down his sleeves.
 
-Mr Sayle is dead. He is lying quite straight, under his ropes, with the pencil still behind his ear. His book is open on the table. He used to rule a line at the end of every day. He has not ruled one for today.
+Mr Sayle is dead. It was one of you who did it, and nobody says which. He is lying quite straight, under his ropes, with the pencil still behind his ear. His book is open on the table. He used to rule a line at the end of every day. He has not ruled one for today.
 
 Jory reads down the page, with his finger. Then he shuts the book, and puts a stone on top of it, because of the wind.
 .set sk_end 4 skins 34
@@ -193,7 +196,15 @@ There are nine. The one on the top is small and brown, with a white patch at the
 
 “I used to say good night to them,” says the brother. “I thought that they were a sort of blanket.” He has stopped, with one of them in his arms. “And then last week I had my face down close, over the tub. The water was cold, and the skin was warm. It was warm.”
 
-There are only two left, at the end of the last rope. One is small and brown, with a white patch, and that must be Cam’s. The other is gray.
+There are only two left, at the end of the last rope. One is small and brown, with a white patch at the neck, and it is still dripping.
+
+?ha_night It is the smallest of them all, and so it must be Cam’s.
+
+?!ha_night It is the smallest of them all, and so it must belong to a child.
+
+The other is gray.
+
+?!asked_notch The gray one has a notch in it, on the left.
 
 ?asked_notch The gray one has a notch in it, on the left. That is the one the baker told you about, and she did not sound as if she wanted it.
 * Take them both. | 41
@@ -206,13 +217,14 @@ You will have to say you never found it. The baker will tell everybody what a pi
 .turn 41
 
 .page 41
-?skins>9 There is a donkey that goes with the cart. She has been standing there all this time with her head down. She knows the way back to the Haul Out. Until you go there she will follow along behind you, at her own speed.
+?skins>9 There is a donkey that goes with the cart. She has been standing there all this time with her head down. She knows the way back to the Haul Out, and she sets off for it by herself, with the skins on the cart, at her own speed. She will be there before you.
 
 ?skins<10 Nine of them do not weigh very much. You could carry them under your arms.
 
 Merrin will not have the small brown one put with the others. She carries it by itself, inside her coat, where it will be warm.
 
 ?with_ruan&knows_rug&!told_rug “Mine wasn’t in the book, then,” says Ruan. He is doing up a strap, and he does not look at you. It is not quite a question.
+?with_ruan “That’s as far as the tracks go,” says Ruan. He said that he would come that far and no farther. He looks along the road that you came by, and then along the other one, and he puts his bag back on his shoulder. “I might just see you to the next place,” says Ruan.
 .set sk_done 1
 * “It was. I should have said so. It’s at my house.” | 09 | if with_ruan&knows_rug&!told_rug | set told_rug 1 re_ruan +1
 * “I didn’t see it.” | 43 | if with_ruan&knows_rug&!told_rug | set lied_ruan 1
@@ -238,3 +250,41 @@ All the springs out here dried up eleven years ago. This one did as well. A bird
 .set sk_water 1 water +18 saw_damp 1
 .item Eighteen drams of water | It tastes a little of nest.
 .turn 45
+
+# more ways with the washing
+
+.plate none
+.page 11
+You all go a long way off, and wait. {By} [go|goes] back by {himself} when there is no moon.
+
+It is a very well made line. There are forty ropes, and four corners, and every knot is tied so that it will come undone if you pull the right end. Mr Sayle was a sailmaker, and he could not tie a bad knot if he wanted to. {By} [go|goes] around to all four of them, and [pull|pulls].
+
+It comes down like snow off a roof. It hardly makes a sound. Mr Sayle sleeps in the middle of the gully with his boots side by side, and it comes down on him as well, all thirty four of them, one on top of another, and it is very warm. He says something, and turns over, and holds on to the nearest. He is smiling.
+
+It takes until morning to get them out from under his arm, one by one, without waking him. {By} [leave|leaves] him the last clothespin.
+.set sk_end 5 skins 34 sk_done_night 1 re_hedra +1
+.turn 40
+
+.page 12
+Mr Sayle puts down his pencil.
+
+It is a thing that nobody has ever said to him. They send letters, or they send money, or they do not come at all. He has never had one of them stand in front of him with nothing in its hands.
+
+“Which?” says Mr Sayle.
+
+You do not know. You have got yours on. But you go along the line with your hand out, and they lift a little as you pass, all of them, on their pegs, as if there were a wind. You get to the end, and they have all turned to face you.
+
+“I thought that it was the damp,” says Mr Sayle. He is holding on to the edge of the table. “They do that at night. I thought that it was only the damp.” He looks at the pegs, and at his own two hands. He does not have any trouble with the next word, and it is the shortest one there is. “Go,” says Mr Sayle.
+.set sk_end 5 skins 34 re_merrin +1
+.turn 40
+
+.page 13
+{By} [say|says] the word to the tub.
+
+It is only soapy water, in a wooden tub. It has never been anything else. But it was the sea once, as all water was, and it knows {his} voice. It comes up to the rim, and stands there, shaking, and then it comes over.
+
+In a minute it is around everybody’s ankles, in a gully with no way out, and it is still coming. It lifts the bottom row of the washing. And the skins go in. You do not touch one of them. They come off their pegs by themselves, one after another, and slide into the water, and turn over in it, and you could swear that they stretch.
+
+The brothers are standing on the table. Mr Sayle has not moved. The small brown one has gone twice around his knees. “I washed them,” says Mr Sayle, “every day. I never once let them swim.” He takes off his apron. He folds it up, wet as it is, and he does not seem to know who to give it to.
+.set sk_end 5 skins 34 sea_heard 1 water +6 re_jory +1
+.turn 40

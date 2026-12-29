@@ -53,7 +53,7 @@ At the end of the quay your mother sits down on a mooring post, as if somebody h
 
 “Who told you so?” asks a man just in front of you, and then somebody treads on his foot.
 * Call out, “There’s nobody here of that name.” | 06 | set told_none 1
-* Call out, “What’s the message?” | 07
+* Call out, “What’s the message?” | 07 | set re_jory +1
 * Look at your mother. | 08 | set saw_reeve 1
 
 .page 06
@@ -102,9 +102,14 @@ It stops in front of you. It bends down, the way you bend down to talk to a chil
 “Excuse me,” says the Caller. It has a small, polite voice, and water comes out with the words. “Somebody is lost, and we have been asking everywhere. Do you know the way?”
 
 The other two come up behind it and wait, with their hands folded. Nobody on the quay is breathing.
+
+?told_none “You said that there was nobody of that name,” says the second one, behind it. “We heard you. We wondered how you knew.”
 * “Who is it that’s lost?” | 12 | set asked_who 1
 * “No. I’m sorry.” | 13
 * Take one step back. | 14
+* Walk down to the steps, and let them follow you. | 43 | check nerve endure 12 44
+* Ring for them, the way you ring people home. | 45 | by bell
+* “I’m lost as well.” | 46 | by drowned
 
 .page 12
 “Sorrel Hythe,” says the Caller at once. It looks at you hard, and you understand that it is hoping you will say yes. You do not say anything. You never met Sorrel Hythe, and you cannot think why it should be asking you.
@@ -194,6 +199,8 @@ Your sleeve is wet to the shoulder. Jory Pask is wringing it out for you into a 
 .page 21
 Nobody says well done.
 
+?led_callers “Like a dog with sheep,” says an old man near the front. He does not mean it as a compliment. “They knew that one.”
+
 “It walked right past my Dot,” says a woman in the crowd, not very loudly. “She held out her bun to it, and it went right around her. It wanted that one. The one with the {mark}.”
 
 “They found that one down by the boats,” says somebody else. “In a basket. Nobody ever knew where from.”
@@ -205,9 +212,10 @@ And you feel it go through the crowd, from hand to hand, like a warm cup. You we
 “They went to you because you were the nearest,” says the Reeve. She has got up off the mooring post, and she says it loudly enough for everybody to hear, in the voice that she uses to end a meeting.
 
 It is not true. You were at the very back, by the rope shed. There were nine hundred people nearer than you, and Hedra was one of them, and so was the Reeve. You have never known her to tell a lie before, and she is not good at it.
-* “Hedra was nearest.” | 23 | set said_nearest 1
+* “Hedra was nearest.” | 23 | set said_nearest 1 re_hedra +1 re_reeve -1
 * “Yes. I suppose I was.” | 24 | set let_her 1 re_reeve +1
 * Say nothing. Look at how far away you were. | 25 | set looked_far 1
+* “You sat down when he said the name.” | 42 | by saw_reeve You saw her | set reeve_seen 1 re_reeve -1
 
 .page 23
 “So I was,” says Hedra. She was nearest, by the whole length of the quay. Then she looks at your mother’s face, and whatever she had been going to say next, she does not say it. She takes a sudden interest in the back of her biscuit.
@@ -253,7 +261,7 @@ Hedra nods. The Reeve says nothing. While he was talking she has moved the biscu
 “The sea,” says Jory. “It’s coming home, all of it, on the longest night of the year.” Then he claps his hand over his mouth. “I don’t think I was supposed to tell anybody that. But it was on the outside of the message, like on an envelope.”
 
 In Tolcarrow nobody says that word indoors. All four of you turn and look out of the window. There is nothing out there but the white floor, flat and empty and shining, all the way to the sky. You try to think of it full.
-.turn 17 “How long is that?”
+.turn 17 “How long until then?”
 
 .page 17
 “Forty days,” says Hedra, who has already counted.
@@ -261,8 +269,8 @@ In Tolcarrow nobody says that word indoors. All four of you turn and look out of
 “And it won’t just be us that gets wet,” she says. “There’s thirty thousand people living out there. When the sea went, they went after it, to see what it had left lying about, and they stayed. They live in the wrecks. They’ve got a whole town inside a whale. If the water comes back all at once, there’s nowhere for them to stand.”
 
 You have never been past the second buoy. You had always thought of the harbor floor as empty.
-* “Then somebody had better find Sorrel Hythe.” | 28 | set offered 1
-* “Why does it have to be me they ask?” | 29
+* “Then somebody had better find Sorrel Hythe.” | 28 | set offered 1 re_jory +1
+* “Why does it have to be me they ask?” | 29 | set re_hedra +1
 * “What if we find them, and give them the message?” | 30
 
 .page 28
@@ -300,7 +308,7 @@ She has been saying no to people for thirty years. This is the first time you ha
 
 Your mother does not answer. For a while there is no sound in the room but the stove, and the water dripping off Jory.
 * “I’ll go. I’ll be careful.” | 33 | set promised 1 re_reeve +1
-* “I’m twenty one. It’s in your own book.” | 34
+* “I’m twenty one. It’s in your own book.” | 34 | set re_hedra +1
 * “Is there something you want to tell me?” | 35 | set asked_her 1
 
 .page 33
@@ -330,10 +338,17 @@ She brings out a jar of water with a lid that does not fit. There are eight dram
 
 “Go to the Ribs,” says the Reeve. “Look in their book. When it is not there, come home.”
 
-She did not say “if.” She said “when,” as if she knew already. Hedra has heard it as well. She scratches the side of her mask, and lets it go by.
+?let_her Then she sits down again, and writes something, and folds it. “Give that to the woman at the gate,” she says. “It says that you are expected. She will not charge you.”
+
+?said_nearest When her back is turned Hedra gives you something as well, wrapped in a bit of sail. It is two bandages. “For telling the truth in front of people,” says Hedra, out of the side of her mask. “You’ll need them, if you’re going to make a habit of it.”
+
+The Reeve did not say “if.” She said “when,” as if she knew already. Hedra has heard it as well. She scratches the side of her mask, and lets it go by.
 .item Eight drams of water | Water is what you drink out there, and it is also what you pay with.
 .set water +8 note_message 1
-.turn 37 Take it
+* Take it. | 37 | if let_her | set own_letter 1
+* Take it. | 37 | if said_nearest | set bag_bandage +2
+* Take it. | 37 | if !let_her&!said_nearest
+.covered
 
 .page 37
 “It’s three days to the Ribs,” says Hedra. “Tonight we’ll sleep at Farther Sow, at the lighthouse.”
@@ -345,3 +360,71 @@ She takes hold of you by the chin, mask and all. She looks at the mark that she 
 “That’s so they’ll know whose you are,” says your mother, “if anybody asks.”
 .item On the road | Hedra and Jory are coming with you.
 .turn ON Go out into the town
+
+# other ways off the quay
+.plate none
+.page 42
+Your mother’s hand goes to her chain. For a moment there is nobody on that quay but the two of you.
+
+“I had been standing since six,” says the Reeve.
+
+She says it quite well. It would do for nine hundred people, and it has done. But you have lived with her for eleven years, and she has never sat down on a mooring post in her life. It is not clean. Hedra looks at you, and then out at the salt, and scratches the side of her mask.
+
+“We will not talk about this out here,” says your mother.
+.turn 26
+
+.page 43
+“It’s this way,” you say, and you walk.
+
+You do not run. You walk the whole length of the quay with three Callers behind you, and nine hundred people pull in their coats. You can hear them breathing. You go down the steps, and out over the salt, and you do not look around, because you have an idea that you must not.
+
+At the first buoy you stop, and stand to one side, and hold out your arm, as if there were a door there. “Straight on,” you tell them.
+
+“Thank you,” says the first Caller. “You are the first who has been any help at all.” They go past you, a left and then a right, all in step, toward the edge of the world. You stand there until your knees have stopped.
+.set led_callers 1
+.turn 47
+
+.page 44
+“It’s this way,” you say, and you walk.
+
+You do very well, as far as the steps. You have an idea that you must not look around. On the second step you look around.
+
+All three of them are right behind you, with their heads on one side. “You do not know the way,” says the first Caller. It is not angry. It is only so tired of people. “You were being kind.” It takes hold of your wrist, and it is not rough about it. “Then you had better come and help us look.”
+.turn 15
+
+.page 45
+You take your handbell by the clapper, and let it go, and it speaks. It is not the fire bell or the fog bell. It is the one that is rung from a doorstep, at the end of the day, and it only means one thing. It means that it is late, and somebody has put the lamp in the window.
+
+All three of them turn toward it. You see their shoulders come down.
+
+“Is that the time?” says the first Caller.
+
+You walk to the top of the steps, ringing, and they come with you, and go on down past you, and away over the white floor. They are not looking for anybody now. They are only going home. You do not know where that is. You ring until you cannot see the footprints any more, and your arm is shaking.
+
+They will remember, by and by, that they had something to do. But not today.
+.set led_callers 1
+.turn 47
+
+.page 46
+You had not been going to say it. There are nine hundred people listening. But you are cold to touch, and you never quite dry, and you do not know whose you were. It is a wonder that it needed saying.
+
+The Caller bends down, until you can feel the cold coming off it. It looks at you for a long time.
+
+“So you are,” it says. “Nobody told us. Is there somebody looking for you?”
+
+You say that you do not think so.
+
+“We shall ask,” says the Caller. It tucks your collar in, with two wet fingers. “We are going that way in any case. You stay here, where there is a light, and hold on to somebody’s hand.” And all three of them go down the steps and out over the salt, talking it over in a noise like a drain. They have two names to ask for now, and yours is only a description.
+.set led_callers 1 callers_kin 1
+.turn 47
+
+.face jory Jory Pask
+.page 47
+.set join_jory 1
+When you turn around there is somebody at your elbow. It is Jory Pask. He had come after you, all the way from the steps, and on the way he had taken down the old fog bell from its nail by the shed door, where it has hung for so long that people have stopped seeing it. He is holding it up in front of him in both hands, like a pan of hot soup.
+
+“I was going to help,” says Jory. He looks at the bell, and wonders where it came from. “I didn’t know they were behind me. I’d never have come in. I’d have gone around and around out there until they got tired.”
+
+“Keep it,” says Hedra. She means the bell. She has a harpoon in her hand and nobody to put it in, and she is looking at you in a way that she never has before. “That’s the first time I’ve seen anybody do that,” says Hedra.
+.item Jory Pask | Is with you, and will fight at your side.
+.turn 21

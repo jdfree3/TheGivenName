@@ -25,21 +25,27 @@
 
 ?at_anchors&!camp_back You camp under the arm of a big anchor.
 
+?!late&!camp_back It is early to stop, and everybody is glad to sit down.
+
 ?camp_back Somebody has put another stick on the fire.
-* Hedra: not looking at Ruan | 20 | if with_ruan&!how_many
-* Hedra: resting her eyes | 25 | if with_ruan&how_many
-* Hedra: resting her eyes | 25 | if !with_ruan
-* Jory: telling it to the fire | 30 | if !jory_sea
-* Jory: practicing something | 32 | if jory_sea&!told_joke&!chair_done
-* Jory: lying down, eyes open | 34 | if told_joke
-* Jory: lying down, eyes open | 34 | if chair_done&!told_joke&jory_sea
-* Merrin: awake at two | 36 | if lisk_done&!merrin_two
-* Merrin: looking back that way | 38 | if !lisk_done
-* Merrin: looking back that way | 38 | if merrin_two
+* Hedra: not a word about it | RG80 | if own_hedra_ring&!apart_hedra
+* Hedra: by herself | RG14 | if apart_hedra
+* Hedra: not looking at Ruan | 20 | if with_ruan&!how_many&!apart_hedra&!own_hedra_ring
+* Hedra: resting her eyes | 25 | if with_ruan&how_many&!apart_hedra&!own_hedra_ring&late
+* Hedra: resting her eyes | 25 | if !with_ruan&!apart_hedra&!own_hedra_ring&late
+* Jory: a long way from the fire | RG24 | if apart_jory
+* Jory: telling it to the fire | 30 | if !jory_sea&!apart_jory
+* Jory: practicing something | 32 | if jory_sea&!told_joke&!chair_done&!apart_jory
+* Jory: lying down, eyes open | 34 | if told_joke&!apart_jory&late
+* Jory: lying down, eyes open | 34 | if chair_done&!told_joke&jory_sea&!apart_jory&late
+* Merrin: up by herself | RG34 | if apart_merrin
+* Merrin: awake at two | 36 | if lisk_done&!merrin_two&!apart_merrin&late
+* Merrin: looking back that way | 38 | if !lisk_done&!apart_merrin
+* Merrin: looking back that way | 38 | if merrin_two&!apart_merrin
 * Tull: losing at cards | 40 | if with_tull&!cards
 * Tull: looking around | 42 | if with_tull&cards&!asked_afraid
-* Tull: writing up the log | 44 | if with_tull&asked_afraid
-* Ruan: awake already | 46 | if with_ruan&!stairs
+* Tull: writing up the log | 44 | if with_tull&asked_afraid&late
+* Ruan: awake already | 46 | if with_ruan&!stairs&late
 * Ruan: walking around a blanket | 48 | if with_ruan&stairs&knows_rug&!told_rug
 * Ruan: rolling a bandage | 49 | if with_ruan&stairs&told_rug
 * Ruan: rolling a bandage | 49 | if with_ruan&stairs&!knows_rug&!told_rug
@@ -91,7 +97,7 @@ He picks up the pot and holds it out to her, and this time she takes it. She eat
 
 She is looking at the fire. “Go on, then,” says Hedra.
 
-There is a sound, _tock,_ like a drawer being shut. She says a word that you did not know she knew. Then she lifts the arm, all the way, over her head, and looks at her own hand, up there, as if somebody had just given it back to her.
+There is a sound, _tock_, like a drawer being shut. She says a word that you did not know she knew. Then she lifts the arm, all the way, over her head, and looks at her own hand, up there, as if somebody had just given it back to her.
 .turn camp
 
 .page 23
@@ -107,9 +113,11 @@ It is a very good stew. You can see you are going to be doing this every night u
 .page 25
 She is asleep, sitting up straight, with the harpoon across her knees and both eyes open behind her mask. Her lips are moving, and you bend down to listen.
 
-?!heard_constance “The _Constance,”_ says Hedra, quite distinctly. From the way she says it, that is a ship. She has told you stories about every ship that she ever sailed on, and she has never told you about that one. Then she says, “A bit to the left,” and is quiet.
+?!heard_constance “The _Constance_,” says Hedra, quite distinctly. From the way she says it, that is a ship. She has told you stories about every ship that she ever sailed on, and she has never told you about that one. Then she says, “A bit to the left,” and is quiet.
 
-?heard_constance “Mind your head, Tom,” says Hedra Cobb. It is not a voice that you know. It must be the one that she had when she was twenty. You do not know who Tom was. But you do not think he ever minded being told.
+?heard_constance&!know_tom “Mind your head, Tom,” says Hedra Cobb. It is not a voice that you know. It must be the one that she had when she was twenty. You do not know who Tom was. But you do not think he ever minded being told.
+
+?heard_constance&know_tom “Mind your head, Tom,” says Hedra Cobb. It is not a voice that you know. It must be the one that she had for those nine days. You do not think that he ever minded being told.
 .set heard_constance 1
 .turn camp Put a blanket around her
 
@@ -133,11 +141,13 @@ He tries it again, with the weight on “kettle,” and then with the weight on 
 “Which was the best one?” Jory asks you. “It’s for Mrs Pask. I used to say it every time I came in at the door. She used to throw things at me.”
 
 He wants to say it when he goes back, and he wants to get it right.
-* “The second one.” | 33 | set told_joke 1
+* “The second one.” | 33 | set told_joke 1 joke_second 1
 * “Say it as if you’d only been out to the yard.” | 33 | set told_joke 1 re_jory +1
 
 .page 33
-“As if I’d only been out to the yard,” says Jory. “Yes.”
+?joke_second “It’s the ‘yet,’ isn’t it?” says Jory. “I thought it was the ‘yet.’”
+
+?!joke_second “As if I’d only been out to the yard,” says Jory. “Yes.”
 
 He gets up and goes off into the dark, and you hear him walking about. Then he comes back into the light of the fire, rubbing his hands.
 
@@ -186,7 +196,9 @@ She lies down, to try it. After a while she moves back, until she is up against 
 
 ?!again&!lit_second&lamp_kept “You can’t see my light from here,” says Merrin. “I went to look.” She does not say how many times she went.
 
-?!again&!lit_second&!lamp_kept “I keep thinking that I’ve left something burning,” says Merrin. “And then I remember I put it out.”
+?!again&!lit_second&lamp_carried The lamp from Farther Sow is on the ground next to her, hissing. “I keep looking up, to see if it’s still lit,” says Merrin. “And it’s down here.”
+
+?!again&!lit_second&!lamp_kept&!lamp_carried “I keep thinking that I’ve left something burning,” says Merrin. “And then I remember I put it out.”
 * Ask about a word. | ask:merrin
 * Say good night. | camp
 
@@ -208,8 +220,8 @@ He is standing a little way off from the camp, with his hands behind his back, l
 “Ten minutes to four,” says Captain Tull, when he hears you coming. “I generally have a look around at this time.”
 
 It is the time that he ran the ship aground, eleven years ago. He has not slept through it since.
-* “What did you do, that night?” | 43 | if tull_told
-* “What did you do, that night?” | 43 | if tull_kept&!tull_told
+* “What did you do, that night?” | 43 | if tull_told | set asked_night 1
+* “What did you do, that night?” | 43 | if tull_kept&!tull_told | set asked_night 1
 * “What were you afraid of?” | 45
 * Stand there with him, and say nothing. | 45 | set re_tull +1
 
@@ -328,6 +340,10 @@ You wake up in the night, and somebody is sitting at the fire who was not there 
 .page 61
 “I was in a village where everybody was out with lanterns,” says the stranger. “They were shouting for a little boy. He was in the coal shed. When they found him he cried, and his mother cried, and she smacked him, and then she would not put him down. I did not know which bit was the right bit.”
 
+?hid_stranger On the other side of the fire Jory has opened his eyes. He looks at the blue coat, and then he looks at you. “Just somebody who wanted an egg,” says Jory, not very loudly. He shuts his eyes again, and turns over.
+
+?told_jory&!hid_stranger On the other side of the fire Jory has opened his eyes. He sees the blue coat. He puts his heels together, lying down, and waits, in case they should say that they are somebody.
+
 They look into the fire.
 
 “What do you do,” says the stranger, “if somebody finds you?”
@@ -409,7 +425,7 @@ You wake up with your hand in a puddle. It is only the blankets. They have got w
 .turn ON Get up
 
 .page 70
-You are walking a little way in front of the others. They have seen you fight by now, and they are trying to agree on what to call you. They think you cannot hear.
+You are walking a little way in front of the others. They have been on the road with you for long enough by now, and they are trying to agree on what to call you. They think you cannot hear.
 
 ?t_lead “You put that one where you want a thing to stop,” says Hedra. “It’s a seawall.”
 

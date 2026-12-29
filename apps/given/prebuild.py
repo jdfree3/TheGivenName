@@ -55,6 +55,8 @@ fated = packer.fate(build, table('fate'))
 sc = scenes.load()
 want = {'title', 'dieb'} | {k + str(i) for k in ('mf', 'ml', 'mu', 'md') for i in range(4)}
 want |= set(re.findall(r"(?:pic =|return) '([a-z]\w+)'", day)) | set(re.findall(r"'(f\w+)'", re.search(r'D\.faces = (.*)', day)[1])) | {'f' + f for f in faces} | set(re.findall(r"D\.chart.* = '(\w+)', '(\w+)'", day)[0])
+swaps = ''.join(re.findall(r'(?:B\.hook\.plate = function|function B\.hook\.plate)\(p\).*?\nend', day + act, re.S))      # a picture that takes the place of another
+want |= {n for n in re.findall(r"'([a-z]\w*)'", re.sub(r"(?:with|value)\('\w+'\)|p == '\w+'|'camp' \.\.|\('abcdefg'\)", '', swaps))}
 want |= {n for l in re.findall(r'-- also wanted: (.*)', day) for n in l.split()}
 for s in sc.values():
     for p in s['pages'].values():
@@ -72,8 +74,8 @@ for n in packer.met(want, sc):
         a = a[:544]
     if n == 'card1':                                     # so narrow that it fits on bone
         a = a[:, 40:440]
-    if n in ('lantern', 'sow') and a.shape[0] > 300:              # drawn taller for the design: the top of it is only sky
-        a = a[60:]
+    if n in ('lantern', 'sow', 'sow0') and a.shape[0] > 300:              # drawn taller for the design: the top of it is only sky
+        a = a[44:344] if n[:3] == 'sow' else a[60:]
     if n[0] != 'f' and n not in ('title', 'dieb', 'chart') and n[:2] not in ('mf', 'ml', 'mu', 'md') and a.shape[1] == 480:
         assert a.shape[0] in (300, 478) or n == 'card1', (n, a.shape)
     pk.picture(n, a)

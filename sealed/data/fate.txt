@@ -53,3 +53,37 @@ R212	You have the peg out, and in again, and you are looking at the view before 
 R213	You have a good grip on the peg. You have not got a good grip on the ground.
 R224	You sit down as if you had been looking forward to it all day.
 R225	As you sit, there is a noise from underneath you, and it is not a noise that a bag makes.
+1C43	Not one person in that crowd coughs. You have never known a Tolcarrow crowd not to cough.
+1C44	You take the first step of the stair as if it were not there. It is there.
+CT04	For once in your lives, all of you mean the same thing by “three”.
+CT05	Everybody lifts on three. You had thought that it was going to be one of those where you go after three.
+CT15	The mule looks at the light, and then at you, and nods. It may have been a fly.
+CT16	The mule waits politely until you have quite finished. It was thinking about something else.
+FS53	You hear it go in. It makes a small noise, like a coin that has gone down a very deep well.
+FS55	The smallest one has eight brothers and sisters at home. You see him begin to count them.
+FS61	It comes up so fast that the last two rungs hit Jory under the chin. He says that it was nothing.
+FS62	You had put your foot on the end of it, to keep it steady. You are pulling against yourself.
+FS68	The bolt turns with your fingers. Somebody oiled it, eleven years ago, and hoped.
+FS69	You find the right bolt first. Then you find another one, that looks even more right.
+HO46	There is a bit of wool caught on the peg. You put it around the ring, and it does not make a sound.
+HO47	It is a very small ring, and it has a very large voice.
+HO52	You see it land. He has the face of somebody who has found his spectacles on his own nose.
+HO53	“What?” says Mr Dibble. So you ask it again, louder, and now everybody has heard it.
+LB05	The boy at the bottom stops shivering. He looks down at his hands to see who has stopped.
+LB06	A rope creaks just as you say the word. Every one of them looks at it, and not at you.
+LB16	There is a knot wherever you put your hand. Whoever rigged her had been thinking of you.
+LB17	The rope that you had been saving for last was the one to be careful of.
+RG12	You say it before she has finished asking. That is what she had been waiting to see.
+RG13	You yawn. You cannot help it. It has been a long day, and it comes right in the middle of “sorry.”
+RG22	You do not say “but.” You can feel it there, all ready, and you do not say it.
+RG23	You say “but.” You hear it come out, and he hears it too.
+RG32	You begin with the worst of it, so that there is nothing left for her to find.
+RG33	You say that you have told her everything. Then you remember one more thing, and she sees you remember it.
+RG42	You hold as still as if he had a needle in his hand.
+RG43	You say “ow” before he has touched you.
+RG52	The hat is just the right thing. You only did it because your head was hot.
+RG53	You salute with the hand that has the hat in it.
+RG62	You sit down when you say it, so that she can see that you mean to stay there.
+RG63	You point ahead as you say it. She looks along your arm, politely, and then back to where you have been.
+TB17	Somebody holds the gate for you. It is only good manners. They have gone red by the time you are through it.
+TB19	The bottom of the tin is not very well fixed on.

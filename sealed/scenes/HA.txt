@@ -159,7 +159,7 @@ There is a queue, and at the front of it there is a door, laid flat across two b
 .page 21
 “Now, tell me what you think about soup,” says the man to the boy. “I had some here once, and it came in a saucer, and I thought, well, that’s a very small sea. Which hand do you hold your spoon in?”
 
-“This one,” says the boy, and he holds up his good arm, to show him. While he is looking at that one, there is a sound from the other, _tock,_ like a drawer being shut.
+“This one,” says the boy, and he holds up his good arm, to show him. While he is looking at that one, there is a sound from the other, _tock_, like a drawer being shut.
 
 “Then you can go on using that,” says the man.
 
@@ -223,9 +223,9 @@ When it is Hedra’s turn she is not there. She has gone to see to something on 
 
 .plate none
 .page 30
-The big house is all one room. Along one wall there are sixty pegs, one for everybody, with a name over each of them, stitched in wool.
+?!again The big house is all one room. Along one wall there are sixty pegs, one for everybody, with a name over each of them, stitched in wool.
 
-The sealskins hang here. A selk who still has a skin could go back into the sea tomorrow, if there was a sea, and be a seal again.
+?!again The sealskins hang here. A selk who still has a skin could go back into the sea tomorrow, if there was a sea, and be a seal again.
 
 ?!ha_night But thirty eight of the pegs are empty. Somebody has been stealing the skins.
 
@@ -418,6 +418,9 @@ Somebody has hung three sealskins on the outside of the wall tonight, right next
 .set ha_took 0
 .lesson They want the skins, and not you. Whoever has one makes for the cart. Hit him, or bark at him, and he drops it. Keep fire away from them.
 * Bark at them, like a very large seal. | 49 | check voice menace 13 50 | help p_selk
+* Put one through the wheel of the cart. | 69 | by harpoon
+* Get into the cart with the rest of the skins. | 72 | by wreck
+* Get in front of them, and be a wall. | 73 | by oak
 * Shout for the others, and run at them. | fight:pegs
 
 .page 49
@@ -466,7 +469,7 @@ The cart has gone, and everything that was hanging on the outside wall has gone 
 
 .face keir Keir
 .page 55
-In the big house Keir counts the pegs twice. Three that had a skin on them last night are empty now. The first cart took those, before you were even awake.
+In the big house Keir counts the pegs twice. There were three more skins in here last night, on their pegs, than there are now. The first cart took those, before you were even awake.
 
 ?ha_took>0&ha_took<2 There is one more gone, off the wall outside.
 
@@ -520,13 +523,13 @@ He hangs his apron up on its nail. He leaves the door lying across the two barre
 .page 58
 Ruan walks along next to you, past the houses, with his lips moving. He is counting them.
 
-At the last house he stops, and puts his hand flat on the wall. For eleven years he has not gone any farther than this. In case somebody brought it back, he always said.
+At the last house he stops, and puts his hand flat on the wall. For fourteen years he has not gone any farther than this. In case somebody brought it back, he always said.
 
 Then he takes his hand away, one finger at a time. “One,” says Ruan. He walks out past the end of the wall, and he begins counting again from there.
 
 Hedra has crossed over to the other side of the road. She does not say a word to him for a mile.
 .set ha_done 1 note_ruan 1
-.item Water | Ruan drinks a dram an hour, like the rest of you.
+.item Water | Ruan has brought his own. He has had it packed for eleven years.
 * Look at the chart. | chart
 * Go back in, for something. | ON
 
@@ -624,3 +627,45 @@ At four in the morning you hear the widow go down to the edge and call her husba
 
 ?skins_home Tonight there is a second voice down there, talking quite low. It is Cam’s. He is sitting with her, and he is telling her about his feet.
 .turn ON Get up
+
+# more ways with the men at the wall
+
+.plate none
+.page 69
+{By} [throw|throws] from the hip, because there is not time for anything else. It goes over the heads of both of them, with the line singing behind it, and in through the near wheel of the cart, and out through the far one.
+
+Neither of them had known that you were there. They stand and look at it, with the skin held up between them.
+
+“That was my hat,” says one of them, by and by. It is pinned to the cart. There was a head in it a moment ago.
+
+They put down the skin. They put it down very carefully indeed, and they mind the fold. Then they are off, and for a long time you can hear them, each telling the other that it was his idea.
+.set talked_pegs 1 cart_stopped 1 re_hedra +1
+.turn 55 Count the pegs
+
+.page 72
+It is dark in there, and it smells of soap. {By} [lie|lies] down flat with a skin on top, and [wait|waits].
+
+They bring out the first one, and lay it on. They mind the fold. One of them pats it, as you would pat a dog, and it is not the skin that he has patted.
+
+“This one’s warm,” he says.
+
+“They’re all warm,” says the other. “He said they’d be warm. Come on.”
+
+“This one,” says the first, “has got a nose.”
+
+{By} [sit|sits] up. There is no need to do anything more than that. They do not stop to turn the cart around. One of them goes clean over the wall, and it is a six foot wall. Everybody at the Haul Out comes running to see what the noise is, and they find {by} sitting in the cart, with three sealskins, laughing too much to climb down.
+.set talked_pegs 1 cart_stopped 1 re_jory +1
+.turn 55 Count the pegs
+
+.page 73
+You walk around the corner of the house and stop, with your arms at your sides, in the only gap that there is. Then you leave off being somebody. You used to be very good at it. For sixty years people hung their coats on things like you.
+
+They come out backward with the skin between them, saying “Left a bit,” and they walk into you.
+
+“That wasn’t there before,” says one of them.
+
+He feels it, with his free hand. He feels the grain, and the crown of your hat, and he gets as far as your nose. You open your eyes.
+
+You did not know that a grown man could make that sound. They leave the skin, and the cart, and one shoe.
+.set talked_pegs 1 cart_stopped 1 re_merrin +1
+.turn 55 Count the pegs

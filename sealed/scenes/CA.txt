@@ -10,11 +10,14 @@
 ?camp_back Somebody has put another stick on the fire.
 
 ?!late&!camp_back It is early to stop. Hedra looks at the sun, and then at you.
-* Jory: trying to get dry | 10 | if !talk_jory
-* Jory: counting stars | 16 | if talk_jory&thursdays&!told_thurs&late
-* Jory: lying down, eyes open | 19 | if told_thurs
-* Hedra: mending a line | 20 | if !talk_hedra
-* Hedra: asleep, sitting up | 25 | if talk_hedra
+* Jory: a long way from the fire | RG24 | if apart_jory
+* Jory: trying to get dry | 10 | if !talk_jory&!apart_jory
+* Jory: counting stars | 16 | if talk_jory&thursdays&!told_thurs&late&!apart_jory
+* Jory: lying down, eyes open | 19 | if told_thurs&!apart_jory&late
+* Hedra: not a word about it | RG80 | if own_hedra_ring&!apart_hedra
+* Hedra: by herself | RG14 | if apart_hedra
+* Hedra: mending a line | 20 | if !talk_hedra&!apart_hedra&!own_hedra_ring
+* Hedra: asleep, sitting up | 25 | if talk_hedra&!apart_hedra&!own_hedra_ring&late
 
 .plate camp4
 .page 02 kind=camp
@@ -27,13 +30,17 @@
 ?camp_back Somebody has put another stick on the fire.
 
 ?!late&!camp_back It is early to stop. Hedra looks at the sun, and then at you.
-* Jory: trying to get dry | 10 | if !talk_jory
-* Jory: counting stars | 16 | if talk_jory&thursdays&!told_thurs&late
-* Jory: lying down, eyes open | 19 | if told_thurs
-* Hedra: mending a line | 20 | if !talk_hedra
-* Hedra: asleep, sitting up | 25 | if talk_hedra
-* Merrin: trimming something | 30 | if !talk_merrin
-* Merrin: looking back that way | 34 | if talk_merrin
+* Jory: a long way from the fire | RG24 | if apart_jory
+* Jory: trying to get dry | 10 | if !talk_jory&!apart_jory
+* Jory: counting stars | 16 | if talk_jory&thursdays&!told_thurs&late&!apart_jory
+* Jory: lying down, eyes open | 19 | if told_thurs&!apart_jory&late
+* Hedra: not a word about it | RG80 | if own_hedra_ring&!apart_hedra
+* Hedra: by herself | RG14 | if apart_hedra
+* Hedra: mending a line | 20 | if !talk_hedra&!apart_hedra&!own_hedra_ring
+* Hedra: asleep, sitting up | 25 | if talk_hedra&!apart_hedra&!own_hedra_ring&late
+* Merrin: up by herself | RG34 | if apart_merrin
+* Merrin: trimming something | 30 | if !talk_merrin&!apart_merrin
+* Merrin: looking back that way | 34 | if talk_merrin&!apart_merrin
 
 .face jory Jory Pask
 .page 10
@@ -43,7 +50,7 @@ Jory has his boots so close to the fire that they are steaming. They will steam 
 
 He has been saving up that question. You can tell, because he has sat up straight and put his hands on his knees. He has been away for forty years, and you have only been alive for the last twenty one of them. You think about what to tell him.
 .set talk_jory 1
-* “They mended the town clock.” | 11
+* “They mended the town clock.” | 11 | set told_clock 1
 * “Nothing very much.” | 12
 * “Me. You missed me.” | 13 | set re_jory +1
 
@@ -111,9 +118,10 @@ He does not believe you. He does not count any more after that. He only lies the
 .turn camp Lie there as well
 
 .page 19
-?told_thurs<2&!again “Friday,” says Jory, to hear how it sounds. He lies down on his back.
+?told_thurs<2&!again&!friday “Friday,” says Jory, to hear how it sounds. He lies down on his back.
 
 “I’m all right,” he says. “I’m only lying here. It’s the best part of the day.” He moves over to make room for you, although there is a mile of room on either side of him. “Down in the sea there was always somebody telling you to look for somebody,” he says. “It’s so quiet up here, not being told anything.”
+.set friday 1
 * Ask about a word. | ask:jory
 * Leave him to it. | camp
 
@@ -155,7 +163,7 @@ She says it as if she were telling somebody the price of a thing, and she goes b
 It is hard to know what to say to that. She lets you try for a while.
 
 “A harpoon,” she says. “Forty years ago, near enough. I was a very good shot, and it went in, but the rope broke, and she got away with it. I thought, well, that’s the last I’ll see of that.” She bends down, and bites through her thread. “I heard where she’d ended up. You’d think that it would have worked its way out by now. They say that they do.”
-.set re_hedra +1 left_in 1
+.set left_in 1
 .turn camp Do not ask her who
 
 .page 25
@@ -163,7 +171,7 @@ She is asleep, sitting up straight, with the harpoon across her knees and both e
 
 Her lips are moving. You bend down to listen.
 
-“The _Constance,”_ says Hedra, quite distinctly. From the way she says it, that is a ship. She has told you stories about every ship that she ever sailed on, and she has never told you about that one.
+“The _Constance_,” says Hedra, quite distinctly. From the way she says it, that is a ship. She has told you stories about every ship that she ever sailed on, and she has never told you about that one.
 
 Then she says, “A bit to the left,” and is quiet.
 .set heard_constance 1
@@ -192,7 +200,7 @@ It was the first thing that she ever said to you.
 “There was a gull,” says Merrin, straight away. “It came every day for two years. It had a bad foot. I called it Mr Prentice. And then I found out that it wasn’t always the same gull.” She has turned right around to face you, and her hands have come out. “It was four different gulls. They’d been taking turns.”
 
 She talks for an hour and ten minutes, and all of it is like that. Some of it is about bolts. By the end Hedra has stopped pretending to be asleep.
-.set re_merrin +2
+.set re_merrin +2 mr_prentice 1
 .turn camp Ask what happened to the foot
 
 .page 33

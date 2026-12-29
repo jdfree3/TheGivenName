@@ -153,6 +153,10 @@ function B.mark_trail() local t = B.S.trail; t[#t + 1] = '--'; if #t > 30 then t
 function B.name() return B.S.name ~= '' and B.S.name or 'Wyn' end
 function B.mark() return B.S.mark ~= '' and B.S.mark or 'smudge' end
 local function fill(s)
+  if s:find('[', 1, true) then              -- [take|takes]: the first when it is you who does it
+    local mine = not B.hook.doer or B.hook.doer() == 'you'
+    s = s:gsub('%[([^%[%]|]*)|([^%[%]|]*)%]', function(a, b) return mine and a or b end)
+  end
   return (s:gsub('{(%a+)}', function(k)
     if k == 'name' then return B.name() elseif k == 'mark' then return B.mark() end
     if k == 'roll' or k == 'plus' or k == 'need' then return tostring(B.S[k]) end
@@ -171,6 +175,7 @@ function B.page(at)
   local lines = s.pages[at:sub(3)]
   if not lines then error('no page ' .. at) end
   local p = { code = at, title = s.title, note = s.note, items = {}, choices = {}, tag = {} }
+  local told = {}
   for _i, l in ipairs(lines) do
     local k, t = l:sub(1, 1), l:sub(2)
     if k == '#' then
@@ -181,14 +186,18 @@ function B.page(at)
       if face then p.face, p.who, p.plate, p.where = face, fill(who), '', '' end
     elseif k == 'p' then p.items[#p.items + 1] = { 'p', fill(t) }
     elseif k == '?' then local c, x = t:match('^([^\t]*)\t(.*)$'); if test(c) then p.items[#p.items + 1] = { 'p', fill(x) } end
+    elseif k == '~' then local c, x = t:match('^([^\t]*)\t(.*)$'); if not told[x] and test(c) then told[x] = true; p.items[#p.items + 1] = { 'since', fill(x) } end      -- which earlier choice the next words come from
     elseif k == 'i' then local a, x = t:match('^([^\t]*)\t(.*)$'); p.items[#p.items + 1] = { 'i', fill(x), a }
     elseif k == 'l' then if B.set.lessons then p.items[#p.items + 1] = { 'l', fill(t) } end
     elseif k == 'n' then p.items[#p.items + 1] = { 'n', '' }
     elseif k == '=' then local a, x = t:match('^([^\t]*)\t(.*)$'); p.tag[a] = fill(x)
     elseif k == 'c' then
       local text, go, cond, sets, check, at = t:match('^([^\t]*)\t([^\t]*)\t([^\t]*)\t([^\t]*)\t([^\t]*)\t?(.*)$')
-      if test(cond) then
-        local c = { text = fill(text), go = go, sets = sets }
+      local key, label, rest = text:match('^%[([%w_]+)|?([^%]]*)%](.*)$')      -- only for somebody who can: see T.can
+      local tag, whose
+      if key and B.hook.can then tag, whose = B.hook.can(key, label) end
+      if test(cond) and (not key or tag) then
+        local c = { text = fill(rest or text), go = go, sets = sets, key = key, tag = tag, other = tag and whose ~= 'you' }
         if check ~= '' then
           local skill, need, plus, fail = check:match('^(%w+),(%d+),(%d+),(%w+)$')
           if skill then c.check = { skill = skill, need = tonumber(need), plus = tonumber(plus), fail = fail }
@@ -205,9 +214,14 @@ function B.page(at)
     elseif k == '>' then local go, label = t:match('^([%w:]+)\t(.*)$'); p.turn = { go = go, label = label }
     elseif k == '!' then p.sets = p.sets and p.sets .. ',' .. t or t end
   end
+  -- three of those at the most: what somebody else could do gives way to what you can
+  local many = 0
+  for _i, c in ipairs(p.choices) do many = many + (c.tag and 1 or 0) end
+  for pass = 1, 2 do for i = #p.choices, 1, -1 do local c = p.choices[i]; if many > 3 and c.tag and (c.other or pass == 2) then table.remove(p.choices, i); many = many - 1 end end end
   p.title = p.tag.title or p.title
   local x = B.S and B.S.trip and B.S.trip.box
   if x and x[1] == at then p.items[#p.items + 1] = { 'i', x[3], x[2] } end
+  if B.S and B.hook.felt then for _i, q in ipairs(B.hook.felt(at)) do p.items[#p.items + 1] = q end end      -- who thinks what of you since
   cache = p
   return p
 end
@@ -265,8 +279,10 @@ function B.go(to, why)
   B.forget()
   local p = B.page()
   if p.sets then apply(p.sets) end
+  if B.hook.feel and B.hook.feel(to) then for _i, q in ipairs(B.hook.felt(to)) do p.items[#p.items + 1] = q end B.laid = nil end
 end
 function B.choose(c, n)
+  if c.key and B.hook.does then B.hook.does(c.key) end
   apply(c.sets)
   B.go(c.go, n)
 end
@@ -285,6 +301,14 @@ end
 
 ------------------------------------------------------------------ laying a page out on leaves
 -- in a box, under its words: a line for each of you, with what they had and what is left. On bone the strokes that are gone have a line through them
+-- a small line: which earlier choice this comes from, or who thinks what of you now
+local function small_mark(b, gg, late, q)
+  if q[4] == 'since' then b:rect(q[2] + 1, q[3] + 12, 13, 3); b:rect(q[2] + 1, q[3] + 5, 3, 10) end      -- it hangs from something further up
+  late[#late + 1] = function()
+    if q[4] == 'felt' then gg:circle(q[2] + 8, q[3] + 13, 6, q[6] and { fill = true } or { line_width = 2 }) end
+    for i, s in ipairs(q[5]) do U.line(gg, q[2] + 22, q[3] + (i - 1) * U.pitch('small'), s, 'small') end
+  end
+end
 local TOLL = 34
 local function tolled(b, gg, late, q, wide)
   if not q[8] then return end
@@ -319,9 +343,11 @@ local function choice_rows(p, hub, pitch)
   local hung = U.look and not hub
   local code = U.look and B.set.codes and kit.width(kit.font('small'), p.code .. 'b') + 6 or 0
   for i, c in ipairs(p.choices) do
-    local l = U.wrap(c.text, U.look and 386 - (i == #p.choices and code or 0) or U.w - 36)
+    local w = U.look and 386 - (i == #p.choices and code or 0) or U.w - 36
+    local lead = c.tag and (R.width(26, c.tag) or 90) + 12      -- what it is that you can do, in the lettering, and the words after it
+    local l = lead and U.wrap(c.text, w, nil, lead, 1) or U.wrap(c.text, w)
     local rh = hung and math.max(46, #l * pitch + 12) or hub and U.look and math.max(45, #l * pitch + 8) or math.max(48, #l * pitch + 10)
-    rows[i] = { lines = l, h = rh, c = c, pitch = pitch }
+    rows[i] = { lines = l, h = rh, c = c, pitch = pitch, lead = lead }
     h = h + rh + (hung and 10 or 0)
   end
   return rows, h
@@ -386,6 +412,12 @@ local function lay(p, bone, pitch, GAP, over, apart)      -- over: the thing tha
       local h = 40 + #l * pitch + 10 + (toll and #toll * TOLL + 4 or 0)
       if y + h > floor_turn then new() end
       leaf[#leaf + 1] = { 'item', LEFT, y, h, it[3], l, pitch, toll }; y = y + h
+    elseif kind == 'since' or kind == 'felt' then
+      local l = U.wrap(it[2], WIDE - 22, 'small')
+      local h = #l * U.pitch('small')
+      if y + h > floor_turn or kind == 'since' and y + h + 2 * pitch > floor_turn then new() end
+      if kind == 'felt' and p.items[n - 1] and p.items[n - 1][1] == 'felt' then y = y - GAP end
+      leaf[#leaf + 1] = { 'small', LEFT, y, kind, l, it[3] }; y = y + h - (kind == 'since' and GAP - 3 or 0)
     elseif kind == 'l' then
       local h = U.note_h(it[2], WIDE)
       if y + h > floor_turn then new() end
@@ -397,7 +429,7 @@ local function lay(p, bone, pitch, GAP, over, apart)      -- over: the thing tha
     if y + 6 > floor_choice then new() end
     local cy = math.min(y + 8, floor_choice)
     if bone and not hub then                   -- where the words end, and the first answer hangs
-      leaf.foot = math.max(math.min(y + 8, 800 - ch), p.plate ~= '' and not bare and U.TOP + 300 + 80 or p.face and 326 or math.max(U.TOP + 90, math.min(326, 794 - ch)))
+      leaf.foot = math.max(math.min(y + 8, 800 - ch), p.plate ~= '' and not bare and U.TOP + 300 + 80 or p.face and #leaves == 1 and 326 or math.max(U.TOP + 90, math.min(326, 794 - ch)))
       cy = leaf.foot + 6
     end
     leaf.rows, leaf.rows_y, y = rows, cy, cy + ch
@@ -426,6 +458,11 @@ function B.layout(p)
     if bald or not last.mid then repeat k = k - 1 until k < 2 or p.items[k][1] == 'p' end
     if k > 1 then local l = lay(p, bone, pitch, 12, k); if #l == #leaves then leaves = l end end
   end
+  last = leaves[#leaves]
+  if #leaves > 1 and last.rows and #last == 0 and (bone or last.bottom < 710) then
+    last[1] = { 'ask', U.l, last.top }
+    if not bone then last.rows_y, last.bottom = last.rows_y + 52, last.bottom + 52 end
+  end      -- so many answers that there is no room for a word above them
   B.laid = { key = key, leaves = leaves, gave = p.gave }
   if #leaves > 1 and p.plate ~= '' and p.where == B.shown and not hub then
     p.plate, p.gave = '', p.plate
@@ -475,6 +512,8 @@ local function draw_bone(gg, o, p, l, leaf, n)
     local k = q[1]
     if k == 'item' then Lk.mark(b, q[2] - 6, q[3] - 4, WIDE + 12, q[4] + 6); b:write(26, q[2] + 14, q[3] + 30, q[5]); tolled(b, gg, late, q, WIDE)
     elseif k == 'note' then late[#late + 1] = (U.note(b, gg, q[2], q[3], WIDE, q[4]))
+    elseif k == 'small' then small_mark(b, gg, late, q)
+    elseif k == 'ask' then b:write(38, q[2], q[3] + 38, 'What do you do?')
     elseif k == 'field' then
       b:write(38, q[2] + 4, q[3] + 42, B.name()); b:rect(q[2], q[3] + 55, WIDE, 3)
       U.hit(q[2], q[3] - 6, WIDE, 72, o.field)
@@ -484,6 +523,7 @@ local function draw_bone(gg, o, p, l, leaf, n)
   for i, r in ipairs(rows or {}) do
     r.y = ys and ys[i] or y
     b:write(26, 32, r.y + r.h // 2 + 9, tostring(i))
+    if r.lead then b:write(26, 62, r.y + (r.h - #r.lines * r.pitch) // 2 + r.pitch // 2 + 9, r.c.tag) end
     if hub and i < #rows then b:rect(LEFT, y + r.h - 1, WIDE, 1) end
     if hub then U.hit(0, y, W, r.h, function() return o.pick(r.c, i) end) else U.hit(0, r.y - 4, W, r.h + 10, function() return o.pick(r.c, i) end) end
     y = y + r.h
@@ -506,7 +546,7 @@ local function draw_bone(gg, o, p, l, leaf, n)
   for _i, f in ipairs(late) do f() end
   for _i, r in ipairs(rows or {}) do
     local yy = r.y + (r.h - #r.lines * r.pitch) // 2
-    for i, t in ipairs(r.lines) do U.line(gg, 62, yy + (i - 1) * r.pitch, t) end
+    for i, t in ipairs(r.lines) do U.line(gg, 62 + (i == 1 and r.lead or 0), yy + (i - 1) * r.pitch, t) end
   end
   B.foot(gg, #l.leaves > 1 and n or nil)
 end
@@ -539,6 +579,8 @@ function B.draw(gg, o)
       b:rect(q[2], q[3], 1, q[4]); b:rect(q[2] + WIDE - 1, q[3], 1, q[4])
       b:write(26, q[2] + 14, q[3] + 30, q[5]); tolled(b, gg, late, q, WIDE)
     elseif k == 'note' then late[#late + 1] = (U.note(b, gg, q[2], q[3], WIDE, q[4]))
+    elseif k == 'small' then small_mark(b, gg, late, q)
+    elseif k == 'ask' then b:write(38, q[2], q[3] + 38, 'What do you do?')
     elseif k == 'field' then
       b:write(38, q[2] + 4, q[3] + 42, B.name()); b:rect(q[2], q[3] + 55, WIDE, 3)
       U.hit(q[2], q[3] - 6, WIDE, 72, o.field)
@@ -549,6 +591,7 @@ function B.draw(gg, o)
     for i, r in ipairs(leaf.rows) do
       r.y = y
       b:write(26, LEFT + 2, y + r.h // 2 + 9, tostring(i))
+      if r.lead then b:write(26, LEFT + 36, y + (r.h - #r.lines * r.pitch) // 2 + r.pitch // 2 + 9, r.c.tag) end
       if i < #leaf.rows then b:rect(LEFT, y + r.h - 1, WIDE, 1) end
       U.hit(0, y, W, r.h, function() return o.pick(r.c, i) end)
       y = y + r.h
@@ -571,7 +614,7 @@ function B.draw(gg, o)
   if leaf.rows then
     for _i, r in ipairs(leaf.rows) do
       local y = r.y + (r.h - #r.lines * r.pitch) // 2
-      for i, t in ipairs(r.lines) do U.line(gg, LEFT + 36, y + (i - 1) * r.pitch, t) end
+      for i, t in ipairs(r.lines) do U.line(gg, LEFT + 36 + (i == 1 and r.lead or 0), y + (i - 1) * r.pitch, t) end
     end
   end
   B.foot(gg, #l.leaves > 1 and n or nil)

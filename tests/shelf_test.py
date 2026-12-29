@@ -64,6 +64,12 @@ def show(h, code, leaf=1, reopened=False):
     A.T.S.pend = None                          # nobody is asked anything while the pages are looked at
     A.B.shown = None if code in NEW or reopened else PAGES[code]['plate']
     A.B.forget(); A.L.read(); A.set_screen('read'); A.H.refresh(True); h.run(1500); h.trouble()
+    assert not A.P.why, (code, 'a picture that is not in the package', A.P.why)
+
+
+def brink(h):
+    """the page before a fight, open at its last leaf"""
+    c = KNOW['fight'][0]; show(h, c); show(h, c, len(list(h.api.B.laid.leaves.values())))
 
 
 def flags_of():
@@ -73,7 +79,7 @@ def flags_of():
         for k, t in p['lines']:
             if k == '?': asked |= set(re.findall(r'!?([a-z_]\w*)', t.split('\t')[0]))
         for c in p['choices']: asked |= set(re.findall(r'!?([a-z_]\w*)', c['if']))
-    return sorted(a for a in asked if not re.match(r'(water|hour|day|depth|late|poorly|wounded|dry|empty)$|(bag|own|heard|at|been|with)_', a))
+    return sorted(a for a in asked if not re.match(r'(water|hour|day|depth|late|poorly|wounded|dry|empty)$|(bag|own|heard|at|been|with|apart|can|cross|trusts)_', a))
 
 
 LOOKS = (('medium', False), ('small', False), ('medium', True))      # size of letter, and whether it is the plain page
@@ -279,7 +285,7 @@ def dressed():
         b = h.shot().crop((42, 128, 442, 528)); assert a.tobytes() != b.tobytes()
         assert Image.composite(a, on, m).tobytes() == Image.composite(b, on, m).tobytes(), 'ink on top of number %d' % i
     # and in a fight, on the small one
-    born(h); A.T.join(JOIN[0]); show(h, KNOW['fight'][0]); press(h, -1); assert A.screen() == 'fight'; seen = set()
+    born(h); A.T.join(JOIN[0]); brink(h); press(h, -1); assert A.screen() == 'fight'; seen = set()
     A.G.sel = 2
     for i in range(7): B.S.prop = i; A.G.changed(); A.H.refresh(True); h.run(1500); h.trouble(); seen.add(h.shot().crop((0, 700, 484, 804)).tobytes())
     assert len(seen) == 7, len(seen)
@@ -329,10 +335,10 @@ def thirsty():
                         B.save(); B.load(); T.wake()
                         T.onward(); code = B.S.at
                         assert code == ('RD40', 'RD42', 'RD43')[times], code
-                        assert T.S.water == 0 and not T.S.short and all(T.S.hp[q] == max(1, was[q] - life) for q in who)
+                        assert T.S.water == 0 and not T.S.short and all(T.S.hp[q] == (max(1, was[q] - life) if T.thirsts(q) else was[q]) for q in who) and not T.thirsts('jory')
                         show(h, code); leaves = len(list(B.laid.leaves.values())); assert leaves < 3, (code, size, plain, len(who))
                         show(h, code, leaves); h.shot(); say = h.words()
-                        for q in who: assert '%d to %d' % (was[q], T.S.hp[q]) in say, (code, q, say)
+                        for q in filter(T.thirsts, who): assert '%d to %d' % (was[q], T.S.hp[q]) in say, (code, q, say)
                         n += 1
                 for c in sleeps:
                     T.S.water, T.S.hour, T.S.wound[who[1]] = 0, 19, True
@@ -344,6 +350,92 @@ def thirsty():
                 T.S.water = 30; B.go(sleeps[0]); assert not B.S.trip.box
     assert not wrong, ('three leaves with the box of a dry night', sorted(wrong))
     print('thirsty: %d dry walks, and %d pages where a night can be dry, all say what it costs' % (n, len(sleeps)))
+
+
+def choosing():
+    """he found the game railroaded (28 December 2026). A choice changes something, who you are opens answers, companions act on what they think of you,
+    there are two roads to the Ribs, and what is put off is not there any more"""
+    import subprocess
+    r = subprocess.run([sys.executable, str(ROOT / 'tools/choices.py')], capture_output=True, text=True); assert r.returncode == 0, r.stdout
+    n = dict(x.rsplit(' ', 1) for x in r.stdout.split('. ', 1)[1].strip().split(', '))
+    for k in TRADES + PEOPLE: assert int(n.get(k, 0)) >= 2, (k, 'has nothing of its own to do')
+    keyed = [(c, i, re.match(r'\[(\w+)\|', q['text'])[1]) for c in CODES for i, q in enumerate(PAGES[c]['choices']) if q['text'][:1] == '[']
+    seen = 0
+    for k in TRADES + PEOPLE:                        # each of them, by somebody who can, and not by somebody who cannot
+        h = PC(BUILD, native=ALL); A = h.api
+        born(h, 2, k if k in PEOPLE else 'coast', k if k in TRADES else 'bell'); T, B = A.T, A.B
+        for q in JOIN: T.join(q)
+        T.S.pend = None
+        for c, _i, key in keyed:
+            here = [str(x.key) for x in PAGE(h, c).choices.values() if x.key]
+            can = T.can(key, 'x')
+            if key == k and (key in here):
+                x = next(x for x in B.page().choices.values() if x.key == k); assert x.tag and B.hook.doer() is not None
+                B.choose(x, 1); h.run(200); s = ' '.join(str(i[2]) for i in B.page()['items'].values()) if L_is_page(A) else ''; assert '{' not in s and '|' not in s, (c, s)
+                seen += 1
+            elif not (can[0] if isinstance(can, tuple) else can): assert key not in here, (c, key)
+    h = PC(BUILD, native=ALL); A = h.api; born(h, 2, 'coast', 'lamp'); T, B = A.T, A.B
+    T.join('jory'); T.S.pend = None
+    B.apply('re_hedra:+2'); B.S.at = 'HO20'; B.go('HO02'); s = [i[2] for i in B.page()['items'].values()]; assert s[-1] == 'Hedra thinks much better of you.', s
+    B.save(); B.load(); T.wake(); B.forget(); assert [i[2] for i in B.page()['items'].values()][-1] == s[-1]
+    B.go('HO03'); assert 'thinks' not in ' '.join(i[2] for i in B.page()['items'].values())
+    assert not T.friend(); B.apply('re_hedra:+1'); assert T.friend() == 'hedra' and 'trusts you' in T.thinks('hedra')
+    c = h.L.table_from({'attr': 'wits', 'knack': 'none', 'need': 12, 'help': ''}); a = T.sum(c)[0]; B.S.flags.re_hedra = 0; assert a - T.sum(c)[0] == 1
+    B.S.flags.re_jory = -3; assert T.sum(c)[0] == a - 2; T.S.at, T.S.hour = 'hollow', 19
+    assert T.page(T.D.camp) == 'RG21'; B.go('RG21'); B.go('RG23'); assert T.apart('jory') and list(T.comers().values()) == ['you', 'hedra'] and T.page(T.D.camp) == 'CA01'
+    B.go('RG25'); assert not T.apart('jory') and T.page(T.D.camp) == 'CA01'
+    B.S.flags.re_hedra = 4; assert T.page(T.D.camp) == 'RG71'; B.go('RG71'); assert T.page(T.D.camp) == 'CA01'
+    A.L.fight('hollow', True); S = A.G.S; me = S.units[1]; assert me.kind == 'you' and me.friend == 'hedra'      # she gets in the way, once
+    me.hp = 2; A.F.hurt(S, me, 9); assert me.hp == 1 and S.stood; A.F.hurt(S, me, 9); assert me.under
+    for day, to, want in ((2, 'sow', 'FS01'), (3, 'sow', 'FS50'), (2, 'cart', 'CT01'), (3, 'cart', 'CT20'), (4, 'patience', 'LB01'), (5, 'patience', 'LB30')):
+        h = PC(BUILD, native=ALL); A = h.api; born(h, 2, 'coast', 'lamp'); T, B = A.T, A.B; T.join('jory'); T.S.pend = None
+        for k in ('jory_mask', 'rd_first', 'rd_pillar', 'rd_drip', 'rd_dusk', 'know_cart', 'know_patience'): B.S.flags[k] = 1
+        T.S.at, T.S.hour, T.S.day, T.S.water = 'town', 6, day, 90; assert first(T.can_walk(to)), to
+        T.walk(to)
+        if to != 'sow' and day > 2: assert B.S.at == 'FS70', B.S.at; B.go('FS74'); assert getattr(T, 'with')('merrin'); T.S.pend = None; T.onward()
+        assert B.S.at == want, (day, to, B.S.at)
+    for road in (('town', 'sow', 'anchors', 'ribs'), ('town', 'hollow', 'patience', 'ribs')):
+        for a, b in zip(road, road[1:]): assert T.leg(a, b)[0] <= 12, (a, b)
+    print('choosing: %d answers opened by who somebody is, two roads, and nothing that changes nothing' % seen)
+
+
+def PAGE(h, c):
+    h.api.B.S.at = c; h.api.B.forget(); return h.api.B.page()
+
+
+def L_is_page(A): return A.B.S.at in PAGES and A.screen() == 'read'
+
+
+def crowd():
+    """as many answers as there can be, for whoever they are: they fit on one leaf"""
+    import itertools
+    of = {c: [re.match(r'\[(\w+)\|', q['text'])[1] for q in PAGES[c]['choices'] if q['text'][:1] == '['] for c in CODES}
+    fl, n = flags_of(), 0
+    for size, plain in LOOKS:
+        for c, keys in of.items():
+            if not keys or KIND[c] == 'camp': continue
+            tr, pe = [k for k in keys if k in TRADES], [k for k in keys if k in PEOPLE] or ['coast']
+            sets = {tuple(sorted(x)) for x in itertools.combinations(tr, min(3, len(tr)))} or {()}
+            for people, q, turn in itertools.product(pe, sets, range(4)):
+                    rnd = random.Random(turn)
+                    h = PC(BUILD, native=ALL); h.api.B.set.plain = plain; h.api.U.set_size(size); h.api.B.set.size = size
+                    born(h, 2, people, q[0] if q else 'fist'); T, B = h.api.T, h.api.B
+                    for x in JOIN[:2]: T.join(x)
+                    for x, k in zip(JOIN[:2], q[1:]): h.api.F.KIND[x].of = k
+                    for k in fl: B.S.flags[k] = (1, 0, rnd.randint(0, 1), rnd.randint(0, 1))[turn]
+                    for x in KNOW['implies'] * 3:
+                        a, b = x.split('=')
+                        if B.S.flags[a] == 1: B.S.flags[b] = 1
+                    for x in KNOW['only']:
+                        for k in [k for k in x.split(',') if B.S.flags[k] == 1][1:]: B.S.flags[k] = 0
+                    for k in keys:
+                        if h.api.T.D.goods[k]: T.give(k)
+                    for k in PEOPLE: B.S.flags['p_' + k] = int(k == people)
+                    for k in TRADES: B.S.flags['t_' + k] = int(k == (q[0] if q else 'fist'))
+                    show(h, c); L_ = len(list(B.laid.leaves.values())); assert L_ <= 2, c
+                    if L_ == 2: show(h, c, 2)
+                    h.shot(); n += 1
+    print('crowd: %d pages with all the answers that somebody could have' % n)
 
 
 def joining():
@@ -458,7 +550,8 @@ def explained():
         for u in f.units.values():
             if K[u[1]] and K[u[1]].side == 2 and u[1] not in said_: lost.add('words of ' + u[1])
     way = lambda a, b: A.D.legs[a + ' ' + b] or A.D.legs[b + ' ' + a]
-    lost |= {(a, b) for a, b in itertools.combinations(A.D.order.values(), 2) if not way(a, b)}      # every two places, or it would be an hour
+    late = {p for p in A.D.order.values() if A.D.places[p].when and '!' not in A.D.places[p].when}
+    lost |= {(a, b) for a, b in itertools.combinations(A.D.order.values(), 2) if not way(a, b) and not (a in ('cart', 'patience') and b in late)}      # every two places, or it would be an hour. Those two are off the chart by then
     lost |= {n for n in KNOW['heard'] if not A.D.names[n]}
     lost |= {'t.' + g for f in A.D.fights.values() if f.ground for g in f.ground if 't.' + g not in has}
     five = {l.split('\t')[0]: l.split('\t')[3] for l in (Path(BUILD) / 'data/terms.txt').read_text().split('\n') if l.startswith('t.') and l.split('\t')[0][2:] in ('brawn', 'grace', 'wits', 'nerve', 'voice')}
@@ -518,7 +611,7 @@ def by_the_hour():
         assert v in 'dn' and any(c.startswith(k) for c in PAGES), k
         for c in CODES:
             if c.startswith(k) and len(k) == 4 or c[:2] == k and c not in T.D.sky: show(h, c); is_(v)
-    T.S.hour = 11; show(h, KNOW['fight'][0]); press(h, -1); assert A.screen() == 'fight'; is_('d'); assert A.G.S.look == 'd'
+    T.S.hour = 11; brink(h); press(h, -1); assert A.screen() == 'fight'; is_('d'); assert A.G.S.look == 'd'
     T.S.hour = 20; is_('n'); assert A.G.S.look == 'n'
     A.B.set.plain = True; is_(None); assert A.G.S.look is None
     A.B.set.plain = False; is_('n')
@@ -702,7 +795,7 @@ def tellings(n, real=0, person=0):
 
 def three_tellings():
     """one is put down in the middle of a fight, another is begun, and the first is there again as it was. Ending one leaves the others"""
-    h = PC(BUILD, native=ALL); born(h, trade='lead'); A = h.api; A.T.join(JOIN[0]); show(h, KNOW['fight'][0]); press(h, -1); assert A.screen() == 'fight'
+    h = PC(BUILD, native=ALL); born(h, trade='lead'); A = h.api; A.T.join(JOIN[0]); brink(h); press(h, -1); assert A.screen() == 'fight'
     was = A.G.save()
     def at(s): A.to(s); A.H.refresh(True); h.run(1500); h.trouble(); h.shot()
     for size in ('medium', 'small'): A.U.set_size(size); at('title'); at('tellings'); at('sure')
@@ -781,7 +874,7 @@ def ends():
         for n in JOIN: T.join(n)
         T.S.level = 2
         for f in filter(None, flags.split(',')): k, v = f.split('='); A.B.S.flags[k] = int(v)
-        show(h, code); what, *n = what.split(':')
+        show(h, code); show(h, code, len(list(A.B.laid.leaves.values()))); what, *n = what.split(':')
         if what == 'press':
             A.B.force = int(n[0]); press(h, -1)
             if A.L.screen == 'roll': press(h, -1); press(h, -1)
@@ -803,7 +896,7 @@ def ends():
 
 def puts_down():
     for close in (False, True):
-        h = PC(BUILD, native=ALL); born(h); h.api.T.join(JOIN[0]); show(h, KNOW['fight'][0]); press(h, -1); A = h.api
+        h = PC(BUILD, native=ALL); born(h); h.api.T.join(JOIN[0]); brink(h); press(h, -1); A = h.api
         assert A.screen() == 'fight', A.screen()
         press(h, -1); h.run(1500)
         was = A.G.save()
@@ -839,7 +932,7 @@ def ahead():
 
 
 def said():
-    h = PC(BUILD, native=ALL); born(h); h.api.T.join(JOIN[0]); show(h, KNOW['fight'][0]); press(h, -1); press(h, -1); h.run(1500)
+    h = PC(BUILD, native=ALL); born(h); h.api.T.join(JOIN[0]); brink(h); press(h, -1); press(h, -1); h.run(1500)
     assert h.api.screen() == 'fight'; all_is_said(h)
 
 
@@ -878,11 +971,22 @@ def slow(n):
         assert not blind + stale
 
 
+# in pieces, each in a process of its own: what one of them has held is given back before the next begins (0.10.0 ran out of memory here)
+FIRST = 'parish choosing thirsty who_does_what dressed poses yard by_the_hour asking every_blow three_tellings who_comes ends puts_down ahead said begins joining changes explained room'
+LOOKED = 'crowd', 'every_page', 'every_screen'
 if __name__ == '__main__':
-    q = 'quick' in sys.argv
-    t = time.time()
-    parish(); thirsty(); who_does_what(); dressed(); poses(); yard(); by_the_hour(); every_page(); every_screen(); asking(); every_blow(); three_tellings(); who_comes(); ends(); puts_down(); ahead(); said(); begins(); joining(); changes(); explained(); room()
-    tellings(24 if q else 150, 1 if q else 4, 8 if q else 30)
-    for s in range(1 if q else 4): wild(300 if q else 1000, s)
-    slow(80 if q else 200)
+    q, t = 'quick' in sys.argv, time.time()
+    if 'only' in sys.argv:                      # python3 tests/shelf_test.py only crowd every_page [look 0, 1 or 2]
+        names = sys.argv[sys.argv.index('only') + 1:]
+        if names[-1] in '012': LOOKS = (LOOKS[int(names.pop())],)
+        for n in names:
+            if n == 'tellings': tellings(24 if q else 150, 1 if q else 4, 8 if q else 30)
+            elif n == 'wild':
+                for s in range(1 if q else 4): wild(300 if q else 1000, s)
+            elif n == 'slow': slow(80 if q else 200)
+            else: globals()[n]()
+        sys.exit()
+    import subprocess
+    for part in [FIRST.split()] + [[n, l] for l in '012' for n in LOOKED] + [['tellings'], ['wild', 'slow']]:
+        if subprocess.run([sys.executable, __file__] + ['quick'] * q + ['only'] + part).returncode: sys.exit('failed: ' + ' '.join(part))
     print('all passed in %d s' % (time.time() - t))

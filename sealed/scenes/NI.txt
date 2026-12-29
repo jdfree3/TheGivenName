@@ -19,7 +19,7 @@ Jory sits up. The drowned do not sleep. Every time you open your eyes he is stil
 .page 02
 In the morning all the blankets are wet. Hedra wrings them out into the jar, one after another, and does not waste a drop. Then she holds up the jar to see how much there is, and she goes on looking at it for a long time.
 
-“It was never like this before,” says Hedra. “Not out here.” There has been no dew on the salt for eleven years. She puts the lid on. “Well,” she says, “I’m not going to complain.”
+“It was never like this before,” says Hedra. “Not out here.” In eleven years she has never got more than a cupful out of a blanket. She puts the lid on. “Well,” she says, “I’m not going to complain.”
 .set water +5 saw_damp 1
 .item Five drams of water | You slept in it.
 .turn ON Get up
@@ -27,7 +27,7 @@ In the morning all the blankets are wet. Hedra wrings them out into the jar, one
 .plate night
 .page 05
 .set sleep 1 night_a 1
-Merrin has lit her small lamp, and hung it up on its pole in the middle of the camp, where you could see it for miles.
+Merrin has lit her small lamp, and hung it up on the boathook in the middle of the camp, where you could see it for miles.
 
 “Somebody ought to put that out,” says Hedra. “It’ll bring the drowned.”
 .turn 04
@@ -48,7 +48,7 @@ Then both of them look at you.
 
 You wake in the middle of the night. There are people standing all around the camp, just outside the light. There must be thirty of them, all dripping, and all of them looking up at the lamp. They do not come any closer. One of them has taken off his hat.
 
-Merrin is standing in the middle, with her back against the pole. She is shaking all over with fright. She has put her hand up, and she is waving to them.
+Merrin is standing in the middle, with her back against the boathook. She is shaking all over with fright. She has put her hand up, and she is waving to them.
 
 After a while some of them wave back.
 .turn 09

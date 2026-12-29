@@ -189,7 +189,7 @@ class PC:
                 x, y, w, h = int(op[2]), int(op[3]), op[1]['width'], op[1]['height']
                 for a, b in marks: assert not (x < a < x + w and y < b < y + h), 'a mark at %d, %d is covered by a picture' % (a, b)
         L_ = getattr(self.api, 'Lk', None)
-        if L_ and L_.long: t, L_.long = L_.long, None; raise AssertionError('too long for its piece of bone: ' + t)
+        if L_ and L_.long: t, L_.long = L_.long, None; S_ = getattr(self.api.B, 'S', None); raise AssertionError('too long for its piece of bone: %s, %s at %s, %s letters' % (t, self.api.screen(), S_ and S_.at, self.api.U.size() if callable(self.api.U.size) else self.api.U.size))
         for i, (a, b, c, d, t) in enumerate(written):
             assert d <= 798, 'below the paper: %s' % t
             for a2, b2, c2, d2, t2 in written[:i]:

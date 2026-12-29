@@ -74,7 +74,17 @@ function T.join(n)
   if T.D.grows then owed(n) end
 end
 function T.part(n)
-  for i, m in ipairs(T.S.with) do if m == n then table.remove(T.S.with, i) return end end
+  local S = T.S
+  for i, m in ipairs(S.with) do
+    if m == n then
+      table.remove(S.with, i)
+      for s, id in pairs(S.kit[n] or {}) do if (T.D.kit[n] or {})[s] ~= id then S.own[#S.own + 1] = id end end      -- what they were lent stays with you
+      S.kit[n] = nil
+      if S.apart then S.apart[n] = nil end
+      people(S); T.dress()
+      return
+    end
+  end
 end
 function T.rise(by)                            -- a level for everybody, and the life that goes with it
   local S, was = T.S, {}
@@ -237,6 +247,14 @@ function T.dearth(h, w)
   if lack <= 0 then return 0, 0 end
   return min(h, -(-lack * h // w)), D.parched and D.parched * -(-lack // T.heads()) or lack
 end
+-- the drowned are not thirsty, and T.D.dry_ones names anybody else who never is. An app that has D.parched says so on its pages
+function T.thirsts(n) return not (T.D.parched and (F.KIND[n].drowned or T.D.never_drinks and T.D.never_drinks[n])) end
+function T.but()                               -- 'each of you', or 'each of you but Jory'
+  local o = {}
+  for _i, n in ipairs(T.D.party) do if not T.thirsts(n) then o[#o + 1] = n == 'you' and 'you' or T.name(n) end end
+  if #o == 0 then return 'each of you' end
+  return (o[1] == 'you' and 'everybody but ' or 'each of you but ') .. (#o == 1 and o[1] or table.concat(o, ', ', 1, #o - 1) .. ' and ' .. o[#o])
+end
 -- the water runs out: it is never the end, but it is never pleasant. Returns the page that says it, or nil if there was some on the way
 function T.parch()
   local S, D = T.S, T.D
@@ -245,8 +263,7 @@ function T.parch()
   if S.water >= w then S.water = S.water - w return nil end
   local _h, life = T.dearth(1, w)
   S.thirst, S.empty, S.toll = life, S.water == 0 and 1 or 0, {}
-  for i, n in ipairs(D.party) do S.toll[i] = { n, S.hp[n] } end
-  T.heal_all(-life)
+  for _i, n in ipairs(D.party) do if T.thirsts(n) then S.toll[#S.toll + 1] = { n, S.hp[n] }; T.heal(n, -life) end end
   for _i, r in ipairs(S.toll) do r[3], r[4] = S.hp[r[1]], T.max(r[1]) end
   S.water = 0
   local a, b = T.page(D.dry)
@@ -272,7 +289,7 @@ function T.onward()
     local p = D.places[S.at]
     if T.under(S.at) then to = D.flood
     elseif S.day > 1 and not D.cycle then to = p.morning or T.page(p.hub)
-    elseif not S.seen[S.at] then S.seen[S.at] = true; to = p.first
+    elseif not S.seen[S.at] then S.seen[S.at] = true; to = T.page(p.first)
     else to = T.page(p.hub) end
   end
   B.go(to)
@@ -301,6 +318,7 @@ function T.note(id)
   T.S.log[#T.S.log + 1] = { id = id, day = select(2, T.now()), hour = (T.now()) }
 end
 function T.learn(id) if T.S and not T.S.learned[id] then T.S.learned[id] = true; return true end return false end
+local WORDS_OF, feel                           -- {by} and the rest: see T.can
 local PLAIN = { water = true, hour = true, pennies = true, day = true, depth = true, walks = true, level = true, dried = true, thirst = true, empty = true }
 B.hook.get = function(k)
   local S = T.S
@@ -316,6 +334,10 @@ B.hook.get = function(k)
   elseif a == 'heard' then return S.heard[b] and 1 or 0
   elseif a == 'at' then return S.at == b and 1 or 0
   elseif a == 'with' then return T.with(b) and 1 or 0
+  elseif a == 'apart' then return T.apart(b) and 1 or 0
+  elseif a == 'can' then return T.can(b, '') and 1 or 0
+  elseif a == 'cross' then return T.regard(b) <= -T.TRUST and 1 or 0
+  elseif a == 'trusts' then return T.regard(b) >= T.TRUST and 1 or 0
   elseif a == 'been' then return S.seen[b] and 1 or 0
   elseif a == 'way' then return (S.made and S.made.you or {}).way == b and 1 or 0 end
   return T.D.knows and T.D.knows(k) or nil
@@ -332,7 +354,9 @@ B.hook.set = function(k, v, more)
   end
   if k == 'life' then T.heal_all(v) return true elseif k == 'sleep' then T.sleep() return true end
   local a, b = k:match('^(%a+)_([%w_]+)$')
-  if a == 'life' then T.heal(b, v)
+  if a == 're' then return feel(b, v, more)
+  elseif a == 'apart' then S.apart = S.apart or {}; S.apart[b] = v > 0 or nil
+  elseif a == 'life' then T.heal(b, v)
   elseif a == 'wound' then S.wound[b] = v > 0 or nil; T.heal(b, 0)
   elseif a == 'bag' then S.bag[b] = max(0, (more and (S.bag[b] or 0) or 0) + v)
   elseif a == 'own' then if v > 0 then T.give(b) else T.lose(b) end
@@ -346,15 +370,86 @@ B.hook.set = function(k, v, more)
   else return false end
   return true
 end
+-- who can do a thing that not everybody can. key: a trade, a people (yours alone), somebody by name, a thing you have, or a flag with a label
+-- of its own. Returns what stands in front of the answer, and who does it
+function T.can(key, label)
+  local S, G = T.S, T.D.grows
+  if not S then return nil end
+  if G and G.TRADE and G.TRADE[key] then
+    if S.me and S.me.trade == key then return G.TRADE[key].trade, 'you' end
+    for _i, n in ipairs(T.D.party) do if n ~= 'you' and F.KIND[n].of == key and not T.apart(n) then return T.name(n) .. ', ' .. G.TRADE[key].trade:lower(), n end end
+    return nil
+  end
+  if G and G.PEOPLE and G.PEOPLE[key] then if S.me and S.me.people == key then return G.PEOPLE[key].name, 'you' end return nil end
+  if F.KIND[key] and F.KIND[key].side == 1 then if T.with(key) and not T.apart(key) then return label ~= '' and label or T.name(key), key end return nil end
+  if T.D.goods[key] then if T.owns(key) or (S.bag[key] or 0) > 0 then return label ~= '' and label or T.cap((T.D.goods[key].low or T.D.goods[key].name):gsub('^the ', ''):gsub('^an? ', '')), 'you' end return nil end
+  if B.value(key) ~= 0 then return label, 'you' end
+  return nil
+end
+B.hook.can = function(key, label) return T.can(key, label) end
+B.hook.does = function(key) local _l, n = T.can(key, ''); if n then T.S.by = n end end
+B.hook.doer = function() return T.S and T.S.by or 'you' end
+-- {By} takes, {bys} hand, and so on, for whoever did it
+local HE = { she = { 'she', 'her', 'her' }, he = { 'he', 'him', 'his' }, it = { 'it', 'it', 'its' } }
+local function he(n, i) if n == 'you' then return ({ 'you', 'you', 'your' })[i] end return HE[T.D.they and T.D.they[n] or 'he'][i] end
+WORDS_OF = {
+  by = function(n) return n == 'you' and 'you' or T.name(n) end, By = function(n) return T.name(n) end,
+  bys = function(n) return n == 'you' and 'your' or T.name(n) .. '’s' end, Bys = function(n) return n == 'you' and 'Your' or T.name(n) .. '’s' end,
+  he = function(n) return he(n, 1) end, him = function(n) return he(n, 2) end, his = function(n) return he(n, 3) end,
+  himself = function(n) return n == 'you' and 'yourself' or T.D.they and T.D.they[n] == 'she' and 'herself' or T.D.they and T.D.they[n] == 'it' and 'itself' or 'himself' end,
+  He = function(n) return T.cap(he(n, 1)) end, His = function(n) return T.cap(he(n, 3)) end,
+}
+------------------------------------------------------------------ what they think of you: re_ and a name, from minus 5 to 5. Never shown as a number
+T.TRUST = 3
+function T.regard(n) return B.S.flags['re_' .. n] or 0 end
+function T.friend() local o, best = nil, T.TRUST - 1; for _i, n in ipairs(T.D.party) do if n ~= 'you' and not T.apart(n) and T.regard(n) > best then o, best = n, T.regard(n) end end return o end
+function T.foe() local o, worst = nil, 1 - T.TRUST; for _i, n in ipairs(T.D.party) do if n ~= 'you' and T.regard(n) < worst then o, worst = n, T.regard(n) end end return o end
+-- a change of it is kept until the page that it leads to is open, and said at the foot of that page
+function feel(n, v, more)
+  local f, k = B.S.flags, 're_' .. n
+  local was = f[k] or 0
+  f[k] = max(-5, min(5, more and was + v or v))
+  if f[k] ~= was then local S = T.S; S.feel = S.feel or {}; S.feel[n] = (S.feel[n] or 0) + f[k] - was end
+  return true
+end
+B.hook.feel = function(at)
+  local S = T.S
+  if not S then return false end
+  local any = S.feel and next(S.feel)
+  S.felt, S.feel = any and { at = at, who = S.feel } or nil, nil
+  return any and true or false
+end
+B.hook.felt = function(at)
+  local S, o, ks = T.S, {}, {}
+  if not S or not S.felt or S.felt.at ~= at then return o end
+  for n in pairs(S.felt.who) do ks[#ks + 1] = n end
+  table.sort(ks)
+  for _i, n in ipairs(ks) do
+    local v = S.felt.who[n]
+    if v ~= 0 then o[#o + 1] = { 'felt', (T.D.known and T.D.known[n] or T.name(n)) .. (math.abs(v) > 1 and ' thinks much ' or ' thinks ') .. (v > 0 and 'better' or 'worse') .. ' of you.', v > 0 } end
+  end
+  return o
+end
+-- the same in words, for the page about somebody
+function T.thinks(n)
+  local v = T.regard(n)
+  local o = v > 4 and 'would go anywhere with you, and says so.' or v >= T.TRUST and 'trusts you.' or v > 0 and 'is beginning to like you.' or v == 0 and 'has not made up {his} mind about you.' or v > -T.TRUST and 'has doubts about you.' or 'does not trust you.'
+  if v >= T.TRUST then o = o .. ' {He} will get in the way of a blow for you, once a fight, and helps you with whatever is hard.'
+  elseif v <= -T.TRUST then o = o .. (T.apart(n) and ' {He} will not fight beside you. You could talk to {him} at the camp.' or ' Things are harder to do with {him} watching.') end
+  return T.name(n) .. ' ' .. o:gsub('{(%a+)}', function(k) return WORDS_OF[k](n) end)
+end
 B.hook.time = function(at, t)
   local S = T.S
   if S then S.spent = S.spent or {}; local k = at:sub(1, 2); S.spent[k] = (S.spent[k] or 0) + t end
 end
 B.hook.word = function(k)
   if not T.S then return nil end
-  if k == 'said' then return T.S.said or '' end
+  local q = WORDS_OF[k]
+  if q then return q(T.S.by or 'you') end
+  if k == 'said' then return T.S.said or '' elseif k == 'Said' then return T.cap(T.S.said or '') end
   local own = B.hook.words and B.hook.words(k)      -- an app may have more to fill in
   if own then return own end
+  if k == 'but' then return T.but() end
   if k == 'thirst' then return T.number(T.S.thirst or 2) end
   if k == 'water' then return T.number(T.S.water) elseif k == 'clock' then return T.clock() elseif k == 'left' and T.D.left then return T.D.left(T.S) end
 end
@@ -372,6 +467,9 @@ function T.sum(c)
     else add(T.D.helps[w] or 'Something said earlier', B.value(w) ~= 0 and 1 or 0) end
   end
   if T.S.wound.you then add('A wound', -1) end
+  local good, bad = T.friend(), T.foe()
+  if good and not (c.help or ''):find(good) then add(T.name(good) .. ' trusts you', 1) end
+  if bad then add(T.name(bad) .. ' does not', -1) end
   return n, parts
 end
 function T.odds(c) local n = T.sum(c); return 21 - max(2, min(20, c.need - n)) end
@@ -385,11 +483,17 @@ T.plain, T.hears = Al.plain, Al.hears
 ------------------------------------------------------------------ fights on the way
 -- four at the most. When more than that are walking, S.four says which three come, whoever got up last at the end
 T.FOUR = 4
+function T.apart(n) return T.S.apart and T.S.apart[n] or false end      -- with you still, and not beside you: they have had enough (see T.feels)
 function T.comers()
   local S, party = T.S, T.D.party
-  if #party <= T.FOUR then return party end
+  if #party <= T.FOUR then
+    if not S.apart or not next(S.apart) then return party end
+    local o = {}
+    for _i, n in ipairs(party) do if not T.apart(n) then o[#o + 1] = n end end
+    return o
+  end
   local o, has = {}, {}
-  local function add(n) if #o < T.FOUR - 1 and n ~= 'you' and not has[n] and T.with(n) then o[#o + 1] = n; has[n] = true end end
+  local function add(n) if #o < T.FOUR - 1 and n ~= 'you' and not has[n] and T.with(n) and not T.apart(n) then o[#o + 1] = n; has[n] = true end end
   for _i, n in ipairs(S.four or {}) do add(n) end
   for _i, n in ipairs(party) do add(n) end
   S.four = o
@@ -397,9 +501,10 @@ function T.comers()
 end
 function T.comes(n) for _i, m in ipairs(T.comers()) do if m == n then return true end end return false end
 function T.choose(n)                           -- somebody gets up, and whoever has been standing longest sits down. Returns who
-  if T.comes(n) then return nil end
-  local off = table.remove(T.S.four, 1)
-  T.S.four[T.FOUR - 1] = n
+  if T.comes(n) or T.apart(n) then return nil end
+  local four = T.S.four
+  local off = #four >= T.FOUR - 1 and table.remove(four, 1) or nil      -- there may be a place free, when somebody will not come
+  four[#four + 1] = n
   return off
 end
 -- the fight as it will be: whoever comes and has no place of their own takes that of somebody who stays, and what is done at the camp is told
@@ -417,7 +522,7 @@ function T.cast(def)                         -- def.small: a place with no room 
   end
   d.stays = function(S)
     if def.stays then def.stays(S) end
-    for _i, n in ipairs(T.D.party) do if not T.comes(n) and T.D.stays[n] then T.D.stays[n].does(S) end end
+    for _i, n in ipairs(T.D.party) do if not T.comes(n) and not T.apart(n) and T.D.stays[n] then T.D.stays[n].does(S) end end
   end
   return d
 end
@@ -425,7 +530,8 @@ end
 function T.fighters(def)
   local S, o = T.S, {}
   for n, q in pairs(def and def.guests or {}) do o[n] = q end
-  for _i, n in ipairs(def and def.small and T.D.party or T.comers()) do o[n] = { hp = min(S.hp[n], T.max(n)), max = T.max(n), breath = S.breath[n] } end
+  for _i, n in ipairs(def and def.small and T.D.party or T.comers()) do if not T.apart(n) then o[n] = { hp = min(S.hp[n], T.max(n)), max = T.max(n), breath = S.breath[n] } end end
+  if o.you then o.you.friend = T.friend() end      -- who would get in the way of a blow
   return o
 end
 -- the fight is over: how everybody came out of it. Those who went under are up again, with a wound

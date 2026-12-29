@@ -62,7 +62,7 @@ There is a good inch of water in the gutter, and a feather. You fill the jar, an
 
 Then you notice the scratches. Every morning, somebody has marked how high the water came. For years the marks are all at the same height. But the last twenty or so have been creeping up, each one a little above the one before.
 
-“Damp nights,” says Hedra. There have been no damp nights for eleven years. She stands looking at the scratches for a good while, for somebody who has just explained them.
+“Damp nights,” says Hedra. But they are the same nights as there always were. She stands looking at the scratches for a good while, for somebody who has just explained them.
 .set water +6 saw_damp 1
 .item Six drams of water | It ran down the iron in the night.
 .turn 07
@@ -108,6 +108,8 @@ It is thirty yards away.
 Nobody did. All of you were looking straight at it. It was over there, and now it is here, and one of its arms is stretched out in front of it, with the hand open. The wind has worn its face away. But you can tell from the shoulders that it is not looking at you. It is looking past you, to where the sea used to be.
 * Walk away backward, and do not take your eyes off it. | 12 | check nerve endure 12 13
 * Shut your eyes, and let it come. | 14
+* Say the word to it. | 50 | by tide
+* Tell it what time high water is. | 51 | by benthe
 * “Who was it?” | 15
 
 .page 12
@@ -187,6 +189,7 @@ They have come from the village of Newbottom, says the father, with everything t
 
 The well at Newbottom is a hundred feet deep, in the middle of a sea that dried up eleven years ago. If there is salt water at the bottom of it, there is only one place that it can be coming from. The sea is on its way back already, under the ground. You look at Hedra, and Hedra looks at the wardrobe.
 * Help them to get it over the ridge. | 21 | check brawn haul 11 22
+* Carry it over. | 52 | by fist
 * “How salty was it?” | 23
 * “The sea’s coming back. You’re going the right way.” | 25 | set told_family 1
 * Wish them luck. | ON
@@ -244,10 +247,12 @@ Somebody is sitting at the side of the road, pouring water out of a shoe. You st
 .page 34
 It is a Caller, all alone, and it looks tired. It looks around at each of you until it comes to you, and there it stops.
 
-“You were not at home,” says the Caller. “We went back to the town, to ask you again. They said that you had gone out.” It shakes the shoe. More water comes out. “I am sorry to ask you twice. Have you found Sorrel Hythe?”
+“You were not at home,” says the Caller. “I went back to the town by myself, to ask you again. They said that you had gone out.” It shakes the shoe. More water comes out. “I am sorry to ask you twice. Have you found Sorrel Hythe?”
 * “No. Sit there a minute. I’ll sit with you.” | 31
 * “No. What will you do, when you find them?” | 32
-* Point to where the sea went. “Try over there.” | 33
+* Tell it who to ask. | 53 | by coast
+* Light a lamp for it. | 54 | by lamp
+* Point to where the sea went. “Try over there.” | 33 | set pointed_back 1
 
 .page 31
 You sit down beside it. It is a cold thing to sit beside, like an open window. Hedra stands a little way off with the harpoon, and looks at the sky, so that it will not seem as if she is listening.
@@ -278,14 +283,20 @@ It puts on its shoes, one and then the other. Then it walks away in a perfectly 
 
 .plate road3
 .page 40
-?!empty With a mile still to go, the water runs out. Hedra holds the jar upside down and shakes it, and all of you watch one last drop gather on the rim. It dries up before it can fall.
+?!empty The water runs out before the road does. Hedra holds the jar upside down and shakes it, and all of you watch one last drop gather on the rim. It dries up before it can fall.
 
 ?empty You set out with an empty jar. After the first mile Hedra holds it upside down and shakes it, all the same, and all of you watch one last drop gather on the rim. It dries up before it can fall.
 
-Nobody talks after that. Your lips have split, and your tongue is sticking to your teeth.
+?p_oak Nobody talks after that. Hedra’s lips have split. You are made of oak, and something in your left leg has begun to creak.
 
-Jory is the only one who is wet. He drowned forty years ago, and seawater still runs out of his sleeves. He wrings one into a cup and holds it out to you, because it is all he has. Salt water would only make it worse. Even so, it takes you a moment to give it back.
-.item Thirst | You walked without water, and it has cost each of you {thirst} life.
+?!p_drowned&!p_oak Nobody talks after that. Your lips have split, and your tongue is sticking to your teeth.
+
+?p_drowned Nobody talks after that. Hedra’s lips have split. You and Jory are all right. You could go on like this for a week, and neither of you likes to say so.
+
+?!p_drowned Jory is the only one who is wet. He drowned forty years ago, and seawater still runs out of his sleeves. He wrings one into a cup and holds it out to you, because it is all he has. Salt water would only make it worse. Even so, it takes you a moment to give it back.
+
+?own_lastrain There are eight drams of rain at the bottom of the bag, in a sock. Hedra looks at the bag, and then at you, and then at the road. She does not say it.
+.item Thirst | You walked without water, and it has cost {but} {thirst} life.
 .turn ON Keep walking
 
 .page 42
@@ -293,17 +304,19 @@ Jory is the only one who is wet. He drowned forty years ago, and seawater still 
 
 ?empty The jar was empty when you set out, and it is empty now. This time nobody bothers to shake it.
 
-Hedra hands around pebbles to suck on. It is an old whaler’s trick: with a stone in your mouth, you can believe for a while that there is water coming. Yours works as far as the next ridge. After that it is only a stone.
+Hedra hands around pebbles to suck on. It is an old whaler’s trick: with a stone in your mouth, you can believe for a while that there is water coming. Everybody’s works as far as the next ridge. After that it is only a stone.
 
-Jory keeps moving around to the sunny side of you, so that you can walk in his shadow. There is not much of him, and it does not help. Nobody tells him so.
-.item Thirst | You walked without water, and it has cost each of you {thirst} life.
+Jory keeps moving around to the sunny side of Hedra, so that she can walk in his shadow. There is not much of him, and it does not help. Nobody tells him so.
+
+?own_lastrain Nobody says anything about the sock at the bottom of the bag, either.
+.item Thirst | You walked without water, and it has cost {but} {thirst} life.
 .turn ON Get there
 
 .page 43
 The water is gone long before the road is, and by now you all know how this goes. You keep your mouths shut and your eyes on your feet. When one of you falls behind the others slow down, without turning around, so that nobody has to ask.
 
 You get there. It hurts more every time.
-.item Thirst | You walked without water, and it has cost each of you {thirst} life.
+.item Thirst | You walked without water, and it has cost {but} {thirst} life.
 .turn ON Get there
 
 .page 41
@@ -315,3 +328,65 @@ It is water, dripping into a tin can. Some traveler must have left the can under
 .set water +9 drip 1
 .item A can of water | It puts 9 drams in the jar.
 .turn ON Fill the jar
+
+# more ways with the people on the road
+
+.plate none
+.page 50
+{By} [say|says] one word to it, in its own language.
+
+It is only a cup of water, and it is only salt. But every grain of that pillar was the sea once, and it has been standing very still, listening for that. The hand comes up. The shoulders come up. All down its front the salt goes dark, and then bright, and runs, and for a moment there is a man standing in the road in his good hat, wet through.
+
+“There you are,” he says. He is not looking at anybody. “I said that you would be back by tea.”
+
+Then it is only a wet place, and a hat. The wet place goes off by itself, a little way, toward the edge, before it dries.
+.set pillar_free 1 sea_heard 1 re_jory +1
+.turn ON Pick up the hat
+
+.page 51
+You can see quite well what the trouble is. Nobody has ever told it anything exact.
+
+“High water would have been at eleven minutes past six this evening,” you tell it. “It will not be. It will be at four in the morning, on the longest night, and that is thirty odd days. I would sit down.”
+
+The pillar thinks this over. Then there is a creak, and a long rattle, like a coal delivery. It sits down.
+
+It gets out something from under all that salt. It is a watch. It cannot open it, and so you do it, and you set it for it, and wind it up. When you look back from the top of the rise it has the watch held up against the side of its head.
+.set pillar_wait 1 pillar_sat 1 re_hedra +1
+.turn ON Leave it there
+
+.page 52
+{By} [walk|walks] around to the back of it, and [take|takes] {his} time, and [find|finds] the place.
+
+A wardrobe goes on your back like a very tall friend who has had too much to drink. The child inside it says that she can see everything from up here. {By} [walk|walks] up over the ridge with it, and down the other side, and [set|sets] it on its sledge, and nobody inside it has been sick.
+
+“We’ve been at that since eight,” says the father. He looks at his hands. Then he goes to the back of the sledge, where their water is, in three barrels, and he rolls one of them down and gives it to you, the whole of it. “It’s only that that was making it heavy,” he says.
+.set water +16 saw_well 1
+.item Sixteen drams of water | It came out of the well at Newbottom, before it turned.
+.turn ON Wave to the wardrobe
+
+.page 53
+You are from here. You know how people give directions, and you know that it is never any use to say a place.
+
+“You want to ask somebody who was there,” you tell it. “On the quay, that night. Not me. I was ten. There’s a man called Penrose, with a pipe, and there’s Mrs Ott’s mother, she never misses anything. And there’s the woman who wrote it down.”
+
+“Who wrote it down?” says the Caller.
+
+You had not thought about it until you said it. “The Reeve,” you say. “She’d know better than anybody. She read it out.”
+
+The Caller has stopped pouring. It puts on its shoe, and does up the lace, slowly, as if somebody had just told it something, and it did not want to spill it. “Thank you,” it says. “We never thought of asking her.”
+
+You do not know why you should feel as though you had left a door open.
+.set asked_reeve_out 1
+.turn ON Watch it go
+
+.page 54
+{By} [hold|holds] up the lamp, and [turn|turns] it down, until it is only as bright as a window.
+
+“That is nice,” says the Caller. It leaves off with the shoe. It holds out its hands to the lamp, and you can see the light come through them, and the bones of your own road on the other side.
+
+It does not ask you anything more. It just sits. After some time there is another one next to it, and then there are a good many. You never see one come. They are only there, all around the edge of the light, sitting on the ground with their hands out.
+
+{By} [stay|stays] until the oil is gone. When it gets dark there are the footprints, and next to each of them a small, clean pool. It takes all of you to carry it.
+.set water +10 sat_caller 1 lamp_sat 1 re_merrin +1
+.item Ten drams of water | It is what they left. It is perfectly good water.
+.turn ON Get up

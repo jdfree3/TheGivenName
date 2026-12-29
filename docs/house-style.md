@@ -61,6 +61,8 @@ Second person, present tense, dry, and kind underneath. The reader should want t
 
     Loosened: Then the ground drops away and there they are, row below row, lifting together as the wind goes along them and settling again behind it.
 
+22. **A choice is a thing to do, and it changes something.** Three answers that come to the same page with the same words are one answer. Before a scene is written, write down its problem, and at least three ways to deal with it that end differently. Then write where each of them comes back later, by name: in what somebody does, says or will not say. At least one way belongs to a trade, a people or a thing in the bag. An answer says what will be done, so that nobody is surprised by their own choice. When a paragraph is there because of an earlier one, `.since` puts a small line over it.
+
 A secret may stay a secret. The reader should always be able to tell that something has been left out, and how the people in the room feel about it.
 
 ### How a scene gets written

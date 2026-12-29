@@ -37,8 +37,8 @@ class Loud(pc.PC):
             p = B.page(); o = ['[page %s]  %s%s' % (p.code, p.title or '', '  /  ' + A.T.clock() if L and A.T.S else '')]
             if p.face: o.append('(The mask of %s is beside the words.)' % p.who)
             elif p.plate: o.append('(Picture: %s)' % next((ALT[k] for k in (p.plate, p.plate.rstrip('0123456789'), p.plate[:-1]) if k in ALT), 'the place'))
-            for i in p['items'].values(): o.append({'l': 'HOW IT IS DONE: ', 'i': '[box] %s: ' % i[3]}.get(i[1], '') + i[2])
-            o += ['   %d. %s' % (n, c.text) for n, c in p.choices.items()]
+            for i in p['items'].values(): o.append({'l': 'HOW IT IS DONE: ', 'since': '(small) ', 'felt': '(small) ', 'i': '[box] %s: ' % i[3]}.get(i[1], '') + i[2])
+            o += ['   %d. %s%s' % (n, '(%s) ' % c.tag if c.tag else '', c.text) for n, c in p.choices.items()]
             if p.turn: o.append('   [%s]' % p.turn.label)
         elif A.screen() == 'fight': o = ['(A FIGHT. %s)' % (A.G.S.title if A.G.S else '')]
         else:

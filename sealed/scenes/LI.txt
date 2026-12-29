@@ -186,7 +186,7 @@ Nobody has ever asked her that before. She thinks about it for so long that the 
 
 “I’d like it to be true,” says Wenna. “What I told him.”
 .set asked_wenna 1
-.turn ON Go down again
+.turn ON Leave her to it
 
 .plate none
 .page 30
@@ -200,6 +200,8 @@ Nobody has ever asked her that before. She thinks about it for so long that the 
 * Look at the gutter under the glass. | 31 | if !li_water&met_wenna
 * “We’ve got some oil. Use that.” | 33 | if !lit_second&met_wenna&bag_oil>1 | set bag_oil -2
 * “Would your little lamp fit?” | 34 | if !lit_second&met_wenna&lamp_carried
+* “It never was the oil. Look at that wick.” | 38 | by lamp | if !lit_second&met_wenna
+* Call something down for it to burn. | 39 | by rain | if !lit_second&met_wenna
 * Drain the last drops out of all the cans. | 35 | if !lit_second&met_wenna
 * Go down again. | ON
 
@@ -257,7 +259,9 @@ Merrin shuts one eye and holds up her thumb to it at the end of her arm. She tak
 
 Wenna has sat down on the top stair, still holding the coal bucket. “Do I have to do the stove now?” she says.
 
-“I would,” says Hedra. “He’ll want his tea.”
+?!carlyon_gone “I would,” says Hedra. “He’ll want his tea.”
+
+?carlyon_gone “I would,” says Hedra. “You’ll want your tea.”
 * Go down again. | ON | if !carlyon_told&!carlyon_gone
 * Go down, and sleep. | 50 | if carlyon_told
 * Go down, and sleep. | 50 | if carlyon_gone&!carlyon_told
@@ -274,13 +278,16 @@ At ten o’clock there is a knock at the door. It is slow, and it is made with s
 .turn 41
 
 .page 41
-Three gulls are standing at the foot of the stairs, as tall as you are, in black and white. You have seen their kind before, at the Ribs. The Curates come for people who are about to die. They like to be in good time, and they never tell anybody a lie. Two of them have their wings folded. The third is called the Verger. He has brought a broom, to sweep up afterward.
+Three gulls are standing at the foot of the stairs, as tall as you are, in black and white. You have seen their kind before. The Curates come for people who are about to die. They like to be in good time, and they never tell anybody a lie. Two of them have their wings folded. The third is called the Verger. He has brought a broom, to sweep up afterward.
 
 “We were not going to knock,” says the Verger. “We were going to wait until it was convenient.”
+
+?mr_prentice One of the other two has a bad foot. “Mr Prentice?” says Merrin. It looks at the foot, and then it looks at the ceiling. “We took it in turns,” says the Curate, rather stiffly. “It was a very good rail.”
 
 “They will have walked for miles,” says Mr Carlyon. He knows quite well who it is that they have come for. “Somebody ought to ask them up.”
 .lesson Curates will not touch anybody who is well. In a fight, stand where they would have to stand to reach him, or mend him, or let him pour the tea.
 * Let him ask them up. | 43 | set parsons_in 1
+* Go and take his pulse. | 59 | by bone | set parsons_in 1
 * “You can’t have him.” | fight:stair
 
 .face carlyon Mr Carlyon
@@ -289,7 +296,7 @@ The Curates sit in a row, with a cup of tea each. Nobody has ever asked them in 
 
 “And how did she look?” says Mr Carlyon. “From the road?”
 
-Everybody stops drinking. He asks that of everybody who comes in at his door, and everybody tells him what he wants to hear. But a Curate cannot tell a lie. He knows that. You think he has been waiting for somebody who could not.
+Everybody stops drinking. He asks that of everybody who comes in at his door, and nearly everybody tells him what he wants to hear. But a Curate cannot tell a lie. He knows that. You think he has been waiting for somebody who could not.
 * Wait to hear the answer. | 44 | if lit_second
 * Wait to hear the answer. | 45 | if !lit_second
 .covered
@@ -348,7 +355,7 @@ The Curates look at each other. Nobody has ever given them a reason before. The 
 .covered
 
 .page 48
-Up by the lamp there are hundreds of oil cans, and there is about a spoonful left in the bottom of each. You hold them upside down over a jug, one at a time, and wait for the last drops to make up their minds. Wenna passes them to you. Mr Carlyon holds the jug on his knees, with both arms around it.
+Up by the lamp there are hundreds of oil cans, and there is about a spoonful left in the bottom of each. You hold them upside down over a jug, one at a time, and wait for the last drops to make up their minds. Wenna passes them to you. Every time the jug is full she takes it down to Mr Carlyon, who has got a bigger one on his knees, with both arms around it.
 
 ?parsons_in The Curates do the ones on the high shelves. Nobody has ever asked them to help with anything before. The Verger gives up one of his socks to strain the oil through, and it is a very good sock.
 
@@ -443,3 +450,45 @@ It is warm in here, and it is not dark. Every so often the light goes across the
 
 ?carlyon_gone Or you think you do. In the morning there is only one cup on the table.
 .turn ON
+
+# more ways to light it, and to keep it
+
+.plate none
+.page 38
+{By} [take|takes] the lamp to pieces, and [lay|lays] the pieces out on the floor in the order that they came off. It is a very old burner, of a kind that nobody has made for sixty years, and it is as clean as a cup. There is only one thing wrong with it. Somebody has put the wick in upside down.
+
+It must have been Mr Carlyon, two years ago, with his fingers, in the dark that he had not told anybody about.
+
+{By} [turn|turns] it over. It has a good inch of oil in it, right at the top, that has never once been burned.
+
+“So it could have been lit,” says Merrin slowly. “All this time.” Down on the stairs a board creaks. Neither of you says it any louder than that.
+.set wick_turned 1 re_merrin +1
+.turn 36
+
+.page 39
+{By} [climb|climbs] out on the gallery, and [take|takes] {his} hat off to the sky, and [have|has] a word with it.
+
+For some time nothing happens. Then every hair on your head stands up, and Hedra says, “Everybody get down.”
+
+There is only one, and it is very neat. It comes down the rod on the roof, and through the lamp room, and it is so loud that it has no sound. When you can see again the lamp is lit. There is no oil in it. It does not appear to have noticed. All along the rail there is a small blue flame on the end of every bolt.
+
+“How long does it last?” says Merrin, from under the table.
+
+{By} [have|has] no idea. Nobody has ever asked for it to stay before.
+.set struck_light 1 re_merrin +1
+.turn 36
+
+.page 59
+{By} [walk|walks] straight past all three of them, and [sit|sits] down on the edge of the bed, and [take|takes] the old man’s wrist.
+
+It is very quiet. The Verger bends down to look on. {By} [count|counts], and [lay|lays] an ear against his chest, and [ask|asks] him to say “ninety one,” and he says it.
+
+“How long?” says the Verger politely.
+
+“He’s got a chest like a church,” [you tell him|{by} tells him]. “There’s a draft in it, and it’s full of old music. But the roof’s sound. I’d say the spring. I’d say the one after.”
+
+The Verger looks at the book. They never tell a lie, and they do not at all like to be told that they have made a mistake. But they do like to be told by somebody who has washed their hands.
+
+“Then we are early,” says the Verger. “Would it be a trouble if we stayed to tea?”
+.set re_ruan +1 carlyon_well 1
+.turn 43

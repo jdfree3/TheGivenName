@@ -2,6 +2,18 @@
 
 Newest first. What was decided, why, and what it closes off.
 
+* 2026-12-28. **0.10.0, choices.** The plan is `07.md`. What later acts have to know:
+  * The *Patience* struck forty years ago with seven aboard and a cat. The lifeboat went over, Jory was lost, a herring boat took the other eleven home, and all of them said that the ship had gone down (Mr Penrose, TO80; `penrose_told` if Jory knows). `crew_boat`: the seven are the lifeboat's crew now and will be wanted when the sea comes in. `crew_town`: they live at number nine. `crew_light`: at Farther Sow. `patience_left` or `patience_missed`: nobody came, twice.
+  * Bess Tarry drives the water cart, and is Mrs Grice's sister. `bess_home`, `bess_dead` (a heap of stones and her hat), `robbed_bess`, `bess_alone`. The Reeve's letter (`own_letter`) tells Mrs Grice what to say. The dram stuck to it is the toll.
+  * The Dibbles have the house with the blue gate at Newbottom, five hats on the wall. `dibble_wise`, `dibble_ring`, `dibble_sad`.
+  * The glass of Farther Sow is on the roof of the school if it was given or taken (`glass_given`, `glass_gone`), half of it if `glass_half`, and nowhere if `glass_broken`. This is the promise of FS22 kept early: the Linkman does not come back for it when it is there.
+  * Hedra's husband of nine days was Tom. The *Constance* is still not explained. Her ring: `own_hedra_ring`, taken for her without a word (HO46), given back or not (RG80 to 83).
+  * The Curates on Merrin's rail took turns at being gulls. Mr Prentice is one of them, and has a bad foot (`mr_prentice`, LI41).
+  * The last rain (`own_lastrain`): eight drams in a sock. It may be drunk, poured down to the whale, given to the school or paid to the Bailiff of the Shelf.
+  * The fish of AN12 may go to Pip or to the school. If it is still with you when the sea comes in, it has to be let go.
+  * The drowned are not thirsty and never lose life by it, Jory and a drowned player alike.
+  * A selk who plays did not know until the first morning, and has never swum as one. The call in RB79 is the first time.
+  * What a companion says at minus 3 and what they give at 3 is in RG. Ruan, Tull and Good Intent go home if it is not put right. Hedra, Jory and Merrin walk apart, because the story needs them on the road.
 * 2026-12-28. 0.9.0. Every page rewritten so that it says what happens (house style, rule 20). What that settled in the story:
     * The drowned wear thin. After forty years they look like Jory, after a few hundred there are only wet footprints, a drip and a voice, and a shape in water if you look a little to one side. Callers and Mrs Ferris are old ones. Said at 1C10, FS25, FS29. Every one of them that can be seen has been down for less than a hundred years.
     * The gulls who come for the dying are Curates everywhere (they were also called parsons at LI). One of them is the Verger.

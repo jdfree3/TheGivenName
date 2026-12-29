@@ -82,6 +82,9 @@ def parse(path):
             elif k == 'item':
                 t, _, x = a.partition('|')
                 page['lines'].append(('i', t.strip() + '\t' + x.strip()))
+            elif k == 'since':                       # which earlier choice the next words come from. See sealed/data/since.txt as well
+                t, _, x = a.partition('|')
+                page['lines'].append(('~', t.strip().replace(' ', '&') + '\t' + x.strip()))
             elif k == 'tag':
                 t, _, x = a.partition(' ')
                 page['lines'].append(('=', t + '\t' + x))
@@ -99,6 +102,11 @@ def parse(path):
                     c['if'] = v.replace(' ', '&')
                 elif k == 'set':
                     c['set'] = sets(v, where)
+                elif k == 'by':                     # a trade, a people, somebody by name, a thing, or a flag with a label of its own
+                    key, _, label = v.partition(' ')
+                    c['by'], c['text'] = key, '[%s|%s]%s' % (key, label, c['text'])
+                    if not label and key not in KEYS():
+                        raise Bad(where + ': by whom, and what does it say')
                 elif k == 'check':
                     s, need, plus, fail = v.split()
                     if need.isdigit():
@@ -147,6 +155,40 @@ def sets(a, where):
     return ','.join('%s:%s' % (w[i], w[i + 1]) for i in range(0, len(w), 2))
 
 
+def KEYS(memo=[]):
+    """whoever and whatever can stand in front of an answer without a label: trades, peoples, companions and goods"""
+    if not memo:
+        t = ''.join((ROOT / 'sealed/data' / f).read_text() for f in ('1.lua', '2.lua', '4.lua'))
+        memo.append(set(re.findall(r"(?m)^  (\w+) = \{ (?:only|fig) ", t)) | set(re.findall(r"(?m)^G\.(\w+) = ", t)) | set(re.findall(r"person\('(\w+)'", t)))
+    return memo[0]
+
+
+def since():
+    """flag, the scenes where it is still fresh, and what is said of it further on"""
+    p = ROOT / 'sealed/data/since.txt'
+    rows = [l.split('\t') for l in p.read_text().split('\n') if l and l[0] != '#'] if p.exists() else []
+    return {r[0]: (r[1].split(), r[2]) for r in rows}
+
+
+def hang(scenes):
+    """a paragraph that is only there because of an earlier choice says so. B.page says each of them once"""
+    table = since()
+    for s in scenes.values():
+        for p in s['pages'].values():
+            out = []
+            for k, t in p['lines']:
+                if k == '?' and not (out and out[-1][0] == '~'):
+                    cond = t.split('\t')[0]
+                    for one in cond.split('&'):
+                        f = re.match(r'(\w+)', one)
+                        if f and f[1] in table and '<' not in one and s['code'] not in table[f[1]][0]:
+                            out.append(('~', cond + '\t' + table[f[1]][1]))
+                            break
+                out.append((k, t))
+            p['lines'] = out
+    return scenes
+
+
 def load(src=SRC):
     out = {}
     for p in sorted(Path(src).glob('*.txt')):
@@ -160,7 +202,7 @@ def load(src=SRC):
                 out[s['code']]['pages'].update(s['pages'])
             else:
                 out[s['code']] = s
-    return out
+    return hang(out) if Path(src) == SRC else out
 
 
 def full(scene, go):
@@ -185,7 +227,7 @@ def check(scenes, pics=None, start=('0A01',), known=()):
             bad.append((p['code'], 'has no way on'))
         if p['choices'] and p['turn']:
             bad.append((p['code'], 'has choices and a turn'))
-        if p['choices'] and all(c['if'] for c in p['choices']) and not p.get('covered') and p['kind'] not in ('hub', 'camp'):
+        if p['choices'] and all(c['if'] or c.get('by') for c in p['choices']) and not p.get('covered') and p['kind'] not in ('hub', 'camp'):
             bad.append((p['code'], 'may have no choice open'))
         if p['cap'] and p['cap'] != (firsts(p) or [''])[-1]:
             bad.append((p['code'], 'begins with another letter than it says'))
@@ -195,6 +237,8 @@ def check(scenes, pics=None, start=('0A01',), known=()):
                     bad.append((p['code'], 'picture missing'))
         for k, t in p['lines']:
             plain = t.split('\t')[0] if k in 'c' else t
+            if '[' in re.sub(r'^\[\w+\|[^]]*\]' if k == 'c' else '^$', '', re.sub(r'\[[^][|]*\|[^][|]*\]', '', plain)):
+                bad.append((p['code'], 'a bracket that says nothing'))
             if re.search('[\u2013\u2014]|(?<=\\w)-(?=\\w)| - ', plain):
                 bad.append((p['code'], 'dash'))
             if k == 'i' and len(plain.split('\t')[0]) > 30:
@@ -204,15 +248,15 @@ def check(scenes, pics=None, start=('0A01',), known=()):
             if re.search('["\']', plain) and k in 'plic=?':
                 bad.append((p['code'], 'straight quote'))
             for v in re.findall(r'\{(\w*)\}', t):
-                if v not in ('name', 'mark', 'roll', 'plus', 'need', 'total', 'water', 'clock', 'said', 'left', 'took', 'skins', 'ott', 'thirst'):
+                if v not in ('name', 'mark', 'roll', 'plus', 'need', 'total', 'water', 'clock', 'said', 'Said', 'left', 'took', 'skins', 'ott', 'thirst', 'but', 'by', 'By', 'bys', 'Bys', 'he', 'He', 'him', 'himself', 'his', 'His'):
                     bad.append((p['code'], 'unknown {}'))
-            if k == '?':
+            if k in '?~':
                 asked |= set(re.findall(r'[a-z_]\w*', t.split('\t')[0]))
             if k == '!':
                 given |= {x.split(':')[0] for x in t.split(',')}
         for c in p['choices']:
             given |= {x.split(':')[0] for x in c['set'].split(',') if x}
-            asked |= set(re.findall(r'[a-z_]\w*', c['if']))
+            asked |= set(re.findall(r'[a-z_]\w*', c['if'])) | ({c['by']} - KEYS() if c.get('by') else set())
         words = sum(len(t.split()) for k, t in p['lines'] if k == 'p')
         if any(t.count('_') % 2 for k, t in p['lines'] if k in 'pil'):
             bad.append((p['code'], 'a slanted word that is not closed'))
@@ -227,7 +271,7 @@ def check(scenes, pics=None, start=('0A01',), known=()):
         s, p = pages[c]
         todo += [full(s, e) for e in [x['go'] for x in p['choices']] + [x['fail'] for x in p['choices'] if x.get('fail')] + ([p['turn']] if p['turn'] else [])]
     bad += [(c, 'cannot be reached') for c in sorted(set(pages) - seen)]
-    lost = {a for a in asked - given - set(known) - worked_out() if not re.match(r'(water|hour|day|depth|late|flooded|poorly|wounded|dry|empty|again|camp_back)$|(bag|own|heard|at|been|with|a|k|p|t)_', a)}
+    lost = {a for a in asked - given - set(known) - worked_out() if not re.match(r'(water|hour|day|depth|walks|dried|late|flooded|poorly|wounded|dry|empty|again|camp_back)$|(bag|own|heard|at|been|with|a|k|p|t|re|apart|can|cross|trusts)_', a)}
     bad += [('flag', 'asked for and never given: %d %s' % (len(lost), ' '.join(sorted(lost)) if SHOW else ''))] if lost else []
     return bad
 

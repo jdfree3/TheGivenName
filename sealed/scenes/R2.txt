@@ -58,7 +58,7 @@ At the top of the second ridge she lets go of you.
 
 “You can stop now,” says the little girl, quite kindly. “I know it from here.”
 
-You look where she is going. There is nothing there but the white floor, and the line.
+You look where she is going. There is nothing there but the white floor.
 .turn ON
 
 .page 07
@@ -121,7 +121,7 @@ He has worked it out. He is not a bad man, and he does not want to tell her.
 .page 12
 You move the peg one yard to the left. It does not look like much.
 
-But those two are very good at their job, and they measure every peg from the one before. By the evening the Clear Water Company has bought the whole of a goat, and half of a pond, and somebody’s aunt. You will never hear about it.
+But those two are very good at their job, and they measure every peg from the one before. Before they have got to the end of the row the Clear Water Company has bought the whole of a goat, and half of a pond, and somebody’s aunt.
 .set moved_peg 1
 .turn ON
 
@@ -134,13 +134,15 @@ It is a good deep peg. You pull at it as hard as you can. You have got it halfwa
 .page 20
 A crab as big as a cart is coming up the road, humming to itself. There is a chair tied to its back, and on the chair there is a cushion with somebody’s name on it.
 
-That is a Distrainer. When people cannot pay what they owe, it comes and takes away their furniture. Two of the Bailiff’s men are walking beside it with a list. They are crabs as well, in coats.
+That is a Distrainer. When people cannot pay what they owe, it comes and takes away their furniture. Two clerks are walking beside it with a list. They are crabs as well, in coats, and they work for the Bailiff, who keeps the books for the sea.
 
 “Cobb, H.,” reads one of them, and looks up. “Pask, J., deceased. What a piece of luck. We were just coming to see you.”
 .set met_chair 1
 * “What do we owe you?” | 21
-* “Whose chair is that?” | 22
-* “You’re not taking anything of ours.” | 23
+* “Whose chair is that?” | 22 | set asked_chair 1
+* Stand the shield in the road. | 43 | by lead
+* “I live in mine. I’m in it now.” | 29 | by hermit
+* “You’re not taking anything of ours.” | 23 | set re_hedra +1
 
 .page 21
 “It is not a question of what you owe,” says the one with the list. “It is a question of what you have got.” It looks around at all of you, and at the bags. “About six coats. A lamp. Five hats. People do not realize how much they have until they see it written down.”
@@ -169,7 +171,7 @@ The one with the list turns it over, to where the rules are printed. “‘An ar
 
 So they wait. They have got all day. But Jory has had forty years, and he begins to tell them about the clock at Tolcarrow, from the beginning.
 
-They can stand not much more than an hour of it. They leave you the chair, and tell you that this has been noted.
+They cannot stand much more than an hour of it. They leave you the chair, and tell you that this has been noted.
 .set hour +1 sat_chair 1 bag_salt +1
 .item A bag of salt | They dropped it, getting away.
 .turn 28
@@ -197,7 +199,7 @@ They have left the chair behind. There was not room for it on top of your things
 .turn 28
 
 .page 28
-It is a plain kitchen chair with a blue cushion, and somebody has embroidered PENHALE on it. You leave it standing at the side of the road, facing the way that people come, in case she comes back for it.
+It is a plain kitchen chair with a blue cushion, and somebody has embroidered PENHALE on it. You leave it standing at the side of the road, facing the way that people come, in case Mrs Penhale comes back for it.
 
 When she thinks you are not looking Hedra goes back and puts a stone under the short leg.
 .turn ON
@@ -227,11 +229,11 @@ You look for him. There is the road, all the way back to the edge of the world, 
 .page 32
 “No,” says the Bride. “I did not think that there would be.”
 
-She turns her head to the front, an inch at a time, with a grinding noise. Then she stands there and looks at what is ahead of her. You do not think she has ever seen it before. It is only the white floor, but it goes on and on, and there is nobody in her way.
+She turns her head to the front, an inch at a time, with a grinding noise. Then she stands there with her face to what is ahead of her. You do not think that it has ever been that way before. You tell her what there is. It is only the white floor, but it goes on and on, and there is nobody in her way.
 
 “Well,” says the Bride. She gathers up her dress, and goes.
 
-The two behind her turn around as well, to see what she is looking at.
+The two behind her turn around as well, to hear about it.
 .set freed_bride 1 re_merrin +1
 .turn ON
 
@@ -273,13 +275,13 @@ You can see her, a long way ahead by now. She is still walking one way with her 
 .turn ON
 
 .page 40
-There is a pool in the road, as big as a room. It was not there before. You would have remembered it, because there is a kitchen chair in the middle of it, and the chair is turning around.
+There is a pool in the road, as big as a room. It was not there before. You would have remembered it, because there is a baby’s high chair in the middle of it, and the chair is turning around.
 
 You all stand and look at that.
 
 “It’s only standing on the bottom,” says Jory.
 
-The chair goes around again. You can see underneath it, and it is not standing on anything. It is floating. Nothing has floated anywhere for eleven years.
+The chair goes around again. You can see underneath it, and it is not standing on anything. It is floating. You had forgotten how a thing looks when it does that.
 
 ?with_tull Captain Tull lets down a piece of string with a weight on it, from habit. “Two feet,” he says. He does not wind it up again.
 
@@ -297,3 +299,30 @@ You come to an old wall, with nothing behind it. Nine gulls are standing in a ro
 
 The gulls are all facing the same way. They look around at you, all of them together, and then they turn back to the line, and go on waiting for it.
 .turn ON
+
+.plate none
+.page 29
+The one with the list looks at your stove. It walks all the way around it. It knocks on the door, and you open the door, and look out, and shut it again.
+
+“Occupied,” it writes down. It is a crab itself, under the coat, and it knows what that means. You cannot take a person’s house while they are in it. There is hardly a worse thing that anybody could do.
+
+It looks at the Distrainer, and at the chair on its back, and at the cushion with somebody’s name on it. You see it wonder, for the first time, if the lady had been at home.
+
+“I think that we have come on the wrong day,” says the one with the list, and it takes off its hat to your stove.
+
+They have left the chair behind. The Distrainer goes away up the road without it, and it is not humming.
+.set shamed_chair 1 bag_salt +1 re_jory +1
+.turn 28
+
+.page 43
+{By} [set|sets] the shield down on its edge, in the middle of the road, and [lean|leans] on it.
+
+The Distrainer walks up to it, humming, and stops. It puts out one claw and tries it, as you would try a door that is generally open. It hums a little more. It goes to the left. So does the shield.
+
+“You cannot be made to stand aside,” says the one with the list. It has turned the paper over, to where the rules are. “You can only be asked.”
+
+“Go on, then,” [you say|says {by}].
+
+It asks. It asks very nicely, and it says “please.” Nobody has ever got as far as this with it before, and it does not know what comes next. In the end it writes something down, and they go around by the ridge, and that is four miles. They have had to leave the chair. It would not go up the hill.
+.set held_chair 1 re_hedra +1
+.turn 28

@@ -11,6 +11,16 @@ fpask pask
 ftidy tidy
 floveday loveday
 fgrice grice
+# the two places added to the first half, and how they are afterward
+ct s4_ct
+ct0 s4_ct0
+ct1 s4_ct1
+lb s4_lb
+lb0 s4_lb0
+lb1 s4_lb1
+sow0 s4_sow0
+anchors3 s4_anchors3
+li1 s5_li1
 # faces and pictures that the next stage adds
 ftull face_tull
 ftulldown tull_down

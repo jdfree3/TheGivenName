@@ -46,13 +46,14 @@ function D.heads()                             -- from five on, Jory goes withou
   local n = #D.party
   return n > 4 and 3 or n                       -- Ruan and the captain bring their own (HA58, RS93), and she who is oak never did
 end
+D.never_drinks = { intent = true }
 D.kit.tull = { arm = 'boathook2', worn = 'coat5' }
 D.kit.ruan = { arm = 'mallet2', worn = 'coat6' }
 D.kit.intent = { arm = 'lead2', worn = 'coat7' }
 -- before a fight, when there are more than four: what they do if they stay, and what they say either way
 D.stays = {
   hedra = { text = 'Keeps watch. 3 more life each.', does = function(S) for _i, u in ipairs(S.units) do if u.side == 1 then u.max, u.hp = u.max + 3, u.hp + 3 end end end,
-    comes = 'Hedra has been standing for some time. “I was coming anyway,” she says.', stays = '“I shall hear it if you shout,” says Hedra, and goes and sits where she would.' },
+    comes = 'Hedra has been standing for some time. “I was coming anyway,” she says.', stays = '“I shall hear it if you shout,” says Hedra, and goes and sits where she will hear it.' },
   jory = { text = 'Lends a blanket. 1 more Breath.', does = function(S) for _i, u in ipairs(S.units) do if u.side == 1 and u.breath then u.breath = u.breath + 1 end end end,
     comes = 'Jory gets up, and most of the wet gets up with him.', stays = '“I’ll wait here,” says Jory. “I’m quite good at it.”' },
   merrin = { text = 'Fills a flask. 1 more oil.', does = function(S) S.bag.oil = (S.bag.oil or 0) + 1 end,
@@ -62,7 +63,7 @@ D.stays = {
   intent = { text = 'Looks behind you. 1 more Guard.', does = function(S) for _i, u in ipairs(S.units) do if u.side == 1 then u.splint = (u.splint or 0) + 1 end end end,
     comes = '“I shall go in front,” says Good Intent. “I have had the practice.”', stays = '“Then I will look behind,” says Good Intent, very much pleased.' },
   tull = { text = 'Draws a chart. You start faster.', does = function(S) S.fair = true end,
-    comes = 'Captain Tull does up all of his buttons, and asks which of you is in charge.', stays = '“Somebody ought to have the watch,” says Captain Tull, and turns his chair to face the road.' },
+    comes = 'Captain Tull does up all of his buttons, and asks which of you is in charge.', stays = '“Somebody ought to have the watch,” says Captain Tull, and turns around, to face the road.' },
 }
 
 ------------------------------------------------------------------ the chart
@@ -103,11 +104,21 @@ function D.knows(k)
   if k == 'well_ready' then return (done() > 1 or T.S.day > 14) and 1 or 0 end
   if k == 'saw_wardrobe' then return B.value('rd_wardrobe') end
   if k == 'thursday' then return T.S.day % 7 == 1 and 1 or 0 end      -- the first day was one
+  if k == 'ho_met' then return B.value('saw_blank') end      -- the Bailiff at the Hollow has written to the one at the Drop
+  if k == 'bess_known' then return B.value('bess_home') + B.value('bess_lost') + B.value('bess_alone') end
   if k == 'over_four' then return #T.D.party > 4 and 1 or 0 end
 end
 function D.fire() return B.value('know_line') ~= 0 end      -- from here on there is a fire everywhere, and everybody is at it
 local camp, night = D.camp, D.night
+-- their pages in RG, when they have had enough of you, and when they have come to trust you
+local ENOUGH = { hedra = 'RG11', jory = 'RG21', merrin = 'RG31', ruan = 'RG41', tull = 'RG51', intent = 'RG61' }
+local TRUSTS = { hedra = 'RG71', jory = 'RG72', merrin = 'RG73', ruan = 'RG74', tull = 'RG75', intent = 'RG76' }
 function D.camp(S)
+  local v = B.value
+  for _i, n in ipairs(D.party) do if ENOUGH[n] and T.regard(n) <= -T.TRUST and v('out_' .. n) == 0 then return ENOUGH[n] end end
+  if T.late() and S.gave ~= S.day then
+    for _i, n in ipairs(D.party) do if TRUSTS[n] and T.regard(n) >= T.TRUST and v('gift_' .. n) == 0 and v('own_hedra_ring') == 0 then S.gave = S.day; return TRUSTS[n] end end
+  end
   local where = camp(S)
   return D.fire() and 'CB01' or where
 end
@@ -134,7 +145,7 @@ function D.way(S, at)
     return nil
   end
   if a == 'HA' then
-    if n >= 41 and n <= 50 then return 4, 1
+    if n >= 41 and n <= 50 or n == 69 or n == 72 or n == 73 then return 4, 1
     elseif n >= 51 and n <= 53 then return 5, 1
     elseif n == 70 then return 23 end
     return nil
@@ -144,14 +155,14 @@ function D.way(S, at)
     return nil
   end
   if a == 'ED' then
-    if n == 32 then return 23 elseif n == 40 then return 4 elseif n > 40 then return 6 end
+    if n == 32 then return 23 elseif n == 40 then return 4 elseif n > 40 and n < 50 then return 6 end
     return nil
   end
   if a == 'CB' and n >= 60 and n < 70 then return 2 end
   if a == 'R2' or a == 'CB' and n >= 70 then local out = S.left or S.hour; return math.max(out, math.min(S.hour, (out + S.hour + 1) // 2)) end
   if a == 'RS' then
     if n == 58 or n == 61 then return 1, n == 61 and 1 or 0
-    elseif n >= 62 and n <= 64 then return 2, 1
+    elseif n >= 62 and n <= 64 or n >= 97 then return 2, 1
     elseif n == 70 or n == 72 or n == 74 then return 3, 1
     elseif n == 76 then return 4
     elseif n == 77 then return 7 end
@@ -175,7 +186,8 @@ end
 local plate = B.hook.plate
 -- also wanted: campz campa campb campc campd campe campf campg
 function B.hook.plate(p)
-  if p == 'road3' and #D.party > 4 then return 'floor' end
+  if p == 'road3' and #D.party > 4 then return '' end      -- more than that are not in any picture of the road
+  if p == 'li' and B.value('lit_second') ~= 0 then return 'li1' end
   if p == 'campz' then                         -- whoever is at the fire is in the picture of it
     local n = (T.with('tull') and 1 or 0) + (T.with('ruan') and 2 or 0) + (T.with('intent') and 4 or 0)
     return n > 0 and 'camp' .. ('abcdefg'):sub(n, n) or p

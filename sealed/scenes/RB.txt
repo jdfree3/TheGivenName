@@ -11,7 +11,9 @@ The whale is lying where the sea left her, eleven years ago. Along the top she h
 There is a gate in the jaw, and next to the gate a woman is sitting at a desk with a very big book. This must be the book that Hedra told you about.
 
 “Names,” says Mrs Grice, “and what you do, and what you’re bringing in. And are any of you dead?” She does not look up. “I have to ask it.”
-.turn 02
+* Tell her. | 02 | if !robbed_bess
+* Tell her. | 73 | if robbed_bess
+.covered
 
 .face grice Mrs Grice
 .page 02
@@ -31,6 +33,9 @@ That makes five drams. Behind you a man with a goat sighs, to let you know he is
 * Pay her the five drams. | 03 | if water>4 | set water -5
 * “He’s not dead. He’s got a cold.” | 04 | check voice deceive 12 05
 * “Could you write it down, and I’ll pay you later?” | 06 | set slate 1
+* Give her the letter. | 70 | by own_letter The Reeve’s letter | set own_letter 0
+* Put the straw hat down on her book. | 71 | by bess_hat Bess Tarry’s hat | set bess_hat 0
+* “We met your sister on the road.” | 72 | by bess_home Bess Tarry
 
 .page 03
 She holds your jar up to the light, and tips it, and counts out her five. Then she stamps all of you on the back of the hand with a small blue whale. The whale is smiling.
@@ -87,7 +92,7 @@ She finds the letter H. Her finger goes down the page to the bottom, and stops t
 
 Your mother said it would not be there. You are surprised at how much you mind.
 
-“I’ve got one that’s not anybody,” says Mrs Grice, “if that’s any use to you.” She turns to the last page and moves the book around so that you can read it. “It was a week ago, on the Tuesday. One person, all alone. I said, ‘Name?’ And they said, had I got one I didn’t need?”
+“I’ve got one that’s not anybody,” says Mrs Grice, “if that’s any use to you.” She turns to the last page and moves the book around so that you can read it. “It was one day last week. One person, all alone. I said, ‘Name?’ And they said, had I got one I didn’t need?”
 
 “None given,” she has written, in the space for the name. “No trade. Nothing to declare. One good coat.”
 .set note_nobody 1
@@ -150,7 +155,9 @@ As soon as you are inside the teeth Hedra stops everybody.
 .page 12
 ?slate “I’ve got you on the slate,” says Mrs Grice. She has been telling people about it. You can hear one of them telling somebody else.
 
-?!slate&!jory_cold “You’ve paid,” says Mrs Grice, and sounds a little sorry about it.
+?!slate&!jory_cold&!grice_free “You’ve paid,” says Mrs Grice, and sounds a little sorry about it.
+
+?!slate&!jory_cold&grice_free “In you go,” says Mrs Grice, and stamps your hand again, although the last one has not worn off.
 
 ?!slate&jory_cold “How’s that chest?” says Mrs Grice, without looking up. “I’ve put it down in the book as damp.”
 * Pay the six drams that you owe her. | 13 | if slate&water>5 | set water -5 slate 0
@@ -254,11 +261,17 @@ You were ten, and it was going out past the harbor lamp, in the stern of a boat,
 
 ?button You know what happened to the button, as well. It is in your pocket.
 
-They went out in the boat, your mother said, and we all saw them go. But people do walk home. And now somebody is standing in front of you in Sorrel Hythe’s coat, with egg down the front of it, trying to rub it off with a cuff.
+?gave_button You know what happened to the button, as well. It is in a book at the bottom of the Hollow, and it has a line ruled under it.
+
+?ho_raked “Nobody loses anything on the way,” the Bailiff told you, at the Hollow. “If they did, I would have it.” It had the button. It never had the coat.
+
+All of Tolcarrow stood and watched that boat go. And now somebody is standing in front of you in Sorrel Hythe’s coat, with a spot of something down the front of it, trying to rub it off with a cuff.
 .turn 28 Look at them again
 
 .page 28
-“I am looking for my family,” says the stranger. “Would you mind?” They turn their mask for you, first to one side and then to the other, so that you can see if it looks like anybody you know. It does not look like anybody.
+?again The stranger is waiting for you to go on.
+
+?!again “I am looking for my family,” says the stranger. “Would you mind?” They turn their mask for you, first to one side and then to the other, so that you can see if it looks like anybody you know. It does not look like anybody.
 * “What’s your name?” | 29
 * “Where did you last have them?” | 35
 * “Who gave you the coat?” | 36
@@ -310,7 +323,7 @@ You tell them it depends. Did somebody lend it to them, or was it a present?
 ?late “That one wants a mother,” says Mrs Bole. She has taken two eggs off the pile, and she is wrapping them in paper. She does not say who they are for.
 .set note_stranger 1
 * “That’s the coat that went out in the boat.” | 66 | if !late | set told_jory 1
-* “Just somebody who wanted an egg.” | 10 | if !late | set hid_stranger 1
+* “Just somebody who wanted an egg.” | 78 | if !late | set hid_stranger 1
 * Go back to the market. | 10 | if late
 .covered
 
@@ -441,7 +454,7 @@ It is long past sundown, and the dead have been put out for the night. Through t
 .page 41
 Outside the gate there is a long bench against the wall. About thirty of the drowned are sitting on it in the dark, and they all move up to make room for you.
 
-Nobody talks very much. The thin man has brought his buttons with him. The little girl sits down next to you, because you are warm, and after a while she leans. Somebody once wrote her name inside her collar, so that if she was ever lost people could bring her home. You look at it by the light from the gate. The ink has all run.
+Nobody talks very much. The one at the end has a tray of buttons on his knees, and sells them, in the daytime. A little girl of about six sits down next to you, because you are warm, and after a while she leans. Somebody once wrote her name inside her collar, so that if she was ever lost people could bring her home. You look at it by the light from the gate. The ink has all run.
 
 “It’s not a bad bench,” says Jory.
 .turn 45
@@ -482,7 +495,7 @@ It is dry up in the loft, and there are blankets, and you have never been so com
 
 ?hid_jory&!sat_out Very late, somebody comes up the ladder to the loft, in a good blue coat, and sits down on a sack. It is not the one with Jory in it.
 
-?sat_out Jory has moved along the bench. Somebody else sits down in his place, in a good blue coat.
+?sat_out Jory goes off along the wall, to look for something to put under your head. Before he is back somebody else sits down in his place, in a good blue coat.
 
 “I do not know where people go,” says the stranger, “when it gets to this part of the day.” You tell them that people mostly go home.
 
@@ -535,13 +548,19 @@ Then the lanterns come back. It has taken much too long.
 .turn 50
 
 .page 50
-High up in the ribs the three gulls are awake. They are not ordinary gulls. They are as tall as a man, black and white, and they stand with their wings folded behind their backs, like clergymen.
+High up in the ribs three big gulls are awake. They are not ordinary gulls. They are as tall as a man, black and white, and they stand with their wings folded behind their backs, like clergymen.
+
+?met_gull One like that came over the wall at you, in Hedra’s yard.
 
 “Curates,” says Merrin. “They come for people who are dying. They used to sit on my rail when there was a wreck.” She holds up her lamp and looks at Hedra, and at you, and at Jory, who is not supposed to be in here. All of you are quite well.
 
-But the Curates are not looking at any of you. They have bent their heads, and they are looking at the floor. Wet footprints have begun to come in out of the dark, with nobody in them, and they are going to look at the floor as well.
+But the Curates are not looking at any of you. They have bent their heads, and they are looking at the floor.
 * “There’s a queue. You’ll have to wait your turn.” | 51 | check voice persuade 13 52 | help jory
 * Wake the choir, and ask them to sing. | 53 | if choir_met
+* Lie down, and put an ear to the boards. | 75 | by bone
+* Pour it down between the boards. | 76 | by lastrain | set own_lastrain 0
+* Stand on the place, with the shield up. | 77 | by lead
+* Lie down, and call to her. | 79 | by selk
 * Get between them and the floor. | fight:rafters
 
 .page 51
@@ -551,7 +570,7 @@ They know what a queue is. Each of them stands up a little straighter.
 
 You look around at the empty market. You tell them there are a good many people ahead of them, that somebody has gone to find out how long it will be, and that they might like to sit down. There is one chair. They look at the chair, and at each other.
 
-They can bear it for nearly four minutes. Then they remember that they are wanted somewhere else, and they fly up, one after another, and out through the hole where the stars are. The wet footprints wander about for a while, and go home.
+They can bear it for nearly four minutes. Then they remember that they are wanted somewhere else, and they fly up, one after another, and out through the hole where the stars are.
 .set talked_raft 1
 .turn 56
 
@@ -568,7 +587,7 @@ You do not have to wake them. All eleven are sitting up on the bench already, wi
 
 Mr Dray lifts his hand, and they sing the one about the girl and the pilot. In the first verse their voices shake. In the second the lanterns begin to move. And at the place in the third verse where he always comes in, he comes in, from under the floor, as low and as slow as ever.
 
-The Curates listen all the way through to the end. Then the first of them shuts its book. Somebody who can still sing is not ready to go.
+The Curates listen all the way through to the end. Then the first of them takes out a small black book, and crosses something off. Somebody who can still sing is not ready to go.
 
 “Our mistake,” it says.
 .set talked_raft 1 sang_raft 1
@@ -612,8 +631,130 @@ One after another the doors shut. Most of them have known it for years.
 
 Hedra stays where she is. After a while you bring her boots, and put them down where she can reach them.
 
+?left_in “That thing I told you I’d left in somebody,” says Hedra. “It’s in her. It’s just about here.” She pats the board. “It must be forty years. She’s never said a word about it.”
+
 “I hunted them for forty years,” says Hedra, “and they sing, when you’re hunting them. I still hear it every night when I put my head down. I heard it in here today, and I thought it was only in my head again.” She has not taken her hand off the floor. She moves over, to be nearer to it.
 
 “You go to bed,” says Hedra. “I should like to sit with her for a bit.”
 .set re_hedra +1
 .turn 1Z01 Climb up, and get some air
+
+# more ways in, and more ways to see off three gulls
+
+.face grice Mrs Grice
+.page 70
+Mrs Grice slits it open with her pen, and reads it. Then she turns back to the top and reads it again.
+
+“It doesn’t say that you’re expected,” says Mrs Grice. She looks at you over the paper. “It says, ‘The bearer will ask you for a name. It is not in your book. Kindly say so, and send them home.’ And then there’s a dram stuck to it, with wax.”
+
+She turns to the letter H, all the same, and runs a finger down it, and then she looks at the letter once more. “Well, she’s right,” says Mrs Grice slowly. “It isn’t. But how does she know what’s in my book?”
+
+She waves you all through. She has forgotten about the five drams. When you look back from inside the gate she is still sitting there with the letter in her hand, holding it up to the light.
+.set letter_read 1 note_nobody 1
+.item Your mother’s letter | It did not say what she told you it said.
+.turn 07
+
+.page 71
+You put it down on the open book. It is a straw hat, with a mule’s bite out of the brim.
+
+Mrs Grice does not touch it. She looks at it for so long that the man with the goat puts down his bag.
+
+“She always would go by herself,” says Mrs Grice. “I said, take the boy. She said the boy ate too much.” She finds the page, and the line, and it is one of the last in the book. “In at nine, out at ten,” it says. She does not write anything after it. She only straightens the edge of the page.
+
+“Somebody buried her?” says Mrs Grice. You tell her about the stones.
+
+She puts the hat on, on top of her own cap, and there it stays. Then she stamps your hands, one after another, without looking. “You don’t pay here,” says Mrs Grice. “None of you. Not ever.”
+.set grice_free 1 re_hedra +1
+.turn 07
+
+.page 72
+“I know you did,” says Mrs Grice. She puts down her pen. She has never been seen to do that. “There’s a man came through this morning from Tolcarrow, and he said there was a girl with a pencil telling everybody.”
+
+She gets up, and comes around the desk. She is very much shorter than you had thought. She takes hold of you by both ears, mask and all, and kisses you, loudly, on the place where your forehead would be.
+
+“That’s for Bess,” says Mrs Grice, and goes back to her chair. “It’s a dram each for the rest of the world,” she tells the man with the goat, who had not said anything. “Not them.”
+.set grice_free 1
+.turn 07
+
+.page 73
+“I know who you are,” says Mrs Grice.
+
+She turns the book around. The last line in it was written an hour ago, and it is not in her writing. It is all over the place. “B. Tarry,” it says. “In on her elbows.”
+
+“That’s my sister,” says Mrs Grice. “Somebody with a wheelbarrow found her. She says that there were some people who came before that. They had a harpoon with them, and one of the dead.” She looks along the row of you. “Twenty drams, that was. And five to come in. And I’ll thank you to look at me while you’re counting it.”
+
+Behind you the man with the goat has moved a little farther off. So has the goat.
+* Count out twenty five drams. | 74 | if water>24 | set water -25 bess_paid 1 re_jory +2 re_hedra +1
+* “We haven’t got it.” | 74 | set slate 1 bess_owed 1
+
+.page 74
+?bess_paid She holds the jar up to the light, and counts it twice. “That’ll go to Tolcarrow,” says Mrs Grice. “It was theirs.” She stamps the back of your hand, and she does it rather hard. Jory lets out a breath, and a good deal of water with it. He has been walking on the other side of the road for days. Now he comes and stands next to you.
+
+?bess_owed “No,” says Mrs Grice. “I didn’t think that you would.” There is a slate behind her for people who owe money, and she does not use that. She takes a brush and a pot, and writes it on the wall of the gate, outside, in letters as long as your arm. Everybody who comes to the Ribs is going to read it. She even gets the mark on your mask right.
+
+“Names,” says Mrs Grice, picking up her pen again. “I have to ask it.”
+.turn 07
+
+.plate none
+.page 75
+{By} [lie|lies] down flat on the market floor, in front of three Curates and an unknown number of wet feet, and [put|puts] an ear to the boards. [You have|{By} has] listened to a good many chests.
+
+“Shh,” [you say|says {by}].
+
+It is a very big chest. You count twenty between the one beat and the next. But there is nothing the matter with it. There is no rattle, and it does not skip. “She’s asleep,” [you tell them|{by} tells them]. “She was holding her breath. People do, when they’re dreaming.”
+
+The first Curate gets down beside {him}, folding itself up like a deck chair, and puts its own black head to the floor. It listens for quite a long time.
+
+“So she is,” says the Curate. It gets up, and brushes its knees. It is embarrassed. “One does so hate to be early,” it says.
+.set talked_raft 1 raft_heard 1 re_hedra +2
+.turn 56
+
+.page 76
+You had said that you would keep it. You take the lid off, and kneel down between the feet of the Curates, and find the widest crack there is.
+
+It is eight drams. It does not take long. It goes down through the floor of the market, slate roofs and chimneys and somebody’s washing, and you hear it land on something a good way below.
+
+Nobody moves. Then the whole of the floor lifts, as slowly as a chest does when somebody has just smelled the sea, and it goes on lifting. All the lanterns come back together, and swing right over, and stay there. She has not had a drink for eleven years. Nobody had thought of it.
+
+The first Curate looks at the crack, and at the jar, and at you. “That is not in the book,” it says. But it shuts the book.
+
+Hedra has got hold of your shoulder. She does not seem to know how hard.
+.set talked_raft 1 whale_rain 1 re_hedra +3
+.turn 56
+
+.page 77
+{By} [go|goes] and [stand|stands] on the place that they are all looking at, and [set|sets] the shield down on its edge with a bang. It is a Breakwater’s whole trade. Things come up to you, and there they stop.
+
+The wet footprints come right up to the rim of the shield. They wait. They go around to the left, and {by} [turn|turns] to the left. They go around to the right.
+
+“We are not in any hurry,” says the first Curate.
+
+“No,” [you say|says {by}]. “Nor am I.”
+
+It takes three hours. Nobody says anything else. At about four in the morning the smallest of the Curates sits down, and at five the lanterns lean over, all together, and lean back. The first one takes out its book, and looks at it, and sighs, and moves the ribbon on by a good many pages.
+.set talked_raft 1 raft_stood 1 life -1 re_hedra +1
+.turn 56
+
+.page 78
+“They seemed nice,” says Jory. He puts all of the rope down, so that he can wave.
+
+The blue coat does not turn around. You watch it go in between the ropes and the cheeses. You could still say it. It would only take one sentence, and he has walked for forty years.
+
+You do not say it. You tell yourself that it is because you are not sure.
+.set note_stranger 1
+.turn 10
+
+.page 79
+You lie down on your front, and put your mouth to the widest crack there is, and make the noise.
+
+You have never made it before, and you do not know how you know it. It is not a word. It is what seals do, coming up in the dark a long way from each other, to say, here I am, and where are you? It sounds quite foolish in a market.
+
+Nothing happens, and you do it again. Hedra has stopped with the harpoon half up.
+
+Then it comes back. It comes up through the floor, and through your ribs, so slow and so low that every pickle jar in the place begins to sing. It goes on for as long as it takes to boil an egg. Nobody has ever said that to you before.
+
+“What did she say?” says Hedra. Her voice is not steady.
+
+You wipe your mask. “She says, here,” you tell her. The first Curate crosses something off in a small black book.
+.set talked_raft 1 whale_called 1 re_hedra +3
+.turn 56

@@ -47,6 +47,7 @@ You feel your way along the rope. There is another rope lying across it, an old 
 
 While you are looking at it, somebody at the other end gives it two pulls.
 * Give it two pulls back. | 06
+* Look. There is no fog, for you. | 42 | by benthe
 * Go and see what is at the other end. | 07 | check wits notice 13 08
 
 .page 06
@@ -75,13 +76,15 @@ By the time you have all got up again, there is no need to go and look. They hav
 .turn 09
 
 .page 09
-Three people come out of the fog. They are drowned, all three, and they are wading. One is feeling the ground in front of him with a pole. One is holding out both arms, to keep his balance. The last one has the end of the old rope tied around her waist. She is carrying her shoes in one hand, high up by her ear, to keep them dry.
+?again They have not let go of your sleeve. They think they are still in deep water.
 
-They think they are still in deep water.
+?!again Three people come out of the fog. They are drowned, all three, and they are wading. One is feeling the ground in front of him with a pole. One is holding out both arms, to keep his balance. The last one has the end of the old rope tied around her waist. She is carrying her shoes in one hand, high up by her ear, to keep them dry.
 
-“Is it deep, where you are?” she calls to you.
+?!again They think they are still in deep water. “Is it deep, where you are?” she calls to you.
 * “What are you looking for?” | 10 | if !wade_asked | set wade_asked 1
 * “No. It’s dry. You can put your shoes on.” | 11 | check voice persuade 14 12 | help saw_wade
+* Hold out your hand. “There’s a step just here.” | 40 | by coast
+* Put the shield down, and get behind it. | 41 | by lead
 * Hold on to each other, and do not let them take you. | fight:wade
 
 .page 10
@@ -112,7 +115,7 @@ He takes you by one wrist, and somebody else takes the other. They mean it kindl
 .turn fight:wade Take hold of the others
 
 .page 13
-They have let go of you. All three of them are looking down at their own feet, and at the dry ground.
+None of them says anything for a while. All three of them are looking down at their own feet, and at the dry ground.
 
 “And which way is home?” says the one with the shoes.
 
@@ -210,7 +213,7 @@ She has a bell around her neck, and a label. NEWBOTTOM, says the label, in chalk
 .page 29
 She comes at once, as if she had been waiting for somebody to think of it.
 
-Jory walks at the front end, with one hand on her neck. “She’s warm,” says Jory Pask. A little farther on he says it again. For forty years everybody he has touched has noticed how cold his hands are. The cow does not mind.
+Jory walks at the front end, with one hand on her neck. “She’s warm,” says Jory Pask. A little farther on he says it again. Everybody that he has touched since he came home has noticed how cold his hands are. The cow does not mind.
 
 It is the cow who finds the way out. She does not trouble about the rows. She walks straight through them, toward a smell of coal smoke, and you all go after her.
 .turn LI01
@@ -222,3 +225,39 @@ Then you smell something. It is coal smoke.
 
 “Somebody’s got a stove lit,” says Hedra. She turns you all around by the rope, until you are facing it.
 .turn LI01
+
+# more ways in the fog
+
+.plate none
+.page 40
+You have done this a hundred times, at the harbor steps, with people getting out of boats. You do not tell them that it is dry. Nobody ever believes that, with one foot in the air. You only hold out your hand.
+
+“There’s a step just here,” you say. “It’s a bit slippery. Mind your skirt. That’s it. And another.”
+
+The woman takes your hand. Hers is like a bag of ice. She steps up on to nothing at all, and stands there, and lets out her breath. “Thank you,” she says. “I thought that we should never get to the end of it.” She puts her shoes down on the ground. She has carried them for a very long time. She puts them on.
+
+The other two come up after her. You say it all again, for each of them, about the step. The man with the pole leans it against a stalk, as if it were an umbrella and he had got home.
+.set talked_wade 1 re_jory +1
+.turn 13
+
+.page 41
+{By} [plant|plants] the shield, and [get|gets] behind it, and [make|makes] everybody else get in behind {him}, each holding on to the coat of the one in front.
+
+They wade up to you. They feel along the edge of the shield with the pole, and with their hands, and then with their feet. They think that it is a wall.
+
+“There’s a wall,” calls the man with the pole. “We’ve got to the wall.”
+
+You can hear them all begin to cry. They follow it along with their hands, right to the end, and there they climb out of the water, one after another, and sit down in a row in the dry with their backs against it. The last one puts down her shoes. She pats the shield, as if it had been waiting there for her for years.
+.set talked_wade 1 re_hedra +1
+.turn 11
+
+.page 42
+There is not any fog, for you. There is only a gray sort of day, like all the days there used to be when you were small, at the bottom.
+
+There are three of them, at the end of the rope, about forty yards off. Two of them are holding on to each other. The one who is pulling has the other hand full of shoes. They are walking as you walk in deep water, leaning, with their elbows up, and there is no water.
+
+You tell the others what you can see. “They’re drowned,” says Jory. “They don’t know that it’s gone.”
+
+So you know what they are, before they get to you, and you have time to think of something to say.
+.set saw_wade 1
+.turn 09
