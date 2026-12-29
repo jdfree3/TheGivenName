@@ -29,17 +29,6 @@ PEOPLE, TRADES, KNACKS = ('coast', 'selk', 'oak', 'drowned', 'benthe', 'hermit')
 def told(name):                                  # one of the lists of the game, with what the next stage adds to it
     return '\n'.join(q.read_text() for q in (ROOT / 'sealed/data' / name, *([scenes.NEXT / 'data' / name] if scenes.NEXT else [])) if q.exists())
 ENDS = {m[1]: re.findall(r"'([0-9A-Z]{2}\d\d)'", m[2]) for m in re.finditer(r'C\.fights\.(\w+) = \{(.*?\n.*?\n)', told('1.lua') + (told('4.lua') + told('act.lua')))}
-def pictured():
-    """pages that may be the first to show their picture: some way to them comes from a page with another one"""
-    come = collections.defaultdict(set)
-    for c, p in PAGES.items():
-        for g in [q['go'] for q in p['choices']] + [q['fail'] for q in p['choices'] if q.get('fail')] + [p['turn'] or '']:
-            if re.fullmatch(r'\w\w', g): g = c[:2] + g
-            if g in PAGES: come[g].add(p['plate'])
-            if g.startswith('fight:') and g != 'fight:yard':
-                for e in ENDS[g[6:]]: come[e].add(p['plate'])
-    return {c for c, p in PAGES.items() if p['plate'] and (not come[c] or come[c] - {p['plate']})}
-NEW = pictured()
 
 
 HOMING = False                                   # tests/aloud.py: a telling that goes home once, in Act One
@@ -57,12 +46,11 @@ def born(h, depth=2, people='coast', trade='bell', knacks=('persuade', 'notice')
     A.H.refresh(True); h.run(1500); h.trouble()
 
 
-def show(h, code, leaf=1, reopened=False):
+def show(h, code, leaf=1):
     A = h.api
     A.T.S.at = PLACE.get(code[:2], A.T.S.at)
     A.B.S.at, A.B.S.leaf = code, leaf
     A.T.S.pend = None                          # nobody is asked anything while the pages are looked at
-    A.B.shown = None if code in NEW or reopened else PAGES[code]['plate']
     A.B.forget(); A.L.read(); A.set_screen('read'); A.H.refresh(True); h.run(1500); h.trouble()
     assert not A.P.why, (code, 'a picture that is not in the package', A.P.why)
 
@@ -88,7 +76,7 @@ def every_page():
     for size, plain in LOOKS:
         h = PC(BUILD, native=ALL); h.api.B.set.plain = plain
         h.api.U.set_size(size); h.api.B.set.size = size
-        more, hubs, crowd, thin = set(), set(), set(), set()
+        more, hubs, crowd, thin, lost = set(), set(), set(), set(), set()
         for n in range(8):
             rnd = random.Random(n)
             born(h, 1 + n % 3, PEOPLE[n % 6], TRADES[n % 10])
@@ -116,7 +104,7 @@ def every_page():
                 if KIND[c] == 'camp':                # all of it is drawn in one piece: the words must end above the first name
                     t = ' '.join(i[2] for i in B.page()['items'].values())
                     if not (len(list(B.page().choices.values())) <= 6 and (plain and 354 + len(list(h.api.U.wrap(t, 440).values())) * h.api.U.pitch() + 6 <= 522 or not plain and 372 + len(list(h.api.U.wrap(t, 424).values())) * h.api.U.pitch() + 3 <= 660 - 42 * len(list(B.page().choices.values())) + 2)): hubs.add(c)
-                leaf = [q for k_, q in B.laid.leaves[1].items() if isinstance(k_, int)] if B.laid else []
+                leaf = [q for k_, q in sorted((k, v) for k, v in B.laid.leaves[1].items() if isinstance(k, int))] if B.laid else []
                 caps = [q for q in leaf if q[1] == 'cap']
                 if caps:                             # the cut letter and the words beside it are how the page begins. HO01 had a Y for a T
                     want = next(q[2] for q in B.page()['items'].values() if q[1] == 'p')
@@ -134,11 +122,9 @@ def every_page():
                 try: h.shot()
                 except AssertionError as e: raise AssertionError('%s: %s' % (c, e))
                 dear.append((cost, c, size))
-                if PAGES[c]['plate'] and KIND[c] == '' and c not in NEW:      # put down here and opened again: the picture comes back, and may push the words over
-                    show(h, c, 1, True); h.shot()
-                    for i in range(2, L_() + 1): show(h, c, i, True); h.shot()
+                if KIND[c] == '' and (B.laid.lost or any((q.bare or bool(PAGES[c]['face']) != bool(q.face)) and not q.many for q in B.laid.leaves.values())): lost.add(c)      # he asked on 28 December 2026: the picture is there on every leaf
         print('pages %d, %s%s: run to a second leaf %d: %s. To a third: %s. Places that do not fit: %s' % (len(CODES), size, ', plain' if plain else '', len(more), ' '.join(sorted(more)) if size == 'medium' else '', ' '.join(sorted(crowd)) or 'none', ' '.join(sorted(hubs)) or 'none'))
-        wrong += [(c, 'does not fit') for c in sorted(hubs)] + [(c, 'a third leaf') for c in sorted(crowd)] + [(c, 'a leaf with next to nothing on it') for c in sorted(thin)]
+        wrong += [(c, 'does not fit') for c in sorted(hubs)] + [(c, 'a third leaf') for c in sorted(crowd)] + [(c, 'a leaf without its picture') for c in sorted(lost)] + [(c, 'a leaf with next to nothing on it') for c in sorted(thin)]
     assert not wrong, wrong
     dear.sort(reverse=True)
     print('cut letters: %d pages, each beside its own words' % len(capped)); assert capped == {c for c in CODES if PAGES[c]['cap']}, {c for c in CODES if PAGES[c]['cap']} - capped
@@ -432,7 +418,7 @@ def crowd():
                         if h.api.T.D.goods[k]: T.give(k)
                     for k in PEOPLE: B.S.flags['p_' + k] = int(k == people)
                     for k in TRADES: B.S.flags['t_' + k] = int(k == (q[0] if q else 'fist'))
-                    show(h, c); L_ = len(list(B.laid.leaves.values())); assert L_ <= 2, c
+                    show(h, c); L_ = len(list(B.laid.leaves.values())); assert L_ <= (1 if KIND[c] == 'hub' else 2), (c, people, q)
                     if L_ == 2: show(h, c, 2)
                     h.shot(); n += 1
     print('crowd: %d pages with all the answers that somebody could have' % n)

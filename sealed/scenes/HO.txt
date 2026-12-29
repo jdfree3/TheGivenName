@@ -122,9 +122,9 @@ It opens a book, and shuts it, and opens a bigger one. You watch its claw go dow
 .turn 14
 
 .page 12
-“If nobody claims a thing in seven years and a day,” says the Bailiff, “it belongs to whoever found it.” It has found the law and shown it to you before you have shut your mouth. Then it shows you a second page, which is for people who try to argue about the first.
+“If nobody claims a thing in seven years and a day,” says the Bailiff, “it belongs to whoever found it.” It has found the law and shown it to you before you have shut your mouth. There is a second page, for people who try to argue about the first.
 
-By the third page you have agreed to pay for having wasted its time. It takes three drams of your water, which it does not want, and pours them out on the salt in front of you, one after another.
+By the third page you have agreed to pay for having wasted its time. It takes three drams of your water, which it does not want, and pours them out on the salt in front of you.
 
 “Now,” says the Bailiff. “Something that was given to you, and that you never used.”
 .set water -3 argued 1
@@ -346,9 +346,9 @@ The Bailiff opens the claw, and shuts it, and opens it again. Then it gets up an
 
 “Put that down,” says the Bailiff. All of its eyes have come out as far as they will go. “Please. Put it down exactly.”
 
-It turns out that a Bailiff without a desk is only a crab in a hole. It runs to get the ring by itself. It holds it out to you, and does not look.
+It turns out that a Bailiff without a desk is only a crab in a hole. It runs to get the ring by itself, and holds it out to you without looking.
 
-So {by} [put|puts] the desk back, very nearly where it was. It is out by about an inch. The Bailiff sits down behind it and moves its pen, and moves it again. It is going to feel that inch for years. Hedra has had to go and stand behind a row of pegs, where nobody can see her laughing.
+So {by} [put|puts] the desk back, very nearly where it was. It is out by about an inch. The Bailiff sits down behind it and moves its pen, and moves it again. It is going to feel that inch for years. Hedra has gone to stand behind a row of pegs, where nobody can see her laughing.
 .set desk_ho 1 re_hedra +1
 .turn 14
 
@@ -364,7 +364,7 @@ There is no next hollow. “That wasn’t very kind,” says Jory. “Was it?”
 .turn 14
 
 .page 44
-“There are eleven hundred and three,” you tell it. You counted them on the way down. You did not mean to. Your people cannot help it. “There is a thimble in row nineteen.”
+“There are eleven hundred and three,” you tell it. You counted them on the way down, because your people cannot help it. “There is a thimble in row nineteen.”
 
 The Bailiff goes to row nineteen. It is gone for some time. When it comes back it is holding a thimble up in front of its lantern.
 
@@ -390,9 +390,9 @@ You had not known that you were going to ask it.
 
 “What name?” says the Bailiff. You tell it that you do not know. “What did you have on you?” You do not know that, either. You were drowned, and you came home, and nobody was looking for you.
 
-It gets up and goes along the rows. It holds things up next to you, one after another, a glove, a whistle, a child’s shoe, and looks from one to the other. It tries every row. None of it is yours.
+It gets up and goes along the rows. It holds things up next to you, a glove, a whistle, a child’s shoe, and looks from one to the other. It tries every row. None of it is yours.
 
-“I am sorry,” says the Bailiff. “I think that you must have come with it all on.” It sits down again, and looks at its hands. It keeps everything that anybody ever lost, and it feels that it has let you down. After a moment it opens the drawer, and pushes a small, plain ring across the desk to you. “Have this one,” it says. “It is at least somebody’s.”
+“I am sorry,” says the Bailiff. “I think that you must have come with it all on.” It sits down again. It keeps everything that anybody ever lost, and it feels that it has let you down. After a moment it opens the drawer, and pushes a small, plain ring across the desk to you. “Have this one,” it says. “It is at least somebody’s.”
 .set paid_ho 1 friend_ho 1
 .turn 14
 
@@ -427,13 +427,13 @@ Your pocket feels very light. You had that button for eleven years as well.
 .turn 20
 
 .page 50
-At the end of the last row a man is sitting on a bucket, with a spade across his knees. He gets up when he sees you, and then he sits down again, because he has not the strength for it.
+At the end of the last row a man is sitting on a bucket, with a spade across his knees. He gets up to meet you, and sits down again.
 
-“Dibble,” he says. “From Newbottom. I’ve been here since Sunday.” He points with his chin. “It’s that one. It’s my wife’s. She threw it at me, and I ducked.” The label says so.
+“Dibble,” he says. “From Newbottom. I’ve been here since Sunday.” He points with his chin. “It’s my wife’s. She threw it at me, and I ducked.” The label says so.
 
-“It’ll only take something I was given and never used,” says Mr Dibble. “And I can’t think of anything. There’s five of us at home. We use everything.” His lips have split. He cannot have had a drink since yesterday.
+“It’ll only take something I was given and never used,” says Mr Dibble. “And I can’t think of anything. There’s five of us. We use everything.” His lips have split. He cannot have had a drink since yesterday.
 .set dibble_done 1
-* Give him three drams, and tell him to go home. | 51 | if water>2 | set water -3 dibble_fed 1
+* Give him three drams to get home on. | 51 | if water>2 | set water -3 dibble_fed 1
 * “What did she say, when she threw it?” | 52 | check wits notice 11 53
 * Take it off the peg for him, now. | 54 | set dibble_ring 1 stole_ho 1
 * Wish him luck. | 20
@@ -453,7 +453,7 @@ He goes off to the south with the bucket on his head, against the sun. Jory wave
 
 “And what had she told you?”
 
-He starts to say. Then he stops, with his mouth open. Then he gets up off the bucket and walks down to the desk, all by himself, and you can see him counting it off on his fingers for the Bailiff. Do not dig there. Put a hat on. Tell my mother you are sorry. It is twenty two years of good advice, and none of it has ever been used, and it takes him a long time to get through it.
+He starts to say, and stops with his mouth open. Then he gets up off the bucket and walks down to the desk, all by himself, and you can see him counting it off on his fingers for the Bailiff. Do not dig there. Put a hat on. Tell my mother you are sorry. It is twenty two years of good advice, and none of it has ever been used.
 
 “That is a very great deal,” says the Bailiff, writing as fast as it can. “There may be some change.”
 
@@ -497,14 +497,14 @@ You tell her that you know.
 .turn 20
 
 .page 59
-“Which family?” says the Bailiff, and it reaches for another drawer.
+“Which family?” says the Bailiff, reaching for another drawer.
 
-You were left on the landing in a fish basket, and so you say the Reeve’s. It turns out that there is a whole shelf of them. They have thrown in boots, and a clock. There was a great aunt who threw in her teeth. In the bad winter somebody threw in a piano, and it took six men, and nobody has ever found out why.
+You were left on the landing in a fish basket, and so you say the Reeve’s. There is a whole shelf of them. They have thrown in boots, and a clock, and a great aunt’s teeth. In the bad winter somebody threw in a piano, and nobody has ever found out why.
 
-“They are among our oldest customers,” says the Bailiff. It has got quite pink around the edges of the shell. It turns over card after card. It does not find one with your own name on it. “You have never thrown in anything,” it says, puzzled.
+“They are among our oldest customers,” says the Bailiff, going pink around the edges of the shell. It turns over card after card, and none of them is yours. “You have thrown in nothing,” it says, puzzled.
 
 You say that you have always been afraid you might want it.
 
-“There is a rate for families,” says the Bailiff. It unhooks the ring, and wraps it in a card for you, and writes on the card, “With our compliments.”
+“There is a rate for families,” says the Bailiff. It wraps up the ring, and writes on it, “With our compliments.”
 .set paid_ho 1 friend_ho 1
 .turn 14

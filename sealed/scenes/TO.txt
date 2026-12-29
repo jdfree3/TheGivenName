@@ -372,17 +372,17 @@ Loveday looks at the spring, and then she works the handle. It sticks exactly as
 
 .plate town
 .page 40
-?!met_ott There is a list on the door of the town hall, with every house in Tolcarrow on it. When a house has written down all its names, and brought them to the office, and put them in the biscuit tin, the Reeve puts a check mark next to it.
+?!met_ott There is a list on the door of the town hall, with every house in Tolcarrow on it. When a house has written down all its names, and put them in the biscuit tin, the Reeve puts a check mark next to it.
 
 ?!met_ott There has been no draw for eleven years, because there is no sea to give anybody to. They still have to fill the tin. That is easier than having to talk about it.
 
 ?!met_ott Mr Ott is leaning against the door with his bucket, like a man who often leans there. Three of the houses have no check mark, and his is one of them. He is leaning on exactly those three.
 
-?met_ott The list is still on the door, and Mr Ott has stopped leaning on it. Anybody who looked would see that three of the houses have no check mark. You do not think many people will look.
-* “You haven’t got a check mark, Mr Ott.” | 41 | if !met_ott | set met_ott 1
+?met_ott The list is still on the door, and Mr Ott has stopped leaning on it. Three of the houses have no check mark, for anybody who cares to look.
+* “You haven’t got one, Mr Ott.” | 41 | if !met_ott | set met_ott 1
 * Lean on the door as well. | 42 | if !met_ott | set met_ott 1
 * The old man on the step, with the pipe | 80 | if !met_penrose | set met_penrose 1
-* Put in a check mark for him, with your thumb. | 45 | if met_ott&!ott_tick | check grace sneak 12 46 | set ott_tick 1
+* Put in his check mark, with your thumb. | 45 | if met_ott&!ott_tick | check grace sneak 12 46 | set ott_tick 1
 * Go on. | 02
 
 .page 41
@@ -470,16 +470,16 @@ The others are on the floor of the office, under every coat in the house. Throug
 
 .plate day
 .page 70 T
-There is no need for anybody to ring the bell. They are on the harbor steps when it gets light, just as Jory said they would be. There were three of them yesterday, and today there are nine. They go from door to door, very politely, and at every door they knock, and ask if you are in.
+The Callers are on the harbor steps when it gets light, just as Jory said they would be. There were three of them yesterday, and today there are nine. They go from door to door, very politely, and knock, and ask if you are in.
 
-?led_callers “They went off after you as good as gold,” says Hedra. “And then they must have turned around and wondered where you’d got to.”
+?led_callers “They went off after you as good as gold,” says Hedra. “Then they’ll have turned around and wondered where you’d got to.”
 
-People are talking to them through the wood. You can hear them, all down the lane. “Not here. Not here. Try the office.”
+People are talking to them through the wood, all down the lane. “Not here. Not here. Try the office.”
 
 At the end of the lane is a door with scratched paint. It is where Dot lives, the little girl with the bun.
 .set callers_back 1
-* Go out to them, now, and take them away with you. | 71 | set town_glad 1 re_hedra +1
-* Stay where you are until they have gone. | 72 | set dot_cold 1 re_jory -2 re_hedra -1
+* Go out to them, and lead them away. | 71 | set town_glad 1 re_hedra +1
+* Wait until they have gone. | 72 | set dot_cold 1 re_jory -2 re_hedra -1
 * Let the Reeve talk to them. | 73 | set reeve_sent 1
 
 .plate none

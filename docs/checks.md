@@ -24,7 +24,8 @@ Then go down the last table by eye. When Josh finds something that no check caug
 | Text cut off at the end of a panel | Lab 0.6.1 | `all_is_said` says every line there is, with the longest names |
 | A word too wide for its button, or over the edge of the bone | 0.4.1, Lab 0.6.1 | Every shot measures it. A shorter form goes in `LESS` in `engine/board.lua` |
 | Words on the dark, on other words, or under a picture | 0.4.1 | Every shot |
-| A page that runs on to a third leaf, has next to nothing on its last one, or runs off the paper when it is opened again after a break | 0.4.3 | `shelf_test.py`, at both sizes of letter, new and reopened |
+| A page that runs on to a third leaf, has next to nothing on its last one, or loses its picture on the way | 0.4.3, and the picture on 28 December 2026 | `shelf_test.py`, at both sizes of letter |
+| A place whose answers go over to a second leaf, and lie on each other | AN03, in 0.10.0: only with a Tidecaller and a Rainmaker there together, found while the pictures were being kept | `crowd` in `shelf_test.py`, which now holds a place to one leaf |
 | The line under a thrown die runs off the bone. On Slack Water a page about a 1 also says that the throw may be tried again, and four lines are all there is room for | 0.6.0, found by a bot before he met it | `falls` in `shelf_test.py` throws a 20 and a 1 at every page at both depths |
 | A list that has no entry for something the player has heard, been given or written down | While writing Stage 5: the page of names stopped | `every_screen` in `shelf_test.py` opens every list with everything in it |
 | Two places with no distance between them on the chart. It says one hour | While writing Stage 5 | `explained` in `shelf_test.py` wants a distance for every two places |

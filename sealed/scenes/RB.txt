@@ -184,9 +184,9 @@ They are about your age, in a good dark coat. They are holding the egg up to the
 
 “Then put it down,” says Mrs Bole.
 
-They look around for somebody who might know how that is done, and they see you.
+They look around for somebody who might know how, and they see you.
 * Pay the four drams for it. | 21 | if water>3 | set water -4 paid_egg 1
-* Give them the egg that is in your hat. | 22 | if own_egg | set own_egg 0 gave_egg 1
+* Give them the egg out of your hat. | 22 | if own_egg | set own_egg 0 gave_egg 1
 * “Put it down very gently. That’s right.” | 23
 
 .face stranger The stranger
@@ -552,9 +552,14 @@ High up in the ribs three big gulls are awake. They are not ordinary gulls. They
 
 ?met_gull One like that came over the wall at you, in Hedra’s yard.
 
+They have bent their heads, all three of them, and they are looking down.
+.turn 80
+
+.face merrin Merrin Lisk
+.page 80
 “Curates,” says Merrin. “They come for people who are dying. They used to sit on my rail when there was a wreck.” She holds up her lamp and looks at Hedra, and at you, and at Jory, who is not supposed to be in here. All of you are quite well.
 
-But the Curates are not looking at any of you. They have bent their heads, and they are looking at the floor.
+But the Curates are not looking at any of you. They are looking at the floor.
 * “There’s a queue. You’ll have to wait your turn.” | 51 | check voice persuade 13 52 | help jory
 * Wake the choir, and ask them to sing. | 53 | if choir_met
 * Lie down, and put an ear to the boards. | 75 | by bone
@@ -563,6 +568,7 @@ But the Curates are not looking at any of you. They have bent their heads, and t
 * Lie down, and call to her. | 79 | by selk
 * Get between them and the floor. | fight:rafters
 
+.plate rafters
 .page 51
 They know what a queue is. Each of them stands up a little straighter.
 

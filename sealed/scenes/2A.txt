@@ -258,7 +258,9 @@ Merrin had only meant to come as far as the Ribs. Nobody reminds her of it. She 
 * Find a bed for the night | 33 | if late | at 372 176
 
 .page 31
-“She is very regular,” whispers Mr Dray. It is his turn. He has brought a cushion for his knees, and it is the one that they used to keep for the bass. “I had no idea. One sings with somebody for eight years, and one never thinks to ask.” He looks around, and drops his voice. “I told her about the weather,” says Mr Dray. “I am afraid that it just came out.”
+“She is very regular,” whispers Mr Dray. It is his turn. He has brought a cushion for his knees, and it is the one that they used to keep for the bass. “I had no idea. One sings with somebody for eight years, and one never thinks to ask.”
+
+He looks around, and drops his voice. “I told her about the weather,” says Mr Dray. “I am afraid that it just came out.”
 
 Hedra’s Sunday boots are standing where she left them. Somebody has polished them.
 .set rota_seen 1

@@ -103,11 +103,11 @@ It stops in front of you. It bends down, the way you bend down to talk to a chil
 
 The other two come up behind it and wait, with their hands folded. Nobody on the quay is breathing.
 
-?told_none “You said that there was nobody of that name,” says the second one, behind it. “We heard you. We wondered how you knew.”
+?told_none “You said that there was nobody of that name,” says the second one. “We heard you. We wondered how you knew.”
 * “Who is it that’s lost?” | 12 | set asked_who 1
 * “No. I’m sorry.” | 13
 * Take one step back. | 14
-* Walk down to the steps, and let them follow you. | 43 | check nerve endure 12 44
+* Walk to the steps, and let them follow. | 43 | check nerve endure 12 44
 * Ring for them, the way you ring people home. | 45 | by bell
 * “I’m lost as well.” | 46 | by drowned
 

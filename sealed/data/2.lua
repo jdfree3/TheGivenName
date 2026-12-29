@@ -17,7 +17,7 @@ function D.way(S, at)
   elseif a == 'NI' then
     if n == 1 or n == 4 or n == 5 then return 22, -1 elseif n ~= 2 and n ~= 9 and n ~= 12 then return 2 end
   elseif a == 'RB' then
-    if n >= 41 and n <= 48 then return math.max(S.hour, 22) elseif n >= 49 and n <= 59 or n >= 75 and n <= 79 then return 3, 1 end
+    if n >= 41 and n <= 48 then return math.max(S.hour, 22) elseif n >= 49 and n <= 59 or n >= 75 and n <= 80 then return 3, 1 end
   end
 end
 -- the look of pages that do not go by the hour: d by day, n after dark. A whole scene, or a page of one

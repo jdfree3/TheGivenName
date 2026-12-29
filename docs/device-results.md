@@ -351,3 +351,9 @@ In his words: “So far, the game feels pretty railroaded without a lot of authe
 What was counted in 0.9.1: about three quarters of the pages had one button. Of 167 pages with an answer to choose, 20 were lists of questions, on 80 the answers differed by one page at the most, and 44 left no trace at all. No answer depended on a trade, 4 on a people, 14 on a thing in the bag. What companions think of you was moved in 91 places and read in one. In twelve tellings by bots the first half was the same places in the same order.
 
 What 0.10.0 did is under Choices in [design](design.md). Counted the same way: no page is left where the answers come to the same thing, 61 answers are only for somebody who can, every trade and every people has at least two, and eight bots that go to whatever is nearest took seven different roads through the first half. Tested only on the PC.
+
+## The picture on the second leaf (28 December 2026, 22:44)
+
+In his words: “When pages span multiple leafs, can we keep the same picture visible instead of going to a blank page?” Until 0.10.0 the picture was on the first leaf only, and a page with the same picture as the one before gave it up when that saved a leaf. So about half of the pages with a picture did not show it.
+
+From 0.10.1 it stays, on every leaf and from page to page, and so do the masks. That costs about 7 taps in 100 over a whole telling. Fourteen pages did not fit, and lost a line or two; one became two pages.

@@ -14,7 +14,7 @@ Second person, present tense, dry, and kind underneath. The reader should want t
 
 5. **The swap test.** Change the proper nouns. If the sentence would still work in another fantasy game, it goes.
 
-6. **A page is as long as it needs, up to two leaves** (about 200 words), and ends on something to want. It was 60 to 95 words until 28 December 2026, and what was cut to keep to it was usually the thing the reader needed.
+6. **A page is as long as it needs, up to two leaves,** and ends on something to want. The picture or the mask is on both (Josh asked, 28 December 2026), so that is about 130 words under a picture, 180 beside a mask and 200 with neither. When it is over by a line, take out a line. When it is over by a paragraph, make it two pages. It was 60 to 95 words until 28 December 2026, and what was cut to keep to it was usually the thing the reader needed.
 
 7. **Choices are things a person would say or do.** No choice is labeled good, evil or sarcastic.
 
