@@ -3,23 +3,23 @@
 .plate office
 
 .page 01 O
-Once a year the town of Tolcarrow gives somebody to the sea. All the names in town go into a biscuit tin, and the Reeve, who runs the town, draws one. Whoever it is goes out in a boat that same night, and does not come back. In return the sea sends herring, and rain, and two tides a day.
+Once a year the town of Tolcarrow gives somebody to the sea. All the names go into a biscuit tin, and whoever is drawn goes out in the boat that same night, and does not come back. There was a silver box once, and they sold it the winter the herring failed.
 
-Nobody but the Reeve is allowed to watch the name being drawn. You are ten years old, and you are hiding under her table. The cat is under there with you, and is not allowed either.
+Nobody is allowed to watch the draw but the Reeve, who makes it. You are ten, and under the table. The cat is not allowed either.
 .turn 02
 
 .page 02
-The Reeve of Tolcarrow is also your mother. When you were a baby she found you down by the boats, in a fish basket, and nobody ever came to ask for you back. But tonight she has the chain of office around her neck, and when she wears that she is the Reeve.
+The Reeve of Tolcarrow is also your mother. She found you down by the boats, in a fish basket, and nobody ever asked for you back. But tonight she has the chain on, so she is the Reeve.
 
-She looks away, because that is the law, and puts her hand in the tin. She takes out one slip of paper, unfolds it, and holds it up to the lamp.
+She puts her hand in the tin without looking, because that is the law, and takes out one slip of paper and holds it to the lamp.
 
-There is nothing on it but a name. She goes on reading it for a long time.
+She reads it for a long time, for something so short.
 .turn 03
 
 .page 03
-At last she looks out of the window, as if she had to think of a word, and could not. There is not much out there to help her. Red sorrel is growing in a pot on the sill. Below it is the place where the boats tie up, which in Tolcarrow they call the hythe. A boat is waiting there already, with its lamp lit.
+Then she looks out of the window, the way you do when you want the word for something. There is not much out there to help her: red sorrel, growing on the sill, and below it the landing, which in Tolcarrow they call the hythe, where the boat is waiting with its lamp lit.
 
-She looks at the sorrel, and she looks at the hythe. Then she dips her pen and writes a name in the parish book.
+She dips her pen and writes a name in the parish book.
 * “What does it say?” | 04 | set asked 1
 * Push the cat out, and see what happens to it. | 05 | set cat 1
 * Keep very still, and hope. (Grace, fair) | 06 | check grace 12 3 07 | set still 1
@@ -27,67 +27,67 @@ She looks at the sorrel, and she looks at the hythe. Then she dips her pen and w
 .page 04
 “What does it say?” you ask, from under the table.
 
-Her shoulders go stiff. She does not turn around, and she does not ask how long you have been there. First she opens the stove, puts the slip of paper on the fire, and shuts the little iron door on it.
+Her shoulders go stiff. She does not ask how long you have been there. She puts the slip of paper in the stove and shuts the little door on it, and only then turns around.
 
-Then she looks at you. “Nobody you know,” says the Reeve.
+“Nobody you know,” says the Reeve.
 .turn 08
 
 .page 05
-You push the cat. It walks out into the lamplight with its tail up, like a witness. Your mother looks at it, and then at the tablecloth it came from.
+The cat walks out into the lamplight with its tail up, like a witness. Your mother looks at it, and then at where it came from.
 
 “And is there anybody else under there,” she says, “who would like to make a statement?”
 
-You crawl out. You ask her whose name it is this year. Before she answers, she puts the slip of paper in the stove and shuts the little iron door on it.
+You crawl out, and ask her whose name it is this year. She puts the slip of paper in the stove, and shuts the little door on it, and then she tells you.
 
 “Nobody you know,” she says.
 .turn 08
 
 .page 06
-You hold your breath. You are good at keeping still. You hear the stove being opened, and the small rush that a piece of paper makes when it burns, and the stove being shut.
+You are good at still. You hear the stove door open, and a small piece of paper burn, which takes no time at all.
 
-Then her knees crack, and there is her face, upside down, at the edge of the tablecloth. She has known that you were there all along.
+Then her knees crack, and there is her face, upside down, at the edge of the tablecloth.
 
 “Nobody you know,” says the Reeve, as if you had asked.
 .turn 08
 
 .page 07
-You try to keep still, but the cat is sitting on your foot, and the foot has gone to sleep. You move it one inch, and a chair goes over.
+You are good at still. The cat is better, and is sitting on your foot, and the foot has gone to sleep. You move it by about a toe, and a chair goes over.
 
-By the time the chair has finished falling, your mother has shut the stove, and there is no slip of paper in her hand. Then her knees crack, and there is her face, upside down, at the edge of the tablecloth.
+By the time the chair has finished, the stove door is shut and there is nothing in her hand. Then her knees crack, and there is her face, upside down, at the edge of the tablecloth.
 
-“Nobody you know,” she says, before you can ask.
+“Nobody you know,” she says, before you have asked.
 .turn 08
 
 .page 08
 Then she says your name, the way people touch a pocket to be sure that their money is still in it. What does she call you?
 .name
-She made it up herself. Nearly everything you own belonged to somebody else first, but not that.
+She made it up herself. It is the only thing of yours that nobody else had first.
 .lesson Tap the line to write a name of your own. If you leave it alone, your name is Wyn.
 .turn 09 That is my name
 
 .page 09
-“{name},” she says. “Get your coat. We have to go down.”
+“{name},” she says. “Get your coat.”
 
-She looks along the pegs by the door for her own, her good blue one with the horn buttons. The peg is empty.
+She looks along the pegs for hers, the good one, the blue, with the horn buttons. It is not there.
 
-“I must have lent it to somebody,” says the Reeve of Tolcarrow, who has never lent anybody anything.
+“I must have lent it,” says the Reeve of Tolcarrow, who has never lent anybody anything.
 .turn 10
 
 .plate quay
 .page 10 A
-All of Tolcarrow is down on the quay in the dark, nine hundred people, and hardly anybody is talking. It could be any one of them. The ones with children are holding them by the wrist.
+All of Tolcarrow is on the quay in the dark, nine hundred people, and there is a space around everybody who has brought a child.
 
 The Reeve opens the parish book and reads out the name. “Sorrel Hythe.”
 
-People turn and look at each other. Does anybody know a Sorrel Hythe? One of the new families, someone says, up in the top lanes. And you feel the relief go through the crowd from hand to hand, as if they were passing a warm cup. Not ours. Not ours.
+Does anybody know a Sorrel Hythe? One of the top lanes, someone says. New people. And you feel the relief go along the crowd from hand to hand, like a hot bottle. Not ours. Not ours.
 .turn 11
 
 .page 11
-The boat goes out past the harbor lamp. There are two people to row it, and a third sitting in the stern, very straight, who will not be coming back. It is too far away to see a face. You can see they are wearing a long coat, and that the coat is blue.
+Every year the sea is given somebody, and gives back herring, and rain, and two tides a day.
 
-Nobody on the quay asks any more questions. It is remarkable how little a town will ask, when the answer is somebody else.
+The boat goes out past the harbor lamp, with two people to row it, and a third in the stern, sitting very straight. It is too far to see a face. You can see the coat. It is blue.
 
-Your mother is watching the boat the way she watches you when you climb the harbor ladder.
+Your mother is watching it the way she watches you on the harbor ladder.
 * “That’s your coat.” | 12 | set coat 1
 * Take her hand. | 13 | set hand 1
 * Count the buttons on the coat. | 14 | set button 1
@@ -97,29 +97,29 @@ Your mother is watching the boat the way she watches you when you climb the harb
 
 “It was,” says your mother.
 
-She does not say anything more until the lamp on the boat is too small to see. Then she says it is cold, as if somebody had just told her so.
+She does not say anything else until the lamp is too small to see, and then she says it is cold, as if somebody had told her so.
 .turn 15
 
 .page 13
-You take her hand. It is cold, and the ink on it is still wet, and some of it comes off on you. She holds on much harder than she means to.
+You take her hand. It is cold, and there is ink on it, and some of it comes off on yours.
 
-The ink does not wash out for a week. You do not try very hard.
+It does not wash out for a week. You do not try very hard.
 .turn 15
 
 .page 14
 There is still enough light from the harbor lamp to count the buttons on the coat. Four. There ought to be five.
 
-You know where the fifth one is, because it is in your pocket. You pulled it off last winter, to see if it would come, and you have been meaning to say so ever since.
+You know where the fifth one is, because it is in your pocket. You pulled it off in the winter, to see if it would come.
 .item A horn button | It does nothing. Keep it.
 .turn 15
 
 .plate 0a15
 .page 15 I
-In the morning the tide goes out, as it does every morning, and nobody takes any notice.
+In the morning the tide goes out, and nobody remarks on it. It is what tides do.
 
-By noon it ought to have turned. People begin to come down and stand on the quay. The boats are lying on their sides in the mud, and beyond the boats there is wet sand, and beyond the sand there is more of it, shining, all the way to the sky.
+By noon it ought to have turned, and people have begun to stand on the quay. The boats are lying on their sides in the mud, and beyond the boats there is wet sand, and beyond the sand there is more of it, shining, all the way to the sky.
 
-The sea does not come back that night. It does not come back at all.
+The sea does not come back that night.
 .turn 16
 
 .plate none

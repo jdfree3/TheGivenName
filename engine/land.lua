@@ -179,14 +179,16 @@ local function draw_camp(gg, p)
   local words = {}
   for _i, it in ipairs(p.items) do if it[1] == 'p' then words[#words + 1] = it[2] end end
   local lines = U.wrap(table.concat(words, ' '), U.w)
-  local ry = min(y + #lines * U.pitch() + (bone and 3 or 6), bone and 660 - 42 * #p.choices or 520)
+  local under, foot = y + #lines * U.pitch() + (bone and 3 or 6), bone and 660 or 650
+  local rh = max(34, min(42, (foot - under) // max(1, #p.choices)))        -- six people round one fire sit a little closer
+  local ry = min(under, bone and foot - rh * #p.choices or 520)
   for i, c in ipairs(p.choices) do
     local who, what = c.text:match('^(.-): (.*)$')
-    local yy = ry + (i - 1) * 42
+    local yy, dy = ry + (i - 1) * rh, (42 - rh) // 2
     b:rect(U.l, yy, U.w, 1)
-    b:write(26, U.l + 4, yy + 30, who or c.text)
-    late[#late + 1] = function() if what then U.right(gg, U.r - 4, yy + 8, what, SM) end end
-    U.hit(0, yy, W, 42, function() return pick(c, i) end)
+    b:write(26, U.l + 4, yy + 30 - dy, who or c.text)
+    late[#late + 1] = function() if what then U.right(gg, U.r - 4, yy + 8 - dy, what, SM) end end
+    U.hit(0, yy, W, rh, function() return pick(c, i) end)
   end
   local can = T.can_sleep()
   U.buttons(b, { { can and (T.S.water < T.sleep_cost() and 'Sleep thirsty' or 'Sleep, ' .. drops(T.sleep_cost())) or 'Wait for evening', function()

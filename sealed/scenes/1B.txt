@@ -4,38 +4,38 @@
 
 .page 01
 .set begin 1
-At eight in the morning Hedra Cobb is waiting for you in the yard behind the office, beside a barrel. She is sixty one, she hunted whales for forty years, and she has taught half the town how to fight. She has a harpoon in one hand and a biscuit in the other.
+At eight in the morning Hedra Cobb is waiting for you in the yard behind the office, beside a barrel. She is sixty one, and was forty years on the whalers. She has a harpoon in one hand and a biscuit in the other.
 
-“The Reeve asks me every year if you can look after yourself,” says Hedra. “This is the first year she’s come to the window to see.”
+“The Reeve asks me every year if you can look after yourself,” says Hedra. “This is the first year she’s come to the window.”
 
-You look up. Somebody is standing behind the glass, well back, where she thinks you cannot see her.
+There is somebody up there, behind the glass, standing well back.
 * Show them both that you can. (A lesson, five minutes) | fight:yard
 * “I know all this.” (No lesson) | 03
 
 .page 02
-“That’ll do,” says Hedra, loudly, so that it can be heard upstairs. Behind the glass somebody lets the curtain fall.
+“That’ll do,” says Hedra, and she says it loudly, for the window. Behind the glass somebody lets the curtain fall.
 
-“It’s worse when they hit you back,” she says then, in a lower voice, only to you. “You’ll get used to being hit. What you never get used to is waiting for it. Nobody else is going to tell you that.”
+“It’s worse when they hit you back,” says Hedra, more quietly, for you. “You’ll get used to being hit. What you never get used to is waiting for it. Nobody else is going to tell you that.”
 
-She finishes her biscuit, takes out another, breaks it, and gives you half. From Hedra that is a certificate.
+She finishes the biscuit and gives you half of the one after it. From Hedra that is a certificate.
 .set re_hedra +1 met_gull 1
 .turn 04 Eat it
 
 .page 03
 “Everybody knows all this,” says Hedra, “until there’s something in front of them.”
 
-She throws you the end of the harpoon line. You catch it, and without any warning she pulls, as hard as she would pull on a whale. It drags you a yard across the stones, but you dig your heels in, and you stay up.
+She throws you the end of the harpoon line, and you catch it, and she pulls.
 
-She looks up at the window and nods, and behind the glass the curtain falls.
+When you keep your feet she looks up at the window and nods, and the curtain falls.
 
-“If you forget, ask me,” says Hedra. “I’d rather be asked than carry you home.”
+“You can ask me, if you forget,” she says. “I’d rather be asked than carry you home.”
 .lesson In a fight, tap the heading to read how it is done. Hold a finger on anything at all to read about it.
 .turn 04 Coil the line
 
 .page 04
 Then the harbor bell begins to ring.
 
-They ring it for fire, and for fog, and for anything that comes walking in over the harbor floor. There is no smoke this morning, and there is no fog. Hedra puts the rest of her biscuit in her pocket and buttons the pocket.
+It is rung for fire, and for fog, and for anything that comes up the harbor floor on its own feet. There is no smoke, and you can see quite clearly to the end of the yard. Hedra puts the rest of her biscuit in her pocket and buttons the pocket.
 
 ?t_bell “Bring that,” she says, and nods at your bell.
 

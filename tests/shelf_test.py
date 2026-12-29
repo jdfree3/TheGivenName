@@ -132,6 +132,53 @@ def every_page():
     assert dear[0][0] <= 150000, dear[:6]
 
 
+def places():
+    """a place has one leaf, whatever has happened: every way that its paragraphs and its answers can come together"""
+    n, over = 0, {}
+    look = lambda one, v: (lambda no, k, o, x: ((v[k] > int(x) if o == '>' else v[k] < int(x) if o == '<' else v[k] != 0) != (no == '!')))(*re.match(r'(!?)([a-z_]\w*)([<>]?)(\d*)$', one).groups())
+    sure = {tuple(x.split('=')) for x in KNOW['implies']}
+    for _ in range(4): sure |= {(a, d) for a, b in sure for c, d in sure if b == c}      # and what follows from that
+    for c in CODES:
+        if KIND[c] not in ('hub', 'camp'): continue
+        said = [t.split('\t', 1) for k, t in PAGES[c]['lines'] if k == '?']
+        asks = [(q['text'], q['if'], re.match(r'\[(\w+)\|', q['text'])) for q in PAGES[c]['choices']]
+        conds = [q[0] for q in said] + [q[1] for q in asks]
+        most = {}
+        for k, o, x in re.findall(r'([a-z_]\w*)([<>]?)(\d*)', '&'.join(conds)):
+            most.setdefault(k, {0, 1}).update({int(x), int(x) + 1} if o == '>' else {int(x) - 1, int(x)} if o == '<' else ())
+        if 'day' in most: most['day'].discard(0)
+        keys = sorted(most)
+        whole = 1
+        for k in keys: whole *= len(most[k])
+        rnd = random.Random(1)
+        ways = itertools.product(*(sorted(most[k]) for k in keys)) if whole <= 70000 else (tuple(rnd.choice(sorted(most[k])) for k in keys) for _ in range(70000))
+        sets = {}
+        for w in ways:
+            v = dict(zip(keys, w))
+            if any(v.get(a) and not v.get(b, 1) for a, b in sure) or any(sum(bool(v.get(k)) for k in x.split(',')) > 1 for x in KNOW['only']): continue
+            if sum(bool(v[k]) for k in keys if k.startswith('at_')) > 1: continue      # a camp is in one place
+            see = lambda cond: all(look(one, v) for one in cond.split('&') if one)
+            sets.setdefault((tuple(i for i, q in enumerate(said) if see(q[0])), tuple(i for i, q in enumerate(asks) if see(q[1]))), v)
+        top = [s for s in sets if not any(s != z and set(s[0]) <= set(z[0]) and set(s[1]) <= set(z[1]) for z in sets)]
+        for size, plain in LOOKS:
+            h = PC(BUILD, native=ALL); born(h, 2, 'coast', 'lamp'); A = h.api; B = A.B; B.set.plain = plain; A.U.set_size(size); B.set.size = size
+            B.hook.can = h.L.eval('function(k, l) return l ~= "" and l or k, "you" end')
+            for s in top:
+                have = h.L.table_from(sets[s]); B.value = h.L.eval('function(t, old) return function(k) if t[k] then return t[k] end return old(k) end end')(have, B.value)
+                n += 1
+                try: show(h, c); bad = KIND[c] == 'hub' and len(list(B.laid.leaves.values())) > 1
+                except AssertionError as e: bad = str(e)          # at a camp the words must end above the first name
+                if bad: over.setdefault(c, []).append((size, plain, [said[i][0] for i in s[0]], [asks[i][0] for i in s[1]], sum(len(said[i][1].split()) for i in s[0]), bad))
+                else: h.shot()
+    # a box that comes as the place is opened may be too much for one leaf: then there is a way to the second, and the way out is there
+    h = PC(BUILD, native=ALL); born(h, 2, 'coast', 'lamp'); c = KNOW['hub'][0]; show(h, c); B = h.api.B
+    B.box('Thirst', 'Nobody has drunk anything since this morning, and the road was long. ' * 3); h.api.H.refresh(True); h.run(1500); h.shot()
+    assert len(list(B.laid.leaves.values())) == 2 and B.S.leaf == 1; press(h, -1); h.shot(); assert B.S.at == c and B.S.leaf == 2 and B.laid.leaves[2].rows, 'no way on from a place with two leaves'
+    h.tap(357, 767); h.run(1500); assert h.api.L.screen == 'chart', h.api.L.screen
+    print('places: %d ways that a place can look, each on one leaf' % n if not over else over)
+    assert not over, sorted(over)
+
+
 def parish():
     """the pages where you say what you are: every people with every trade, points moved about, both sizes"""
     n = 0
@@ -682,7 +729,7 @@ def telling(k, seen, real=False, first_time=False, h=None):
     A = h.api; T, B, L = A.T, A.B, A.L
     words = taps = fights = dry = 0
     log, low, scared = [], 99, 0
-    for step in range(2200):
+    for step in range(3000):
         if A.screen() == 'fight':
             fights += 1
             if real:
@@ -737,7 +784,8 @@ def telling(k, seen, real=False, first_time=False, h=None):
                 near = sorted((p for p in new if p != 'drop'), key=lambda p: first(T.leg(S.at, p)))      # somebody who reads goes to the nearest that they have not seen, and then to where they are wanted
                 to = near[0] if near and rnd.random() < .8 else 'newbottom' if first_time and B.value('nb_done') == 0 and B.value('well_ready') == 1 and 'newbottom' in ok else 'drop' if 'drop' in ok else None
                 if HOMING and B.value('li_done') == 1 and B.value('tb_seen') == 0: to = next((x for x in ('town', 'hollow', 'sow', 'anchors') if x in ok), to)
-                p = T.D.places[to if first_time and to else rnd.choice(new) if new else ok[-1] if rnd.random() < .5 else rnd.choice(ok)]      # sooner or later they go on
+                lost = T.S.day > 20 and rnd.random() < .6 and next((x for x in ('drop', 'newbottom', 'town') if x in ok and T.S.at != x), None)      # one that has wandered for three weeks goes where it is wanted
+                p = T.D.places[lost if lost else to if first_time and to else rnd.choice(new) if new else ok[-1] if rnd.random() < .5 else rnd.choice(ok)]      # sooner or later they go on
                 h.tap(int(p.x), int(p.y) + 46); taps += 1; continue
             else: h.key('back', 1500); h.trouble(); taps += 1; done -= {x for x in done if x[1] == 'chart'}; continue
         elif at in ('joins', 'trade', 'points', 'way', 'work'):      # keep them, or change them; which way, and what else
@@ -958,7 +1006,7 @@ def slow(n):
 
 
 # in pieces, each in a process of its own: what one of them has held is given back before the next begins (0.10.0 ran out of memory here)
-FIRST = 'parish choosing thirsty who_does_what dressed poses yard by_the_hour asking every_blow three_tellings who_comes ends puts_down ahead said begins joining changes explained room'
+FIRST = 'parish choosing thirsty who_does_what dressed poses yard by_the_hour asking every_blow three_tellings who_comes ends puts_down ahead said begins joining changes explained places room'
 LOOKED = 'crowd', 'every_page', 'every_screen'
 if __name__ == '__main__':
     q, t = 'quick' in sys.argv, time.time()

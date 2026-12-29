@@ -34,14 +34,14 @@ She turns over. You can see her back, and the harpoon, and they are both quite s
 .page 14
 Hedra is sitting by herself, mending a line that has nothing the matter with it.
 
-“If you’ve come to talk about it,” says Hedra, “you’ve got the wrong person. I’m no good at it.” She bites off the thread. “I’ve got the middle watch. It’s cold, and nothing happens, and you have to stand up for the whole of it. I’m sixty one.”
+“If you’ve come to talk about it,” says Hedra, “I’m no good at it.” She bites off the thread. “I’ve got the middle watch. It’s cold, and nothing happens, and you have to stand up for the whole of it. I’m sixty one.”
 * Take the watch for her. | 15 | set life_you -4
 * Leave her to it. | camp
 
 .page 15
 It is cold, and nothing happens, and you stand up for the whole of it.
 
-When it gets light she comes and looks at you. She looks at your hands, and at the way that you are standing, and she looks at the ground, to see if you have walked about or only leaned.
+When it gets light she comes and looks at you. She looks at your hands, and she looks at the ground, to see if you have walked about or only leaned.
 
 “You walked,” says Hedra. She puts her hat on your head. It comes down over your ears. “Go and lie down, before you fall on somebody.”
 .set apart_hedra 0 re_hedra +4
@@ -52,7 +52,7 @@ When it gets light she comes and looks at you. She looks at your hands, and at t
 .page 21
 “I’m not cross,” says Jory. “I’m no good at it. I tried it on the road, and I just got wetter.”
 
-He is sitting a long way from the fire, for once, where nobody will have to look at him. He is wringing out one sleeve and then the other, and there is no point in it.
+He is sitting a long way from the fire, for once, where nobody will have to look at him. He is wringing out one sleeve and then the other.
 
 “It’s only that I thought you’d be somebody who would stop,” says Jory. “When it was somebody who couldn’t. I told Mrs Pask that you were.” He looks up. “I could tell her something else, I suppose.”
 .set out_jory 1
@@ -69,7 +69,7 @@ He is sitting a long way from the fire, for once, where nobody will have to look
 .page 23
 “No,” says Jory. “I know. I do see that.”
 
-He says it very kindly, and that is the worst of it. He will go on in front, he thinks, if it is all the same to you, or a bit behind. He will still tell you if he hears anything. But when it comes to the bell, he has got to be able to ring it for somebody that he would come home to.
+He says it very kindly. He will go on in front, he thinks, if it is all the same to you, or a bit behind. He will still tell you if he hears anything. But when it comes to the bell, he has got to be able to ring it for somebody that he would come home to.
 
 He has left you a dry place by the fire. It is the only one there was.
 .set apart_jory 1
@@ -86,7 +86,7 @@ Jory is a good way out from the camp, in the dark. He is standing quite still, w
 .page 25
 It takes most of an hour. It is one of the old ones, who have worn too thin to see. You would have walked right through it, if Jory had not put his arm out. It has been walking around the same stone for so long that it has made a path.
 
-You tell it the way. You do not know the way, but Jory tells you, and you say it, because he thinks that it will sound better from somebody warm. It thanks you. Its feet go off, and they do not go in a ring.
+You tell it the way. You do not know the way, but Jory tells you, and you say it. It thanks you. Its feet go off, and they do not go in a ring.
 
 “There,” says Jory, all the way home. “There.” He does not walk in front of you, and he does not walk behind.
 .set apart_jory 0 re_jory +4
@@ -131,7 +131,7 @@ You hold the spoon. She trims the wick, and she wipes the glass, in small circle
 
 When it is done it is very bright.
 
-“You’ve spilled some,” says Merrin. You have. It has gone up your sleeve. She looks at that, and she looks at how you are still holding the spoon out quite straight, and her mouth goes up at one corner, under the mask, where she thinks that it does not show.
+“You’ve spilled some,” says Merrin. You have. It has gone up your sleeve. She looks at that, and she looks at how you are still holding the spoon out quite straight, and her mouth goes up at one corner, under the mask.
 .set apart_merrin 0 re_merrin +4
 .item Merrin | Will fight at your side again.
 .turn camp Go back to bed
@@ -159,7 +159,7 @@ In the morning there is a place by the fire where somebody has slept, and the bl
 
 “Change them every day,” it says. “Do not let H. do it with string.”
 
-You can see him, a long way off, walking home. He has not looked around. But he keeps stopping, and you know what he is doing. He is counting the steps.
+You can see him, a long way off, walking home. He has not looked around. But he keeps stopping. He is counting the steps.
 .set part_ruan 1 left_cross_ruan 1 bag_bandage +4
 .item Ruan | Has gone home.
 .turn camp Read it again
@@ -183,7 +183,7 @@ He looks at you for some time. He gets up, so as to be at the same height. “Gr
 .page 53
 He bows. He goes off to pack, and packing takes him until midnight, because of the hat.
 
-When you wake up he has gone. He has left you his chart of the road, with every rock on it, and a little drawing of a whale spouting in one corner. There are no whales there. He has put it in to cheer you up.
+When you wake up he has gone. He has left you his chart of the road, with every rock on it, and a little drawing of a whale spouting in one corner. There are no whales there.
 
 That night, a long way behind you, a lamp goes on, and off, and on again. Merrin reads it out. “‘Arrived safely,’” she reads. “‘No hard feelings.’” She waits. “‘Some.’”
 .set part_tull 1 left_cross_tull 1
@@ -194,7 +194,7 @@ That night, a long way behind you, a lamp goes on, and off, and on again. Merrin
 .page 61
 “I have been thinking,” says Good Intent. “I am slow at it. I have been thinking since Tuesday.”
 
-She is standing with her back to the fire, and she is standing with her back to you.
+She is standing with her back to the fire, and with her back to you.
 
 “I was on the front of a boat for sixty years,” she says. “I took people where they were sent, and I never asked. I said to myself that it was not my business, because I was only the front.” The oak creaks. “I would not like to begin again at being the front of something, if I do not care for where it goes.”
 .set out_intent 1
@@ -204,7 +204,7 @@ She is standing with her back to the fire, and she is standing with her back to 
 .page 62
 She turns around. It takes a little time, and the ground shakes.
 
-“You would let me?” says Good Intent. “I have never been at the back.” She looks at you, and then at everybody else, as if she were trying how it would be to look at people when she was in charge of where they were going.
+“You would let me?” says Good Intent. “I have never been at the back.” She looks at you, and then at everybody else.
 
 “Left a bit,” says Good Intent, shyly. You move to the left. “Oh,” she says. “I like that.”
 .set re_intent +4
@@ -215,7 +215,7 @@ She turns around. It takes a little time, and the ground shakes.
 
 Then she thanks you for showing her the hill, and says that she had always wondered. She walks away over the salt with very long steps. You can feel each one of them through the soles of your feet, for a long time after it is too dark to see her.
 
-She does not once look back. She has only just learned how to do it, and she does not want you to think that it was for you.
+She does not once look back. She has only just learned how to do it.
 .set part_intent 1 left_cross_intent 1
 .item Good Intent | Has gone to look at something by herself.
 .turn camp Feel the ground go quiet
@@ -224,13 +224,13 @@ She does not once look back. She has only just learned how to do it, and she doe
 
 .face hedra Hedra Cobb
 .page 71
-Hedra has something behind her back. She is not a person who has things behind her back, and she is doing it badly.
+Hedra has something behind her back. She is not a person who has things behind her back.
 
 “It’s only a flask,” says Hedra. “It was Tom’s. I was married to him. It’s been in the bottom of my bag since before you could walk.” She holds it out, a long way out, as if it might go off. “I fill it every time, and I never drink it. I thought you could look after it for a bit.”
 
 ?dried>0 “I had it on me when the jar ran out,” says Hedra. She is looking at your left ear. “I ought to have said. I stood there and shook that jar, and I couldn’t.”
 
-She has gone back to her blanket before you have got the top off. It is six drams, and it tastes of tar, and Hedra Cobb has never given anybody anything of Tom’s before.
+She has gone back to her blanket before you have got the top off. It is six drams, and it tastes of tar.
 .set gift_hedra 1 water +6 know_tom 1
 .item Hedra trusts you | Once a fight, she will get in the way of a blow for you.
 .turn camp Say good night to her back
@@ -248,11 +248,11 @@ He has a piece of string, and he measures you with it, all the way around the wr
 
 .face merrin Merrin Lisk
 .page 73
-There is a light beside your bed. It is not the big lamp. It is a candle end, in a tin, with holes punched in the side of it. The holes make a ship, on the wall of the tent, and a smaller ship.
+There is a light beside your blanket. It is not the big lamp. It is a candle end, in a tin, with holes punched in the side of it. The holes make a ship, on the side of the rock, and a smaller ship.
 
 “It’s nothing,” says Merrin. “It’s only that you get up in the night, and you walk into things.”
 
-She must have been lying awake, to know that. She has made the ships lean over a little, as if there were some wind. She has been working on it, you find out afterward from Jory, ever since the day that you came up her ladder.
+She has made the ships lean over a little, as if there were some wind. She has been working on it, you find out afterward from Jory, ever since the day that you came up her ladder.
 .set gift_merrin 1 bag_oil +1
 .item Merrin trusts you | Once a fight, she will get in the way of a blow for you.
 .turn camp Leave it burning
@@ -261,7 +261,7 @@ She must have been lying awake, to know that. She has made the ships lean over a
 .page 74
 “Take your boot off,” says Ruan. “No. The left.”
 
-You had not told anybody about the left. You had thought that you were hiding it quite well.
+You had not told anybody about the left. You had thought you were hiding it quite well.
 
 He has your foot in his lap, and he is telling you about his neighbor’s gate. It is a long story. It is about a hinge. Then there is a click, and it goes right up into your teeth, and after that nothing hurts at all. You had forgotten what that was like.
 

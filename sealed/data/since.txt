@@ -1,80 +1,80 @@
-# flag, the scenes where it is still fresh, and what is said over words that are only there because of it. tools/scenes.py hangs these up
-told_none	1C	Because you called out on the quay
-led_callers	1C	Because you led the Callers off the quay
-looked_far	1C	Because you said nothing, and looked
-reeve_seen	1C	Because you saw your mother sit down
-saw_reeve	1C	Because you looked at your mother
-let_her	1C	Because you let her have her way
-said_nearest	1C	Because you told the truth on the quay
-promised	1C	Because you said that you would be careful
-asked_her	1C	Because you asked if she had something to tell you
-told_clock	CA	Because you told Jory about the clock
-left_in	CA	Because you asked Hedra about her business
-mr_prentice	CA	Because Merrin told you about the gull
-town_glad	TO	Because you went out to the Callers
-dot_cold	TO	Because you stayed indoors
-reeve_sent	TO	Because you let the Reeve talk to the Callers
-letter_read	RB	Because you handed over the letter
-told_red	TO	Because you told Loveday to say so
-kept_red	TO	Because you told Loveday to wait
-thurs_ask	CA	Because you told Jory to ask her himself
-told_thurs	CA	Because of what you told Jory about Thursdays
-pask_later	TO	Because you came away from number nine
-friend_ho	HO	Because of how you dealt with the Bailiff
-killed_ho	HO	Because the Bailiff at the Hollow is dead
-stole_ho	HO	Because a ring was taken
-desk_ho	HO	Because somebody moved his desk
-gone_ho	HO	Because the Bailiff was sent away
-chased_ho	HO	Because the Bailiff was chased off
-gave_button	HO	Because you gave the button away
-button_fits	HO	Because you laid the button in the book
-ho_raked	HO	Because of what the Bailiff said
-dibble_wise	HO	Because of what you asked Mr Dibble
-bess_home	CT	Because Bess Tarry got through
-bess_lost	CT	Because of the way the mule went
-bess_alone	CT	Because Bess Tarry went back for it by herself
-bess_dead	CT	Because nobody came to the water cart in time
-robbed_bess	CT	Because you took the water, and left her there
-patience_missed	LB	Because you came to the wreck too late
-crew_boat	LB	Because you gave the seven a lifeboat
-crew_town	LB	Because you sent the seven to Tolcarrow
-crew_light	LB	Because you sent the seven to the light
-lied_merrin	FS	Because you told Merrin a kind lie
-glass_given	FS	Because the glass went to the school
-glass_half	FS	Because half of the glass went to the school
-lamp_kept	FS	Because the light at Farther Sow is lit
-lamp_carried	FS	Because Merrin has her lamp with her
-lamp_out	FS	Because the light at Farther Sow is out
-sat_out	RB	Because you sat out with the dead
-jory_cold	RB	Because Jory is supposed to have a cold
-hid_stranger	RB	Because you did not tell Jory
-told_jory	RB	Because you told Jory whose coat it was
-fought_raft	RB	Because you fought the Curates
-sang_raft	RB	Because the choir sang for her
-whale_rain	RB	Because you gave her the rain
-raft_heard	RB	Because somebody listened to her chest
-raft_stood	RB	Because somebody stood there until morning
-told_family	RD	Because of the family with the wardrobe
-caller_home	RD	Because of what a Caller told you
-sq_mind	RB	Because of what you said about the egg
-sq_coat	RB	Because of what you said about the mug
-sq_kin	RB	Because of what you told them, late one night
-sq_cry	HA	Because of what you said about crying
-sq_found	CB	Because of what you said about being found
-waved_line	2A	Because you waved to it
-pip_friend	RS	Because you saved Pip a walk
-said_ask	RS	Because of what you said to the captain
-ha_end	HA	Because of what you told Senara
-moved_peg	R2	Because you moved one of the pegs
-inked_girl	R2	Because you wrote in her collar
-asked_chair	R2	Because you asked whose chair it was
-asked_night	CB	Because you asked the captain what he did
-dream_rug	CB	Because of the dream Ruan told you
-lisk_alone	NB	Because you left them alone together
-tull_blown	RS	Because you said it in front of ninety people
-jory_ring	HO	Because you let Jory keep the ring
-named_ott	TO	Because you gave the baby a name
-told_joke	CB	Because Jory has been practicing
-asked_reeve_out	RD	Because you told a Caller who to ask
-pointed_back	RD	Because you pointed to where the sea went
-filled_cist	TO	Because somebody called the water
+# flag, the scenes where it is still fresh, and a small line for the words that are only there because of it, like a note in a margin. A - means that the words show it by themselves, and nearly all of them should. tools/scenes.py hangs these up, and tools/choices.py reads the flags
+told_none	1C	-
+led_callers	1C	-
+looked_far	1C	-
+reeve_seen	1C	-
+saw_reeve	1C	-
+let_her	1C	-
+said_nearest	1C	-
+promised	1C	-
+asked_her	1C	-
+told_clock	CA	-
+left_in	CA	-
+mr_prentice	CA	-
+town_glad	TO	-
+dot_cold	TO	The morning you stayed indoors
+reeve_sent	TO	-
+letter_read	RB	-
+told_red	TO	What you said to Loveday
+kept_red	TO	What you said to Loveday
+thurs_ask	CA	-
+told_thurs	CA	-
+pask_later	TO	-
+friend_ho	HO	-
+killed_ho	HO	-
+stole_ho	HO	-
+desk_ho	HO	-
+gone_ho	HO	-
+chased_ho	HO	-
+gave_button	HO	-
+button_fits	HO	-
+ho_raked	HO	-
+dibble_wise	HO	A question, at the Hollow
+bess_home	CT	-
+bess_lost	CT	The mule, and which way it turned
+bess_alone	CT	-
+bess_dead	CT	The road you did not take
+robbed_bess	CT	-
+patience_missed	LB	The wreck, a day too late
+crew_boat	LB	-
+crew_town	LB	-
+crew_light	LB	-
+lied_merrin	FS	-
+glass_given	FS	-
+glass_half	FS	-
+lamp_kept	FS	-
+lamp_carried	FS	-
+lamp_out	FS	-
+sat_out	RB	-
+jory_cold	RB	-
+hid_stranger	RB	-
+told_jory	RB	-
+fought_raft	RB	-
+sang_raft	RB	-
+whale_rain	RB	-
+raft_heard	RB	-
+raft_stood	RB	-
+told_family	RD	-
+caller_home	RD	-
+sq_mind	RB	-
+sq_coat	RB	-
+sq_kin	RB	-
+sq_cry	HA	-
+sq_found	CB	-
+waved_line	2A	-
+pip_friend	RS	-
+said_ask	RS	-
+ha_end	HA	The Haul Out, since you were there
+moved_peg	R2	One peg, one yard to the left
+inked_girl	R2	-
+asked_chair	R2	-
+asked_night	CB	-
+dream_rug	CB	-
+lisk_alone	NB	-
+tull_blown	RS	-
+jory_ring	HO	-
+named_ott	TO	-
+told_joke	CB	-
+asked_reeve_out	RD	-
+pointed_back	RD	-
+filled_cist	TO	-

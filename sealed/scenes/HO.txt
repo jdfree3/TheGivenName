@@ -3,68 +3,68 @@
 .plate hollow
 
 .page 01 Y
-You hear it before you can see it: a small, bright clinking that comes and goes with the wind, as if a great many people were stirring their tea in the next room.
+You hear it before you can see it, a small bright clinking that comes and goes with the wind, like a great many people stirring their tea in the next room.
 
-Then the ground drops away in front of you, into a hollow as wide as a field. All the way down the sides of it are rows of wooden pegs, and on every peg there is a ring. When the wind blows along a row the rings lift, all together, and when it has gone by they fall back.
+Then the ground drops away into a hollow as wide as a field, and there they are, all the way down the sides of it, row below row: rings, on wooden pegs, lifting together as the wind goes along them and settling again behind it.
 .turn 02
 
 .page 02
-They are wedding rings, very nearly all of them, and every one was thrown off the end of Tolcarrow quay. Hedra takes off her hat.
+They are wedding rings, very nearly all of them, and every one went off the end of Tolcarrow quay. Hedra takes off her hat.
 
-Somebody has gathered them all up, and hung each one on a peg of its own, and tied a label to it. The writing on the labels is small, and square, and careful. “Dropped,” they say. “Thrown. Thrown, and looked for afterward. Thrown hard.”
+Each ring hangs on a peg of its own, with a label on it, in somebody’s small, square, careful hand. “Dropped,” say the labels. “Thrown. Thrown, and looked for afterward. Thrown hard.”
 
-There are eleven hundred and four of them. You know that because there is a board at the end with the number on it, and the number has been crossed out and made larger many times.
+There are eleven hundred and four. You know because there is a board at the end that says so, and the number has been altered many times.
 
-“I only knew about three of these,” says Hedra. She knows everybody in Tolcarrow. She puts her hat back on and walks away from you down the rows, looking straight in front of her.
+“I knew about three,” says Hedra, who knows everybody. She puts her hat back on and walks away down the rows, and does not look at any of them.
 .turn 03
 
 .page 03
-“State your loss,” says a voice, as dry as a drawer full of paper.
+“State your loss,” says somebody, in a voice like a drawer.
 
-At the bottom of the hollow there is a desk, made out of a ship’s door and two barrels. Behind it sits a crab the size of a cart, with a ship’s lantern on its head, like a hat. It is ruling a line in a book. It finishes the line, and blots it, and only then does it turn an eye on each of you.
+There is a desk at the bottom of the hollow, made of a ship’s door and two barrels, and behind it sits a crab the size of a cart, with a wreck lantern on its head for a hat of office. It is ruling a line. It finishes the line and blots it, and only then does it put an eye on each of you.
 
-“That’s a Bailiff,” whispers Jory. “They work for the sea. They used to collect what it was owed.”
+“That’s a Bailiff,” says Jory, very quietly. “They work for the sea. They collect.”
 * “We’re looking for one ring.” | 04 | set ho_ring 1
 * “Do these all belong to you?” | 05 | set ho_keeper 1
 * “We haven’t lost anything, thank you.” | 06
 
 .page 04
-“Name of the person who threw it,” says the Bailiff, and it pulls a long drawer of cards out of the salt.
+“Name of thrower,” says the Bailiff, and pulls a long drawer of cards out of the salt.
 
 “Pask,” you say.
 .turn 33
 
 .page 33
-?!ho_ring “There might be one of ours here,” says Jory. He has put up his hand, as if he were in school. “It’d be under Pask.”
+?!ho_ring “There might be one of ours,” says Jory. He has put his hand up. “It’d be under Pask.”
 
-The Bailiff goes through the cards with the tip of one enormous claw, as gently as you would turn over a sleeping kitten. “Pask, T.,” it reads. “Aged thirty. One ring. Thrown hard.” It considers the card. “It went fourteen yards. That is very good, from a standing start.”
+The Bailiff goes through the cards with the tip of one claw, as lightly as a man turning over a sleeping kitten. “Pask, T.,” it reads. “Aged thirty. One ring. Thrown hard.” It considers the card. “It went fourteen yards. From a standing start, that is very creditable.”
 
-Jory makes a small sound. You look around at him, in case he is upset, and he is not. He is proud of her.
+Jory makes a small sound, and it takes you a moment to see that he is proud of her.
 .turn 07
 
 .page 05
-“They are found property,” says the Bailiff. “Whatever goes off the end of a quay belongs to whoever finds it. It was the sea that found these. I only look after them.” It turns its eyes, all together, and looks out over the edge of the hollow, to where the sea used to be.
+“They are found property,” says the Bailiff. “What goes off the end of a quay has been let go of. I am here on behalf of the finder.” It does not say who that is. It looks out over the edge of the hollow, to where the sea used to be.
 
-“The owner has been called away,” says the Bailiff stiffly. “The office is still open.”
+“The finder has been called away,” says the Bailiff, stiffly. “The office is still open.”
 .turn 33
 
 .page 06
-“Everybody says that,” says the Bailiff, and looks you over, one at a time, to see what is missing.
+“Everybody says that,” says the Bailiff. It has another look at all of you, and takes its time.
 
-“One home,” it says, pointing its pen at Jory. “One husband.” That is Hedra. She is a long way down the rows by now, and she does not turn around.
+“One home,” it says, and points its pen at Jory. “One husband.” That is Hedra, a long way down the rows, who does not turn around.
 
-?with_merrin “One father,” it says. That is Merrin, and she holds her lamp a little higher.
+?with_merrin “One father,” it says, and that is Merrin, who holds her lamp a little higher.
 
-Then the pen comes to you, and stops. The Bailiff looks something up in its book. Then it looks in a different book.
+Then the pen comes to you, and stops. The Bailiff looks in its book, and then in a different book.
 
-“How odd,” it says. It does not tell you what was odd. It leaves the space next to you empty.
+“How odd,” it says, and puts down nothing at all.
 .set odd_you 1
 .turn 33
 
 .page 07
-“You may have a ring back,” says the Bailiff, “if you pay for it. I do not take water. What would I do with water?” It dips its pen. “The price is something that was given to you, and that you never used.”
+“A thing may be had back,” says the Bailiff, “upon payment. I do not take water. What would I do with water?” It dips its pen. “I take something that you were given, and never used.”
 
-It waits. You have the feeling that people have stood here before now for a very long time, trying to think of something. There may be other ways to go about it.
+It waits, as it has waited for people before, and you have the feeling that some of them are still about.
 * “My mother’s advice.” | 08 | if advice
 * “A hat. I never wore it.” | 09 | if seen_pegs
 * Let Jory answer. | 10
@@ -81,11 +81,11 @@ It waits. You have the feeling that people have stood here before now for a very
 * “Then we’ll leave it.” | 13
 
 .page 08
-“Take your boots off at night,” says the Bailiff, reading it back to you, when it has written it all down. “You just sleep better.” It leans over to look at your boots. You have not once done as she said.
+“Take your boots off at night,” reads the Bailiff, back to you, when it has got it all down. It looks at your boots, which have been on for the whole of your life, except for baths.
 
-“That is quite good,” says the Bailiff. Under the desk it takes off one of its own boots, to see. It has a good many more to get through. “Paid,” it says, after a while, in a softer voice.
+“That is quite good,” says the Bailiff. It takes off one of its own, under the desk, to see, and has a good many to get through. “Paid,” it says, after a while, in rather a different voice.
 
-You try to remember how your mother put it. You had it a moment ago. She was telling you something, at the desk, the morning you left. It was something about boots.
+You try to think how your mother put it. You had it a moment ago. She was telling you something, at the desk, the morning you left. It was something about boots.
 .set paid_ho 1 gave_advice 1
 .item Paid | You gave away what your mother told you. You will not remember it again.
 .turn 14
@@ -93,40 +93,40 @@ You try to remember how your mother put it. You had it a moment ago. She was tel
 .page 09
 “Describe the hat,” says the Bailiff.
 
-So you do. Your mother made it herself, the winter that you had the earache. It had flaps. By the time it was finished the earache was better, and the winter was over, and you told her you were saving it. It has been on the peg ever since. You were twelve.
+So you do. You had forgotten the flaps. She made it herself, the winter you had the earache, and by the time it was finished the earache was better, and so was the winter. You told her you were saving it.
 
 The Bailiff writes down “saving it,” and underlines that.
 
-“Paid,” it says. When you go home the hat will not be there. She will not say anything about it, and you will wish that you had worn it.
+“Paid,” it says. When you get home the hat will not be on the peg, and she will not mention it, and neither will you.
 .set paid_ho 1 no_hat 1
 .turn 14
 
 .page 10
-“I was given a whole life,” says Jory. He rubs his nose, or the part of his mask where it would be. “You get seventy years or so, as a rule. I only used the nineteen.” He counts on his fingers, to be fair about it. “So there’s fifty one left over. You could have those. I don’t know if they’re any use to anybody.”
+“I was given a whole one,” says Jory. He rubs his nose, or where it would be. “A life, I mean. You get seventy years or so, as a rule. I only used the nineteen.” He counts on his fingers, to be fair to it. “You could have the rest. I don’t know that they’re any use to anybody.”
 
-The Bailiff’s pen has stopped. A drop of ink is hanging from the end of it, getting fatter, and it falls, and makes a blot in the middle of the page. It must be the first in a very long time.
+The Bailiff’s pen has stopped. A blot is coming on the end of it, getting fatter, and the Bailiff lets it fall. It must be the first in a very long time.
 
 “You had better hold on to those,” says the Bailiff. “I will put you down as paid.”
 .set paid_ho 1 re_jory +1 jory_years 1
 .turn 14
 
 .page 11
-“If nobody claims a thing in seven years and a day,” says the Bailiff, “it belongs to whoever found it. That is the law.”
+“Seven years and a day,” says the Bailiff, “and it goes to the finder.”
 
-“Then where is whoever found it?” you say. “Where’s the sea?”
+“Then where is the finder?” you say. “Where’s the sea?”
 
-It opens a book, and shuts it, and opens a bigger one. You watch its claw go down the page, get to the bottom, and go back up to the top.
+It opens a book, shuts it, and opens a bigger one. You see it go down the page with its claw, get to the bottom, and go back up.
 
-“It left no address,” says the Bailiff at last. It looks smaller than it did. “It has been eleven years. So they are not the sea’s any more, and they were never mine. I am only a sort of shelf.” It unhooks the ring, and holds it out to you by its label. “I wish you had not said that. I shall think about it at night.”
+“The finder left no address,” says the Bailiff, at last. It seems to be smaller. “Eleven years. I am only minding them, then. I am only a sort of shelf.” It holds out the ring to you by its label. “I wish you had not said that. I shall think about it at night.”
 .set paid_ho 1 shelf 1
 .turn 14
 
 .page 12
-“If nobody claims a thing in seven years and a day,” says the Bailiff, “it belongs to whoever found it.” It has found the law and shown it to you before you have shut your mouth. There is a second page, for people who try to argue about the first.
+“Seven years and a day,” says the Bailiff, “and it goes to the finder.” It has the page open before you have shut your mouth, and it has a second page, for people who bring up the first one.
 
-By the third page you have agreed to pay for having wasted its time. It takes three drams of your water, which it does not want, and pours them out on the salt in front of you.
+By the third page you have agreed that you owe it for the consultation. It takes three drams of water, which it does not want, and pours them out on the salt in front of you, one after another, to be exact.
 
-“Now,” says the Bailiff. “Something that was given to you, and that you never used.”
+“Now,” says the Bailiff. “Something that you were given, and never used.”
 .set water -3 argued 1
 .item An expensive argument | It has cost you three drams of water.
 * “My mother’s advice.” | 08 | if advice
@@ -135,22 +135,22 @@ By the third page you have agreed to pay for having wasted its time. It takes th
 * Snatch it, and run. | fight:hollow
 
 .page 13
-“Very wise,” says the Bailiff. “They are never quite as people remember them.” It puts the card back in its place, and shuts the drawer.
+“Very wise,” says the Bailiff. “They are never what people remember.” It puts the card back in its place, and shuts the drawer.
 
-“Could I just see it, though?” says Jory. “Only from here.”
+“Could I see it, though?” says Jory. “Only from here.”
 
-The Bailiff looks at him. It gets up, with a noise like a kitchen falling downstairs, and walks along the rows, and picks out one peg among all the others. It turns the lantern on its head around, so that the light falls on a very small, very plain ring. It stands there and holds it up for as long as Jory wants to look.
+The Bailiff looks at him. It gets up, with a noise like a kitchen, and goes along the rows, and holds up one peg among all the others, with the lantern on its head turned around to shine on it. It is a very small, very plain ring, and the Bailiff holds it there for as long as he wants to look.
 
 “Thank you,” says Jory.
 .set saw_ring 1 note_rings 1
 .turn 17
 
 .page 14
-It is a small, plain ring. There are some words inside it, scratched with a nail. “J. to T. I will be late.”
+It is a small, plain ring. Inside it are some letters, done with a nail. “J. to T. I will be late.”
 
-“I was always late,” says Jory. “It was a joke.” He cannot help trying it on, and it goes straight on to his finger. “I got the size off my own hand,” he says. “She never told me it didn’t fit her.” He looks at it. The ring is forty years older than when he bought it. The hand is not a day older.
+“I was always late,” says Jory. “It was a joke.” He tries it, because he cannot help it, and it goes straight on to his own finger. “I got the size off mine,” he says. “She never told me it didn’t fit her.” He looks at it there, on his hand. The ring is forty years old, and the hand is still nineteen.
 
-He takes it off, and holds it out to you. “You’d better look after it,” says Jory. “I’d only wear it.”
+He takes it off and holds it out to you. “You’d better mind it,” says Jory. “I’d only wear it.”
 .set saw_ring 1 note_rings 1
 * “Keep it. It’s yours.” | 15 | set own_ring_pask 0 jory_ring 1 re_jory +2
 * Put it somewhere safe. Mrs Pask may change her mind. | 16 | set own_ring_pask 1
@@ -159,48 +159,48 @@ He takes it off, and holds it out to you. “You’d better look after it,” sa
 .page 15
 “I don’t think it is,” says Jory. But he has shut his hand.
 
-From then on he keeps that hand in his pocket. Every so often, as you walk, you can hear a very small chink, where the ring has touched a button. He is making sure it is still there.
+From then on he keeps the hand in his pocket, and you can hear it in there. Every so often there is a very small chink, against a button.
 .turn 17
 
 .page 16
-You put it away in your inside pocket, the one with a button, and Jory watches you do up the button. Then he gives the pocket a pat, from the outside, the way you would pat a horse that had promised to be good.
+You put it in the inside pocket, the one that buttons, and Jory watches you do up the button. Then he gives the pocket a pat, from the outside, as you would pat a horse that was going to be good.
 .turn 17
 
 .page 18
-You hang it up again on its peg, with the label facing out. “Thrown hard.” The wind comes along the row, and lifts it with all the others, and lets it fall.
+You hang it up again, with its label the right way around. “Thrown hard.” The wind goes along the row, and lifts it with all the others, and lets it fall.
 
-“That’s nice,” says Jory. “I shouldn’t have liked it to be all by itself.”
+“That’s nice,” says Jory. “I shouldn’t like it to be by itself.”
 .turn 17
 
 .page 30
-The Bailiff is dead. The lantern on its head has gone out, and its pen has rolled away under the desk. It has left the lid off its ink. You find that you cannot leave it like that, and you put the lid back on.
+There is nobody behind the desk now, and the lantern has gone out. The lid is off the ink, and you cannot leave it like that, so you put it on.
 
-The drawer of cards is still open at the place. “Pask, T.,” it says. “Aged thirty. One ring. Thrown hard. It went fourteen yards.”
+The drawer of cards is still open. “Pask, T.,” it says. “Aged thirty. One ring. Thrown hard. It went fourteen yards.”
 .set killed_ho 1
 .turn 14 Find the peg
 
 .page 31
-The Bailiff has had enough. It runs sideways up the far side of the hollow, with its book held over its head, and stops at the top to get its breath.
+The Bailiff has had enough. It goes up the far side of the hollow, sideways, with its book held over its head, and stops at the top.
 
-“I shall write that down as theft,” it shouts. Then it thinks about it. “I shall write it down as spirited theft,” it shouts, and it goes.
+“I shall put that down as theft,” it calls. It thinks. “I shall put it down as spirited theft.” Then it goes.
 
-It has left the drawer of cards open at the place. “Pask, T.,” it says. “Aged thirty. One ring. Thrown hard. It went fourteen yards.”
+It has left the drawer of cards open. “Pask, T.,” it says. “Aged thirty. One ring. Thrown hard. It went fourteen yards.”
 .set chased_ho 1
 .turn 14 Find the peg
 
 .page 32
-The Bailiff was too much for you. You wake up lying in one of the rows, between a ring and an anchor. There is a label tied to your coat, in small, square, careful writing. “Found,” it says. “Not yet claimed.”
+You wake up in a row, between a ring and an anchor, and there is a label on your coat. “Found,” it says, in a small, square, careful hand. “Not yet claimed.”
 
-Hedra is sitting up already, reading hers. “It’s guessed my age,” she says. “It’s put sixty.” She is sixty one. “Well, that’s polite.”
+Hedra is sitting up already, reading hers. “It’s put sixty,” says Hedra. She is sixty one. “Well, that’s civil.”
 
-The Bailiff is back at its desk, ruling a line, and it does not look up. But a small, plain ring is lying on the corner of the desk that is nearest to you, as if somebody had forgotten to put it away. You do not think it forgot.
+The Bailiff is at its desk, and does not look up. The small, plain ring is lying on the corner nearest to you, all by itself, as if somebody had forgotten to put it away.
 .set lost_ho 1
 .turn 14 Pick it up
 
 .page 17
-You go back up between the rows to look for Hedra. She has stopped near the top, in front of a peg that looks like all the others. When you come up to her she does not try to hide which one it is.
+You go back up between the rows to look for Hedra, who has stopped, near the top, in front of a peg like all the others. When you come up to her she does not hide which one it is.
 
-“Nine days,” says Hedra Cobb. “People ask me if I was ever married, and I say, not so you’d notice. It was nine days.” She has put out one finger and is holding the ring still, so that it will not make a noise when the wind comes. “I didn’t throw it. I dropped it. You’d think it would say so.”
+“Nine days,” says Hedra Cobb. “People ask me, was I ever married. I say, not to speak of.” She has put out one finger, and is holding the ring still, so that it makes no noise when the wind comes along. “I didn’t throw it. I dropped it. You’d think it would say.”
 
 You read the label. “Dropped,” it says. “From a height. On purpose.”
 * “Do you want it back?” | 19
@@ -208,7 +208,7 @@ You read the label. “Dropped,” it says. “From a height. On purpose.”
 * Say nothing, and come back for it when she has gone on. | 46 | check grace sneak 11 47
 
 .page 19
-“No,” says Hedra. “It’s in good company.” She takes her finger away. The wind comes along the row, and all the rings lift, hers as well, and all of them fall.
+“It’s in good company,” says Hedra. She takes her finger away, and the wind comes along the row, and all of them lift, hers as well, and all of them fall.
 
 She gives her hat a tug, front and back.
 
@@ -216,111 +216,111 @@ She gives her hat a tug, front and back.
 .turn 22
 
 .page 21
-You stand there beside her and do not say anything. After a while she takes her finger away, and her ring begins to chink with all the rest.
+You stand there, and after a while she takes her finger off it, and it chinks with the rest.
 
 “That’s right,” says Hedra, as though you had said something. She gives her hat a tug, front and back.
 
-The whole way down to the desk she talks to you about the price of rope. She has never had so much to say about rope.
+She comes back down with you, to fetch Jory, and talks about the price of rope the whole way. She has never been so interesting about rope.
 .turn 22
 
 .page 22
-?!late You have been here for longer than you meant to be. The afternoon is getting on, and every ring has a long shadow now, with a hole in it.
+?!late You have been here for longer than you meant. Every ring has a shadow by now, with a hole in it.
 
-?late You have been here for longer than you meant to be. It is too dark to read the labels. The only light is the one that the Bailiff wears, and it is shining on the desk.
+?late You have been here for longer than you meant. It is too dark to read the labels. The only light is the one that the Bailiff wears, and it is shining on the desk.
 
-On the desk a big book is lying open. The cards in the drawer are for rings, but this book is for people. “Given,” it says at the top of the page. Under that there is a line for each of the people who were ever sent out in the boat, with whatever they were carrying when they got to the bottom.
+There is a big book lying open on the desk. The cards are for rings, and this is for people. “Given,” it says, at the top of the page, and under that is a line for everybody who was ever sent out in the boat, and what they had with them when they came.
 
-“A comb. A pipe, lit. Two letters, not sent. A bird, let go. A loaf.” There are four hundred and ten lines. The last of them is from the year that you were ten. It has the date on it, and after the date there is only an empty space.
+“A comb. A pipe, lit. Two letters, not sent. A bird, let go. A loaf.” It goes on like that for four hundred and nine lines. The last line has a date, and a good, black, ruled space with nothing in it.
 .set note_blank 1 saw_blank 1 till 15
 .turn 23
 
 .page 23
-?killed_ho Something has gone over and over that one empty space with a claw, until it has worn a hole in the paper. You can see the desk through it.
+?killed_ho Somebody has gone over that one empty space so often with a claw that the paper has worn through, and you can see the desk.
 
-?killed_ho You stand and look at it. There is nobody left to ask.
+?killed_ho You stand and look at it, and there is nobody left to ask.
 
 ?chased_ho Somebody coughs. The Bailiff has come back, for its ink.
 
-?gone_ho Somebody coughs. The Bailiff has come back over the edge of the hollow, for its other pen. It does not look at you. It looks at the book.
+?gone_ho Somebody coughs. The Bailiff has come back over the edge of the hollow, for its other pen.
 
-?!killed_ho “I was there when that boat came,” says the Bailiff, behind you. “I had my pen ready. Somebody was sitting in the stern. I said, ‘And what have you brought with you?’ And they did not answer.” It takes the book away from you, and smooths the page down with a claw. Just there the paper has worn thin with smoothing. “People have come with nothing before now. Then I write down ‘nothing.’ That is an answer.” It looks at the empty space. “This time I did not know what to write.”
+?!killed_ho “One arrived,” says the Bailiff, behind you. “I was there. I had my pen ready. I said, ‘And what have you brought?’” It takes the book from you, and smooths the page down. Just there the paper has gone thin with smoothing. “People have come with nothing before. I put down ‘nothing.’ That is an answer. This time I did not know what to put.”
 * Show it the button. | 24 | if button&!killed_ho
 * “Perhaps they lost it on the way.” | 25 | if !killed_ho | set ho_raked 1
 * Put the button in the space. | 26 | if button&killed_ho
 * Shut the book. | 20
 
 .page 24
-You could not say why you do it. You take the horn button out of your pocket, the one that you pulled off your mother’s blue coat when you were ten, and hold it out on the palm of your hand.
+You do not know why you do it, but you take the horn button out of your pocket, and hold it out on your palm.
 
-The Bailiff bends down until its lantern is shining in your eyes. It picks up the button by the edges. It lays it down in the empty space in the book, turns it a very little, and lets go.
+The Bailiff bends down, until the lantern on its head is nearly in your eyes, and picks up the button by its edges. It lays it down in the empty space in the book, turns it a very little, and lets go.
 
-It fits the space so exactly that both of you stop breathing.
+It fits so well that both of you stop breathing.
 
-“But this was not brought here,” says the Bailiff slowly. “This was pulled off.” It looks at the empty space, which is not empty now. It has wanted something to put there for eleven years, and it would never ask.
+“But this was not brought,” says the Bailiff, slowly. “This was pulled off.”
 .set button_fits 1
 * Take the button back. | 20
 * “You’d better keep it, then.” | 48 | set button 0 own_hornbutton 0 gave_button 1
 
 .page 25
-“Nobody loses anything on the way,” says the Bailiff. “If they did, I would have it.”
+“Nobody loses anything on the way,” says the Bailiff. “I would have it.”
 
-That must be true. Both of you look up at the rows, at eleven hundred rings going up and down in the wind.
+It is perfectly true. You both look up at the rows, all eleven hundred of them, going up and down with the wind.
 
-“I have been over the whole of the bottom with a rake,” the Bailiff says. It rules a line under the empty space, very straight. There was a line there already.
+“I have been over the bottom with a rake,” the Bailiff says. It rules a line under the empty space, very straight, though there is a line there already.
 .turn 20 Leave it to its ruling
 
 .page 26
-You could not say why you do it. You take the horn button out of your pocket, the one that you pulled off your mother’s blue coat when you were ten, and you set it down in the empty space in the book. It fits there as if the space had been drawn around it.
+You do not know why you do it, but you take the horn button out of your pocket, and set it down in the empty space, and it fits there as if the space had been drawn around it.
 
-All along the rows the rings have stopped chinking. It is like walking into a room, as a child, and hearing everybody stop talking.
+All along the rows the rings have stopped chinking. You have the feeling you had as a child, when you walked into a room and people stopped talking.
 
-You pick up the button and shut the book. You do not say anything about it to the others.
+You pick up the button and shut the book, and you do not say anything to the others.
 .set button_fits 1
 .turn 20 Put it back in your pocket
 
 .page 20 kind=hub
-?!killed_ho&!gone_ho&!again The wind goes along the rows of rings, and lifts them, and lets them fall. At the bottom of the hollow the Bailiff is ruling a line.
+?!killed_ho&!gone_ho&!again The wind goes along the rows, and lifts them, and lets them fall. At the bottom the Bailiff is ruling a line.
 
-?!killed_ho&!gone_ho&again The Bailiff has got to the end of its line, and has begun to rule another one underneath it.
+?!killed_ho&!gone_ho&again The Bailiff has got to the end of its line, and has begun another one underneath.
 
-?killed_ho The wind goes along the rows of rings, and lifts them, and lets them fall. There is nobody at the desk. The labels have already begun to curl.
+?killed_ho The wind goes along the rows, and lifts them. There is nobody at the desk, and the labels have begun to curl.
 
-?gone_ho The wind goes along the rows of rings, and lifts them, and lets them fall. There is nobody at the desk. It has taken its pens.
+?gone_ho The wind goes along the rows, and lifts them, and lets them fall. There is nobody at the desk. It has taken its pens.
 * Walk along the rows for a while. | 27 | if !rows_done
 * The man on the bucket | 50 | if !dibble_done
 * Ask the Bailiff about a word. | ask:bailiff | if !killed_ho&!gone_ho
 
 .page 27
-It is not only rings. You find a left glove, and a tin whistle, and a key with a label that says “Thrown at somebody.” You find four rings side by side that all came from the same hand, years apart. “Thrown,” it says on three of them. On the fourth it says “Thrown, from habit.”
+It is not only rings. You find a left glove, and a tin whistle, and a key with a label that says “Thrown at somebody.” You find four rings side by side, all from the same hand, with nine years between the first and the last. “Thrown,” it says, on three of them. The fourth says “Thrown, from habit.”
 
-Behind the last row a jar has been sunk in the salt, up to its neck, with a lid on it. When you lift the lid there is clear water in it. “Rain,” says the label. It gives the date, and that was eleven years ago. Under the date it says, “Dropped, by the sky.”
+Behind the last row a jar has been sunk in the salt, up to its neck, with a lid on it. There is clear water in it. “Rain,” says the label, and it gives the date, and under that, “Let go of.”
 * Drink it. Nobody has claimed it. | 28 | set rows_done 1
 * Leave it there. | 29 | set rows_done 1 left_rain 1
 * Take it with you, and do not open it. | 58 | set rows_done 1 own_lastrain 1
 
 .page 28
-It is the last rain that ever fell on Tolcarrow. It tastes of slate roofs, and chimneys, and somebody’s washing, and of a whole gray afternoon with nothing to do in it.
+It is the last rain that ever fell on Tolcarrow. It tastes of slates, and chimneys, and somebody’s washing, and of a whole gray afternoon with nothing to do in it.
 
-Jory has some, and then he has to go and stand by himself for a minute. Hedra drinks hers down in one gulp, like medicine. “It was a wet spring,” she says, when she can. “We did nothing but complain about it.”
+Jory has some, and has to go and stand by himself for a minute. Hedra has hers all in one go, like medicine, and then says it was a wet spring, and they had all complained of it.
 .set water +8 life +3
 .item The last of the rain | Three life for each of you, and eight drams for the jar.
 .turn 20
 
 .page 29
-You put the lid back. It is only eight drams, but it is the last rain there was, and there will not be any more of that.
+You put the lid back on. It is only eight drams or so, but there will not be any more of it, not of that one.
 
-?!killed_ho&!gone_ho When you go by the desk the Bailiff does not look up. But the tip of a claw pushes a small card across the wood to you, with a penny on top of it. “Left alone,” it says on the card, and it has been stamped twice. It seems to be the nicest thing that the Bailiff knows how to say.
+?!killed_ho&!gone_ho When you go by the desk the Bailiff does not look up. A small card comes across the wood to you, pushed by the tip of a claw. “Left,” it says, and it has been stamped twice. It seems to be the nicest thing it knows how to say.
 
-?killed_ho Hedra has watched you do it. She does not tell you you are a fool. She only thinks it, quite loudly, and gives you the empty jar to carry.
+?killed_ho Hedra has watched you do it. She does not tell you that you are a fool. She thinks it quite loudly and lets you carry the jar.
 
-?gone_ho Hedra has watched you do it. She does not tell you you are a fool. She only thinks it, quite loudly, and gives you the empty jar to carry.
+?gone_ho Hedra has watched you do it. She does not tell you that you are a fool. She thinks it quite loudly and lets you carry the jar.
 .set re_hedra +1 pennies +1
 .turn 20
 
 # the ways that only some can go
 
 .page 40
-The others ask the Bailiff how you get to be a Bailiff. Nobody has ever wanted to know. It puts down its pen, and folds its claws, and begins with the egg that it came out of.
+The others ask the Bailiff how you get to be a Bailiff. Nobody has ever asked before. It puts down its pen, and folds its claws, and begins with the egg that it came out of.
 
 Behind it {by} [go|goes] along the rows, reading the labels, and [do|does] not make a sound. It takes a good while. There are eleven hundred and four of them, and by the time that {by} [find|finds] the right one the Bailiff has only got as far as its second shell.
 
@@ -348,14 +348,14 @@ The Bailiff opens the claw, and shuts it, and opens it again. Then it gets up an
 
 It turns out that a Bailiff without a desk is only a crab in a hole. It runs to get the ring by itself, and holds it out to you without looking.
 
-So {by} [put|puts] the desk back, very nearly where it was. It is out by about an inch. The Bailiff sits down behind it and moves its pen, and moves it again. It is going to feel that inch for years. Hedra has gone to stand behind a row of pegs, where nobody can see her laughing.
+So {by} [put|puts] the desk back, very nearly where it was. It is out by about an inch. The Bailiff sits down behind it and moves its pen, and moves it again. It is going to feel that inch for years. Hedra has gone to stand behind a row of pegs.
 .set desk_ho 1 re_hedra +1
 .turn 14
 
 .page 43
 {By} [stand|stands] up very straight, and [use|uses] the voice that is meant to be heard from one end of a ship to the other. “Bailiff,” [you say|says {by}]. “You are relieved here. You are wanted at the next hollow.”
 
-It is on all of its feet before it has had time to think. “At last,” says the Bailiff, and its pen rattles against the ink. Nobody has given it an order since the sea went. It has gone on doing the last thing that it was told, every day, in case.
+It is on all of its feet before it has had time to think. “At last,” says the Bailiff, and its pen rattles against the ink. Nobody has given it an order since the sea went. It has gone on doing the last thing it was told.
 
 It puts its pens away, in order of size. It gives you the ring, and asks you to sign for it. Then it goes up the side of the hollow and away over the salt, very fast, with the lantern swinging on its head, and you can see it for a long time.
 
@@ -372,7 +372,7 @@ The Bailiff goes to row nineteen. It is gone for some time. When it comes back i
 
 “Nine years,” you say, “by the rust.”
 
-For a while the two of you talk about rust. It is the best conversation that either of you has had since the water left, and none of the others can follow a word of it. In the end the Bailiff crosses out the number on the board, and writes a smaller one. It has never had to do that before. Then it unhooks the ring for you. “For services to the count,” says the Bailiff.
+For a while the two of you talk about rust. It is the best conversation that either of you has had since the water left. In the end the Bailiff crosses out the number on the board, and writes a smaller one. It has never had to do that before. Then it unhooks the ring for you. “For services to the count,” says the Bailiff.
 .set paid_ho 1 friend_ho 1 counted_ho 1
 .turn 14
 
@@ -381,7 +381,7 @@ For a while the two of you talk about rust. It is the best conversation that eit
 
 You tell it that it is cast, and that the door still shuts. It tells you that it was a size nine itself, before it got the post. It asks who your people are. You say some names. It says some others. By the third grandmother it has turned out that the two of you are cousins, or that somebody was once very good to somebody’s aunt.
 
-“Relations do not pay,” says the Bailiff. “It would not be right.” It gives you the ring. But relations do stay to tea, and hear about everybody’s joints. It is an hour before you can get away.
+“Relations do not pay,” says the Bailiff. It gives you the ring. But relations do stay to tea, and hear about everybody’s joints. It is an hour before you can get away.
 .set paid_ho 1 friend_ho 1 hour +1
 .turn 14
 
@@ -392,7 +392,7 @@ You had not known that you were going to ask it.
 
 It gets up and goes along the rows. It holds things up next to you, a glove, a whistle, a child’s shoe, and looks from one to the other. It tries every row. None of it is yours.
 
-“I am sorry,” says the Bailiff. “I think that you must have come with it all on.” It sits down again. It keeps everything that anybody ever lost, and it feels that it has let you down. After a moment it opens the drawer, and pushes a small, plain ring across the desk to you. “Have this one,” it says. “It is at least somebody’s.”
+“I am sorry,” says the Bailiff. “I think that you must have come with it all on.” It sits down again. After a moment it opens the drawer, and pushes a small, plain ring across the desk to you. “Have this one,” it says. “It is at least somebody’s.”
 .set paid_ho 1 friend_ho 1
 .turn 14
 
@@ -401,7 +401,7 @@ She goes down the hill in front of you, talking about the price of rope. You sto
 
 It is only the work of a moment. You put your thumb where hers was, so that it will not chink, and you have it off its peg and into your pocket. When you catch up with her she has got as far as tar.
 
-She does not know that you have it. You are not at all sure that she would thank you. But it was nine days, and she remembered which peg.
+You are not at all sure that she would thank you. But it was nine days, and she remembered which peg.
 .set own_hedra_ring 1
 .item Hedra’s ring | You have taken it, and she does not know. You could give it to her one night, at the camp.
 .turn 22
@@ -416,13 +416,13 @@ Hedra has stopped talking. She does not turn around.
 .turn 22
 
 .page 48
-“I could not take it,” says the Bailiff. It has already taken it. It is turning the button around and around, under the lantern.
+“I could not take it,” says the Bailiff. It is turning the button around and around, under the lantern.
 
 It dips its pen. Next to the date, in the space that has been empty for eleven years, it writes, “One button.” It does it in its best writing, and waits for the ink to dry, and then it rules a line underneath. It leans back, and something in its shell lets go, with a small click.
 
 “That is the year closed,” says the Bailiff. “I do not know what they will say at the Drop.”
 
-Your pocket feels very light. You had that button for eleven years as well.
+Your pocket feels very light.
 .item A button | You have given it away. Somebody a long way from here is going to find it in a book.
 .turn 20
 
@@ -439,7 +439,7 @@ At the end of the last row a man is sitting on a bucket, with a spade across his
 * Wish him luck. | 20
 
 .page 51
-He drinks one of them. The other two he puts in a bottle that has a rag for a stopper, and you can see that those are for the five at home.
+He drinks one of them. The other two he puts in a bottle that has a rag for a stopper.
 
 “I’ll come back for it when I’ve thought of something,” says Mr Dibble. He looks at the peg for as long as it takes to put his spade on his shoulder. “You’re going by way of the Ribs? If you ever get as far as Newbottom, it’s the house with the blue gate. I’ll see you’re not asked to pay for a cabbage.”
 
@@ -464,7 +464,7 @@ He comes back with the ring on the end of his little finger. “It’s the house
 .page 53
 “She said I never listened,” says Mr Dibble, “and I said, ‘What?’”
 
-He laughs, and it hurts his lips, and then he stops laughing. He looks at the ring for some time. He is worse off than he was before you asked.
+He laughs, and it hurts his lips, and then he stops laughing. He looks at the ring for some time.
 
 “She was right, you know,” says Mr Dibble. “I’ll go home and tell her that. It’s not much to bring back from four days’ walk.” He puts the bucket on his head, against the sun, and goes off to the south without it.
 .set dibble_sad 1
@@ -477,9 +477,9 @@ You lift it off its peg, and put it in his hand, and shut his fingers over it.
 
 ?!friend_ho&!killed_ho&!gone_ho Down at the desk the Bailiff has seen you. It does not get up. It only opens a new page, and asks you, across the whole width of the hollow, how you spell your name.
 
-?killed_ho There is nobody to stop you. It ought to feel easier than it does.
+?killed_ho There is nobody to stop you.
 
-?gone_ho There is nobody at the desk to stop you. It ought to feel easier than it does.
+?gone_ho There is nobody at the desk to stop you.
 
 “I can’t pay you for it,” says Mr Dibble. “Not for months.” He is already walking backward. “It’s the house with the blue gate, in Newbottom,” he calls. Then he turns around and goes. It is very nearly a run, for a man who could not get up off his bucket.
 .set re_hedra +1
@@ -499,7 +499,7 @@ You tell her that you know.
 .page 59
 “Which family?” says the Bailiff, reaching for another drawer.
 
-You were left on the landing in a fish basket, and so you say the Reeve’s. There is a whole shelf of them. They have thrown in boots, and a clock, and a great aunt’s teeth. In the bad winter somebody threw in a piano, and nobody has ever found out why.
+You were left by the boats in a fish basket, and so you say the Reeve’s. There is a whole shelf of them. They have thrown in boots, and a clock, and a great aunt’s teeth. In the bad winter somebody threw in a piano, and nobody has ever found out why.
 
 “They are among our oldest customers,” says the Bailiff, going pink around the edges of the shell. It turns over card after card, and none of them is yours. “You have thrown in nothing,” it says, puzzled.
 

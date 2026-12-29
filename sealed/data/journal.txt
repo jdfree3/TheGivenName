@@ -7,26 +7,26 @@ log	The night of the boat	Merrin saw it from the lighthouse. She wrote it in the
 merrin	Merrin Lisk	She’s coming with us as far as the Ribs. Her father went down the ladder in his slippers, eleven years ago, to see where the sea had got to. He said ten minutes. She wants to look for him in the book.
 anchors	The Anchors	It takes a whole afternoon to climb through them. Merrin knew most of the ships by their lamps.
 fish	A fish	They all died when the sea went. This one was alive, in a pool, as long as a fingernail. We gave it the biggest ring.
-nobody	The book at the Ribs	There’s no Hythe in it. But a week ago somebody came in who couldn’t give a name. They had no water, and one good coat, and they paid with an oyster. It was fresh. There are no fresh oysters.
-lisk	In at one, out at two	Merrin’s father got as far as the Ribs, the day the sea went. He stayed for an hour, and he didn’t go home. She says that it’s quite a common name.
-stranger	Somebody at the egg stall	They’re wearing the coat that went out in the boat. They have no mark on their mask, and they don’t know their own name. They’re looking for their family. Whatever I tell them, they believe it.
+nobody	The book at the Ribs	There’s no Hythe in it. But a week ago somebody came in who couldn’t give a name. They had no water, and one good coat, and they paid with an oyster. It was fresh.
+lisk	In at one, out at two	Merrin’s father got as far as the Ribs, the day the sea went. He stayed for an hour. She says it’s quite a common name.
+stranger	Somebody at the egg stall	They’re wearing the coat that went out in the boat. They have no mark on their mask, and they don’t know their own name. They’re looking for their family. They’ll believe anything I tell them.
 bass	The choir	There are eleven of them. A twelfth voice joins in, very low, from under the floor. They’ve never met him.
-draft	It isn’t a draft	The whale isn’t dead. The whole town is living inside her, and she’s still breathing. They all know. They’d be so much obliged to us if it was a draft.
+draft	A draft	The whale isn’t dead. We are to say it’s a draft.
 line	A line	It’s on the horizon, all the way across, and it wasn’t there yesterday. Three people might know what it is: the captain of the Resolve, the selk at the Haul Out, and the old keeper in the Long Acre.
 hour	Ten minutes to four	Everybody thinks that the Resolve ran aground because the sea left. But the first bone was broken at ten to four, and the sea didn’t go until a quarter past five. Somebody put her on the sand first.
-sea	The line is the sea	I saw it through the captain’s telescope. It’s standing up, like a wall, with gulls asleep along the top. It was coming this way, and then it stopped. He thinks that it’s waiting for something.
+sea	The line is the sea	I saw it through the captain’s telescope. It’s standing up, like a wall, with gulls asleep along the top. It was coming this way, and then it stopped. The captain says it’s waiting for something, and that this is not an observation.
 bill	The middle watch	Nobody on the Resolve will keep watch from midnight to four. The drowned have been doing it for them, and signing the list. One Sunday it was somebody else. They left a wet hand that never dried, and a drawing of an egg.
-told	The captain told them	He stood up at breakfast and said it. He ran the ship aground himself, on purpose. He won’t say why, because it’s somebody else’s secret. Every one of the ninety had known, and had thought that they were the only one.
+told	The captain told them	He stood up at breakfast and said it. He ran the ship aground himself, on purpose. He won’t say why, because it’s somebody else’s secret. All ninety of them had thought they were the only one who knew.
 stayed	The captain’s door	I said it in front of everybody, that the ship was aground before the sea left. It was true, and they all knew it. He shook my hand and shut his door. He isn’t coming with us. He’ll put up a lamp at night.
 tull	Captain Tull	He’s coming with us, until the longest night. He asked himself for leave, and refused, and appealed. Miss Trewin has the ship.
 lights	What the lights are for	There used to be eleven lighthouses. They aren’t there to show the ships where the rocks are. They’re there to show the sea where we live, so that she knows how far she can come. If they’re out, she doesn’t know.
 lit	The Second Light	It had been out for two years, and now it’s lit. Merrin measured the line with her thumb. When the light had gone over it, the line was thinner. It went back a little.
-stood	It has done this before	Old Senara says that the sea stood up once, in her grandmother’s time. Forty boats had gone under the ice, and it stood up to see over the top. It was looking for them. So who is it looking for now?
+stood	It has done this before	Old Senara says that the sea stood up once, in her grandmother’s time. Forty boats had gone under the ice, and it stood up to see over the top. It was looking for them.
 ruan	Ruan	He’s a selk, and he sets bones. Somebody took his skin off a clothes line in Tolcarrow, fourteen years ago, and he can’t go back to the sea without it. He’s coming with us, to follow the tracks.
 rug	A line in a book	Ruan’s skin was sold to a lady in Tolcarrow, for her bedroom floor. She cried, and wouldn’t go home without it. It’s my mother’s rug. I had the measles on it.
-skins	The skins	They have them back. Not everybody was glad.
+skins	The skins	They have them back. Not everybody clapped.
 newbottom	Newbottom	Everybody here is very anxious that we should like it. There’s a lane with a rope across it, and a card on the rope. NOTHING DOWN HERE.
-father	Two o’clock	Merrin’s father is alive. He digs wells in Newbottom, and he has two boys, and the small one is called Merrin. Every night, at two, he got up to look at her light. He was ashamed to go home.
+father	Two o’clock	Merrin’s father is alive. He digs wells in Newbottom, and he has two boys, and the small one is called Merrin. Every night, at two, he got up to look at her light.
 meeting	What they want	The sea is coming up the well at Newbottom. Tolcarrow wants somebody to go down and ask it to come home. If it does, it’ll come straight over Newbottom, and thirty thousand people. They want it to stay away.
 side	Going down	I’ve told them that I’ll go and ask it. South of here the Shelf ends in a cliff, called the Drop, and there’s a staircase. Nobody knows who built it.
 intent	Good Intent	She was the figurehead of the boat that took people out to the sea. They gave her things to tell their families, and she never found out where anybody lived.

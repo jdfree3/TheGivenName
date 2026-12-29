@@ -155,7 +155,7 @@ function D.way(S, at)
     return nil
   end
   if a == 'ED' then
-    if n == 32 then return 23 elseif n == 40 then return 4 elseif n > 40 and n < 50 then return 6 end
+    if n == 32 then return 23 elseif n == 40 then return 4 elseif n > 40 and n < 50 or n == 54 then return 6 end
     return nil
   end
   if a == 'CB' and n >= 60 and n < 70 then return 2 end

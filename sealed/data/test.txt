@@ -22,5 +22,5 @@ only lamp_kept,lamp_carried,lamp_out tull_told,tull_kept,tull_blown,fought_rs
 implies bill_seen=dined ha_done=ha_night skins_home=ha_done skins=ha_done sk_done=saw_ledger
 ends NB41//dead/NB42 NB41//left/NB43 NB41//lost/NB45 R223//dead/R226 R223//lost/R227 R230//dead/R235 R230//left/R236 R230//lost/R237 ED08//dead/ED26 ED08//left/ED26 ED08//lost/ED27
 only fought_raft,sang_raft,whale_rain,raft_heard,raft_stood,lost_raft,whale_called bess_home,bess_lost,bess_alone,bess_dead,robbed_bess told_red,kept_red town_glad,dot_cold,reeve_sent crew_boat,crew_town,crew_light,crew_loose,patience_missed,patience_left
-only friend_ho,killed_ho,gone_ho,chased_ho,desk_ho dibble_fed,dibble_ring,dibble_sad lied_merrin,sow_missed asked_chair,held_chair hid_stranger,told_jory caller_home,asked_reeve_out,pointed_back,lamp_sat
+only friend_ho,killed_ho,gone_ho,chased_ho,desk_ho dibble_fed,dibble_ring,dibble_sad bess_known,bess_hat lied_merrin,sow_missed asked_chair,held_chair hid_stranger,told_jory caller_home,asked_reeve_out,pointed_back,lamp_sat
 implies bess_hat=bess_dead saw_blank=note_blank

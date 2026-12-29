@@ -66,7 +66,7 @@ With `trip.lua` a scene can do more:
 * Pick it up. | 42 | by fist    only for somebody who can: a trade (you, or one of your people), a people (you), somebody by name, a thing
                                you have, or a flag. `by bess_hat Her hat` gives the words in front of it when they are not the name
                                On the pages after it: {by} {By} {bys} {Bys} {he} {He} {him} {himself} {his} {His}, and [take|takes] for you or them
-.since flag | Because ...      a small line over the paragraphs that are there because of it. `since.txt` in the data does it for every scene but the flag's own
+.since flag | A few words       a small line over the paragraphs that are there because of it, for when they do not show it by themselves. `since.txt` in the data does it for every scene but the flag's own; a `-` there means no line
 .set re_hedra +1               what she thinks of you, from minus 5 to 5. The page it leads to says so at its foot. `apart_hedra 1`: she will not fight beside you
 .set water +4 hour +1 own_rope 1 note_pell 1 life_tam -4    not flags, but the real thing. `till 17` waits for an hour that has not come yet. See trip.lua
 ```

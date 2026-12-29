@@ -41,12 +41,16 @@ def who(p, names):
     return [g for g in got if g in names]
 
 
+# words that explain what the page has already shown (house style, rule 20). Some of them are needed: many of them never are
+NOSE = r'\b(you can tell|you could tell|that is why|that is because|does not want (?:you|anybody|to)|(?:it|he|she) means|it means|you understand|(?:is|was) (?:ashamed|afraid|frightened|relieved|jealous|proud) (?:of|that|because)|because (?:he|she|it|they) (?:is|are|was|were) (?:afraid|ashamed|sorry|kind|proud|that sort)|he knows (?:it|that)|she knows (?:it|that)|as if to)\b'
+
+
 def main():
     say = {'plain': set(), 'full': set(), 'let': set()}
     for l in (ROOT / 'sealed/voices.txt').read_text().split('\n'):
         k, *v = l.split() or ['']
         if k in say: say[k] |= set(v)
-    names, n, run, strung, wrong = say['plain'] | say['full'], [], [], [], []
+    names, n, run, strung, wrong, nose = say['plain'] | say['full'], [], [], [], [], []
     for code, drawn, paras, picks in pages():
         r = worst = 0
         for p in paras:
@@ -56,6 +60,7 @@ def main():
             t = re.sub(r'“[^”]*”', '“ ”', p)
             for s in re.split(r'(?<=[.?])\s+', t):
                 if len(re.findall(r'\band\b', s)) >= 5: strung.append(code)
+            for m in re.finditer(NOSE, t): nose.append((code, 'explains', m[0]))
             if code not in say['let'] and re.search(SHORT, t): wrong.append((code, 'the telling', re.search(SHORT, t)[0]))
             for w in set(who(p, names)) if code not in say['let'] else ():
                 spoken = ' '.join(re.findall(r'“([^”]*)”', re.sub(r'‘[^’]*’(?!\w)', '', p)))
@@ -69,9 +74,10 @@ def main():
     print('four or more short ones in a row: %d pages: %s' % (len(run), ' '.join(run)))
     print('strung together with five ands: %s' % (' '.join(strung) or 'none'))
     print('out of their own voice: %d: %s' % (len(wrong), ' '.join(sorted({c for c, _w, _t in wrong}))))
+    print('explains itself, perhaps: %d places: %s' % (len(nose), ' '.join(dict.fromkeys(c for c, _w, _t in nose))))
     if SHOW:
-        for x in wrong: print('  %s  %s: %s' % x)
-    return sum(n) / len(n) < 11.5 or len(run) > 12 or len(strung) > 2 or bool(wrong)
+        for x in wrong + nose: print('  %s  %s: %s' % x)
+    return sum(n) / len(n) < 11.5 or len(run) > 12 or len(strung) > 2 or bool(wrong) or len(nose) > 20
 
 
 if __name__ == '__main__': sys.exit(main())

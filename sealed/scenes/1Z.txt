@@ -4,33 +4,33 @@
 
 .page 01
 .set sleep 1
-You cannot sleep. When it begins to get light between the ribs you get up and find a ladder. It goes up the inside of the seventh rib, for the man who lights the lanterns, and it comes out at the very top. There is a plank up there to sit on, a hundred feet above the town, and you can see the whole floor of the sea, with the dark still lying in the low places.
+You do not sleep. When the gaps between the ribs begin to go gray you get up and climb the ladder that goes up the inside of the seventh rib, for whoever does the lanterns. It comes out at the top, where there is a plank to sit on, and the whole floor of the sea below it, with the dark still lying in the low places.
 .turn 04
 
 .plate none
 .page 04
-Merrin is there already, with her knees drawn up to her chin. Jory has come up behind you. You are a little surprised at how glad you are of them.
+Merrin is there already, with her knees drawn up, and so is Jory, and you are a little surprised at how glad you are to see the backs of their heads.
 
-Next to her on the plank there is a place with no dust on it. “You’ve just missed that stranger in the blue coat,” says Merrin. “They’d been sitting up here half the night. I asked where they were off to. They said they thought they’d better be getting on.”
+There is a place on the plank beside her with no dust on it, where somebody else has been sitting. “You’ve just missed that one in the blue coat,” says Merrin. “I said, where to? They said they thought they had better get on.”
 
-Then she stops, and points, over the end of the world. “What’s that?”
+Then she stops, and points, and you look along her arm. “What’s that?”
 .turn 02 Look where she is pointing
 
 .plate 1z02
 .page 02 T
-There is a line along the edge of the world. It is very thin, and only a little darker than the sky, and it is so perfectly straight that your eye goes along it looking for the mistake. It was not there yesterday.
+There is a line along the edge of the world, very thin, and a little darker than the sky, and so straight that your eye goes along it looking for the mistake. It was not there yesterday.
 
-Nobody says anything about it. Jory has stopped swinging his feet.
+Nobody remarks on it. Jory has stopped swinging his feet.
 
-By breakfast time people have begun to climb up and stand along the ribs, to look.
+By breakfast people have begun to climb up and stand along the ribs.
 .turn 03
 
 .plate none
 .page 03
 .set till 8
-By eight there are sixty people on the seventh rib, and more on all the others, with their hands up to keep the sun out of their eyes. Somebody has brought a chair up for Mrs Grice. She looks at the chair, and she looks at the line, and she goes on standing.
+By eight there are sixty people on the seventh rib, and more on the others, and they all have a hand up over their eyes. Somebody has brought Mrs Grice a chair. She looks at it, and at the line, and goes on standing.
 
 “Well, it’s a line,” says somebody, in the end.
 
-Everybody up here is old enough to know what it is. Eleven years ago they stood on some quay or other and watched it go away. Nobody wants to be the first to say so.
+Nobody likes to be the first to say what of. Most of them stood on some quay or other, eleven years ago, and watched the sea go.
 .turn 2A01

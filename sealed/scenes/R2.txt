@@ -3,46 +3,46 @@
 .plate none
 
 .page 01
-?saw_wardrobe A wardrobe on a sledge is coming toward you along the ridge, and you know it. It is the family that you met before, and they were going the other way.
+?saw_wardrobe A wardrobe is coming toward you, along the ridge, and you know it. It was going the other way.
 
-?!saw_wardrobe A family is coming toward you along the ridge, dragging a wardrobe on a sledge. The father is pulling, and the mother is pushing. They had been to Tolcarrow, to live there.
+?!saw_wardrobe A wardrobe is coming toward you, along the ridge, on a sledge, with a father to pull it, and a mother to push.
 
-“They had a notice up,” says the father. “It said that they were full.”
+“Tolcarrow had a notice up,” says the father. “It said they were full.”
 
-“It was a very polite notice,” says the mother.
+“It was a very civil notice,” says the mother.
 
-So they are going home to Newbottom. They have a house there, and it has curtains. The well has gone salty, which means that the sea is coming back, but the father says it is only a well. You can put a lid on a well.
+They are going home to Newbottom, because there is a house there, and it is theirs, and it has curtains. The well has gone salty, but it is only a well, says the father. You can put a lid on a well.
 
 The smallest child looks out of the wardrobe at you. “Again,” she says, without much hope.
 * “Don’t go home. The sea’s coming back.” | 02 | set told_family 2
 * Help them get it down the ridge. | 03
 
 .page 02
-“We know it is,” says the mother. “But where else can we go?”
+“We know,” says the mother. “But where?”
 
-You have no answer. You look at Hedra. She looks along the ridge, one way and then the other.
+You have no answer. You look at Hedra, and Hedra looks along the ridge, all the way to both ends.
 
 “Up,” says Hedra.
 
-The father gets out his pencil and writes “up” on the side of the wardrobe. He stands there with the pencil ready, in case there is any more.
+The father gets out his pencil, and writes “up” on the side of the wardrobe, and stands there with the pencil, in case there is any more.
 
-“It’s a good word,” says the mother. “You can’t go wrong with that.” And they turn the wardrobe around.
+“It’s a good word,” says the mother. “You can’t go wrong with it.” And they turn the wardrobe around.
 .turn ON
 
 .page 03
-You help them lower the wardrobe down the far side. Inside it somebody is singing, but not very loudly.
+You let the wardrobe down the far side on its rope. From inside there is singing, not very fast.
 
-At the bottom they stop to get their breath, and they look at the six streets of Newbottom, a long way off, with the smoke going up from the chimneys. They are so pleased to see it. You watch each of them decide not to say so.
+At the bottom they stop, get their breath, and look at the six streets, a long way off, with the smoke going up. They are so pleased to see it. You watch each of them decide not to say so.
 
-“You must come to supper,” says the mother. She does not say when.
+“You’ll come to supper,” says the mother. She does not say when.
 .turn ON
 
 .page 05
-A child is walking toward you along the middle of the road, by herself, dripping. It is the little girl from the Ribs, the one who drowned.
+The little girl from the seventh rib is coming along the middle of the road, by herself, dripping.
 
-“I’ve worked out where I live,” says the little girl. She points back the way that you came. “It’s that way. You just keep going until it smells right.”
+“I’ve worked it out,” says the little girl. She points, back the way you came. “It’s that way. You just keep going until it smells right.”
 
-She turns out her collar, to show you. Somebody wrote her name and her street in it once, in case she was ever lost, but the ink has run.
+She turns out her collar, to show you. There was a name in it once, for if she was lost, and the ink has run.
 
 “Can you read it now?” she says.
 * “No. But I’ll walk with you for a bit.” | 06 | set hour +1 walked_girl 1
@@ -50,91 +50,91 @@ She turns out her collar, to show you. Somebody wrote her name and her street in
 * “No. But I hope you find it.” | 08
 
 .page 06
-She takes your hand, and with the other one she takes Jory’s, and you walk back over two ridges that you have only just climbed. Nobody complains.
+She takes your hand, and she takes Jory’s with the other one, and you go back over the two ridges that you had just come over. Nobody complains of it.
 
-She tells you about the house. It has a step, and a cat, and the door sticks. She does not know what the street was called. It was just the street.
+She tells you about the house. It has a step, and a cat, and the door sticks. She does not know the name of the street. It was just the street.
 
-At the top of the second ridge she lets go of you.
+At the top of the second ridge she lets go.
 
 “You can stop now,” says the little girl, quite kindly. “I know it from here.”
 
-You look where she is going. There is nothing there but the white floor.
+You look where she is going. There is nothing there but the floor, and the line.
 .turn ON
 
 .page 07
 “It said, ‘If found,’” says the little girl. “And then it said something.”
 
-She holds still for you. You write “If found,” and then you stop, with the pen in the air. You do not know her street, and you do not know her name. She is hardly breathing, so as not to move.
+She holds still. You write “If found,” and then you stop, with the pen up. You do not know the street, or what they called her. She is breathing in through her nose, so as not to move.
 
 “You could put, ‘please be nice to her,’” says Jory.
 
-So you put that.
+You put that.
 
-She tries to read it, and she cannot, however far she turns her head. “Is it long?” she says.
+She cannot see it, however she turns her head. “Is it long?” she says.
 
 You tell her it is quite long.
 
-“Oh, good,” says the little girl. She does up her top button over it, and goes on up the road.
+“Oh, good,” says the little girl, and she does up her top button over it, and goes on up the road.
 .turn ON
 
 .page 08
 “It’ll be there,” says the little girl. “They don’t move them.”
 
-She does not seem to think you have been unkind. She goes on up the middle of the road, not very fast. When she comes to a stone she stops, and looks it over, and says no, and goes on.
+She does not seem to think you have been unkind. She goes on up the road, in the middle of it, not very fast. At a stone she stops and looks it over, and says no.
 
 You are nearly at the top of the next ridge before anybody can think of anything to say.
 
-“She had odd socks on,” says Hedra. “Somebody must’ve been in a hurry that morning.”
+“She had odd socks on,” says Hedra. “Somebody’ll have been in a hurry.”
 .turn ON
 
 .page 09
-You stop for a drink. There is a white mark around the inside of your cup, as fine as a thread, just above the water.
+You stop for a drink. There is a mark around the inside of your cup, white, and as fine as a thread.
 
-You wipe it off. You put the cup down again, because Jory is telling a story. When you pick it up there is another mark, a little higher than the first one.
+You wipe it off, and pour yourself another, and put it down, because Jory is telling a story, and when you pick it up there is a mark again, a bit higher.
 
-“You haven’t had any of that,” says Merrin, and she gets down on her knees to look. “It’s going up,” says Merrin. “The water. It’s going up in the cup all by itself.”
+“You haven’t had any of that,” says Merrin. She gets down, to see. “It’s going up,” says Merrin. “All by itself.”
 
-You put your hand flat over the top. After a while you can feel the water touch it from underneath, very lightly, like the nose of a dog.
+You put your hand flat over the top. After a time you can feel it, just touching, like the nose of a dog.
 .set water +1 saw_damp 1
 .item A dram of water | There is more in the jar than you put there.
 .turn ON
 
 .page 10
-Two men in clean coats are walking along the top of a ridge with a long chain between them. They are measuring the land. Every few yards they stop, and hammer in a peg, and each of the pegs has a ticket on it. PROPERTY OF THE CLEAR WATER COMPANY, it says.
+Two men in clean coats are walking along the top of a ridge, with a long chain between them. Every few yards they stop and knock in a peg, and each of the pegs has a ticket on it. PROPERTY OF THE CLEAR WATER COMPANY, say the tickets.
 
 “It is an investment,” says the one with the hammer.
 
-“What are you investing in?” says Hedra.
+“What in?” says Hedra.
 
-“In high ground,” says the man. The line is right behind him, all the way across the sky. He is taking great care not to look at it.
+“In up,” says the man, and points the hammer at the ground that he is standing on. The line is right behind him. He is taking care not to look at it.
 * “How much does it cost?” | 11
 * Move one of the pegs, as soon as they have gone by. | 12 | check grace sneak 12 13
 
 .page 11
-“It was four drams a yard on Monday,” says the man with the hammer. “It is forty now. By the end of the month it will be four hundred.” He hammers in another. “You would be surprised who has been to see us. We had the lady who runs the parish of Newbottom. She only wanted to know how many people you could stand on a yard.”
+“It was four drams a yard on Monday,” says the man with the hammer. “It is forty now. It will be four hundred by the end of the month.” He knocks one in. “You would be surprised who has been to see us. We had the lady who runs the parish of Newbottom. She only wanted to know how many people you could stand on a yard.”
 
 “How many is it?” says Merrin.
 
-He has worked it out. He is not a bad man, and he does not want to tell her.
+He has worked it out. He does not care to tell her.
 .turn ON
 
 .page 12
-You move the peg one yard to the left. It does not look like much.
+You move it one yard to the left. It does not look like much.
 
-But those two are very good at their job, and they measure every peg from the one before. Before they have got to the end of the row the Clear Water Company has bought the whole of a goat, and half of a pond, and somebody’s aunt.
+They are very good at their job, those two. They measure every peg from the one before. By the evening the Clear Water Company has bought the whole of a goat, and half of a pond, and somebody’s aunt.
 .set moved_peg 1
 .turn ON
 
 .page 13
-It is a good deep peg. You pull at it as hard as you can. You have got it halfway out when it comes the rest of the way by itself, and you sit down.
+It is a good deep peg. You pull at it. You have got it halfway out when it comes the rest of the way by itself, and you sit down.
 
-“You want to put your back into that,” says the man with the hammer. He has walked all the way back. He does not seem to know what you were doing. He takes the peg out of your hand, and shows you how to hammer one in, and lets you do the next two. He says they are always looking for people.
+“You want to put your back into that,” says the man with the hammer, who has come all the way back. He takes the peg out of your hand, shows you how to knock one in, and lets you do the next two. He says they are always looking for people.
 .turn ON
 
 .page 20
-A crab as big as a cart is coming up the road, humming to itself. There is a chair tied to its back, and on the chair there is a cushion with somebody’s name on it.
+A crab is coming up the road, as big as a cart, humming, with a chair on its back. There is a cushion tied to the chair, and somebody has sewn a name on it.
 
-That is a Distrainer. When people cannot pay what they owe, it comes and takes away their furniture. Two clerks are walking beside it with a list. They are crabs as well, in coats, and they work for the Bailiff, who keeps the books for the sea.
+That is a Distrainer, which takes away the furniture when people cannot pay. Two clerks are walking beside it with a list, and they are crabs as well, in coats.
 
 “Cobb, H.,” reads one of them, and looks up. “Pask, J., deceased. What a piece of luck. We were just coming to see you.”
 .set met_chair 1
@@ -145,41 +145,41 @@ That is a Distrainer. When people cannot pay what they owe, it comes and takes a
 * “You’re not taking anything of ours.” | 23 | set re_hedra +1
 
 .page 21
-“It is not a question of what you owe,” says the one with the list. “It is a question of what you have got.” It looks around at all of you, and at the bags. “About six coats. A lamp. Five hats. People do not realize how much they have until they see it written down.”
+“It is not a question of owing,” says the one with the list. “It is a question of having.” It looks around all of you, and at the bags. “Six coats, or thereabouts. A lamp. Five hats. People do not realize how much they have until they see it written down.”
 
-The Distrainer has put its chair down on the ground to make room for more. It goes on humming. It seems to know about two thirds of the tune.
+The Distrainer has put its chair on the ground, to make room. It sounds as if it knows about two thirds of the tune.
 .turn 23
 
 .page 22
-“It belongs to a Mrs Penhale,” says the one with the list. “She was sitting in it.”
+“It is a Mrs Penhale’s,” says the one with the list. “She was sitting in it.”
 
-You ask what she is doing now.
+You ask where she is now.
 
-“Standing,” says the Bailiff’s man. You can tell that it does not like that part of the work. It looks down the list for something else to talk about.
+“Standing,” says the clerk. It looks along the list for something else to look at.
 .turn 23
 
 .page 23
-“They are only things,” says the one with the list. “It does not hurt.” It nods to the Distrainer, and the Distrainer comes toward your bags with its claws open.
+“It is only things,” says the one with the list. “It does not hurt.” It nods to the Distrainer, and the Distrainer comes for the bags.
 .lesson The Distrainer does no harm. It takes things: what is in the bag, and your Swell, and your Breath. When it has three it goes home with them. Anybody who strikes it gets one back.
 * Sit down on the bags, all of you. | 24 | check nerve endure 12 25
 * Get between them and the bags. | fight:chair
 
 .page 24
-You sit down on the bags, and so does everybody else, all in a row with your arms folded.
+You sit down, and so does everybody else, on the bags, in a row, with your arms folded.
 
-The one with the list turns it over, to where the rules are printed. “‘An article cannot be taken while it is being sat upon,’” it reads. It reads that again. “We shall have to wait until you get up,” it says.
+The one with the list turns to the back of it, where the rules are. “‘An article that is being sat upon,’” it reads, and reads it again. “It will have to wait until you get up,” it says.
 
-So they wait. They have got all day. But Jory has had forty years, and he begins to tell them about the clock at Tolcarrow, from the beginning.
+They wait. They have got all day. But Jory has got forty years, and he starts to tell them about the clock at Tolcarrow, from the beginning.
 
-They cannot stand much more than an hour of it. They leave you the chair, and tell you that this has been noted.
+It is not much more than an hour. They leave you the chair, and say it has been noted.
 .set hour +1 sat_chair 1 bag_salt +1
 .item A bag of salt | They dropped it, getting away.
 .turn 28
 
 .page 25
-You sit down on the bags, hard, all of you together. It would have worked. But Hedra’s spare hook is in one of them, and you have found out which.
+You sit down on the bags. It would have worked, but one of them has got Hedra’s spare hook in it.
 
-By the time you have come down again they have started.
+By the time you have stopped being in the air, they have started.
 .set life_you -2
 .item Hedra’s spare hook | It has cost you two life.
 .turn fight:chair Get between them and the bags
@@ -187,69 +187,69 @@ By the time you have come down again they have started.
 .page 26
 The road is quiet. The humming has stopped.
 
-Their list is blowing about in the road, with names all the way down it. Jory runs after it and catches it, and then he does not know what to do with it. He burns it in the fire that night. He reads all the names out first.
+There is a list, blowing about, with names all the way down it, and Jory goes after it and catches it, and does not know what to do with it when he has. He puts it in the fire that night. He says them over first.
 .set fought_chair 1
 .turn 28
 
 .page 27
-They were too strong for you. They have gone, and they have taken what they came for, very quickly and very neatly. There is a receipt under a stone. “Sundries,” it says.
+You wake up in the road. They have gone, and they have taken what they came for, very quickly, and very neatly. There is a receipt under a stone. “Sundries,” it says.
 
-They have left the chair behind. There was not room for it on top of your things.
+They have left the chair. There was not room.
 .set lost_chair 1
 .turn 28
 
 .page 28
-It is a plain kitchen chair with a blue cushion, and somebody has embroidered PENHALE on it. You leave it standing at the side of the road, facing the way that people come, in case Mrs Penhale comes back for it.
+It is a plain kitchen chair, with a blue cushion, and PENHALE on it, in chain stitch. You leave it at the side of the road, facing the way people come.
 
-When she thinks you are not looking Hedra goes back and puts a stone under the short leg.
+Hedra goes back, when she thinks you are not looking, and puts a stone under the short leg.
 .turn ON
 
 .page 30
-A woman in a wedding dress is standing at the side of the road with her back to you. She has turned her head right around, over her shoulder, to look back the way that you have come.
+A woman is standing at the side of the road, in a very good dress, with her back to you, and her head turned right around, over her shoulder, to look at the way you have come.
 
-She is made of salt, all through. She is another of those who stopped to look back, and never stopped looking. Hedra touches her hat to them when she goes by.
+She is salt, all through. There are people out here who stopped to look back, and went on looking. Hedra touches her hat to them.
 
-There are two more, a little way behind her. You did not see those before. And when you look at the first one again, she is nearer.
+There are two more, a little way behind her. You did not see those before. And when you look back at the first one she is nearer.
 .set met_bride 1
 .lesson They only move when nobody is looking. Keep somebody looking at each of them.
 * “Who are you waiting for?” | 31
 * Walk on, and do not take your eyes off her. | fight:bride
 
 .page 31
-“I am not waiting,” says the Bride. She has not said anything for a long time, and there is salt in her voice. “I am leaving him.”
+“I am not waiting,” says the Bride. It is some time since she said anything, and there is salt in it. “I am leaving.”
 
-Now you can see that. She has picked up her skirt in one hand, so as to walk faster.
+You can see that, now. It is how she has hold of her skirt.
 
-“I only turned around to see if he had noticed,” she says. But her eyes have turned to salt, and she cannot see. “Is he there?”
+“I only turned around to see if he had noticed,” she says. She cannot move her head. “Is he there?”
 
-You look for him. There is the road, all the way back to the edge of the world, and nobody on it.
+You look, for her. There is the road, and it is quite empty, all the way back.
 * “No. There’s nobody there.” | 32
 * “Yes. He’s watching you.” | 33 | set re_merrin -1
 
 .page 32
-“No,” says the Bride. “I did not think that there would be.”
+“No,” says the Bride. “I did not think there would be.”
 
-She turns her head to the front, an inch at a time, with a grinding noise. Then she stands there with her face to what is ahead of her. You do not think that it has ever been that way before. You tell her what there is. It is only the white floor, but it goes on and on, and there is nobody in her way.
+She turns her head around to the front, an inch at a time, with a noise like somebody grinding salt. Then she stands there, and has a look at what there is in front of her. You do not think she had ever seen it. It is only floor, but it goes on and on.
 
 “Well,” says the Bride. She gathers up her dress, and goes.
 
-The two behind her turn around as well, to hear about it.
+The two behind her turn around as well, to see what she is looking at.
 .set freed_bride 1 re_merrin +1
 .turn ON
 
 .page 33
 “Good,” says the Bride.
 
-She lets go of her skirt, and shakes it out, and puts up her chin. Then she goes off down the middle of the road, quite slowly, with her back very straight. She wants him to have time to see all of it.
+She lets go of her skirt, shakes it out, and puts up her chin. Then she goes off down the road, quite slowly, with her back very straight, and takes the middle of it.
 
-She does not look around again. The two others go after her, a little faster, so as not to miss anything.
+She does not look around again. The two others go after her, a little faster, so as not to miss any of it.
 
-Merrin walks beside you for a mile. She knows it was not true. You keep waiting for her to say something about it, and she does not.
+Merrin walks beside you for a mile, and does not say anything about it. You had thought she would.
 .set freed_bride 1
 .turn ON
 
 .page 35
-Now there are only three heaps of salt at the side of the road. One of them has a glove in it.
+There are three heaps of salt at the side of the road. One of them has a glove in it.
 
 Hedra takes off her hat, and after a moment you all do.
 
@@ -258,53 +258,53 @@ Hedra takes off her hat, and after a moment you all do.
 .turn ON
 
 .page 36
-She stops. All of you are looking at her, and it is years since anybody has looked at her for as long as that.
+She stops. All of you are looking at her, and it has gone on for longer than anybody has looked at her in years.
 
-“Is my dress straight, at the back?” says the Bride.
+“Is it straight, at the back?” says the Bride.
 
-You tell her it is. It seems that was all she wanted to know. She turns around, with a grinding noise, and goes off down the road, and the two others go after her, holding up the hem.
+You tell her it is. It seems that was all she had wanted to know. She turns around, with a noise like somebody grinding salt, and goes off down the road, and the two others go after her, holding up the hem.
 .set freed_bride 1
 .turn ON
 
 .page 37
-You wake up lying in the road. Something very heavy knocked you all down, and it was not looking where it was going.
+You wake up in the road. Nobody has taken anything. You have only been knocked down, by something very heavy, that was not looking where it was going.
 
-You can see her, a long way ahead by now. She is still walking one way with her head turned the other, looking back for whoever it is. She never even saw you.
+You can see her, a long way ahead, with her head over her shoulder, still looking back, and she has not seen you at all.
 .set lost_bride 1 life -2
 .item Knocked down | It has cost each of you two life.
 .turn ON
 
 .page 40
-There is a pool in the road, as big as a room. It was not there before. You would have remembered it, because there is a baby’s high chair in the middle of it, and the chair is turning around.
+There is a pool in the road, as big as a room. It was not there before. You would have remembered it, because there is a baby’s high chair in the middle, and the chair is turning around.
 
-You all stand and look at that.
+You all stand there.
 
 “It’s only standing on the bottom,” says Jory.
 
-The chair goes around again. You can see underneath it, and it is not standing on anything. It is floating. You had forgotten how a thing looks when it does that.
+The chair goes around. You can see underneath it, and there is nothing under it but water.
 
-?with_tull Captain Tull lets down a piece of string with a weight on it, from habit. “Two feet,” he says. He does not wind it up again.
+?with_tull Captain Tull lets down a bit of string, with a weight on it, from habit. “Two feet,” he says. He does not wind it up again.
 
-Merrin gets out her book and writes down the date. Under the date she writes “chair.” You fill the jar at the edge, where the water is still fresh, and walk around it.
+Merrin gets out her book, and writes down the date, and under it she writes “chair,” and shuts the book on her finger. You fill the jar at the edge, where it is still fresh, and go around by the side.
 .set water +6 saw_damp 1 saw_chair 1
 .item Six drams of water | The pool is getting bigger while you fill the jar.
 .turn ON
 
 .page 42
-You come to an old wall, with nothing behind it. Nine gulls are standing in a row on top. They are not the big ones that come for people. They are ordinary gulls, the size of a loaf, and nobody has seen one of those since the sea went away.
+There is a wall, with nothing behind it, and nine gulls on the top, and they are only small ones, the size of a loaf. It is eleven years since any of you saw a small one.
 
 “Oh,” says Hedra. She has stopped dead. “There you are.”
 
 ?with_tull Captain Tull has taken hold of his hat.
 
-The gulls are all facing the same way. They look around at you, all of them together, and then they turn back to the line, and go on waiting for it.
+They are all facing the same way. They look around at you, all of them together, and then they look back at the line, as people do when somebody has come in late.
 .turn ON
 
 .plate none
 .page 29
 The one with the list looks at your stove. It walks all the way around it. It knocks on the door, and you open the door, and look out, and shut it again.
 
-“Occupied,” it writes down. It is a crab itself, under the coat, and it knows what that means. You cannot take a person’s house while they are in it. There is hardly a worse thing that anybody could do.
+“Occupied,” it writes down. It is a crab itself, under the coat, and it knows what that means. You cannot take a house while somebody is in it.
 
 It looks at the Distrainer, and at the chair on its back, and at the cushion with somebody’s name on it. You see it wonder, for the first time, if the lady had been at home.
 
@@ -323,6 +323,6 @@ The Distrainer walks up to it, humming, and stops. It puts out one claw and trie
 
 “Go on, then,” [you say|says {by}].
 
-It asks. It asks very nicely, and it says “please.” Nobody has ever got as far as this with it before, and it does not know what comes next. In the end it writes something down, and they go around by the ridge, and that is four miles. They have had to leave the chair. It would not go up the hill.
+It asks. It asks very nicely, and it says “please.” Nobody has ever got as far as this with it before. In the end it writes something down, and they go around by the ridge, and that is four miles. They have had to leave the chair. It would not go up the hill.
 .set held_chair 1 re_hedra +1
 .turn 28

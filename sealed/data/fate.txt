@@ -55,7 +55,7 @@ R224	You sit down as if you had been looking forward to it all day.
 R225	As you sit, there is a noise from underneath you, and it is not a noise that a bag makes.
 1C43	Not one person in that crowd coughs. You have never known a Tolcarrow crowd not to cough.
 1C44	You take the first step of the stair as if it were not there. It is there.
-CT04	For once in your lives, all of you mean the same thing by “three”.
+CT04	For once in your lives, all of you mean the same thing by “three.”
 CT05	Everybody lifts on three. You had thought that it was going to be one of those where you go after three.
 CT15	The mule looks at the light, and then at you, and nods. It may have been a fly.
 CT16	The mule waits politely until you have quite finished. It was thinking about something else.

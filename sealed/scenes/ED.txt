@@ -3,33 +3,33 @@
 .plate ed
 
 .page 01 T
-The Shelf ends here, in the middle of the road, without a wall or a notice. In front of you there is only air. A staircase goes down from the edge. At the top of the staircase stands a desk, and in front of the desk there is a queue.
+The ground stops, with no wall and no notice. A stair goes down from the edge, and at the top of it is a desk, with a queue.
 
-Behind the desk sits a crab as big as a boat, with a harbor lantern on his head, and the lantern is lit.
+Behind the desk is a crab the size of a boat, with a harbor lantern on his head, and it is lit.
 .turn 02
 
 .plate none
 .page 02
-“Nobody goes down there until they’ve paid,” says the man in front of you, without turning his head. He has a clock in his arms, a tall one. “That’s the Bailiff of the Shelf. The other Bailiffs are only his clerks.”
+“That’s himself,” says the man in front of you, without turning his head. He has a clock in his arms, a tall one. “The others are only his clerks. That’s the Bailiff of the Shelf. Nobody leaves without being assessed.”
 
-“Paid him for what?” says Merrin.
+“Assessed for what?” says Merrin.
 
-“For what you were given,” says the man, “and never used. He’s very fair. That’s the trouble with him.” He gets a better grip on the clock. “I’m going down to look for my wife. We’re all of us going down to look for somebody.”
+“For what you were given,” says the man, “and never used. He’s very fair. That’s the trouble with him.” He hitches up the clock. “I’m going down to look for my wife.”
 
-The woman in front of him has nothing with her at all. You ask her how long she has been waiting. Four years, she says. She keeps letting other people go ahead of her.
+The woman in front of him has nothing with her at all. You ask how long she has been waiting. Four years, she says. She keeps on letting people go ahead.
 .set ed_seen 1
 * Wait for your turn. | 50 | if !knows_lights
 * Wait for your turn. | 50 | if knows_lights
 .covered
 
 .page 03
-Somebody is calling out for Merrin Lisk. A letter is being passed down the queue. It is from Mr Carlyon, who keeps the light in the Long Acre, and it is written in the largest letters that you have ever seen.
+“Is there a Lisk here?” calls somebody. A letter is coming down the queue. It is from the keeper of the light in the Long Acre, in the largest writing that you have ever seen.
 
-Merrin reads it out to you. “‘I ought to have told you what the lights are for. It is not for the ships. It is to show the sea where we are, so that she knows how far she can come. There were eleven of them once. Do not let yours go out, my dear, or she will not know where to stop. She has always been very good about it.’”
+Merrin reads it out. “‘I ought to have told you. It is not for the ships. It is to show her where we are, so that she knows how far she can come. There were eleven. Do not let yours go out, my dear, or she will not know where to stop. She has always been very good about it.’”
 
-?!lamp_kept She reads the part about not letting it go out again, to herself.
+?!lamp_kept She reads that part again, to herself.
 
-Then she folds up the letter, and looks out, over the queue, at the line.
+She folds it up and looks out, over the queue, at the line.
 .set knows_lights 1 note_lights 1
 .turn 04
 
@@ -37,55 +37,55 @@ Then she folds up the letter, and looks out, over the queue, at the line.
 .page 04
 “Next,” says the Bailiff of the Shelf.
 
-He has a pen as long as an oar. He finds you in his book, and runs a claw down the page, and goes on running it for some time.
+He has a pen the length of an oar. When he has found you in the book he runs a claw down the page and goes on running it.
 
-“You have had a good deal,” says the Bailiff. “I do not say that you stole it. It was all given to you. But it has not been used, and somebody has to keep a list of it.”
+“You have had a good deal,” says the Bailiff. “I do not say you took it. It was given to you. But it has not been used, and I have the space to think of.”
 
-He turns up the lantern on his head, so as to read it out.
+He turns up the lantern.
 * Listen to it. | 51 | if ho_met
 * Listen to it. | 05 | if !ho_met
 .covered
 
 .plate none
 .page 05
-“One hat, from an aunt,” he reads. “One set of paints. The other half of a sandwich.”
+“One hat, from an aunt,” he reads. “One set of water colors. The other half of a sandwich.”
 
-?own_egg “One egg, brown. You said that you were keeping it for later.”
+?own_egg “One egg, brown. ‘For later.’”
 
 ?stamp “One stamp, on the back of the hand. A fish.”
 
-?advice&!gave_advice “One piece of advice, about boots.”
+?advice&!gave_advice “A piece of advice, about boots.”
 
-?own_key “One key, to every house in Newbottom. Not turned.”
+?own_key “A key, to every house in Newbottom. Not turned.”
 
-?own_cabbage “One cabbage.”
+?own_cabbage “A cabbage.”
 
 ?own_bun “Half a bun. Three currants.”
 
-?own_lastrain “One afternoon of rain, tied shut.”
+?own_lastrain “An afternoon of rain, tied shut.”
 
-?named_ott “One name. Lent, to a Mr Ott.”
+?named_ott “A name. ‘Lent, to a Mr Ott.’”
 
-He licks a claw and turns over the page, and there is one more line. “One scarf,” says the Bailiff, and looks at you. “You said that it was too hot.”
+He licks the claw and turns over, and there is another page. “A scarf,” says the Bailiff, with a certain weight. “‘Too hot.’”
 
 It is perfectly true. You were eight.
 .turn 06
 
 .face shelf The Bailiff
 .page 06
-?!ac_hedra “One thing from each of you will settle it,” says the Bailiff. “There are four of you who owe. I do not like to take four things from people who are about to go down there. But I did not build the stairs.”
+?!ac_hedra “One each will settle it,” says the Bailiff. “There are four accounts open. I do not like to take four, all at once, off people who are about to go down a stair. But I did not make the stair.”
 
-?!ac_hedra&with_tull He looks at Captain Tull over the top of the book. “I have you down as ‘afloat,’ Captain,” says the Bailiff. “I would sooner not go into that one.”
+?!ac_hedra&with_tull He looks at Captain Tull over the book. “You I have down as ‘afloat,’” says the Bailiff. “I should sooner not go into that one.”
 
-?!ac_hedra&with_ruan “They took yours already,” he says to Ruan, more gently.
+?!ac_hedra&with_ruan “Yours was taken already,” he says to Ruan, more gently.
 
-?!ac_hedra&with_intent He tells Good Intent that he does not do furniture.
+?!ac_hedra&with_intent To Good Intent he says he does not do fittings.
 
-?ac_hedra&!ac_jory “That leaves three,” says the Bailiff, and he gives the ink a moment to dry.
+?ac_hedra&!ac_jory “That leaves three,” says the Bailiff, and gives the page a moment to dry.
 
-?ac_jory&!ac_merrin “Two,” says the Bailiff, and he finds the place.
+?ac_jory&!ac_merrin “Two,” says the Bailiff, and finds the place.
 
-?ac_merrin “And one more,” says the Bailiff of the Shelf. The whole queue is looking at you.
+?ac_merrin “And one,” says the Bailiff of the Shelf. The whole of the queue is looking at you.
 * “We’re not going to give you anything.” | 08
 * “Hedra. You first.” | 11 | if !ac_hedra
 * “What has Jory got to give you?” | 12 | if ac_hedra&!ac_jory
@@ -94,28 +94,28 @@ It is perfectly true. You were eight.
 
 .face shelf The Bailiff
 .page 08
-“Everybody says that,” says the Bailiff of the Shelf. He begins to stand up. He has a great many legs, and it takes some time.
+“Everybody says that,” says the Bailiff of the Shelf. He begins to get to his feet, and there are a great many of them.
 
-“Then I shall have to come around to your side,” he says.
+“Then I shall have to come around,” he says.
 
-All together the queue moves back, by about the length of a street.
+The queue has moved back, all together, by about the length of a street.
 .lesson Nothing hurts him. He writes down the harm that you do, and when it comes to 12 he charges it to whichever of you has the most life. Anybody who is still standing after that has paid.
 * “Wait. We’ll pay.” | 06
 * Stand your ground. | fight:desk
 
 .plate none
 .page 11
-“Cobb, H.,” reads the Bailiff. “One nightgown. With a collar. You said that you were keeping it for a special day.”
+“Cobb, H.,” reads the Bailiff. “One nightgown. With a collar. ‘For best.’”
 
-Hedra was married for nine days. On the tenth her husband went to sea.
+Hedra was married for nine days. He went out on the tenth.
 
-“I was keeping it for when he came home,” says Hedra Cobb.
+“I was keeping it until he was home,” says Hedra Cobb.
 
-She takes hold of the edge of the desk, as if it had been going to move.
+She looks at the edge of the desk and takes hold of it, as though it had been going to move.
 
-“It’s in the chest at the end of my bed,” she says. “It’s in tissue paper. You can have it.” She lets go of the desk. “Mind the collar,” says Hedra. “I did it all by hand.”
+“It’s in the chest,” she says. “It’s in tissue paper. You can have it.” She lets go. “Mind the collar,” says Hedra. “It’s all by hand.”
 
-The Bailiff writes it down, in a much smaller writing than he has used for anybody else.
+The Bailiff writes it down in a much smaller writing than he has used for anybody else.
 .set ac_hedra 1 re_hedra +1
 .turn 06
 
@@ -124,34 +124,34 @@ The Bailiff writes it down, in a much smaller writing than he has used for anybo
 
 “I never had a watch,” says Jory.
 
-“You were dead,” says the Bailiff. “They presented it to your widow. There was a band. Nobody has ever wound it.” He looks at the page with great disapproval.
+“You were out,” says the Bailiff. “It was presented to your widow. There was a band. It has never been wound.” He looks at the entry with great disapproval.
 
-Jory is delighted. “They had a band,” he tells all of you. “For me.” Then he thinks about the watch. “I’d only be late with it,” says Jory. “I was always late without. You’d better put it down to Bram. He’s been on time all his life, and nobody’s ever noticed.”
+Jory is delighted. “They had a band,” he tells all of you. “For me.” He thinks about the watch. “I’d only be late by it,” says Jory. “I was late without. You’d better put it down to Bram. He’s always on time. He’s never had anybody notice.”
 .set ac_jory 1 re_jory +1
 .turn 06
 
 .page 13
 “Lisk, M.,” reads the Bailiff. “One bicycle.”
 
-Her father gave it to her for her sixteenth birthday, the day before the sea went out. She lived on top of a rock.
+It came for her sixteenth birthday, the day before the sea went out. She lived on a rock.
 
-“There was nowhere to ride it,” says Merrin. The back of her neck has gone pink. “I’ve oiled it every month. It’s got a bell.”
+“There was nowhere to ride it,” says Merrin. The back of her neck has gone pink. “I’ve oiled it, every month. It’s got a bell.”
 
-“Have you used it?” says the Bailiff.
+“Used?” says the Bailiff.
 
-“I rang the bell,” says Merrin. “Sometimes. If there was fog.”
+“I rang it,” says Merrin. “Sometimes. If it was foggy.”
 
-He holds the pen over the page. He would like to write that down as having used it. He is honest, and he cannot.
+He holds the pen over the page for some time.
 
 “One bicycle,” writes the Bailiff. “Oiled.”
 
-?lisk_met&lisk_alone On the way back to her place she stops next to you. “You went and looked at the cabbages,” says Merrin, as if that had come into her head for no reason. “I never said thank you.”
+?lisk_met&lisk_alone On the way back to her place she stops next to you. “You went and looked at the cabbages,” says Merrin. “I never said thank you.”
 .set ac_merrin 1 re_merrin +1
 .turn 06
 
 .face shelf The Bailiff
 .page 14
-“And now you,” says the Bailiff, and he waits, with his pen up. “One thing that was given to you, and that you never used. I would choose something that you will miss. It is only manners.”
+“And yourself,” says the Bailiff. He waits, with the pen up. “I am not particular,” he says. “It has only got to be something you will notice.”
 * “A hat. It’s on a peg, at home.” | 15 | if !no_hat&seen_pegs
 * “The egg.” | 16 | if own_egg | set own_egg 0
 * “What she told me about my boots.” | 17 | if advice&!gave_advice | set gave_advice 1
@@ -162,95 +162,95 @@ He holds the pen over the page. He would like to write that down as having used 
 
 .plate none
 .page 15
-“Is that the one with the flaps?” says the Bailiff. He has turned back nearly to the beginning of the book. “From your mother. ‘The winter of the earache.’ You said that you were saving it.”
+“Is that the one with the flaps?” says the Bailiff. He has turned back to somewhere near the beginning. “‘The winter of the earache.’ ‘Saving it.’”
 
-You tell him you were.
+You say you were.
 
-He writes it down. When you get home that hat will not be on the peg, and she will not say anything about it, and neither will you. It is odd how plainly you can see it now, every stitch. You never looked at it as hard as this when you had it.
+He writes it down. When you get home that hat will not be on the peg, and she will not mention it, and neither will you. It is odd how plainly you can see it now, and the stitches in it.
 .set no_hat 1 ac_you 1
 .turn 20
 
 .page 16
-It is still in your hat. You have had it there since the first morning, and you have walked across half of the floor of the sea with it on your head.
+It is still in your hat. You have had it there since the first morning, and you have walked across half of the sea floor with it on your head.
 
-The Bailiff takes it from you between two claws and holds it up in front of the lantern. The light comes through the shell, and all of you can see it. There is something in there, curled up, with its eyes shut.
+The Bailiff takes it from you between two claws and holds it up in front of the lantern. All of you can see it, with the light coming through, and there is something in there, curled up, with its eyes shut.
 
-“That is not nothing,” says the Bailiff of the Shelf. He puts it down very carefully in his drawer, in the warm, next to the ink.
+“That is not nothing,” says the Bailiff of the Shelf. He puts it down very carefully in the drawer, in the warm, next to the ink.
 .set ac_you 1 egg_kept 1
 .turn 20
 
 .page 17
-“‘Take them off at night,’” the Bailiff reads back to you. “‘You just sleep better.’” He considers it. “I have had this once before,” he says. “From a colleague. He spoke very highly of it.”
+“‘Take them off at night,’” the Bailiff reads back. “‘Not for any reason.’” He considers it. “I have had this once before,” he says. “From a colleague. He spoke very highly of it.”
 
-He blots it, and shuts it up in the book. You try to think what it was that you just gave him. It was something of your mother’s. You carried it all this way, and you never once tried it.
+He blots it and shuts it in. You try to think what it was that you just said. It was something of your mother’s, and you had it all this way, and you never once tried it.
 
 Your feet hurt.
 .set ac_you 1
 .turn 20
 
 .page 18
-He weighs it in his claw. It is about as heavy as a head.
+It weighs about as much as a head.
 
-“Nobody has ever given me one of these,” says the Bailiff of the Shelf. He turns it around. “What does one do with it?”
+“I have not had one of these,” says the Bailiff of the Shelf. He turns it around. “What does one do?”
 
-You tell him that mostly you boil it.
+You tell him you boil it, mostly.
 
-“And they grew that,” he says. “Down here. In this.” He does not put it in the drawer with everything else. He puts it on the corner of the desk, where he can see it.
+“And they grew that,” he says. “Down here.” He does not put it in the drawer. He puts it on the corner of the desk, on the side where he can see it.
 .set ac_you 1
 .turn 20
 
 .page 19
-He looks for that one, and he has to go back twice.
+He looks for that, and has to go back twice.
 
-When you were six or so you used to lay one place too many at the table, in case there was going to be a baby. Your mother never said there would be, and she never said there would not. She only used to look at the extra spoon.
+You used to lay a place for one, when you were six or so. Your mother never said there would be, and she never said there would not. She only used to look at the extra spoon.
 
-“It is here,” says the Bailiff, at last. He turns the book toward him, so that you will not be able to read it, and he looks at you over the top.
+“It is here,” says the Bailiff, at last. He turns the page toward him, so that you will not see, and looks at you over the lantern.
 
-“I do not think that I can take that,” he says. “I do not think that it is finished. I will put you down as paid.”
+“I do not think I can take that,” he says. “I do not think it is finished. I will put you down as paid.”
 .set ac_you 1 spare_spoon 1
 .turn 20
 
 .page 20
-He shuts the book, and puts his lantern straight. Then he comes around the desk, and he gets smaller all the way. By the time he is on your side of it he is only as tall as four men, and he looks very tired.
+He shuts the book and puts the lantern straight. Then he comes around the desk, and all the way around it he is getting smaller. By the time he is on your side he is only the height of four men, and very tired.
 
-“It is very seldom that anybody gets to the end,” says the Bailiff of the Shelf. He rubs his eyes, on the ends of their stalks. “I have not had a day off since the sea went.”
+“That is the first time I have done it sitting down,” says the Bailiff of the Shelf. He rubs his eyes, on the ends of their stalks. “I have not had a day off since the first year.”
 
-The woman who has nothing is at the front of the queue. She steps aside, to let somebody else go first.
+The woman with nothing is at the front of the queue. She steps aside, to let somebody by.
 .set settled 4 talked_desk 1
 .turn 21
 
 .page 26
-He does not fall down. He sits down. He is only as tall as four men now, and there is a crack in his lantern.
+He does not fall down. He sits down. He is only as high as four men, now, and there is a crack in one of the panes of the lantern.
 
-“Paid,” says the Bailiff of the Shelf. He writes it four times, once for each of you, and blots it, quite out of breath. “That is how we used to do it in the old days,” he says. “I had forgotten what it did to my knees.”
+“Settled,” says the Bailiff of the Shelf. He writes it four times, once for each of you, and blots it, quite out of breath. “That is how it used to be done,” he says. “I had forgotten what it did to my knees.”
 
 He has fourteen of them.
 .set settled 4 fought_desk 1
 .turn 21
 
 .page 27
-You wake up at the back of the queue. There is a ticket stuck in your hat.
+You wake up at the back of the queue. There is a ticket in your hat, and somebody has put your boots on the right feet.
 
-He has taken what you owed. He has written it all out for you on the back of the ticket, in beautiful handwriting, and at the bottom it says PAID, FOUR TIMES. You go through your pockets. You cannot find anything missing.
+He has taken what was owing. It is all written out for you, on the back of the ticket, in a very fair hand, and at the bottom it says PAID, FOUR TIMES. You go through your pockets, and nothing seems to be gone.
 
-“You’ll remember what it was,” says the woman who has nothing. “It’s mostly when you’re doing something else.”
+“It’ll come to you,” says the woman who has nothing. “It’s mostly when you’re doing something else.”
 .set settled 0 lost_desk 1 life -4
 .item Paid in full | It has cost each of you four life, and something that you have not noticed yet.
 .turn 21
 
 .face shelf The Bailiff
 .page 21
-“There is one more thing,” says the Bailiff.
+“There is one thing,” says the Bailiff.
 
-He has turned to the back of the book, to a page that he keeps marked with a piece of string.
+He has turned to the back of the book, to a clean page, with one line on it.
 
 ?gave_button “I have one that I could not close,” he says. “And then my colleague wrote to me.” In the last column, in small, square, careful writing, it says “One button.” He runs his claw under it. “I do not see how it can be right,” says the Bailiff. “A button did not sit up. A button did not have a lamp.”
 
-?button_fits&!gave_button You have seen a page like it, at the Hollow. There was an empty space on that one, and your button fitted it.
+?button_fits&!gave_button You have seen a page like it, at the Hollow.
 
-“I have one that I cannot close,” he says. “It is eleven years old. I have the date. I have the boat. Somebody was sent, and nobody ever arrived.” He looks at you for a good while before he says the rest of it.
+“I have one outstanding,” he says. “It is eleven years. I have got the date. I have got the boat, and what was in it. I cannot close the year.” He looks at you, over the top of the lantern, and it is a good while before he says the rest.
 
-“It was not you,” says the Bailiff of the Shelf, “was it?”
+“It is not you, is it?” says the Bailiff of the Shelf.
 * “No.” | 22
 * “What’s the name?” | 23
 * “I was left on the landing when I was a baby. In a fish basket.” | 24
@@ -259,49 +259,49 @@ He has turned to the back of the book, to a page that he keeps marked with a pie
 .page 22
 “No,” says the Bailiff. He had not really thought so.
 
-He does not shut the book straight away. “It would have been a weight off my mind,” he says. “You have one line like that, and you think, well, one day they will walk in. You keep the pen wet.”
+He does not shut the book straight away. “It would have been a weight off,” he says. “You come across a line like that, and you think, well, somebody will come. You keep the pen wet.”
 
-It was not you. You were on the quay that night, with everybody else, watching the boat go. You cannot think why it should have felt, for a moment, as if you were telling him a lie.
+It is true. You were on the quay, with everybody else. All the same, you find you have said it to his pen, and not to him.
 .turn 25
 
 .page 23
-He turns the book around, and you read the line.
+He turns the book around, and you read it upside down.
 
-“Hythe,” it says. There is a date, and a boat. In the last column all the other lines have a check mark. On this one somebody has written a word, in very large, wet letters, and it has run.
+“Hythe,” it says. There is a date, and a boat. In the last column, where all the others have a check mark, somebody else has written something, large, and wet, and it has run.
 
-“That is the sea’s own handwriting,” says the Bailiff. “It says ‘Received.’ I was there. I was standing next to it with my pen. I saw the boat, and I saw the coat, and I tell you that I did not receive anybody.” He is really upset about it. “The sea has never written down a thing that was not true. So what did it receive?”
+“That is the finder’s own hand,” says the Bailiff. He means the sea. “It says ‘Received.’ I was there. I was standing next to it with the pen. I did not receive it.” He is really upset about it. “And I have never known it to write down a thing that was not so.”
 
-He shuts the book, and he keeps his claw in the page.
+He shuts the book and keeps his claw in the place.
 .set saw_received 1 note_received 1
 .turn 25
 
 .page 24
 “On the what?” says the Bailiff.
 
-“The landing,” you say. “At Tolcarrow. It’s only where the boats come in.” At home they call it the hythe, and you very nearly say so.
+“The landing,” you say. “At Tolcarrow. It’s only where the boats come in.” There is another word for it, at home, and you nearly say that one.
 
-“Landing,” writes the Bailiff, on his cuff. He looks at the cuff, and he looks at the line in the book. He looks from one of them to the other, several times, like a man who is holding two halves of a broken plate.
+“Landing,” writes the Bailiff, on his cuff. He looks at the cuff, and at the page, and from the one to the other, several times, like a man with two halves of a plate.
 
-Then he rubs his eyes. “No,” he says. “It has been a long year.” He is too tired to see it, and there are all those people behind you.
+Then he rubs his eyes. “No,” he says. “It has been a long year.”
 .set told_landing 1
 .turn 25
 
 .page 25
 There is a chain across the top of the stairs. He unhooks it himself.
 
-“It is four thousand steps,” says the Bailiff. “I would not start on it before the morning.” He stands there holding the end of the chain. He does not seem to want to put it down. “If you should ever find out who it was,” he says, “I would be glad to know. It need not be official.”
+“It is four thousand steps,” says the Bailiff. “I would not start on it today.” He holds the end of the chain, and does not seem to want to put it down. “If you should find out who it was,” he says, “I would be glad to know. It need not be official.”
 
-“Is it my turn?” says somebody.
+“Is it open?” says a voice.
 
-It is the woman who has nothing. She looks at the stairs. Then she goes down them, all by herself, quite fast, before she can tell anybody else to go first.
+It is the woman with nothing. She looks at the stairs, and then she goes down them, by herself, quite fast, before anybody can say “next.”
 .set ed_done 1 know_stair 1
 .turn 30
 
 .page 30
 .set till 20
-You camp for the night next to the desk. Tomorrow you will go down. The Bailiff has shut his drawer, and turned his lantern low, and he is asleep with his chin on the book. He has taken his boots off. They stand in a row, all the way along the front of the desk.
+You make your camp by the desk. The Bailiff has shut the drawer, and turned the lantern down, and is asleep with his chin on the book. He has taken his boots off, and they go right along the front of the desk, in a row.
 
-Nobody is talking very much. It is Merrin who begins it.
+Nobody is talking much. It is Merrin who begins it.
 
 “When it’s all over,” she says, “what’s everybody going to have for breakfast?”
 .turn 31
@@ -309,50 +309,50 @@ Nobody is talking very much. It is Merrin who begins it.
 .page 31
 “Kippers,” says Hedra, at once.
 
-“Toast,” says Jory. “I couldn’t taste it. But I’d like to hear it.”
+“Toast,” says Jory. “I wouldn’t taste it. I’d like to hear it, though.”
 
 ?with_tull “An egg,” says Captain Tull, “on a level table.”
 
-?with_tull&asked_night “And then,” says the captain, a good deal later, “I believe that somebody asked me what I did that night. I have not forgotten. I am working up to it.”
+?with_tull&asked_night “And then,” says the captain, a good deal later, “I believe somebody asked me what I did that night. I am working up to it.”
 
 ?with_ruan “Not soup,” says Ruan.
 
-?with_intent “I should like to see it being made,” says Good Intent. “The part that is behind.”
+?with_intent “I should like to see how it is made,” says Good Intent. “The behind part.”
 
 “I’m going to have mine at two o’clock in the afternoon,” says Merrin, “in bed.”
 
-They all look at you. You say you will have whatever there is, and Hedra throws a sock at you. So you think about it properly. It is toast, cut into fingers, to dip in an egg. You do not tell them that. You say kippers.
+They all look at you. You say you will have whatever there is, and Hedra throws a sock at you. So you think about it, and it is toast, cut into fingers. You do not tell them that. You say kippers.
 .turn 32
 
 .page 32
 Later on you are the only one awake, or you think you are.
 
-“She does that when she can’t stop you from going,” says Hedra, out of the dark. “Your mother. She cuts your toast into fingers.”
+“She does that when she can’t stop you,” says Hedra, out of the dark. “Your mother. She cuts it into fingers.”
 
-You had not said anything about toast. You are nearly sure of it.
+You had not said anything about it aloud. You are nearly sure.
 
-It is very quiet out there, beyond the desk. Cold air is coming up the stairs. It comes slowly, and then it stops, and then it comes slowly again, like breath.
+It is very quiet, out past the desk. There is a cold air coming up the stairs, all the time, slowly, and then not, and then slowly.
 
-It smells of something. You were ten the last time that you smelled it, and you were standing on the quay in the dark.
+It smells of something. You were ten, the last time you smelled it, and you were on the quay, in the dark.
 .set sleep 1
 .turn 40 Go to sleep
 
 .plate ed2
 .page 40
-You wake up, and it is not light yet. Somebody is on the stairs.
+It is not light yet. There is somebody on the stairs.
 
-They are sitting on the fourth step down, with their back to you, in a good blue coat that is buttoned up wrong. When they hear your boots they move along, to make room.
+They are sitting on the fourth step down, with their back to you, in a good blue coat, buttoned up wrong. When they hear your boots they move along, to make room.
 .turn 41
 
 .face strangerc The stranger
 .page 41
-The stranger has eyebrows now. They must have painted them on in the dark, because one is higher than the other. They look as if they were just about to ask you something.
+They have got eyebrows, painted on in the dark, one higher than the other, so that they look as if they were just about to ask you something.
 
-“It seems to go down a long way,” says the stranger. “I thought that you might like some company, as far as the bottom.”
+“It seems to go down a long way,” says the stranger. “I thought you might like some company, as far as the bottom.”
 
-Out beyond the edge it has begun to get gray.
+Out past the edge it has begun to get gray.
 
-“I did think of going by myself,” they say. “It is just that something down there keeps on calling, and nobody answers it. I thought that one of us ought to go down and say.”
+“I did think of going by myself,” they say. “It is just that something down there keeps on calling, and nobody answers. I thought one of us ought to go and say.”
 * Give them your mother’s other scarf. | 42 | if own_scarf2 | set own_scarf2 0 gave_scarf 1
 * Sit down next to them. | 43 | if sq_found
 * Sit down next to them. | 45 | if !sq_found
@@ -360,15 +360,15 @@ Out beyond the edge it has begun to get gray.
 
 .plate none
 .page 42
-They hold it by the two ends, and look on both sides of it for the name. Yours has a name in it.
+They hold it by the two ends and look on both sides of it for the name, because yours has got one.
 
 “Whose is it?” says the stranger.
 
-“I think it’s for you,” you tell them. “Somebody thought that you might be cold.”
+“I think it’s for you,” you say. “Somebody thought you might be cold.”
 
-They do not say anything at all to that. You have to show them how to put it on. They reach up, to feel where it goes around the back of their neck, and they leave the hand there.
+They do not say anything at all to that. They have to be shown how it goes on. They put up a hand, to feel where it goes around the back, and leave the hand there.
 
-“But I never told anybody that I was cold,” says the stranger. “I did not know it myself. How did she know?”
+“But I never told anybody that I was cold,” says the stranger. “How did she know?”
 
 You had not said it was a she.
 * Sit down next to them. | 43 | if sq_found
@@ -377,50 +377,50 @@ You had not said it was a she.
 
 .face strangerc The stranger
 .page 45
-“I was in a village where everybody was out with lanterns,” says the stranger. “They were shouting for a little boy. He was in the coal shed. When they found him he cried, and his mother smacked him, and then she would not put him down.”
+“They were all out with lanterns, in one place,” says the stranger. “They were shouting for a little boy. He was in the coal shed. When they found him he cried, and his mother smacked him, and then she would not put him down.”
 
-They have been wondering about it ever since, and they could not find anybody to ask.
+They have been wondering about it ever since, and could not find anybody to ask.
 
-“What do you do,” says the stranger, “if somebody finds you?”
+“What do you do,” says the stranger, “if you are found?”
 
-They wait for you to tell them.
+The stranger will believe you.
 * “You say thank you.” | 46 | set sq_found 1
 * “You run.” | 47 | set sq_found 2
 * “You ask who was looking.” | 48 | set sq_found 3
 
 .page 46
-“Thank you,” says the stranger. “It was good of you to come.” They say it again, more quietly, to get it right. They try it with a small bow, sitting down.
+“Thank you,” says the stranger. “It was good of you to come.” They say it over again, more quietly, to get it right. They try it with a small bow, sitting down.
 
-Then they say it once more, down the stairs, to whatever is at the bottom.
+Then they say it once more, in the direction of the stairs. It goes down a long way.
 .turn 43
 
 .page 47
-“Oh,” says the stranger. “Is it not nice, then, being found?” They look down the stairs, and they pull up their feet, from the fifth step to the fourth.
+“Oh,” says the stranger. “Is it not nice, then?” They look down the stairs, and draw their feet up, from the fifth step to the fourth.
 
-“How do you know which it is going to be?” they say. You do not know. They nod, as if that was what they had been afraid of. But they do not get up and go. They said they would come as far as the bottom.
+“How do you know before?” they say. You do not know. They nod, as if that was what they had been afraid of. They do not get up, though. They said they would come as far as the bottom.
 .turn 43
 
 .page 48
-“Who was looking,” says the stranger, slowly. They had only ever thought about the one who was in the shed.
+“Who was looking,” says the stranger. They had only ever thought about the one in the shed.
 
-“But the others had been out all night,” they say. “Some of them had not stopped to put on their coats. They must have been so worried.” They look down the stairs. “It would be rude,” says the stranger, “to go on being lost, just because one was comfortable.”
+“But they had been out all night,” they say. “Some of them had not got their coats on. They must have been so worried.” They look down the stairs. “It would be rude,” says the stranger, “to go on being lost, only because one was comfortable.”
 .turn 43
 
 .plate none
 .page 43
-Behind you are the people who came with you. Hedra is kicking the fire apart. Merrin is looking back, the way that you came, with her thumb up against the sky.
+Behind you there is everybody that you know. Hedra is kicking the fire apart. Merrin is looking back, the way you came, and holding up her thumb.
 
 ?fetched Jory is trying to fold a blanket with nobody on the other end of it.
 
-?!fetched Jory has seen who is sitting next to you, in a blue coat. He opens his mouth to give them the message, and nothing comes out but water. It will not go to somebody who does not know their own name. He wipes his chin, and shakes his head at you, and goes on folding his blanket.
+?!fetched Jory has seen who is sitting next to you. He opens his mouth, and nothing comes out but water. He wipes his chin, and shakes his head at you, and goes on folding his blanket.
 
-In front of you there are four thousand steps.
+In front of you there is a stair.
 
-And there is a sound. You had thought it would be a roar, and it is not. It is very low, and a long way off, and it comes and goes, quite regularly. Only, now and then, it stops, like somebody who has called out, and is listening for an answer.
+And there is a sound. You had thought it would be a roar, and it is not. It is very low, and a long way off, and quite regular, except that now and then it stops, like somebody who has called out, and is listening.
 
 ?said_ask “Somebody ought to go and ask her,” you told the captain. It had seemed quite a simple thing to say.
 
-?waved_line You waved to it once, from the top of a rib. It did not wave back. You think that perhaps this is it waving back.
+?waved_line You waved to it once, from the top of a rib. It did not wave back.
 
 It is the first time in eleven years that you have heard the sea.
 .turn 54
@@ -486,7 +486,7 @@ He stops at a line near the top, and holds it up to the lantern.
 
 ?chased_ho&!stole_ho “‘Spirited theft,’” reads the Bailiff. “I do not have a column for that.”
 
-?!friend_ho&!killed_ho&!stole_ho&!desk_ho&!gone_ho&!chased_ho “‘Dealt with,’” he reads. “‘Correct.’” He nods to you, quite graciously. It is not a thing that he gets to read very often.
+?!friend_ho&!killed_ho&!stole_ho&!desk_ho&!gone_ho&!chased_ho “‘Dealt with,’” he reads. “‘Correct.’” He nods to you, quite graciously. It is not a thing he gets to read very often.
 * Go on. | 55 | if friend_ho
 * Go on. | 05 | if !friend_ho
 .covered
@@ -520,7 +520,7 @@ You untie the sock, and put the jar down on the desk in front of him. He does no
 
 But you carried it. You have been thirsty, and you all knew that it was there, and nobody said so. He has that written down as well. He has the dates.
 
-He opens the jar by one turn, and puts his face down close to it, and shuts all of his eyes. The queue has gone quiet, right back to the bend in the road. You do not know what he can smell. He was a very small crab, once. There must have been a rock pool, and a gray afternoon.
+He opens the jar by one turn, and puts his face down close to it, and shuts all of his eyes. The queue has gone quiet, right back to the bend in the road. You do not know what he can smell. He was a very small crab, once.
 
 He shuts it up again. “Paid,” says the Bailiff of the Shelf. It takes him two tries to say it.
 .set ac_you 1 rain_shelf 1 re_hedra +1
@@ -528,7 +528,7 @@ He shuts it up again. “Paid,” says the Bailiff of the Shelf. It takes him tw
 
 .plate ed2
 .page 54
-The stranger sits and listens to it with you, with their hands around their knees. They have been thinking about some things that you told them. They tell you so.
+The stranger sits and listens to it with you, with their hands around their knees. They have been thinking about what you told them.
 
 ?sq_kin>0&sq_kin<2 “You said that we were the same age,” says the stranger. “So if one of us is frightened, I expect that it is both.”
 

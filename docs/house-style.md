@@ -24,7 +24,7 @@ Second person, present tense, dry, and kind underneath. The reader should want t
 
 10. No dashes, no exclamation marks.
 
-11. **Dry, but never unclear.** When a line could be read two ways, or rests on how it is said, show the reader what is meant by it: what the hands do, what somebody looks at, what they put down, or what they stop doing. Faces are masks, so the clue is never in a face. The clue goes beside the line and does not explain the joke.
+11. **Dry, but never unclear.** When a line could be read two ways, or rests on how it is said, show the reader what is meant by it: what the hands do, what somebody looks at, what they put down, or what they stop doing. Faces are masks, so the clue is never in a face. The clue goes beside the line and does not explain the joke. One clue is enough.
 
     Unclear: “Fourteen years,” says the one with the sandwich. “I have a knee from this.”
 
@@ -46,14 +46,29 @@ Second person, present tense, dry, and kind underneath. The reader should want t
 
 19. **Let a sentence run.** Josh asked on 27 December 2026 whether the writing felt short and stunted, and it did. What belongs together goes into one sentence, a description is given its length, and the short line is kept for the end, where it lands. Four short ones in a row are only right when somebody is counting, or frightened. The other fault is as bad: a sentence strung along on “and”. Use “which”, “while”, “until”, “where”, “so that” and “because”, and let some sentences begin with something other than he, she, it or you.
 
-20. **Say what happened, and then be clever.** Josh said on 28 December 2026 that he still did not feel the writing was clear, and sent a page to show it: the water had run out, and the page only said that the jar gave out, that some cuffs were salt, and that there was less of each of you. Every page now answers five questions in plain words, before or beside anything clever:
-    * Where are we, and who is here?
-    * What literally happens? Somebody who was not reading closely could say it back in one sentence.
-    * Why does it matter, and what do these people want?
-    * What has it cost, or changed? If a number moves, an `.item` box says so.
-    * What is it like to be there?
+20. **Say what happened once, and leave what it means to the reader.** This rule has been wrong both ways. On 28 December 2026 Josh said that the writing was not clear, and sent a page to show it: the water had run out, and the page only said that the jar gave out, that some cuffs were salt, and that there was less of each of you. The whole book was made plainer. The day after he said that it now read on the nose, and asked for the middle. This is the middle.
 
-    A picture in words may stand beside the plain thing and never in place of it. Nothing may rest on something said more than a page or two ago without a word to remind the reader: “Jory drowned forty years ago, and seawater still runs out of his sleeves.” A joke whose point the reader has to work out gets the half line that makes it land. When people keep something back, the page shows that they are keeping it back.
+    What a page says in plain words, once:
+    * Where we are, and who is here.
+    * What somebody does, so that a reader who was not paying close attention could say it back in one sentence.
+    * What a thing is, the first time.
+    * What it has cost. If a number moves, an `.item` box says so.
+
+    What a page never says, because the reader is already there:
+    * What a gesture means. “He does up his top button, though it was done up” is the whole line. “He was afraid” is not added to it.
+    * What a joke rests on. If it needs its reason to land, tell the joke differently.
+    * What somebody feels, wants or is hiding, when a hand, a cup or a silence shows it.
+    * What has been said a page ago, or in this place already. One word is enough of a reminder: “the sandwich”, “his bad knee”.
+    * Why it matters, a second time.
+    * Which of two things is true, when the book means to leave it open.
+
+    The words that give it away are “because”, “that is why”, “you can tell”, “you can see that”, “as if to”, “it means”, “he wants”, “she does not want to say”, and a short sentence at the end of a paragraph that sums it up. Read the paragraph without it. If nothing is lost, it goes.
+
+    On the nose: Rudge puts down the sandwich, because he is too ashamed to eat it. He turns over the paper. He had hoped that nobody would ever read it.
+
+    Opaque: Rudge looks at the sandwich.
+
+    The middle: Rudge puts down the sandwich, and turns the paper over, so that the writing is underneath.
 
 21. **Sounds and the names of ships are in italics**: `_tk,_`, `_slap,_`, `the _Resolve_`. A sound that is written out is also named: the reader took the _tk_ of a drip for a misprint.
 
@@ -61,7 +76,7 @@ Second person, present tense, dry, and kind underneath. The reader should want t
 
     Loosened: Then the ground drops away and there they are, row below row, lifting together as the wind goes along them and settling again behind it.
 
-22. **A choice is a thing to do, and it changes something.** Three answers that come to the same page with the same words are one answer. Before a scene is written, write down its problem, and at least three ways to deal with it that end differently. Then write where each of them comes back later, by name: in what somebody does, says or will not say. At least one way belongs to a trade, a people or a thing in the bag. An answer says what will be done, so that nobody is surprised by their own choice. When a paragraph is there because of an earlier one, `.since` puts a small line over it.
+22. **A choice is a thing to do, and it changes something.** Three answers that come to the same page with the same words are one answer. Before a scene is written, write down its problem, and at least three ways to deal with it that end differently. Then write where each of them comes back later, by name: in what somebody does, says or will not say. At least one way belongs to a trade, a people or a thing in the bag. An answer says what will be done, so that nobody is surprised by their own choice. When a paragraph is there because of an earlier choice, the paragraph shows it: somebody says “You said”, or is still wearing the thing. Only where that cannot be done does `.since` put a small line over it, like a note in a margin and never beginning with “Because”.
 
 A secret may stay a secret. The reader should always be able to tell that something has been left out, and how the people in the room feel about it.
 

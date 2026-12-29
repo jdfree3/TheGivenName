@@ -3,7 +3,7 @@
 .plate ct
 
 .page 01 E
-Every two weeks a cart comes across the salt from Newbottom with water for Tolcarrow. This time it has got as far as here. It is lying on its side in a dip in the ground, with one wheel in the air, and a mule is standing beside it, on the end of its own rope. The mule has been standing on that rope for some time, and has not worked it out.
+Every two weeks a cart comes across the salt from Newbottom with water for Tolcarrow. This time it has got as far as here. It is lying on its side in a dip in the ground, with one wheel in the air, and a mule is standing beside it, on the end of its own rope.
 
 There were four barrels on the cart. Two of them have burst. The third is whole. The fourth has a crack in it, and it is letting go of a drop, and then another drop.
 .turn 02 Go nearer
@@ -22,7 +22,7 @@ Two very large gulls are sitting on the wheel in the air, side by side. They hav
 .turn 03
 
 .page 03
-There were forty jars, for Tolcarrow, and Tolcarrow has nine hundred people in it. Twenty of them are in the barrel that is whole, and ten or so in the one with the crack. And that is what makes the cart so heavy.
+There were forty jars, for Tolcarrow, and Tolcarrow has nine hundred people in it. Twenty of them are in the barrel that is whole, and ten or so in the one with the crack. That is what makes the cart so heavy.
 
 “It’ll lift, if you get those two off it first,” says Bess. “But the whole one’s jammed. You’d have to knock the end in, and let it go.” She thinks about that. “I’d sooner you tried it the other way. It’s not my water.”
 * Get your backs under it, and lift. | 04 | check brawn haul 13 05 | help rope
@@ -57,7 +57,7 @@ You knock the end of the barrel in with a rock. For a moment there is a river in
 
 After that the cart is not heavy. You tip it up, and Bess Tarry comes out backward on her elbows.
 
-“You’d think I’d be used to it,” says Bess, looking at the wet place. “I’ve been pouring that stuff out for people for nine years.” She looks at her legs, one after the other, and moves both of her feet. “Well. I should have said the same, if it was you.”
+“You’d think I’d be used to it,” says Bess, looking at the wet place. “I’ve been pouring that stuff out for people for nine years.” She looks at her legs, one after the other, and moves both of her feet. “Well. I’d have done the same, if it was you.”
 .set bess_out 1 cart_water 10
 .turn 12
 
@@ -73,7 +73,7 @@ So that is where it goes, on both its wheels, with the good barrel still on it. 
 .turn 12
 
 .page 08
-{By} [put|puts] the shield flat under the side of the cart, and [get|gets] in underneath it, and [stand|stands] up. It is what a Breakwater is for. There is a weight, and there is somebody it must not come down on.
+{By} [put|puts] the shield flat under the side of the cart, and [get|gets] in underneath it, and [stand|stands] up. It is what a Breakwater is for.
 
 “Any time you like,” [you say|says {by}], not very loudly.
 
@@ -108,11 +108,11 @@ They pull her out by the arms. After that they have to work out how to get you o
 .page 11
 The good barrel comes away with a great deal of rocking. Hedra does not help you with it. She has turned her back. You fill the jar, and everything else that will hold water.
 
-“Go on, then,” says Bess Tarry, from under the cart. She does not even sound angry. She moves the tin cup a little to the left. “There’s nobody to see.”
+“Go on, then,” says Bess Tarry, from under the cart. She does not sound angry. She moves the tin cup a little to the left. “There’s nobody to see.”
 
-The two gulls look at you with great interest, first one of them and then the other. It is a professional sort of look.
+The two gulls look at you with great interest, first one of them and then the other.
 
-“We can’t,” says Jory. “We can’t just.” You have already begun to walk. You have gone about a mile before he comes after you. He does not say anything for the rest of the day, and he does not walk next to you.
+“We can’t,” says Jory. “We can’t just.” You have already begun to walk. You have gone about a mile before he comes after you, and he does not walk next to you for the rest of the day.
 .item Twenty drams of water | They were for Tolcarrow.
 .turn ON Keep walking
 
@@ -148,7 +148,7 @@ She walks up and down a few times. She walks right around the cart. Then she har
 .page 14
 It takes the four of you nearly three hours, with the cart. The mule goes in front, as if it had thought of it.
 
-Loveday Crewe is standing at the end of the quay with the book open. She does not say anything. She walks all the way around the barrels, and writes down what is in them, and then she goes and gets a chair for Bess Tarry. Then you see that she has sat down on it herself. She is only fourteen.
+Loveday Crewe is standing at the end of the quay with the book open. She does not say anything. She walks all the way around the barrels, and writes down what is in them, and then she goes and gets a chair for Bess Tarry. Then you see that she has sat down on it herself. She is fourteen.
 
 “I had put you down as lost,” says Loveday, into her sleeve. “I had put it in ink.”
 
@@ -172,16 +172,16 @@ You turn the mule around until its nose is pointing at the harbor light, and it 
 
 You stand and watch it until it is no bigger than an ant. Then it turns left.
 
-There is nothing on the left. You all shout. You can see an arm go up, very small, and wave to you. She thinks that you are saying goodbye. By the time you have run half a mile there is only a line of hoofprints, and they go on in the same direction, quite steadily, for as far as you can see.
+There is nothing on the left. You all shout. You can see an arm go up, very small, and wave to you. By the time you have run half a mile there is only a line of hoofprints, and they go on in the same direction, quite steadily, for as far as you can see.
 
 “It’ll be going home,” says Hedra, at last, with her hands on her knees. “To Newbottom. They do.” She gets her breath. “That’s four days. She’s got water.”
 .set bess_lost 1
 .turn ON Walk on
 
 .page 17
-“They’ll have it down in the book that I’m dead,” says Bess Tarry. But she lets you put her up on the mule. She has a sister at the Ribs, she says, on the gate, who would never let her hear the end of it.
+“They’ll have me down in ink as lost,” says Bess Tarry. But she lets you put her up on the mule. Her sister would never let her hear the end of it, she says.
 
-You fill the jar from the barrel. It is good water. There is a girl of fourteen in Tolcarrow who is going to have to take a line out of her column, and do all the rest of it again.
+You fill the jar from the barrel. It is good water. There is a girl of fourteen in Tolcarrow who is going to have to take a line out of her column.
 
 “It’s only a few days’ worth,” says Bess. She does not say anything for some time. “It’s nine hundred people,” she says.
 
@@ -209,7 +209,6 @@ The ground under the axle is scraped, as if by a pair of heels. On the side of t
 
 Jory counts them again, with his finger. “That’s a day and a bit,” says Jory. “She was here the whole of yesterday.”
 
-Yesterday you were somewhere else.
 * Drink what is in the cup. She would want somebody to. | 22 | set water +4
 * Pour it out on the stones. | 23 | set re_jory +2
 * Take the hat with you, for whoever knew her. | 24 | set bess_hat 1 re_hedra +1
@@ -226,7 +225,7 @@ Hedra drinks hers. She turns the cup over when she has finished, and puts it bac
 .page 23
 It goes in between the stones, and there is a dark place, and then there is not.
 
-“There,” says Jory. He does not say it to you. He is down on his knees, telling the stones where you are all from, and that the water was forty, and that somebody will tell the girl.
+“There,” says Jory. He does not say it to you. He is down on his knees, telling the stones that the water was forty, and that somebody will tell the girl.
 
 When he gets up there are two wet marks on the salt where his knees were. “I’d have liked somebody to do that,” says Jory Pask. “It wouldn’t have had to be for long.”
 .set bess_dead 1

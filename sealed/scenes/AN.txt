@@ -3,35 +3,35 @@
 .plate anchors
 
 .page 01
-When there was a sea here, ships used to shelter in this place from the storms. Those that had to leave in a hurry cut their cables and left their anchors behind. Now that the water has gone the anchors are standing in the open, hundreds of them, as far as you can see. Some are as tall as a house, and they lean, like the gravestones of very large people.
+Every ship that ever sheltered here, and had to leave in a hurry, left something behind. They stand up out of the salt as far as you can see, anchors, hundreds of them, leaning, like a churchyard for very large people.
 .turn 09
 
 .page 09
-?with_merrin Merrin has stopped at the first one. She rubs the rust off with her thumb, until she can read the name of the ship.
+?with_merrin Merrin has stopped at the first one. She rubs the rust with her thumb until there are some letters.
 
-?with_merrin “_Perseverance_,” she says. “She used to blink her lamp at me. Two long and one short.” She looks along the row. “I’ve said good night to most of these, from the top of the light. I only ever saw their lamps. I never thought about what was holding them still.”
+?with_merrin “_Perseverance_,” says Merrin. “She used to blink at me. Two long and one short.” She looks along the row. “I’ve said good night to most of these. I only ever saw the lamps. I never knew what was holding them still.”
 
-?!with_merrin Hedra has stopped at the first one. She rubs the rust off with her thumb, until she can read the name of the ship.
+?!with_merrin Hedra has stopped at the first one. She rubs the rust with her thumb until there are some letters.
 
-?!with_merrin “_Perseverance_,” she says. “I knew her cook.” She looks along the row, and you can see that she knows a good many of them. “You had a minute to do it in, with an axe,” says Hedra. “And after that you hadn’t got an anchor. You just had to go on until you got somewhere.”
+?!with_merrin “_Perseverance_,” she says. “I knew her cook.” She looks along the row, and does not say who else she knew. “You had a minute to do it in, with an axe,” says Hedra. “And after that you hadn’t got an anchor. You went on until you got somewhere.”
 .turn 02
 
 .page 02
-Every anchor has a chain, with links as big as sheep, and all the chains lie heaped up on top of each other. You have to climb over them, or crawl under. It is only a mile and a half to the other side. But it is very slow going, and when it is too dark to see your feet you are still only halfway.
+Each of them has a chain, with links the size of sheep, heaped up across all the others. It is climbing over and climbing under the whole way, and a mile and a half takes you the afternoon.
 
-There will be no more walking today. It is not a bad place to stop. One of the anchors is big enough to keep the wind off all of you.
+When the light goes you are about in the middle, and there will be no more walking today. It is not a bad place to stop. There is a good, big anchor that will keep off the wind.
 
-“There’s nobody buried here,” says Hedra. Nobody had asked her. In this light it does look a good deal like a churchyard, and a minute later she says it again.
+“Nobody’s buried here,” says Hedra. She says it a second time, as though you had asked.
 .set note_anchors 1 till 18
 .lesson You can stop for the night anywhere that has Camp at the foot of the page. Talk to people, mend them, and then sleep.
 .turn 03 Look for a flat place
 
 .page 03 kind=hub
-?!again&late You will sleep here tonight, among the anchors. The wind is making one low note in all of the big iron rings.
+?!again&late You will sleep here. The wind makes one low note in the rings.
 
-?!again&!late The wind is making one low note in all of the big iron rings, as if one of them had begun to hum and the others had joined in.
+?!again&!late The wind makes a low note in the rings, as if one of them had begun it and the others had been brought up to join in.
 
-?again The wind has dropped. The big iron rings go on humming for a while without it.
+?again The wind has dropped. The rings go on for a while without it.
 * Look for water. | 04 | if !an_water | check wits notice 10 05 | set an_water 1
 * Call the water. | 12 | by tide | if !an_called | set an_called 1
 * Make some. | 13 | by rain | if !an_called | set an_called 1
@@ -39,13 +39,13 @@ There will be no more walking today. It is not a bad place to stop. One of the a
 * Climb the biggest anchor. | 08 | if !an_climb | set an_climb 1
 
 .page 04
-It is Jory who hears it, and you who find out where it is coming from. Every one of the big iron rings has a pool of water in the bottom of it, where the damp has run down in the night.
+It is Jory who puts his head on one side, and you who see where. Every one of the big iron rings has a pool in the bottom of it, where the damp has run down in the night.
 
-In one of the pools there is a fish. It is as long as a fingernail, and it is swimming around.
+There is a fish in one of them, as long as a fingernail, going around and around.
 
-Every fish in the world died in the week that the sea went away. All of you kneel down and look at it, and for a while nobody speaks. Then Jory gets a cup under it, and lifts it up to the light with both hands.
+Nobody has seen a fish since the week they all died. Jory gets a cup under it, and lifts it up to the light with both hands.
 
-They all look at you, to see what is going to be done with it.
+They all look at you.
 .set water +14 saw_fish 1 note_fish 1
 .item Fourteen drams of water | It came out of the other iron rings, a cupful at a time.
 * Put it back, in the biggest ring. | 10 | set fish_left 1 re_hedra +1
@@ -54,7 +54,7 @@ They all look at you, to see what is going to be done with it.
 .page 10
 Jory carries it over to the biggest ring of all, and lets it go there. It goes around once, to see how far it is to the other side. It is a good deal farther than it was before.
 
-“There,” says Hedra. “Nobody’s going to look in there for a hundred years.” She does not like to see an animal in a cup. She has seen a good many of them on a rope.
+“There,” says Hedra. “Nobody’s going to look in there for a hundred years.”
 .set fish_ring 1
 .turn 03
 
@@ -63,36 +63,36 @@ There is a lid that nearly fits. Jory says that he will carry it, because his ha
 
 “It was all right where it was,” says Hedra.
 
-It goes around and around in its cup, all the way along the road, and now and then you all stop and take turns to look. It is the only fish in the world, as far as anybody knows, and it does not seem to mind. You think of the people who would like to see it. It would be quite a long list.
+It goes around and around in its cup, and now and then you all stop what you are doing and take turns to look. It is the only fish in the world, as far as anybody knows, and it does not seem to mind.
 .item A fish | As long as a fingernail. It would be a great thing to show to somebody.
 .turn 03
 
 .page 05
-You look in all the places where you would go, if you were water. At the bottom of one of the iron rings there is a cupful. A spider is living in it, and does not want to move.
+You look in all of the places where you would be, if you were water. There is a cupful at the bottom of a ring, and a spider has put in a claim.
 
-On the way back you notice that your boots are wet. The ground was dry when you stopped here. Now there is water coming up out of it, very slowly, all along the foot of the row. You put a finger in it, and taste it. It is salt.
+On your way back you see that your boots are wet. It is coming up, very slowly, between the ridges, all along the foot of the row, and when you taste it, it is salt.
 
-?p_selk You have not tasted that for eleven years. You have to stop yourself from lying down in it.
+?p_selk You have not tasted that for eleven years. You have to stop yourself lying down in it.
 
-You do not tell the others until they have eaten. Then it turns out that everybody has wet boots, and nobody liked to say so.
+You do not mention this to the others until you have eaten. Then you find that all of them have wet boots.
 .set water +4 saw_damp 1
 .item Four drams of water | It came out of the iron ring. What is in the ground is not fit to drink.
 .turn 03
 
 .page 06
-You get your back under one link, and Hedra gets hers under the next. The chain goes across the salt with a long, hard rattle, and Hedra looks around for the ship. She has heard that noise all her life, and it always meant that somebody was leaving.
+You get your back under one link, and Hedra gets hers under the next. The chain goes across the salt with a long, hard rattle, and Hedra looks around for the ship.
 
-When you have finished there is an iron wall on three sides of the camp, as high as your waist. It will still be here in a thousand years.
+When you have finished there is a wall on three sides, waist high, that will still be here in a thousand years.
 
-“You could charge for this,” says Hedra, when she has got her breath, and pats it. Nobody will have to sleep with their back to the dark tonight.
+“You could charge for this,” says Hedra, patting it. Nobody will have to sleep on the outside tonight.
 .set life +4
 .item A wall | Four life for each of you.
 .turn 03
 
 .page 07
-You get your back under one link, and you count to three, and lift.
+You get your back under one link and count to three.
 
-The link does not move at all. Something in your back does. You spend the rest of the evening bent over at the waist, like somebody who is looking for a penny. The others are very kind about it, and when they want to give you anything they hold it down where you can reach.
+The link does not know that it has been counted at. Something in your back does. You spend the rest of the evening bent over at the waist, like somebody who is looking for a penny, and people are very good about it, and hand you things low down.
 
 You do find a penny.
 .set life_you -2 pennies +1
@@ -100,15 +100,15 @@ You do find a penny.
 .turn 03
 
 .page 08
-At the top you sit with one leg on each side of the ring. There is just enough light left to see a long way.
+From the top, sitting astride the ring, you can see a long way in the last of the light.
 
-?with_merrin&lamp_kept Behind you there is a star, very low down, and it is going around. Merrin has climbed up next to you. She looks at it for so long that you begin to think something is wrong. She kept that light for eleven years, and she has never once seen it from outside. “So that’s what it looks like,” says Merrin.
+?with_merrin&lamp_kept Behind you there is a star that is too low, and it is going around. Merrin has climbed up next to you. She looks at it for so long that you think something is the matter. “So that’s what it looks like,” says Merrin.
 
-?!with_merrin Behind you there is a star, very low down, and it is going around. That will be the light at Farther Sow. Hedra said that there was somebody up there. You wonder who they are, and if they know that you can see it.
+?!with_merrin Behind you there is a star, very low down, and it is going around. That will be Farther Sow. Hedra said there was somebody up there.
 
-?with_merrin&!lamp_kept Behind you there is something small and black against the sky, like a tooth. That is Farther Sow. Merrin has climbed up next to you, and she looks at it for as long as she can still see it. She lived in there for twenty seven years. “I never knew that it was so little,” she says.
+?with_merrin&!lamp_kept Behind you is a small black tooth, against the sky, and that is Farther Sow. Merrin has climbed up next to you and looks for as long as she can still see it. “I never knew it was so little,” she says.
 
-In front of you there are some yellow lights, low down, in two curved rows. That is the town of the Ribs, which people built inside a whale. The lights brighten and fade with the wind. From here you would say that the whale was breathing.
+In front there are some yellow specks, low down, in two curved rows. Those are the Ribs, and from here you would say that they were breathing.
 .set seen_ribs 1
 .turn 03 Climb down
 
@@ -133,7 +133,7 @@ It does not rain. It hails. It hails in one place, about as big as a barn, for a
 
 Everybody goes around with a cup, picking it up before it melts. Jory has a lump on his head, and is delighted. “It’s the sky,” he says. “It’s come back on.”
 
-“It’s very nearly rain,” says Hedra. It is the kindest thing she knows how to say about weather. She gives the herring a decent burial.
+“It’s very nearly rain,” says Hedra. She gives the herring a decent burial.
 .set water +12 re_jory +1
 .item Twelve drams of water | They fell on you.
 .turn 03

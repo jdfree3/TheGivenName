@@ -171,7 +171,7 @@ def since():
 
 
 def hang(scenes):
-    """a paragraph that is only there because of an earlier choice says so. B.page says each of them once"""
+    """a paragraph that is there because of an earlier choice gets a small line, when the paragraph does not show it by itself. B.page says each once"""
     table = since()
     for s in scenes.values():
         for p in s['pages'].values():
@@ -181,7 +181,7 @@ def hang(scenes):
                     cond = t.split('\t')[0]
                     for one in cond.split('&'):
                         f = re.match(r'(\w+)', one)
-                        if f and f[1] in table and '<' not in one and s['code'] not in table[f[1]][0]:
+                        if f and f[1] in table and table[f[1]][1] != '-' and '<' not in one and s['code'] not in table[f[1]][0]:
                             out.append(('~', cond + '\t' + table[f[1]][1]))
                             break
                 out.append((k, t))

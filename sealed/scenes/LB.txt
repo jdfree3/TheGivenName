@@ -3,7 +3,7 @@
 .plate lb
 
 .page 01 T
-There is a ship out here, by herself, with her back broken over a rock. One of her masts is still standing. Forty years ago she was on that rock in the worst of a storm, and the lifeboat put out from Tolcarrow to fetch her people off. That was the night that Jory drowned. The lifeboat never got to her.
+There is a ship out here, by herself, with her back broken over a rock. One of her masts is still standing. Forty years ago she was on that rock in the worst of a storm, and the lifeboat put out from Tolcarrow to fetch her people off. That was the night Jory drowned. The lifeboat never got to her.
 
 It is a still, bright day. But up in the rigging, one above another, seven people are holding on as hard as they can.
 .turn 02 Go nearer
@@ -12,7 +12,7 @@ It is a still, bright day. But up in the rigging, one above another, seven peopl
 .page 02
 They are drowned, all seven of them, and they have worn very thin. You can see the ropes through their arms. The lowest is a boy of about twelve. The one at the top has a lantern, and he is swinging it over his head, slowly, from side to side. There has been nothing in it to burn for forty years.
 
-You can see the rule that they are keeping. If the ship is lost, you get up out of the water, and you show a light, and you hold on until the lifeboat comes.
+If the ship is lost, you get up out of the water, and you show a light, and you hold on until the lifeboat comes.
 
 The boy has seen you. He leans out, on one arm.
 
@@ -23,13 +23,12 @@ The boy has seen you. He leans out, on one arm.
 .page 03
 ?penrose_told Jory knows. You told him what the old man said: a herring boat took the crew home, and nobody went out to the ship again. He had said, “I should think they did.” He has not said much since.
 
-?!penrose_told&know_turned You know something that Jory does not. A herring boat took the rest of the crew home, and nobody ever went out to the ship again. The old man asked you not to say. But Jory is looking up at the seven of them, and you can see him getting there by himself.
+?!penrose_told&know_turned You know something that Jory does not. A herring boat took the rest of the crew home, and nobody ever went out to the ship again. The old man asked you not to say. But Jory is looking up at the seven of them, and getting there by himself.
 
-?!know_turned “But they got them off,” says Jory. “They must have. I was only the one. They wouldn’t have turned back, just for...” He looks up at the seven of them, and he stops.
+?!know_turned “But they got them off,” says Jory. “They must have. I was only the one. They wouldn’t have turned back, just for...” He looks up at the seven of them.
 
 “They’ve been up there the whole time,” says Jory Pask. “I was on my way.”
 
-He is the only one of that crew who ever got here.
 * “Then you had better tell them who you are.” | 04 | set re_jory +2
 * Tell them the truth. “You can let go. You’re dead.” | 05 | check voice persuade 14 06
 * “We can’t stop, Jory.” | 07 | set re_jory -3 patience_left 1
@@ -77,9 +76,9 @@ It is very quiet. “How many of you?” shouts Jory.
 .page 07
 “No,” says Jory. “No, of course.”
 
-He walks backward for a long way, so that they will be able to see his face. The boy goes on waving. He thinks that you have gone to get something.
+He walks backward for a long way, so that they will be able to see his face. The boy goes on waving. He thinks you have gone to get something.
 
-When it is too far to see the ship any longer you can still see the lantern, for some reason, although there is nothing in it. Jory turns around at last. “I did that once already,” he says. “Went and left them.” It is the only time that you have ever heard him sound his age.
+When it is too far to see the ship any longer you can still see the lantern, for some reason, although there is nothing in it. Jory turns around at last. “I did that once already,” he says. “Went and left them.” It is the only time you have ever heard him sound his age.
 .turn ON Walk on
 
 .page 08
@@ -118,7 +117,7 @@ Jory is at the bottom. He takes each of them around the waist, and sets them dow
 .page 11
 “You, with the lantern,” [you shout|shouts {by}]. “You’re the captain, I take it. You’re last. Son, I want you first. There’s a rope by your left foot. The other left.”
 
-It is not a loud voice. It is only a voice that has never once thought that anybody would do anything else. The boy puts his foot where he is told to. So does the next one. Each of them comes down through forty years of rotten rope, by the seven or eight places that would still hold a cat.
+It is not a loud voice. It is only a voice that has never thought anybody would do anything else. The boy puts his foot where he is told to. So does the next one. Each of them comes down through forty years of rotten rope, by the seven or eight places that would still hold a cat.
 
 The cat comes down by itself.
 
@@ -176,7 +175,7 @@ You get the boy down, and a cook, and a very small man who keeps his eyes shut. 
 
 You come down through everything. You fetch up in a heap of old sail, with a noise in your head like a kettle. When you can see again there are four faces looking down at you, a long way up, and three more, quite near, looking worried.
 
-“I’ll go,” says Jory. He is already climbing. He goes up like a boy going up an apple tree, on ropes that are not there. He is one of the drowned, and he weighs what they weigh. It had not crossed anybody’s mind. He brings them all down himself.
+“I’ll go,” says Jory. He is already climbing. He goes up like a boy going up an apple tree, on ropes that are not there. He weighs what they weigh. It had not crossed anybody’s mind. He brings them all down himself.
 
 “Seven,” says Jory. He is shaking. “I was in the boat to do that,” he says.
 .set patience_saved 1 life_you -5 re_jory +2
@@ -186,9 +185,9 @@ You come down through everything. You fetch up in a heap of old sail, with a noi
 .page 12
 They stand in a row at the foot of the mast. They have been holding on for such a long time that their hands will not open.
 
-“Where do we go?” says the boy. That is the next thing that a lifeboat does. It takes you home, and somebody gives you soup.
+“Where do we go?” says the boy. That is the next thing a lifeboat does. It takes you home, and somebody gives you soup.
 
-They came from a port a long way up the coast, and you have never heard of it. There will be nobody there now who knows their names. They all look at Jory, because he is the lifeboat, and Jory looks at you.
+They came from a port a long way up the coast, and you have never heard of it. There will be nobody there now who knows their names. They all look at Jory, and Jory looks at you.
 .set patience_done 1
 * Send them to Tolcarrow, to Mrs Pask’s kitchen. | 18 | set crew_town 1 re_jory +1
 * Send them to the light. “She keeps it lit for you.” | 19 | if with_merrin&lamp_kept | set crew_light 1 re_merrin +1
@@ -202,7 +201,7 @@ Jory tells them the way. It is number nine, and the door is green now, but it us
 
 They go off in a line, each with a hand on the shoulder of the one in front, as if they were still on a deck. The captain goes last. When he gets level with Jory he stops, and takes off his hat, and the water runs out of it. He does not say anything, and Jory goes a dark, wet sort of red.
 
-You think about what Tolcarrow is going to say, when seven of the drowned come up the harbor steps in time for supper. You find that you do not mind.
+You think about seven of the drowned coming up the harbor steps in time for supper, and what Tolcarrow is going to say. You find that you do not mind.
 .turn ON Watch them go
 
 .page 19
@@ -212,7 +211,7 @@ Merrin tells them where it is. She draws it for them, with her finger, on the sa
 
 “There’s nine,” says Merrin. “There’s a Mrs Ferris. She’ll be glad of the help.” She thinks. “Mind the fourth rung from the top.”
 
-They go off in a line, each with a hand on the shoulder of the one in front. For forty years they have been showing a light, and hoping that somebody would come to it. Merrin watches them until they are out of sight. “I saw her on the chart,” says Merrin. “This one. There was only a cross. I never thought to ask who was on it.”
+They go off in a line, each with a hand on the shoulder of the one in front. Merrin watches them until they are out of sight. “I saw her on the chart,” says Merrin. “This one. There was only a cross. I never thought to ask who was on it.”
 .turn ON Watch them go
 
 .page 20
@@ -224,7 +223,7 @@ Half a mile off there is a long shape lying on its side in the salt, with a whit
 
 “There will be,” says Hedra.
 
-You leave them there. When you look back they have got her up on her keel, and somebody is sitting in the front with a lantern, looking out toward the edge. They have been waiting for the lifeboat for forty years. Now they are going to be it. You can hear the captain, a long way off, asking who is number five.
+You leave them there. When you look back they have got her up on her keel, and somebody is sitting in the front with a lantern, looking out toward the edge. You can hear the captain, a long way off, asking who is number five.
 .set crew_ready 1 re_jory +1
 .turn ON Leave them to it
 

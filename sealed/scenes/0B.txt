@@ -41,9 +41,9 @@
 .turn 05 Go out
 
 .page 05
-At the bottom of the steps is the end of everything you know. The harbor floor goes out from here, white with salt and ribbed like the roof of a mouth, and there is no far side to it. All of this used to be under water.
+At the bottom of the steps is the end of everything you know. Past it the harbor floor goes out, white, and ribbed like the roof of a mouth, and does not seem to stop.
 
-People go out every day to dig for salt and whalebone, and they are home before dark. You have never been farther than the second buoy, which lies on its side, and which somebody keeps hens in.
+People go down there every day for bone and salt, and they are home before dark. You have been as far as the second buoy, which lies on its side, and which somebody keeps hens in.
 
-“{name},” your mother calls, from the top of the steps. She holds up the parish book so that you can see it. “You’re twenty one, and you haven’t been written in yet. Come up here, before you go getting ideas.”
+“{name},” your mother calls, from the top. She has the parish book under her arm and holds it up for you to see. “You’re twenty one, and you haven’t been written in yet. Come up, before you go getting ideas.”
 .turn 1A01 Go back up

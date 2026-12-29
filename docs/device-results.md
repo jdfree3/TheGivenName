@@ -357,3 +357,11 @@ What 0.10.0 did is under Choices in [design](design.md). Counted the same way: n
 In his words: “When pages span multiple leafs, can we keep the same picture visible instead of going to a blank page?” Until 0.10.0 the picture was on the first leaf only, and a page with the same picture as the one before gave it up when that saved a leaf. So about half of the pages with a picture did not show it.
 
 From 0.10.1 it stays, on every leaf and from page to page, and so do the masks. That costs about 7 taps in 100 over a whole telling. Fourteen pages did not fit, and lost a line or two; one became two pages.
+
+## On the nose (29 December 2026, 08:25)
+
+In his words: “The game now reads on the nose from a textual perspective. Can you split the difference between this and what it was before?”
+
+“Before” is 0.8.1. The rewrite for 0.9.0 had answered “I still don’t feel like the writing is clear” by saying what happened, and then also why, and what everybody felt about it. Compared page by page, about one sentence in nine did nothing but explain the one in front of it: what a gesture meant, what a joke rested on, what somebody wanted, what had already been said on the page before.
+
+What 0.11.0 did: every page that has both versions was read side by side. The plain facts stayed (where, who, what a thing is the first time, what it cost, who joins). The explanations went, and where the older words were better they came back, except where they had been the unclear ones. Pages that came with 0.10.0 were held to the same rule. The small lines that began with “Because” went from 97 places to 12, and they no longer begin with it. Rule 20 in the [house style](house-style.md) is rewritten. The rules, the lessons and what is said in a fight stayed as plain as they were.

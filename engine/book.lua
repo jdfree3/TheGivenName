@@ -489,7 +489,7 @@ function B.layout(p)
   last = leaves[#leaves]
   if #leaves > 1 and last.rows and #last == 0 and (bone or last.bottom < 710) then
     last[1] = { 'ask', U.l, last.face and (bone and 272 or U.TOP + 224) or last.top }      -- under a mask, when there is one
-    if not bone then last.rows_y, last.bottom = last.rows_y + 52, last.bottom + 52 end
+    if not bone or p.kind == 'hub' then last.rows_y, last.bottom = last.rows_y + 52, last.bottom + 52 end
   end      -- so many answers that there is no room for a word above them
   B.laid = { key = key, leaves = leaves, lost = not keep and (p.plate ~= '' or p.face) and true or nil }
   return B.laid
@@ -517,8 +517,10 @@ local function draw_bone(gg, o, p, l, leaf, n)
   local b, late, ys = U.band('page', top, 800 - top), {}, nil
   local label = not rows and ((more or not p.turn) and 'Turn the page' or B.hook.label and B.hook.label(p) or p.turn.label)
   local base
+  -- a place has one leaf. Should it ever have two, there is a way to the second: without one, somebody stood in the town at night and could do nothing (0.10.1)
+  local feet = hub and (more and { { 'Turn the page', function() return B.turn(1, o) end } } or o.feet(p))
   if hub then
-    base = Lk.sheet(top, #o.feet(p))
+    base = Lk.sheet(top, #feet)
   elseif rows then
     local hs = {}
     for i, r in ipairs(rows) do hs[i] = r.h end
@@ -555,7 +557,7 @@ local function draw_bone(gg, o, p, l, leaf, n)
   end
   if hub then
     local spare = Lk.spare
-    Lk.foot(b, o.feet(p))
+    Lk.foot(b, feet)
     Lk.spare = spare or Lk.spare
   end
   b:draw(gg)
@@ -622,7 +624,7 @@ function B.draw(gg, o)
     end
     if p.plate ~= '' and not leaf.bare then numbers(p, leaf.rows, late, gg, o) end
   end
-  if p.kind == 'hub' and o.feet then subs = U.buttons(b, o.feet(p), U.FOOT)
+  if p.kind == 'hub' and o.feet and n >= #l.leaves then subs = U.buttons(b, o.feet(p), U.FOOT)
   elseif not leaf.rows then
     local label = (n < #l.leaves or not p.turn) and 'Turn the page' or B.hook.label and B.hook.label(p) or p.turn.label
     subs = U.buttons(b, { { label, function() return B.turn(1, o) end } }, U.FOOT)
