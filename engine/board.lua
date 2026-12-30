@@ -601,7 +601,7 @@ local function under_button(name, room)        -- the small line on a skill butt
     if F.sure(S, u, s) then return n and first({ 'Sure, ' .. n, 'Cannot miss' }) or 'Cannot miss' end
     local went, _land, how
     if not s.choice then went, _land, how = F.would(S, u, name, t) end
-    return went and first({ o .. ' in 20, ' .. how, o .. ', ' .. how }) or n and first({ o .. ' in 20, ' .. n, o .. ' in 20' }) or o .. ' in 20'
+    return went and first({ o .. ' in 20, ' .. how, o .. ', ' .. how, o .. ', ' .. how:gsub('s$', '') }) or n and first({ o .. ' in 20, ' .. n, o .. ' in 20' }) or o .. ' in 20'
   end
   if F.first_to(S, u, name, t) then return G.plan and G.plan.name == name and 'Tap again' or 'Walk first' end
   return why
@@ -611,7 +611,7 @@ local LESS = { ['No actions'] = 'Next turn', ['Cannot miss'] = 'Sure hit', ['No 
   ['None in brine'] = 'No brine', ['Not in brine'] = 'No brine', ['No way there'] = 'No way', ['Nothing on it'] = 'Nothing', ['Nobody near'] = 'Nobody', ['On your side'] = 'A friend', ['Once a fight'] = 'Just once',
   ['Not this one'] = 'Not them', ['Two actions'] = 'Needs two', ['Both actions'] = 'Needs two', ['Gone under'] = 'Under', ['Beside you'] = 'Too near', ['The next one lands'] = 'Next hits', ['Guard, unmoved'] = 'Guard', ['More Guard'] = 'Guard',
   ['You and a friend'] = 'With a friend', ['Foes roll 3 worse'] = 'Foes 3 worse', ['Keeps foes off'] = 'Bars foes', ['Three squares'] = '3 squares', ['Gives an action'] = '1 action',
-  ['Shoves, no roll'] = 'Shoves', ['Drags, no roll'] = 'Drags' }
+  ['Shoves, no roll'] = 'Shoves', ['Drags, no roll'] = 'Drags', ['Heard one'] = 'Lied to' }
 local function under(name, room)
   local s = under_button(name, room)
   if kit.width(kit.font('small'), s) > room then s = LESS[s] or s:find(', 1 Salt', 1, true) and (room > 120 and s:gsub('1 Salt', 'Salt') or 'Costs Salt') or s end

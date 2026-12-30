@@ -63,7 +63,7 @@ She goes on until Hedra has stood the harpoon against the bottom step. “It wil
 
 ?!ha_night&again Nobody here ever knocks. They stand outside your door and hum, until you notice.
 
-?ha_night&!skins_home&!again There are cart tracks from the wall to the road, and people walk around them, and not over.
+?ha_night&!skins_home&!again There are cart tracks from the wall to the road. People walk around them.
 
 ?ha_night&!skins_home&again Keir is sitting under the pegs, facing the door.
 
@@ -72,7 +72,7 @@ She goes on until Hedra has stood the harpoon against the bottom step. “It wil
 * A queue, and a man at a door | 20 | if !met_ruan | at 110 176
 * Ruan, at his door | 24 | if met_ruan&!with_ruan | at 110 176
 * The big house | 30 | at 262 124
-* The boat, down on the harbor floor | 15 | if !ha_water
+* The boat, on the harbor floor | 15 | if !ha_water
 * Stay until it gets dark | 39 | if !late&!ha_night&ha_water
 * Find somewhere to sleep | 40 | if late&!ha_night
 * Find somewhere to sleep | 70 | if late&ha_night

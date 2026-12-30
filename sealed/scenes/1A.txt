@@ -41,7 +41,7 @@ She blots the line and moves her finger along to the next space. It says Trade.
 .plate none
 .page 04 kind=trade
 .tag head What do you do?
-.tag a “Not what you would like to do,” says the Reeve. “I have put down Poet for people before now, and it only upsets them.”
+.tag a “Not what you would like to do,” says the Reeve. “I put down Poet once, and it only upset him.”
 .turn 05 Put that
 
 .plate office

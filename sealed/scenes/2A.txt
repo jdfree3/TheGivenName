@@ -13,7 +13,7 @@ People have begun to argue about what it is.
 
 “Somebody’s building something,” says a man with six spades on his back. He would like to sell them.
 
-Then they all look at you. People will take a great deal from somebody who got there first.
+Then they all look at you, because you got there first.
 * “It’s weather.” | 02 | set line_said 1
 * “It’s only the reef.” | 02 | set line_said 2
 * “It’s the edge of the world.” | 02 | set line_said 3

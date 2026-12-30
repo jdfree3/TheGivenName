@@ -76,7 +76,7 @@ def every_page():
     for size, plain in LOOKS:
         h = PC(BUILD, native=ALL); h.api.B.set.plain = plain
         h.api.U.set_size(size); h.api.B.set.size = size
-        more, hubs, crowd, thin, lost = set(), set(), set(), set(), set()
+        more, hubs, crowd, thin, lost, gave = set(), set(), set(), set(), set(), set()
         for n in range(8):
             rnd = random.Random(n)
             born(h, 1 + n % 3, PEOPLE[n % 6], TRADES[n % 10])
@@ -122,8 +122,10 @@ def every_page():
                 try: h.shot()
                 except AssertionError as e: raise AssertionError('%s: %s' % (c, e))
                 dear.append((cost, c, size))
-                if KIND[c] == '' and (B.laid.lost or any((q.bare or bool(PAGES[c]['face']) != bool(q.face)) and not q.many for q in B.laid.leaves.values())): lost.add(c)      # he asked on 28 December 2026: the picture is there on every leaf
-        print('pages %d, %s%s: run to a second leaf %d: %s. To a third: %s. Places that do not fit: %s' % (len(CODES), size, ', plain' if plain else '', len(more), ' '.join(sorted(more)) if size == 'medium' else '', ' '.join(sorted(crowd)) or 'none', ' '.join(sorted(hubs)) or 'none'))
+                if KIND[c] == '' and B.laid.none:              # the picture gives way when the answers would stand apart from every word about them, and only then (he allowed it, 29 December 2026)
+                    assert L_() == 1 and B.laid.leaves[1].rows, c; gave.add(c)
+                elif KIND[c] == '' and (B.laid.lost or any((q.bare or bool(PAGES[c]['face']) != bool(q.face)) and not q.many for q in B.laid.leaves.values())): lost.add(c)      # he asked on 28 December 2026: the picture is there on every leaf
+        print('pages %d, %s%s: run to a second leaf %d: %s. To a third: %s. Places that do not fit: %s' % (len(CODES), size, ', plain' if plain else '', len(more), ' '.join(sorted(more)) if size == 'medium' else '', ' '.join(sorted(crowd)) or 'none', ' '.join(sorted(hubs)) or 'none') + ('. Without a picture, to keep the answers with the words: ' + ' '.join(sorted(gave)) if gave else ''))
         wrong += [(c, 'does not fit') for c in sorted(hubs)] + [(c, 'a third leaf') for c in sorted(crowd)] + [(c, 'a leaf without its picture') for c in sorted(lost)] + [(c, 'a leaf with next to nothing on it') for c in sorted(thin)]
     assert not wrong, wrong
     dear.sort(reverse=True)
@@ -1023,4 +1025,7 @@ if __name__ == '__main__':
     import subprocess
     for part in [FIRST.split()] + [[n, l] for l in '012' for n in LOOKED] + [['tellings'], ['wild', 'slow']]:
         if subprocess.run([sys.executable, __file__] + ['quick'] * q + ['only'] + part).returncode: sys.exit('failed: ' + ' '.join(part))
+    # and once more with letters as wide as the widest lines on the reader (pc.WIDER): a word lay under the mask on 0B02
+    for part in ['choosing thirsty dressed who_comes said changes joining places'.split()] + [[n, '0'] for n in LOOKED]:
+        if subprocess.run([sys.executable, __file__] + ['quick'] * q + ['only'] + part, env=dict(os.environ, WIDER='1.04')).returncode: sys.exit('failed with wider letters: ' + ' '.join(part))
     print('all passed in %d s' % (time.time() - t))

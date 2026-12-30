@@ -46,7 +46,7 @@ First paragraph, on one line or several.
 .set flag 1                    on arriving. +1 adds
 .item A thing | What it does.  a boxed find
 .lesson How something is done. hidden when lessons are off
-.name                          the line where the player's name is written
+.name                          the line where the player's name is written. It says under itself how: no lesson is needed
 .turn 02 Turn the page         where to go, and what the button says
 
 * What you might say. | 03 | if flag | set other 1

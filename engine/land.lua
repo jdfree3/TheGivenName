@@ -635,7 +635,8 @@ local function draw_fire(gg)
   local D = T.D
   U.head(gg, 'Who comes?', 'Three, and you', nil)
   local b, late = U.sheet(TOP), {}
-  local y0 = U.y + 116
+  local said = X.said and X.said .. (X.sits and ' ' .. X.sits or '') or 'Whoever stays behind helps as well. Tap somebody who stays, and they come. Whoever has been up longest sits down.'
+  local y0 = U.y + max(116, 12 + #U.wrap(said, U.w, SM) * U.pitch(SM))
   local h = min(86, (U.low - 6 - y0) // (#D.party - 1))
   for i = 2, #D.party do
     local n = D.party[i]
@@ -657,8 +658,7 @@ local function draw_fire(gg)
   end
   U.buttons(b, { { 'Think again', go_back }, { 'Go', function() L.fight(X.id, true) end, true, 1.4 } }, FOOT)
   b:draw(gg)
-  local s = X.said and X.said .. (X.sits and ' ' .. X.sits or '') or 'Whoever stays behind helps as well. Tap somebody who stays, and they come. Whoever has been up longest sits down.'
-  U.para(gg, U.l, U.y + 6, U.w, s, SM)
+  U.para(gg, U.l, U.y + 6, U.w, said, SM)
   for _i, f in ipairs(late) do f() end
 end
 

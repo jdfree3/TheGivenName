@@ -13,7 +13,7 @@
 
 .page 02 kind=draw
 .tag head Hold still
-.tag a “Hold still,” says the Reeve. She has the parish ink, and one finger to put it on with.
+.tag a “Hold still,” says the Reeve. She has the parish ink, and one finger for a brush.
 .tag none “I have not done anything yet,” says the Reeve. “Sit down.”
 .tag dry “That is all the ink there is,” says the Reeve. “It has to do the whole parish.”
 .tag k1 “Now I would know you anywhere,” she says, and cleans her thumb on you.

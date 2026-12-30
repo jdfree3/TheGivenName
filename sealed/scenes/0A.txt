@@ -62,7 +62,6 @@ By the time the chair has finished, the stove door is shut and there is nothing 
 Then she says your name, the way people touch a pocket to be sure that their money is still in it. What does she call you?
 .name
 She made it up herself. It is the only thing of yours that nobody else had first.
-.lesson Tap the line to write a name of your own. If you leave it alone, your name is Wyn.
 .turn 09 That is my name
 
 .page 09

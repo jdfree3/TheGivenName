@@ -410,7 +410,7 @@ local function draw_report(gg)
   line('Pictures ' .. P.made .. ' by ' .. P.way .. ' and ' .. P.hexway .. (P.why and ', trouble: ' .. P.why or ', no trouble'))
   line('Quote widths ' .. (U.qwidths or ''))
   local v, o = H.vitals(), {}
-  for i = 1, math.min(8, #v) do o[i] = v[i][1] .. ' ' .. v[i][2] end
+  for i = 1, math.min(8, #v) do o[i] = (v[i][1] .. ' ' .. v[i][2]):gsub('_', ' ') end      -- an underscore means italics here
   line('Host: ' .. (#o > 0 and table.concat(o, ', ') or 'says nothing'))
   if H.drawerr then line('Draw error: ' .. H.drawerr) end
 end

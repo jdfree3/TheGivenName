@@ -26,7 +26,7 @@
 ?at_anchors&!camp_back You camp under the arm of a big anchor.
 
 
-?camp_back Somebody has put another stick on.
+?camp_back Somebody has fed the fire.
 * Hedra: not a word about it | RG80 | if own_hedra_ring&!apart_hedra
 * Hedra: by herself | RG14 | if apart_hedra
 * Hedra: not looking at Ruan | 20 | if with_ruan&!how_many&!apart_hedra&!own_hedra_ring

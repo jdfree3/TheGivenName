@@ -365,3 +365,21 @@ In his words: “The game now reads on the nose from a textual perspective. Can 
 “Before” is 0.8.1. The rewrite for 0.9.0 had answered “I still don’t feel like the writing is clear” by saying what happened, and then also why, and what everybody felt about it. Compared page by page, about one sentence in nine did nothing but explain the one in front of it: what a gesture meant, what a joke rested on, what somebody wanted, what had already been said on the page before.
 
 What 0.11.0 did: every page that has both versions was read side by side. The plain facts stayed (where, who, what a thing is the first time, what it cost, who joins). The explanations went, and where the older words were better they came back, except where they had been the unclear ones. Pages that came with 0.10.0 were held to the same rule. The small lines that began with “Because” went from 97 places to 12, and they no longer begin with it. Rule 20 in the [house style](house-style.md) is rewritten. The rules, the lessons and what is said in a fight stayed as plain as they were.
+
+## The name that did not seem to take (29 December 2026, 18:34)
+
+Two photos of 0A08, and in his words: “Feedback from a player, they thought their name wasn't taking.” She had written Winnie. The page ran to two leaves: the name on the first, and on the second the lesson, “If you leave it alone, your name is Wyn.” The name had been kept all along.
+
+It came with 0.10.1, when the picture was put on every leaf and the page no longer fitted on one. He wrote as well: “Any time there's interaction with the player, you can override the instruction to have the image show on the leaf if necessary.”
+
+What 0.11.1 did: the lesson is gone, and a small line under the name says “Tap the name to write your own”, or “Tap the name to change it” once there is one. All of it is on one leaf, with the picture. Where answers stood on a leaf with no word of the story, the picture now gives way so that words and answers are together: HO07, HO23 and RD11 with medium letters, and 1C11 when it has all of its answers. Pages where a paragraph stands with the answers keep the picture.
+
+The photos also answer an old question. After a turn with the picture left standing, the words of the leaf before can be seen faintly in the paper (“your name is Wyn” under Winnie, which cannot have helped). The picture itself shows no ghost.
+
+## A word under the mask (29 December 2026, 18:44)
+
+A photo of 0B02, and “Cut off at the top.” The sentence over the mask took three lines on the reader and two on the PC, and the drawing lay on the third.
+
+Measured on the three photos of that evening, straightened: the letters are Bitter at about 22 px (small) and 26 px (medium), with whole pixels between them. On the average a line is as long as in DejaVu Serif at 19 and 23 px, which the tests use. One line by itself may be up to 4 in 100 longer or shorter. This one had 8 px to spare in 424, which is 2 in 100.
+
+From 0.11.1 the tests of the game run a second time with every line 4 in 100 longer (`WIDER=1.04`, in `tests/pc.py`). That found the word at once, and six more places with too little room, none of them seen by him so far: the trades on 1A04, the words over the fire where you choose who comes, two callings, a camp, and two places that ran to a second leaf. All have room now. In a fight nothing needed it: what does not fit there ends in “more” and can be tapped.

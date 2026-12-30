@@ -88,7 +88,7 @@ He goes around the edge of it with his thumb, counting. “I shall want somebody
 
 ?lit_second&!again&!wade_waits The light goes over the weed, and around, and over.
 
-?lit_second&!again&wade_waits The light goes over the weed, and around. Three people are down there in it, going home in a straight line, and one of them has shoes on.
+?lit_second&!again&wade_waits The light goes over the weed, and around. Three people are going home in it in a straight line, and one has shoes on.
 
 ?lit_second&again It goes around. Everybody keeps finding that they have stopped to watch it.
 * Mr Carlyon, in his chair | 11 | if !carlyon_gone | at 236 150

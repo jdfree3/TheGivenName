@@ -350,23 +350,25 @@ local function choice_rows(p, hub, pitch)
   return rows, h
 end
 -- over: the thing that is to begin a new leaf. apart: no paragraph is kept whole. keep: the picture or the mask is on every leaf (he asked, 28 December 2026)
-local function lay(p, bone, pitch, GAP, over, apart, keep)
+-- none: no picture at all, so that the words and what they ask for are on one leaf (he allowed it, 29 December 2026)
+local function lay(p, bone, pitch, GAP, over, apart, keep, none)
   local LEFT, WIDE, under = U.l, U.w, bone and 26 or 14
-  local top = p.plate ~= '' and U.TOP + 300 + under - (bone and 0 or 2) or U.TOP + under
+  local plate = none and '' or p.plate
+  local top = plate ~= '' and U.TOP + 300 + under - (bone and 0 or 2) or U.TOP + under
   local hub = p.kind == 'hub'
   -- a face is 180 by 210 at the left; the name and the first lines stand beside it
   local FACE_B, side = p.face and U.TOP + 10 + 214 or 0, 190
   if p.face then top = U.TOP + 46 end
   if p.face and bone then FACE_B, side, top = 264, 180, 154 end        -- on bone the words begin lower, on a piece that stands out to the right
   local rows, ch = choice_rows(p, hub, pitch)
-  local floor_turn, floor_choice = bone and (p.plate == '' and 724 or U.low) or U.FOOT - 8, (hub and U.low - (bone and 0 or 6) or bone and 802 or 766) - ch
+  local floor_turn, floor_choice = bone and (plate == '' and 724 or U.low) or U.FOOT - 8, (hub and U.low - (bone and 0 or 6) or bone and 802 or 766) - ch
   local leaves, leaf, y = {}, nil, top
-  local bare, now, mid = false, 1, false       -- bare: there is no picture on this leaf
+  local bare, now, mid = none and p.plate ~= '', 1, false       -- bare: there is no picture on this leaf
   local function new()
     if leaf then
       leaf.bottom = y
       if p.face and not keep then top = U.TOP + under; FACE_B = 0 end
-      if not hub and p.plate ~= '' and not keep then top, floor_turn, bare = U.TOP + under, bone and 724 or floor_turn, true end
+      if not hub and plate ~= '' and not keep then top, floor_turn, bare = U.TOP + under, bone and 724 or floor_turn, true end
     end
     leaf = { top = top, bare = bare, face = p.face and FACE_B > 0 or nil, from = now, mid = mid }; leaves[#leaves + 1] = leaf; y = top
   end
@@ -413,8 +415,8 @@ local function lay(p, bone, pitch, GAP, over, apart, keep)
       end
       if cap and y < y0 + 74 then y = y0 + 74 end
     elseif kind == 'n' then
-      if y + 62 > floor_turn then under_it() end
-      leaf[#leaf + 1] = { 'field', LEFT, y, 58 }; y = y + 60
+      if y + 62 + U.pitch('small') > floor_turn then under_it() end
+      leaf[#leaf + 1] = { 'field', LEFT, y, 58 }; y = y + 60 + U.pitch('small')
     elseif kind == 'i' then
       local l = U.wrap(it[2], WIDE - 28)
       local toll = B.hook.toll and B.hook.toll(it[3])      -- who has lost what, a line for each
@@ -435,7 +437,7 @@ local function lay(p, bone, pitch, GAP, over, apart, keep)
   end
   if leaf.face and y < FACE_B then y = FACE_B end
   if #rows > 0 then
-    local least = bone and not hub and (p.plate ~= '' and U.TOP + 300 + 80 or p.face and 326) or 0
+    local least = bone and not hub and (plate ~= '' and U.TOP + 300 + 80 or p.face and 326) or 0
     if y + 6 > floor_choice or #leaves > 1 and leaf.face and least + ch > 800 then
       under_it()
       if keep and not hub and (y + 6 > floor_choice or least + ch > 800) then        -- more answers than there is room for beside any picture
@@ -445,7 +447,7 @@ local function lay(p, bone, pitch, GAP, over, apart, keep)
     end
     local cy = math.min(y + 8, floor_choice)
     if bone and not hub then                   -- where the words end, and the first answer hangs
-      leaf.foot = math.max(math.min(y + 8, 800 - ch), p.plate ~= '' and not leaf.bare and U.TOP + 300 + 80 or leaf.face and 326 or math.max(U.TOP + 90, math.min(326, 794 - ch)))
+      leaf.foot = math.max(math.min(y + 8, 800 - ch), plate ~= '' and not leaf.bare and U.TOP + 300 + 80 or leaf.face and 326 or math.max(U.TOP + 90, math.min(326, 794 - ch)))
       cy = leaf.foot + 6
     end
     leaf.rows, leaf.rows_y, y = rows, cy, cy + ch
@@ -476,6 +478,17 @@ function B.layout(p)
     if #l > 2 then l = set(0, true, nil); apart = true else apart = nil end
     leaves, by, keep = l, 0, nil
   end
+  -- what is asked for stands with the words about it. A player wrote her name on one leaf, read on the next what she is called if she writes
+  -- none, and thought that it had not been taken. So the picture goes when that brings the two together, and not otherwise
+  local writes, alone, none = false, false, nil
+  for _i, it in ipairs(p.items) do writes = writes or it[1] == 'n' end
+  if leaves[#leaves].rows and p.kind ~= 'hub' then alone = true; for _i, q in ipairs(leaves[#leaves]) do if q[1] == 'line' or q[1] == 'item' then alone = false end end end
+  if #leaves > 1 and (writes or alone) and p.plate ~= '' and not p.face then
+    for i = 0, medium and 3 or 0 do
+      local l = lay(p, bone, U.pitch() - i, 12 - 2 * i, nil, nil, nil, true)
+      if #l == 1 then leaves, by, none = l, i, true; break end
+    end
+  end
   -- when next to nothing would be left for the last leaf, the last paragraph goes with it
   local pitch, last = U.pitch() - by, leaves[#leaves]
   local said = false
@@ -491,11 +504,18 @@ function B.layout(p)
     last[1] = { 'ask', U.l, last.face and (bone and 272 or U.TOP + 224) or last.top }      -- under a mask, when there is one
     if not bone or p.kind == 'hub' then last.rows_y, last.bottom = last.rows_y + 52, last.bottom + 52 end
   end      -- so many answers that there is no room for a word above them
-  B.laid = { key = key, leaves = leaves, lost = not keep and (p.plate ~= '' or p.face) and true or nil }
+  B.laid = { key = key, leaves = leaves, none = none, lost = not keep and (p.plate ~= '' or p.face) and true or nil }
   return B.laid
 end
 
 ------------------------------------------------------------------ drawing a page
+-- the line for the name. What is under it is true before a name has been written and after
+local function field(b, gg, late, q, WIDE, o)
+  local wide = (R.width(38, B.name()) or 0) > WIDE - 8        -- fourteen letters can be very broad
+  b:write(wide and 26 or 38, q[2] + 4, q[3] + (wide and 40 or 42), B.name()); b:rect(q[2], q[3] + 55, WIDE, 3)
+  late[#late + 1] = function() U.line(gg, q[2] + 4, q[3] + 60, B.S.name ~= '' and 'Tap the name to change it' or 'Tap the name to write your own', 'small') end
+  U.hit(q[2], q[3] - 6, WIDE, 72 + U.pitch('small'), o.field)
+end
 local function numbers(p, rows, late, gg, o)  -- the same number on the picture
   for i, r in ipairs(rows) do
     if r.c.x then
@@ -541,8 +561,7 @@ local function draw_bone(gg, o, p, l, leaf, n)
     elseif k == 'small' then small_mark(b, gg, late, q)
     elseif k == 'ask' then b:write(38, q[2], q[3] + 38, 'What do you do?')
     elseif k == 'field' then
-      b:write(38, q[2] + 4, q[3] + 42, B.name()); b:rect(q[2], q[3] + 55, WIDE, 3)
-      U.hit(q[2], q[3] - 6, WIDE, 72, o.field)
+      field(b, gg, late, q, WIDE, o)
     end
   end
   local y = leaf.rows_y
@@ -608,8 +627,7 @@ function B.draw(gg, o)
     elseif k == 'small' then small_mark(b, gg, late, q)
     elseif k == 'ask' then b:write(38, q[2], q[3] + 38, 'What do you do?')
     elseif k == 'field' then
-      b:write(38, q[2] + 4, q[3] + 42, B.name()); b:rect(q[2], q[3] + 55, WIDE, 3)
-      U.hit(q[2], q[3] - 6, WIDE, 72, o.field)
+      field(b, gg, late, q, WIDE, o)
     end
   end
   if leaf.rows then

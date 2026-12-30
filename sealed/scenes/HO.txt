@@ -124,7 +124,7 @@ It opens a book, shuts it, and opens a bigger one. You see it go down the page w
 .page 12
 “Seven years and a day,” says the Bailiff, “and it goes to the finder.” It has the page open before you have shut your mouth, and it has a second page, for people who bring up the first one.
 
-By the third page you have agreed that you owe it for the consultation. It takes three drams of water, which it does not want, and pours them out on the salt in front of you, one after another, to be exact.
+By the third page you have agreed that you owe it for the consultation. It takes three drams of water, and pours them out on the salt in front of you, one after another, to be exact.
 
 “Now,” says the Bailiff. “Something that you were given, and never used.”
 .set water -3 argued 1
@@ -198,7 +198,7 @@ The Bailiff is at its desk, and does not look up. The small, plain ring is lying
 .turn 14 Pick it up
 
 .page 17
-You go back up between the rows to look for Hedra, who has stopped, near the top, in front of a peg like all the others. When you come up to her she does not hide which one it is.
+You go back up between the rows to look for Hedra, who has stopped, near the top, in front of a peg like all the others. She does not hide which one.
 
 “Nine days,” says Hedra Cobb. “People ask me, was I ever married. I say, not to speak of.” She has put out one finger, and is holding the ring still, so that it makes no noise when the wind comes along. “I didn’t throw it. I dropped it. You’d think it would say.”
 
@@ -431,7 +431,7 @@ At the end of the last row a man is sitting on a bucket, with a spade across his
 
 “Dibble,” he says. “From Newbottom. I’ve been here since Sunday.” He points with his chin. “It’s my wife’s. She threw it at me, and I ducked.” The label says so.
 
-“It’ll only take something I was given and never used,” says Mr Dibble. “And I can’t think of anything. There’s five of us. We use everything.” His lips have split. He cannot have had a drink since yesterday.
+“It’ll only take something I was given and never used,” says Mr Dibble. “And I can’t think of anything. There’s five of us. We use everything.” His lips have split.
 .set dibble_done 1
 * Give him three drams to get home on. | 51 | if water>2 | set water -3 dibble_fed 1
 * “What did she say, when she threw it?” | 52 | check wits notice 11 53
@@ -453,9 +453,9 @@ He goes off to the south with the bucket on his head, against the sun. Jory wave
 
 “And what had she told you?”
 
-He starts to say, and stops with his mouth open. Then he gets up off the bucket and walks down to the desk, all by himself, and you can see him counting it off on his fingers for the Bailiff. Do not dig there. Put a hat on. Tell my mother you are sorry. It is twenty two years of good advice, and none of it has ever been used.
+He opens his mouth, and stops. Then he gets up off the bucket and walks down to the desk, and counts it off on his fingers for the Bailiff. Do not dig there. Put a hat on. Tell my mother you are sorry. Twenty two years of good advice, and none of it used.
 
-“That is a very great deal,” says the Bailiff, writing as fast as it can. “There may be some change.”
+“That is a very great deal,” says the Bailiff, writing fast. “There may be some change.”
 
 He comes back with the ring on the end of his little finger. “It’s the house with the blue gate,” says Mr Dibble, “if you ever get to Newbottom. I shall tell her that you said it. No, I shan’t. I shall tell her that I thought of it.”
 .set dibble_ring 1 dibble_wise 1
@@ -499,7 +499,7 @@ You tell her that you know.
 .page 59
 “Which family?” says the Bailiff, reaching for another drawer.
 
-You were left by the boats in a fish basket, and so you say the Reeve’s. There is a whole shelf of them. They have thrown in boots, and a clock, and a great aunt’s teeth. In the bad winter somebody threw in a piano, and nobody has ever found out why.
+You were left by the boats in a fish basket, and so you say the Reeve’s. They have thrown in boots, and a clock, and a great aunt’s teeth. In the bad winter somebody threw in a piano, and nobody has ever found out why.
 
 “They are among our oldest customers,” says the Bailiff, going pink around the edges of the shell. It turns over card after card, and none of them is yours. “You have thrown in nothing,” it says, puzzled.
 

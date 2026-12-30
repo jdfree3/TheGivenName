@@ -17,6 +17,9 @@ import packer
 PACKED = {}
 SERIF = '/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf'
 PX = {20: 19, 24: 23, 30: 28}
+# the reader's own letters are Bitter with whole pixels between them. On the average a line is as long as ours, and one line may be up to 4 in 100 longer:
+# that hid a word under the mask on 0B02 (29 December 2026). WIDER=1.04 in front of a test makes every line that much longer
+WIDER = float(os.environ.get('WIDER', 1))
 CTX = r'''
 gg = setmetatable({}, { __index = function(_, k) return function(_, ...) rec(k, ...) return true end end })
 local function font(lh) return { line_height = lh, measure = function(_, s) return pymeasure(s, lh) end } end
@@ -87,7 +90,7 @@ class PC:
             t = s.encode('latin-1').decode('utf-8', 'replace')
             if not self.quotes:
                 t = ''.join(c for c in t if c not in '\u2018\u2019\u201c\u201d')
-            self.wcache[k] = int(round(self.fonts[int(lh)].getlength(t)))
+            self.wcache[k] = int(round(self.fonts[int(lh)].getlength(t) * WIDER))
         return self.wcache[k]
 
     def _inv(self):

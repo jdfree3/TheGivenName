@@ -137,7 +137,10 @@ local function choose(gg, n, head, note, list, fn, what, first)      -- list: { 
     U.hit(0, y, 480, h, function() if on then return false end X.on = q[1] end)
     late[i] = function()
       local yy = y + (#list > 2 and 38 or 54)
-      for _k, s in ipairs(q[3]) do yy = U.para(gg, U.l + 16, yy, U.w - 32, s, #list > 2 and SM or nil) + 6 end
+      local size, need = #list > 2 and SM or nil, yy
+      for _k, s in ipairs(q[3]) do need = need + #U.wrap(s, U.w - 32, size) * U.pitch(size) + 6 end
+      if need > y + h - 4 then size = SM end           -- the reader's letters are not quite ours
+      for _k, s in ipairs(q[3]) do yy = U.para(gg, U.l + 16, yy, U.w - 32, s, size) + 6 end
       if yy > y + h - 4 then U.Lk.long = q[2] end
     end
   end

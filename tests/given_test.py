@@ -101,6 +101,21 @@ def broken():
     print('cut and foreign saves: opened')
 
 
+def named():
+    """a player wrote her name, read on the next leaf what she is called if she writes none, and thought that it had not been taken (29 December 2026)"""
+    for size, plain in (('medium', False), ('small', False), ('medium', True), ('small', True)):
+        for name in ('Winnie', 'Bartholomew Mw', 'Wwwwwwwwwwwwww'):
+            h = PC(BUILD); A = h.api; A.begin(); A.B.set.plain = plain; A.U.set_size(size); A.B.set.size = size; jump(h, '0A08'); B = A.B
+            assert len(list(B.laid.leaves.values())) == 1 and 'write your own' in h.words(), (size, plain)
+            h.answer(name); y = next(q[3] for q in B.laid.leaves[1].values() if hasattr(q, 'values') and q[1] == 'field'); h.tap(120, y + 30); h.run(1500); h.shot()
+            assert B.S.name == name and len(list(B.laid.leaves.values())) == 1, (size, plain, name)
+            w = h.words(); assert B.name() == name and 'change it' in w and 'Wyn' not in w, w
+    print('a name: written, shown, and nothing on the page that says another')
+    h = PC(BUILD); A = h.api; A.begin(); jump(h, '0B02')
+    for k in ('a', 'none', 'dry', 'k1', 'k2', 'k3', 'k4', 'k5', 'k6'):         # over the mask there is room for two lines
+        assert len(list(A.U.wrap(A.B.page().tag[k], A.U.w, 'small').values())) <= 2, A.B.page().tag[k]
+
+
 def wild(n, seed):
     rnd = random.Random(seed)
     h = PC(BUILD)
@@ -149,7 +164,10 @@ def slow(n):
 if __name__ == '__main__':
     q = sys.argv[1:] == ['quick']
     t = time.time()
-    every_page(); tellings(8 if q else 40); broken()
+    every_page(); tellings(8 if q else 40); broken(); named()
     for s in range(1 if q else 4): wild(300 if q else 1500, s)
     slow(100 if q else 300)
+    if 'WIDER' not in os.environ:                # and once more with letters as wide as the widest lines on the reader
+        import subprocess
+        if subprocess.run([sys.executable, __file__, 'quick'], env=dict(os.environ, WIDER='1.04'), stdout=subprocess.DEVNULL).returncode: sys.exit('failed with wider letters')
     print('all passed in %d s' % (time.time() - t))
