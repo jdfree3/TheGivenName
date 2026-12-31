@@ -43,6 +43,7 @@ Then go down the last table by eye. When Josh finds something that no check caug
 | A number in a text that the rules no longer agree with | When harm began to be thrown | Texts name the skill and not the number, and `terms` works out every one of them |
 | Two functions with the same name in one file. The second quietly takes the place of the first | Lab 0.8.0, before it was sent: nothing could be aimed at any more | `after_build.py` |
 | One class far better or worse than the rest | 0.5.0 | `tourney.py`, after any change to what a skill does |
+| A “she” or a “he” in what is said, and nobody on the page for it to be | RB42, 31 December 2026 | `python3 tools/whom.py`, in `after_build.py`. Read what it lists with `show`, mend it, then `seen` |
 | A picture that says something else than the words: a mask on somebody who has none | 1C41, 30 December 2026 | `bareheaded` in `shelf_test.py` for Jory. For anybody else by eye: search the scenes for “mask”, and look at the `.face` of that page |
 | Something in a figure's hand that the ring on the next square wipes out | 0.13.0, before it was sent | By eye. On clear ground beside the player a ring is a line with nothing in it: `ring` in `engine/board.lua` |
 | A tap that costs too much, so that the page comes late | Lab 0.7.0, before it was sent | Every test counts steps. 150,000 for a tap inside a screen |

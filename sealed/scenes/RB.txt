@@ -417,7 +417,7 @@ They do not come back. There is a wet ring on the boards, where they were sittin
 
 .plate ribs
 .page 34
-“He is not on until the evening,” says Mr Dray. “I think he sleeps in the day.” The choir is having its bread and cheese, and somebody has put a piece of cheese on the cushion.
+“Our bass is not on until the evening,” says Mr Dray. “I think he sleeps in the day.” The choir is having its bread and cheese, and somebody has put a piece of cheese on the cushion.
 .turn 10
 
 .plate rafters
@@ -466,7 +466,7 @@ You get Jory up the ladder, and put two empty sacks over him. He makes a very go
 
 You tell it to think about something else. There is a silence.
 
-?pask_done “I’ve been thinking about her kitchen,” says the sack, a good deal later. “Did you see? She’s moved the table.”
+?pask_done “I’ve been thinking about my wife’s kitchen,” says the sack, a good deal later. “Bram’s wife’s kitchen. Did you see? She’s moved the table.”
 
 ?!pask_done “I’ve been thinking about Bram,” says the sack, a good deal later. “He used to come up to here on me. I used to put my chin on the top of his head.”
 .set re_jory +1

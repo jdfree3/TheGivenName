@@ -267,7 +267,7 @@ Merrin was only coming as far as the Ribs. Nobody reminds her of it. She has alr
 
 He is sitting very straight. “I told her about the weather,” says Mr Dray. “I am afraid it just came out.”
 
-The Sunday boots are where she left them, and they have been polished.
+Hedra’s Sunday boots are where she left them, and they have been polished.
 .set rota_seen 1
 .turn 30
 

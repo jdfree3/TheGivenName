@@ -207,7 +207,7 @@ She puts it in the drawer with the string.
 
 .face tidy Mr Tidy
 .page 24
-“I’ve been sold out of string since Monday,” says Mr Tidy. “They come in, and they ask for string, and then they stand there. I don’t think they want it for anything.” He turns the card around to CLOSED, and looks at it. “I’m to go on a journey,” says Mr Tidy. “She hasn’t said yet. But she came in and asked me what size my boots were.”
+“I’ve been sold out of string since Monday,” says Mr Tidy. “They come in, and they ask for string, and then they stand there. I don’t think they want it for anything.” He turns the card around to CLOSED, and looks at it. “I’m to go on a journey,” says Mr Tidy. “Your mother hasn’t said yet. But she came in and asked me what size my boots were.”
 * See what he has. | shop:tidy
 * Ask about a word. | ask:tidy
 * Go, and let him open. | ON

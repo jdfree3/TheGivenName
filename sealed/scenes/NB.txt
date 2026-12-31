@@ -576,9 +576,9 @@ John Lisk asks Merrin how long she will be gone. He does not know what to do wit
 .page 91
 Annis Lisk has got the big pan down, and has nothing to put in it, and is washing it.
 
-?side<2&!drain “You do what you have to,” says Annis, not unkindly. She does the inside again. “He’s out there with a spade. I told him nobody had asked for it now. He says he’d sooner be digging.”
+?side<2&!drain “You do what you have to,” says Annis, not unkindly. She does the inside again. “John’s out there with a spade. I told him nobody had asked for it now. He says he’d sooner be digging.”
 
-?drain “He sings while he does it,” says Annis. “I’d forgotten that he did that.”
+?drain “John sings while he does it,” says Annis. “I’d forgotten that he did that.”
 
 She looks at Merrin, who has come in behind you.
 
@@ -653,7 +653,7 @@ The gate is blue, and it is shut. There are five hats on the wall, in order of s
 
 He comes as far as the gate. He does not open it. He has got the bucket with him, and he holds it in front of him in both arms.
 
-“I told her,” says Mr Dibble. “I said, ‘You were right. I don’t listen.’ And she said, ‘What’s the use of telling me that now?’” He nods, as if it had been a perfectly good question. “She’s at her mother’s,” says Mr Dibble. “She’ll be back. It’s only that she’s waiting to see if I’ll go and ask.”
+“I told my wife,” says Mr Dibble. “I said, ‘You were right. I don’t listen.’ And she said, ‘What’s the use of telling me that now?’” He nods, as if it had been a perfectly good question. “She’s at her mother’s,” says Mr Dibble. “She’ll be back. It’s only that she’s waiting to see if I’ll go and ask.”
 
 You look at him.
 

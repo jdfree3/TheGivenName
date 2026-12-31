@@ -30,7 +30,7 @@ Second person, present tense, dry, and kind underneath. The reader should want t
 
     Clear: The one with the sandwich puts it down. He looks from Rudge to the paper, and rubs his bad knee with both hands. “Fourteen years,” he says. “I could have just lain down.”
 
-12. **Say what changed.** If somebody signs, gives, takes or agrees to something, the page names the thing. “He”, “she” and “it” point at one person only.
+12. **Say what changed.** If somebody signs, gives, takes or agrees to something, the page names the thing. “He”, “she” and “it” point at one person only, and that person is on the page. Somebody from another place, or from many pages back, is called by a name, or by what they are to whoever speaks: “my wife’s kitchen” and not “her kitchen” (he asked who was meant, on 31 December 2026). `python3 tools/whom.py` finds the others.
 
 13. **Name a thing the first time it is seen.** People in the book know what a Caller is. The reader does not, until somebody says the word and the page shows one.
 

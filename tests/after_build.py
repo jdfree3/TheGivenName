@@ -89,7 +89,7 @@ def old_saves(version):
     finally: shutil.rmtree(old, ignore_errors=True)
 
 
-run('the pages', 'tools/scenes.py', 'check'); run('choices that change nothing', 'tools/choices.py'); run('the rhythm, and who shortens their words', 'tools/rhythm.py'); run('the seal', 'tools/check_seal.py'); twice()
+run('the pages', 'tools/scenes.py', 'check'); run('choices that change nothing', 'tools/choices.py'); run('the rhythm, and who shortens their words', 'tools/rhythm.py'); run('he and she have somebody to point to', 'tools/whom.py'); run('the seal', 'tools/check_seal.py'); twice()
 versions = {a: packed(a) for a in APPS}
 if 'given' in APPS: old_saves(versions['given'])
 if not QUICK:

@@ -234,9 +234,9 @@ You say you did not know there were rats.
 
 ?again&!rs_done Mr Hobb has the whistle out, and is going over it with a bit of flannel.
 
-?rs_done&!tull_blown “There was a wobble, on the last bit,” says Mr Hobb. He means the whistle. “I don’t think he noticed.”
+?rs_done&!tull_blown “There was a wobble, on the last bit,” says Mr Hobb. He means the whistle. “I don’t think the captain noticed.”
 
-?rs_done&tull_blown “He has his dinner sent in, now,” says Mr Hobb. “I stand outside the door for a bit. He doesn’t talk to it.”
+?rs_done&tull_blown “The captain has his dinner sent in, now,” says Mr Hobb. “I stand outside the door for a bit. He doesn’t talk to it.”
 * Ask about a word. | ask:hobb
 * See what he has to sell. | shop:hobb
 * Leave him to it. | ON
@@ -314,7 +314,7 @@ He slides down off the spar. For the rest of the day he goes around the outside 
 
 ?rs_done&!tull_blown “I have the ship,” says Miss Trewin. She has had her for eleven years, and is trying to say it as though it were new.
 
-?rs_done&tull_blown “He is at his desk,” says Miss Trewin. “He is quite well. We are all quite well.” She looks at you, for a moment, like anybody. “It wanted saying,” she says. “I only wish it had not been said to him.”
+?rs_done&tull_blown “The captain is at his desk,” says Miss Trewin. “He is quite well. We are all quite well.” She looks at you, for a moment, like anybody. “It wanted saying,” she says. “I only wish it had not been said to him.”
 * “And now?” | 38 | if !saw_level&!asked_level&!rs_done | check voice persuade 13 39 | set asked_level 1
 * Ask where the water on this deck runs down to. | 37 | if !rs_water
 * Ask her for somewhere to sleep. | 58 | if late
@@ -638,7 +638,7 @@ Behind him the other three look straight in front of them. There are names on th
 .page 70
 They have gone. Not all of them got back to the rail. Where one did not, there is a wet place on the deck, in the shape of somebody lying down with his arms at his sides. He did it at attention.
 
-“He only wanted to let you go to bed,” says Jory. You have never heard him use that voice.
+“He only wanted to let you go to bed,” says Jory to the captain. You have never heard him use that voice.
 
 Mr Hobb has come up, in his nightshirt. He looks at the deck, and at all of you, and does not say anything. The plate is on its step, with the four biscuits still on it, and after a while he carries it below.
 

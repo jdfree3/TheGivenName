@@ -1125,8 +1125,14 @@ if __name__ == '__main__':
     q, t = 'quick' in sys.argv, time.time()
     if 'only' in sys.argv:                      # python3 tests/shelf_test.py only crowd every_page [look 0, 1 or 2]
         names = sys.argv[sys.argv.index('only') + 1:]
-        if names[-1] in '012': LOOKS = (LOOKS[int(names.pop())],)
+        one = names[-1] in '012'
+        if one: LOOKS = (LOOKS[int(names.pop())],)
         for n in names:
+            if n in LOOKED and not one:         # all three looks in one process fill the memory, and it is killed without a word
+                import subprocess
+                for l in '012':
+                    if subprocess.run([sys.executable, __file__] + ['quick'] * q + ['only', n, l]).returncode: sys.exit('failed: %s %s' % (n, l))
+                continue
             if n == 'tellings': tellings(24 if q else 150, 1 if q else 4, 8 if q else 30)
             elif n == 'wild':
                 for s in range(1 if q else 4): wild(300 if q else 1000, s)
