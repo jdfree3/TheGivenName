@@ -75,7 +75,7 @@ function L.resume()
   T.S.fighting = nil
   L.read()
 end
-B.hook.fight = function(id) return D.fights[id] and G.needs(D.fights[id], U.look or 'd') end
+B.hook.fight = function(id) return D.fights[id] and G.needs(D.fights[id], U.look or 'd', D.party) end
 function L.leave() M.leave(); L.read(); to('title') end
 function L.fight(id, sure)
   if id == 'yard' then Te.go('1'); screen = 'yard' return end
@@ -128,7 +128,7 @@ end
 function L.face(gg, n, x, y) if n == 'you' then M.face(gg, 'mask', 'level', x, y) return true end end
 -- the small masks under a fight: yours has what you drew on it
 Lk.small = function(b, who, x, y)
-  b:stamp('mk' .. (who == 'you' and 'you' .. B.S.eyes - 1 or who), x, y)
+  b:stamp('mk' .. (who == 'you' and 'you' .. B.S.eyes - 1 or D.mask(who)), x, y)
   if who == 'you' then M.small(b, x, y) end
 end
 Lk.worn = M.worn

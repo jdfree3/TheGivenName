@@ -43,7 +43,7 @@ local function shows(gg, n, a)
     U.line(gg, 212, y, T.cap(w), SM)
     U.later(function() for q = 1, 8 do gg:circle((U.look and 290 or 300) + q * 19, y + 13, 7, q <= a[i] and { fill = true } or { line_width = 2 }) end end)
   end
-  if not (L.face and L.face(gg, n, fx, up + 10)) then P.pic(gg, 'face', T.D.faces[n], fx, up + 10) end
+  if not (L.face and L.face(gg, n, fx, up + 10)) then P.pic(gg, 'face', T.face(n), fx, up + 10) end
   L.ask_five(gg, n, 204, { U.r - 16, up + 206 }, 276, 222, up)
 end
 local function what_for(n, t) local q = G().TRADE[t]; local k = F.KIND[n]; return { F.tell(k, q.first_blow .. ' ' .. q.rest), of(n, F.tell(k, q.only)) } end

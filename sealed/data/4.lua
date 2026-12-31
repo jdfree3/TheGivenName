@@ -28,9 +28,9 @@ D.faces.strangerc = 'fstrangerc'
 local make = C.make
 function C.make(me, level)
   make(me, level)
-  C.person('tull', { name = 'Tull', title = 'Tull', trade = 'pilot', fig = 11, a = { 2, 2, 5, 3, 4 } }, level)
-  C.person('ruan', { name = 'Ruan', title = 'Ruan', trade = 'bone', fig = 51, a = { 4, 3, 4, 3, 2 } }, level)
-  C.person('intent', { name = 'Good Intent', title = 'Good Intent', trade = 'lead', people = 'oak', fig = 52, a = { 5, 2, 2, 5, 2 } }, level)
+  C.person('tull', { name = 'Tull', title = 'Tull', trade = 'pilot', fig = 11, drawn = 'd', a = { 2, 2, 5, 3, 4 } }, level)
+  C.person('ruan', { name = 'Ruan', title = 'Ruan', trade = 'bone', fig = 51, drawn = 'e', a = { 4, 3, 4, 3, 2 } }, level)
+  C.person('intent', { name = 'Good Intent', title = 'Good Intent', trade = 'lead', people = 'oak', fig = 52, drawn = 'f', a = { 5, 2, 2, 5, 2 } }, level)
   -- somebody who is in one fight and in no other. He does not get up
   C.person('carlyon', { name = 'Mr Carlyon', title = 'Keeper', trade = 'lamp', fig = 49, a = { 1, 1, 4, 4, 5 } }, level)
   local k = K.carlyon

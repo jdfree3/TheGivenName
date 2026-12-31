@@ -313,6 +313,51 @@ def figures():
     print('figures: 60 of the player, each on two sides, with six things on the mask, none like another; dearest %d' % tall)
 
 
+def friends():
+    """whoever walks with you, with every trade there is: on the board in a pose of their own, both ways round, with the tool of the trade"""
+    seen, n, ours = {}, 0, JOIN + KNOW['walk']
+    own = dict(re.findall(r"person\('(\w+)', \{[^\n]*?trade = '(\w+)'[^\n]*?drawn = '", told('1.lua') + told('4.lua'))); assert set(own) == set(ours) | {'hedra'}, own
+    for i, t in enumerate(TRADES):
+        h = PC(BUILD, native=ALL); A = h.api; T = A.T; born(h, 2, PEOPLE[i % 6], t)
+        for q in ours: T.join(q)
+        for shift in (0, 3, 7):                       # everybody with one trade, which is yours as well, and then a mixture
+            for k, q in enumerate(q for q in T.D.party.values() if q != 'you'): T.grow(q, 'trade', TRADES[(i + (k * shift if shift else 0)) % 10])
+            for row in KNOW['fights'][1:4] if shift else KNOW['fights'][-1:]:
+                id = row.split('/')[0]
+                if id == 'yard': continue
+                show(h, KNOW['hub'][0]); A.L.fight(id, True); A.H.refresh(True); h.run(1500); h.trouble(); assert A.screen() == 'fight' and not A.P.why, (id, A.P.why); n += 1
+                G, S = A.G, A.G.S; alike(h, S)
+                for u in S.units.values():
+                    if u.side != 1 or u.kind == 'you': continue
+                    k = A.F.KIND[u.kind]
+                    name = G.shape(S, u, False); assert name[0] == ('f' if own.get(u.kind, k.of) == k.of else 'y'), (u.kind, k.of, name)
+                    assert name[0] == 'f' or name[2] == str(TRADES.index(k.of)), (u.kind, k.of, name)
+                    for r in ('', 'r'): e = A.P.entry(name + r); seen[name + r] = (e.rec, e.bytes)
+                A.G.S = None; T.S.fighting = None; A.set_screen('read')
+    for q in ours:                                    # and those who had no place on a board above
+        for t in TRADES:
+            T.grow(q, 'trade', t); k = A.F.KIND[q].look; assert (k is None) == (t == own[q]), (q, t, k)
+            for r in ('', 'r') if k else ():
+                e = A.P.entry('y%s%s' % (k, r)); assert e, (q, t); seen['y%s%s' % (k, r)] = (e.rec, e.bytes)
+    have = set(re.findall(r'(y[a-z]\dr?)=', (Path(BUILD) / 'data/ixp.txt').read_text())); mine = {k for k in seen if k[0] == 'y'} | {'ya%d%s' % (i, r) for i in range(10) if TRADES[i] != 'harpoon' for r in ('', 'r')}
+    assert len(have) == 6 * 9 * 2, len(have); assert mine == have and len({v for v in seen.values()}) == len(seen)
+    print('friends: %d fights, and %d figures with a new trade, nobody like anybody else' % (n, len(have) // 2))
+
+
+def bareheaded():
+    """Jory has nothing over his face until he is given a mask. Until then he is drawn from behind: on his pages, on his own screens and in a fight"""
+    h = PC(BUILD, native=ALL); A = h.api; T = A.T; born(h, 1, 'coast', 'rain'); T.join('jory'); T.S.pend = None; tab = h.L.table
+    hand = [r.split('/')[0] for r in KNOW['fights'] if '/jory' in r][0]; out = []
+    for given in (0, 1):
+        A.B.S.flags.jory_mask = given or None; l = []
+        for c in ('1C41', '1C47', 'CA10'): show(h, c); assert A.B.page().face == ('fjory' if given else 'fjorybare'), (c, A.B.page().face); l.append(h.shot().crop((0, 40, 190, 262)).tobytes())
+        for s in ('joins', 'who'): A.L.to(s, tab(n='jory')); A.set_screen('read'); A.H.refresh(True); h.run(1500); h.trouble(); l.append(h.shot().crop((20, 60, 220, 290)).tobytes())
+        show(h, KNOW['hub'][0]); A.L.fight(hand, True); A.G.changed(); A.H.refresh(True); h.run(1500); h.trouble(); l.append(h.shot().crop((0, 700, 484, 804)).tobytes())
+        A.G.S = None; T.S.fighting = None; A.set_screen('read'); out.append(l)
+    assert all(a != b for a, b in zip(*out)), [a != b for a, b in zip(*out)]
+    print('bareheaded: %d places show him without a mask, and with it when he has one' % len(out[0]))
+
+
 def mouths():
     """the five mouths: chosen on the page, saved, on every cut of the eyes and in every view, under the ink and in a fight"""
     h = PC(BUILD, native=ALL); A = h.api; B, M = A.B, A.M
@@ -600,6 +645,7 @@ def fetched():
     """the pictures of a fight are fetched while the page before it is read: how many files its first look still has to open"""
     h = PC(BUILD, native=ALL); A = h.api; born(h, 2, 'selk', 'harpoon'); T = A.T; late = {}
     for n in JOIN + KNOW['walk']: T.join(n)
+    for i, n in enumerate(list(T.D.party.values())[1:]): T.grow(n, 'trade', TRADES[i])      # and with new trades, whose figures lie somewhere else
     for row in KNOW['fights']:
         id = row.split('/')[0]
         if id == 'yard': continue
@@ -1073,7 +1119,7 @@ def slow(n):
 
 
 # in pieces, each in a process of its own: what one of them has held is given back before the next begins (0.10.0 ran out of memory here)
-FIRST = 'parish choosing thirsty who_does_what mouths dressed poses figures yard by_the_hour asking every_blow three_tellings who_comes ends puts_down ahead fetched said begins joining changes explained places room'
+FIRST = 'parish choosing thirsty who_does_what mouths dressed poses figures friends bareheaded yard by_the_hour asking every_blow three_tellings who_comes ends puts_down ahead fetched said begins joining changes explained places room'
 LOOKED = 'crowd', 'every_page', 'every_screen'
 if __name__ == '__main__':
     q, t = 'quick' in sys.argv, time.time()

@@ -101,9 +101,9 @@ def group(name, ours):
         return 6 + 'dn'.index(name[0]), PAGE.index(name[1:])
     if re.fullmatch(r'[dn]slab\w+', name):
         return 'dn'.index(name[0]), 99
-    y = re.fullmatch(r'y(\d)\dr?', name)               # the player, a people to a file
+    y = re.fullmatch(r'y(\w)\dr?', name)               # the player, a people to a file. And whoever walks with them, one after another
     if y:
-        return 20 + int(y[1]), 0
+        return (20 + int(y[1]), 0) if y[1].isdigit() else (30, ord(y[1]))
     f = re.fullmatch(r'f(\d\d)[bcd]?r?', name)
     if f:
         return (2, 1) if int(f[1]) in ours else (3, 0)
@@ -343,6 +343,10 @@ def you(pk, build):
             for s, r in (('l', ''), ('r', 'r')):
                 n = 'iu_%s%d%d' % (s, p, t)
                 pk.figure('y%d%d%s' % (p, t, r), pic(n + 'a'), pic(n + 'm'))
+    for p in sorted((shop() / 'img').glob('iu_l[a-f]?a.png')):         # ya3: Hedra with the fourth trade (mates.h). With her own she is f01
+        for s, r in (('l', ''), ('r', 'r')):
+            n = 'iu_%s%s' % (s, p.name[4:6])
+            pk.figure('y%s%s' % (p.name[4:6], r), pic(n + 'a'), pic(n + 'm'))
     for l in (shop() / 'img/worn.txt').read_text().split('\n'):
         if l:
             n, x, y = l.split()

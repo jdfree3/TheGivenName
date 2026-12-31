@@ -244,13 +244,19 @@ function P.bytes(name)
 end
 
 -- what the next page is likely to want (names of pictures, or of files), fetched while this one is being read. One file at a time:
--- true when there may be more to do. No more is fetched than is kept
+-- true when there may be more to do. No more is fetched than is kept. Those that begin with y are unpacked as soon as their file is there,
+-- so that three friends with new trades, each in a file of their own, do not push out what lies under everybody
 function P.ahead(names)
   local n, been = 0, {}
   for _i, name in ipairs(names) do
     local e = not name:find('.', 1, true) and P.entry(name)
     local file = e and file_of(e) or not e and name:find('.', 1, true) and name or nil
-    if file and not been[file] then
+    if name:byte() == 121 then
+      if e and not small[name] then
+        if not files[file] then return P.whole(file) ~= nil end
+        P.bytes(name)
+      end
+    elseif file and not been[file] then
       been[file] = true; n = n + 1
       if n > KEEP then return false end
       if not files[file] then return P.whole(file) ~= nil end

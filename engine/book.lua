@@ -182,7 +182,7 @@ function B.page(at)
       local _c, plate, cap, kind = t:match('^(%w+)\t(%w*)\t(%w*)\t(%w*)')
       p.plate, p.cap, p.kind = B.hook.plate and B.hook.plate(plate) or plate, cap, kind      -- a place may have changed
       local face, who = t:match('^%w+\t%w*\t%w*\t%w*\t(%w+)\t(.*)$')
-      if face then p.face, p.who, p.plate = face, fill(who), '' end
+      if face then p.face, p.who, p.plate = B.hook.face and B.hook.face(face) or face, fill(who), '' end      -- and so may somebody's mask
     elseif k == 'p' then p.items[#p.items + 1] = { 'p', fill(t) }
     elseif k == '?' then local c, x = t:match('^([^\t]*)\t(.*)$'); if test(c) then p.items[#p.items + 1] = { 'p', fill(x) } end
     elseif k == '~' then local c, x = t:match('^([^\t]*)\t(.*)$'); if not told[x] and test(c) then told[x] = true; p.items[#p.items + 1] = { 'since', fill(x) } end      -- which earlier choice the next words come from

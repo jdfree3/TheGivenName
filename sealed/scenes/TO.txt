@@ -80,7 +80,7 @@ She had got ready for an argument, and now she does not know where to put it. Sh
 
 .face annick The Reeve
 .page 03
-?!seen_office Your mother is asleep at the desk, sitting up, with her mask pushed back and her cheek on the blotter, and the pen still in her hand. She cannot have been to bed at all.
+?!seen_office Your mother is asleep at the desk, sitting up, with the cheek of her mask on the blotter, and the pen still in her hand. She cannot have been to bed at all.
 
 ?!seen_office You could wake her. You could also not wake her. It is not often that you have the room to yourself.
 

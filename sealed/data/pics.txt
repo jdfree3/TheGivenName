@@ -2,6 +2,7 @@
 fannick face_annick
 fhedra face_hedra
 fjory face_jory
+fjorybare jory_bare
 fmerrin face_merrin
 fmerrinup merrin_up
 fmerrindown merrin_down

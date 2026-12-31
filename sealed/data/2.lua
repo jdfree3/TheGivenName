@@ -4,7 +4,10 @@ local F, T, B, C = require('gear'), require('trip'), require('book'), require('c
 local D = {}
 D.party = { 'you', 'hedra' }
 D.first = { 'you', 'hedra' }                   -- others join as they are met
-D.faces = { hedra = 'fhedra', jory = 'fjory', merrin = 'fmerrin' }     -- yours is drawn by hand: L.face
+D.faces = { hedra = 'fhedra', jory = 'fjory', jorybare = 'fjorybare', merrin = 'fmerrin' }     -- yours is drawn by hand: L.face
+-- Jory has nothing over his face until he is given his brother's spare (TO17, RD08). Until then he is seen looking the other way
+function D.mask(n) return n == 'jory' and B.value('jory_mask') == 0 and 'jorybare' or n end
+B.hook.face = function(f) return 'f' .. D.mask(f:sub(2)) end
 D.hour, D.dusk, D.dark, D.at = 9, 18, 21, 'town'
 -- what the clock says on pages that are not read at the hour the day has got to: on the road (S.left is when you set out), and in the night.
 -- The second number is for a night that has been slept already when its page is opened

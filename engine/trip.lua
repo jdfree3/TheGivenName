@@ -203,6 +203,7 @@ end
 function T.under(id, h) return T.D.places[id].low and T.flooded(h) or false end
 function T.late() return not T.D.cycle and T.S.day > 1 or T.S.hour >= T.D.dusk or T.S.hour < 5 end
 -- how many drink. An app may know of somebody who does not
+function T.face(n) return T.D.faces[T.D.mask and T.D.mask(n) or n] end      -- the picture of somebody's mask, as it is by now
 function T.heads() return T.D.heads and T.D.heads(T.S) or #T.D.party end
 function T.leg(a, b)                           -- hours, and drams for everybody
   local h = T.D.legs[a .. ' ' .. b] or T.D.legs[b .. ' ' .. a] or 1

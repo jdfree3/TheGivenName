@@ -498,7 +498,7 @@ local function draw_who(gg)
   local nx = T.D.party[at % #T.D.party + 1]
   U.buttons(b, #T.D.party > 1 and { { 'Back', go_back }, { T.name(nx), function() X = { n = nx } end, false, 1.4 } } or { { 'Back', go_back } }, FOOT)
   b:draw(gg)
-  if not (L.face and L.face(gg, n, fx, up + 10)) then P.pic(gg, 'face', T.D.faces[n], fx, up + 10) end
+  if not (L.face and L.face(gg, n, fx, up + 10)) then P.pic(gg, 'face', T.face(n), fx, up + 10) end
   for _i, f in ipairs(late) do f() end
 end
 local function draw_swap(gg)

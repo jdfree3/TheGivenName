@@ -182,7 +182,7 @@ end
 local THREE = { '', 'b', 'c' }
 local WAYS = { [4] = THREE, [6] = THREE, [12] = THREE, [19] = { '', 'b', 'c', 'd' }, [29] = { '', 'b', 'c', 'd' }, [43] = { '', 'b', 'c', 'd' }, [46] = { '', 'b', 'c', 'd' }, [36] = THREE, [38] = { '', 'b' }, [53] = THREE, [5] = { '', 'b' }, [7] = { '', 'b' } }       -- 19: a hand, where somebody has gone under
 local function shape(S, u, right)
-  local look = not u.under and u.kind and F.kind(u).look        -- the player: a picture for every people with every trade
+  local look = not u.under and u.kind and F.kind(u).look        -- the player: a picture for every people with every trade. And companions who were given another
   if look then return 'y' .. look .. (right and 'r' or '') end
   local fig, n = u.under and 19 or u.has and F.kind(u).figs or F.kind(u).fig, 1
   if not WAYS[fig] then return string.format('f%02d%s', fig, right and 'r' or '') end
@@ -242,7 +242,7 @@ local function build(S)
       if name:byte() == 121 then               -- y: these have 12 more on every side, and 14 above and below
         x, y = x - 57, y - 89
         R.stamp(cv, b, e, x, y)
-        if Lk.worn then Lk.worn(cv, figure, F.kind(u).look, right, x, y) end
+        if Lk.worn and u.kind == 'you' then Lk.worn(cv, figure, F.kind(u).look, right, x, y) end
       else R.stamp(cv, b, e, x - 45, y - (u.fire and 82 or u.fog and 44 or 75)) end
     end
   end
@@ -424,21 +424,24 @@ local function aim()                           -- somebody sensible to point at:
   G.tgt = n and n.id or nil
 end
 -- the pictures that the first page of a fight is made of, one of each file: for P.ahead
-function G.needs(def, look)
+function G.needs(def, look, party)      -- party: who is with you, when it is not everybody in def.units
   local l, foe, house = { look and look .. 'who' or 'slab' .. (def.slab or ''), 'basew' }, {}, def.rise
-  local mine
+  local mine = {}
   for _i, q in ipairs(def.units) do
     local k = F.KIND[q[1]]
     if k and k.side ~= 1 and k.fig then foe[#foe + 1] = string.format('f%02d', k.fig) end
     if k and k.tall then house = true end
-    if k and k.look then mine = 'y' .. k.look end
+  end
+  for _i, n in ipairs(party or { 'you' }) do
+    local k = F.KIND[n]
+    if k and k.look then mine[#mine + 1] = 'y' .. k.look; mine[#mine + 1] = 'y' .. k.look .. 'r' end
   end
   l[#l + 1] = foe[1]
-  l[#l + 1] = mine
   if look and def.slab then l[#l + 1] = look .. 'slab' .. def.slab end
   if next(def.ground or {}) then l[#l + 1] = 'g000' end
   if house then l[#l + 1] = 'w00' end
   for i = 2, #foe do l[#l + 1] = foe[i] end    -- those in one file with the first cost nothing
+  for i, n in ipairs(mine) do table.insert(l, i, n) end   -- first: P.ahead unpacks them, and does not need their files any more
   return l
 end
 function G.begin(def, depth, seed, party)

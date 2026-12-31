@@ -67,6 +67,8 @@ local function person(id, q, level)
     for i, n in ipairs(C.PEOPLES) do if n == q.people then a = i - 1 end end
     for i, n in ipairs(C.TRADES) do if n == trade then b = i - 1 end end
     k.look = a and b and a .. b or nil
+  elseif q.drawn and trade ~= q.trade then     -- with a trade that they did not come with: mates.h, a letter for each of them
+    for i, n in ipairs(C.TRADES) do if n == trade then k.look = q.drawn .. i - 1 end end
   end
   k.life = 10 + 2 * k.brawn + 2 * level + (t.life or 0) + (p.life or 0)
   k.guard = 9 + k.grace + (p.guard or 0)
@@ -83,9 +85,9 @@ end
 C.person = person
 function C.make(me, level)
   person('you', { name = 'you', title = 'You', trade = me.trade, people = me.people, a = me.a }, level)
-  person('hedra', { name = 'Hedra', title = 'Hedra', trade = 'harpoon', fig = 1, a = { 5, 3, 3, 3, 2 } }, level)
-  person('jory', { name = 'Jory', title = 'Jory', trade = 'bell', people = 'drowned', fig = 8, a = { 3, 2, 2, 4, 4 } }, level)
-  person('merrin', { name = 'Merrin', title = 'Merrin', trade = 'lamp', fig = 2, a = { 2, 3, 4, 5, 2 } }, level)
+  person('hedra', { name = 'Hedra', title = 'Hedra', trade = 'harpoon', fig = 1, drawn = 'a', a = { 5, 3, 3, 3, 2 } }, level)
+  person('jory', { name = 'Jory', title = 'Jory', trade = 'bell', people = 'drowned', fig = 8, drawn = 'b', a = { 3, 2, 2, 4, 4 } }, level)
+  person('merrin', { name = 'Merrin', title = 'Merrin', trade = 'lamp', fig = 2, drawn = 'c', a = { 2, 3, 4, 5, 2 } }, level)
   K.jory.hush = nil                            -- they have finished being surprised at him
 end
 C.make({ trade = 'bell', people = 'coast', a = { 3, 2, 2, 4, 4 } }, 1)

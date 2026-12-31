@@ -843,7 +843,8 @@ def poses():
         h.api.intro(f); h.api.H.refresh(True); h.run(1500); press(h, -1); m += alike(h, h.api.G.S)
     near = art.nearest(); assert near[0] > .12, near
     mine = art.player(); assert mine[0] > .15, mine
-    print('poses: %d figures in the pictures and %d in two fights, each with its own; the two nearest on the board are %s and %s, %.2f apart, and of the player %s and %s, %.2f' % (n, m, near[1], near[2], near[0], mine[1], mine[2], mine[0]))
+    with_ = art.mates(); assert with_[0] > .15, with_
+    print('poses: %d figures in the pictures and %d in two fights, each with its own; the two nearest on the board are %s and %s, %.2f apart, and of the player %s and %s, %.2f. A friend with a new trade: %s and %s, %.2f' % (n, m, near[1], near[2], near[0], mine[1], mine[2], mine[0], with_[1], with_[2], with_[0]))
 
 
 if __name__ == '__main__':
