@@ -182,6 +182,8 @@ end
 local THREE = { '', 'b', 'c' }
 local WAYS = { [4] = THREE, [6] = THREE, [12] = THREE, [19] = { '', 'b', 'c', 'd' }, [29] = { '', 'b', 'c', 'd' }, [43] = { '', 'b', 'c', 'd' }, [46] = { '', 'b', 'c', 'd' }, [36] = THREE, [38] = { '', 'b' }, [53] = THREE, [5] = { '', 'b' }, [7] = { '', 'b' } }       -- 19: a hand, where somebody has gone under
 local function shape(S, u, right)
+  local look = not u.under and u.kind and F.kind(u).look        -- the player: a picture for every people with every trade
+  if look then return 'y' .. look .. (right and 'r' or '') end
   local fig, n = u.under and 19 or u.has and F.kind(u).figs or F.kind(u).fig, 1
   if not WAYS[fig] then return string.format('f%02d%s', fig, right and 'r' or '') end
   for _i, o in ipairs(S.units) do
@@ -237,7 +239,11 @@ local function build(S)
       local right = u.kind and not u.under and (u.side == 0 and u.kind == 'rock' and u.c > 2 or u.side ~= 0 and looks_right(S, u))
       local name = u.fire and 'f22' or u.fog and 'bank' or shape(S, u, right)
       local b, e = figure(name)
-      R.stamp(cv, b, e, x - 45, y - (u.fire and 82 or u.fog and 44 or 75))
+      if name:byte() == 121 then               -- y: these have 12 more on every side, and 14 above and below
+        x, y = x - 57, y - 89
+        R.stamp(cv, b, e, x, y)
+        if Lk.worn then Lk.worn(cv, figure, F.kind(u).look, right, x, y) end
+      else R.stamp(cv, b, e, x - 45, y - (u.fire and 82 or u.fog and 44 or 75)) end
     end
   end
   corner = U.look and R.edge(cv, BH - PH, PW, PH) or nil
@@ -246,7 +252,7 @@ end
 G.build, G.shape = build, shape
 local function stamp_of(S)                     -- what the picture depends on
   if memo.s then return memo.s end
-  local k = { U.look or '', S.gver }
+  local k = { U.look or '', S.gver, Lk.worn and Lk.worn() or '' }
   for _i, u in ipairs(S.units) do if u.gone then k[#k + 1] = 'x' else k[#k + 1] = u.kind:sub(1, 3) .. u.c .. u.r .. (u.under and 'u' or '') end end
   memo.s = table.concat(k, '.')
   return memo.s
@@ -302,6 +308,17 @@ end
 local function ring(gg, q, big, S)
   local x, y = ring_at(S, q)
   local r, dx = big and 17 or 13, 2
+  -- what the player holds may reach over the next square. There, on clear ground, the ring is a line and wipes nothing out
+  for _i, u in ipairs(S and not S.ground[F.key(q.c, q.r)] and S.units or {}) do
+    if not u.gone and not u.under and u.kind and F.kind(u).look then
+      local a, b = centre(u.c, u.r)
+      if math.abs(x - a) < 64 and y - BY - b < 8 and y - BY - b > -96 then
+        for s = -1, 1 do gg:circle(x + s, y, r + 1, { line_width = 4 }) end
+        if q.harm and q.harm > 0 then gg:circle(x, y, 2, INK) end
+        return
+      end
+    end
+  end
   flat(gg, x, y, dx, r + 3, WHITE); flat(gg, x, y, dx, r, INK); flat(gg, x, y, dx, r - 4, WHITE)
   if q.harm and q.harm > 0 then gg:circle(x, y, 2, INK) end
 end
@@ -408,16 +425,20 @@ local function aim()                           -- somebody sensible to point at:
 end
 -- the pictures that the first page of a fight is made of, one of each file: for P.ahead
 function G.needs(def, look)
-  local l, foe, house = { look and look .. 'who' or 'slab' .. (def.slab or ''), 'basew' }, nil, def.rise
+  local l, foe, house = { look and look .. 'who' or 'slab' .. (def.slab or ''), 'basew' }, {}, def.rise
+  local mine
   for _i, q in ipairs(def.units) do
     local k = F.KIND[q[1]]
-    if k and k.side == 2 and k.fig then foe = foe or string.format('f%02d', k.fig) end
+    if k and k.side ~= 1 and k.fig then foe[#foe + 1] = string.format('f%02d', k.fig) end
     if k and k.tall then house = true end
+    if k and k.look then mine = 'y' .. k.look end
   end
-  l[#l + 1] = foe
+  l[#l + 1] = foe[1]
+  l[#l + 1] = mine
   if look and def.slab then l[#l + 1] = look .. 'slab' .. def.slab end
   if next(def.ground or {}) then l[#l + 1] = 'g000' end
   if house then l[#l + 1] = 'w00' end
+  for i = 2, #foe do l[#l + 1] = foe[i] end    -- those in one file with the first cost nothing
   return l
 end
 function G.begin(def, depth, seed, party)

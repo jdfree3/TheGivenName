@@ -109,7 +109,7 @@ P.reader = reader
 
 -- a file as one string, or nil when the reader will not
 local files, order, misses = {}, {}, 0
-local KEEP = 5                                 -- 118 KB each. The reader has 5 MB, and the finished game holds less than 3
+local KEEP = 6                                 -- 118 KB each. The reader has 5 MB, and the finished game holds less than 3
 P.reads = 0
 function P.whole(name)
   if files[name] then

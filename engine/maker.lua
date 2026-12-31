@@ -1,5 +1,5 @@
 -- Cutting a mask, drawing on it and naming it: four screens. The words come from the page's tags.
-local P, U, H, K, B = require('pics'), require('ui'), require('host'), require('ink'), require('book')
+local P, U, H, K, B, R = require('pics'), require('ui'), require('host'), require('ink'), require('book'), require('raster')
 local M = {}
 local EYES = { 'Slit', 'Round', 'Low', 'Wide' }
 -- what can be fixed to it. Nobody else in either game may wear one of these (sealed/workshop/art/props.py)
@@ -38,6 +38,20 @@ function M.small(b, x, y)
   for i, p in ipairs(tiny) do local q = {}; for k = 1, #p, 2 do q[k], q[k + 1] = p[k] + x + 3, p[k + 1] + y + 3 end; o[i] = q end
   b:pen('w' .. v, o, 5, true); b:pen('b' .. v, o, 2)
   if on then b:stamp(on, x, y) end
+end
+
+-- and on the figure on the board, where the head is. x, y: where its picture begins. Without anything to draw on: what it is
+local HEADS
+function M.worn(cv, figure, look, right, x, y)
+  local n = B.S.prop
+  if not cv then return n end
+  if n < 1 then return end
+  HEADS = HEADS or require('heads')
+  local at = (tonumber(look:sub(1, 1)) * 10 + tonumber(look:sub(2))) * 4 + (right and 3 or 1)
+  local a, b = HEADS.at:byte(at, at + 1)
+  local i = (n - 1) * 4 + (right and 3 or 1)
+  local d, e = figure('wn' .. n .. (right and 'r' or ''))
+  R.stamp(cv, d, e, x + a - 32 + HEADS.worn[i], y + b - 32 + HEADS.worn[i + 1])
 end
 
 local S = {}

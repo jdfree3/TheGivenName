@@ -43,6 +43,7 @@ Then go down the last table by eye. When Josh finds something that no check caug
 | A number in a text that the rules no longer agree with | When harm began to be thrown | Texts name the skill and not the number, and `terms` works out every one of them |
 | Two functions with the same name in one file. The second quietly takes the place of the first | Lab 0.8.0, before it was sent: nothing could be aimed at any more | `after_build.py` |
 | One class far better or worse than the rest | 0.5.0 | `tourney.py`, after any change to what a skill does |
+| Something in a figure's hand that the ring on the next square wipes out | 0.13.0, before it was sent | By eye. On clear ground beside the player a ring is a line with nothing in it: `ring` in `engine/board.lua` |
 | A tap that costs too much, so that the page comes late | Lab 0.7.0, before it was sent | Every test counts steps. 150,000 for a tap inside a screen |
 | A second tap that lands on a screen he has not seen yet | From Rim Runner | A slow panel that loses redraws, in every test |
 | Lines dropped from a data file by the packer, and a crash much later | Lab 0.6.1 | `packer.whole` stops the build |

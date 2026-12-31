@@ -101,10 +101,13 @@ def group(name, ours):
         return 6 + 'dn'.index(name[0]), PAGE.index(name[1:])
     if re.fullmatch(r'[dn]slab\w+', name):
         return 'dn'.index(name[0]), 99
+    y = re.fullmatch(r'y(\d)\dr?', name)               # the player, a people to a file
+    if y:
+        return 20 + int(y[1]), 0
     f = re.fullmatch(r'f(\d\d)[bcd]?r?', name)
     if f:
         return (2, 1) if int(f[1]) in ours else (3, 0)
-    if re.fullmatch(r'base\w+|small[wb]|bank|gnext|t[wn]\d.*|sw\d.*|mk\w+', name) or name[0] == 'i' and not name.startswith('init'):
+    if re.fullmatch(r'base\w+|small[wb]|bank|gnext|t[wn]\d.*|sw\d.*|mk\w+|wn\w+', name) or name[0] == 'i' and not name.startswith('init'):
         return 2, 0
     if re.fullmatch(r'g\d{3}', name):
         return 4, 0
@@ -325,6 +328,29 @@ def mask_props(pk):
                 pk.figure('pr%d%s%d' % (n, v, i), a, part)
         for v in 'si':
             pk.figure('pr%d%s' % (n, v), pic('pr%d%sa' % (n, v)), pic('pr%d%sm' % (n, v)))
+
+
+def you(pk, build):
+    """the player on the board: y03 is the first people with the fourth trade, looking left, and y03r the same looking right. wn1, wn1r:
+    what is fixed to the mask. heads.lua says where a head is, two letters a figure, and how far from there each of the six begins"""
+    at, w = {}, []
+    for l in (shop() / 'img/heads.txt').read_text().split('\n'):
+        if l:
+            n, x, y = l.split()
+            at[n[4:] + n[3]] = chr(int(x) + 32) + chr(int(y) + 32)
+    for p in range(6):
+        for t in range(10):
+            for s, r in (('l', ''), ('r', 'r')):
+                n = 'iu_%s%d%d' % (s, p, t)
+                pk.figure('y%d%d%s' % (p, t, r), pic(n + 'a'), pic(n + 'm'))
+    for l in (shop() / 'img/worn.txt').read_text().split('\n'):
+        if l:
+            n, x, y = l.split()
+            pk.figure(n[:-1] + ('r' if n[-1] == 'r' else ''), pic(n + 'a'), pic(n + 'm'))
+            w += [x, y]
+    heads = ''.join(at['%d%d%s' % (p, t, s)] for p in range(6) for t in range(10) for s in 'lr')
+    assert len(heads) == 240 and ']==]' not in heads
+    (Path(build) / 'src/heads.lua').write_text('return { at = [==[%s]==], worn = { %s } }\n' % (heads, ', '.join(w)))
 
 
 def words(build, path, name='words.txt'):

@@ -61,7 +61,13 @@ local function person(id, q, level)
   local k = { side = 1, fig = q.fig or p.fig, name = q.name, title = q.title, trade = t.trade, level = level, move = 3, does = copy(t.does), breaker = t.breaker, rest = t.rest, about = t.rest, lamp = t.lamp, soak = t.soak, reads = t.reads }
   for i, n in ipairs(ATTR) do k[n] = a[i] end
   k.of = trade
-  if id == 'you' then k.gives = p.gives:gsub(' You also have.*$', '') end
+  if id == 'you' then                          -- drawn as their people and their trade are (sealed/workshop/art/you.h has the same order)
+    k.gives = p.gives:gsub(' You also have.*$', '')
+    local a, b
+    for i, n in ipairs(C.PEOPLES) do if n == q.people then a = i - 1 end end
+    for i, n in ipairs(C.TRADES) do if n == trade then b = i - 1 end end
+    k.look = a and b and a .. b or nil
+  end
   k.life = 10 + 2 * k.brawn + 2 * level + (t.life or 0) + (p.life or 0)
   k.guard = 9 + k.grace + (p.guard or 0)
   local more = {}

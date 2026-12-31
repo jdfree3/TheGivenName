@@ -131,6 +131,7 @@ Lk.small = function(b, who, x, y)
   b:stamp('mk' .. (who == 'you' and 'you' .. B.S.eyes - 1 or who), x, y)
   if who == 'you' then M.small(b, x, y) end
 end
+Lk.worn = M.worn
 
 ------------------------------------------------------------------ typing
 local function ask(title, text, max, fn)

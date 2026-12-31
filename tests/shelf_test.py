@@ -294,6 +294,25 @@ def every_screen():
     assert dear[0][0] <= 150000, dear[:6]
 
 
+def figures():
+    """the player on the board: six peoples by ten trades, both ways, and what is fixed to the mask on each of them"""
+    seen, tall = set(), 0
+    for p in PEOPLE:
+        for t in TRADES:
+            h = PC(BUILD, native=ALL); A = h.api; born(h, 2, p, t); A.T.join(JOIN[0]); A.T.join(JOIN[1]); brink(h); press(h, -1); G, S = A.G, A.G.S
+            me = [u for u in S.units.values() if u.kind == 'you'][0]; assert A.F.KIND.you.look == '%d%d' % (PEOPLE.index(p), TRADES.index(t)), (p, t, A.F.KIND.you.look)
+            for right in (False, True): assert A.P.entry(G.shape(S, me, right)), (p, t)
+            foe = [u for u in S.units.values() if u.side == 2]
+            for c in (0, 5):                          # at either edge, looking in: nothing of it may stop the drawing
+                me.c, me.r = c, 0
+                for u in foe: u.c, u.r = 2 + foe.index(u) % 2, foe.index(u) // 2
+                for prop in range(7) if (PEOPLE.index(p) + TRADES.index(t)) % 5 == 0 else (0,):
+                    A.B.S.prop = prop; S.gver = S.gver + 1; G.changed(); A.H.refresh(True); tall = max(tall, h.cost(lambda: h.run(1500))); h.trouble()
+                    seen.add(h.shot().crop((0, 40, 480, 460)).tobytes())
+    want = 60 * 2 + 12 * 6 * 2; assert len(seen) == want, (len(seen), want)
+    print('figures: 60 of the player, each on two sides, with six things on the mask, none like another; dearest %d' % tall)
+
+
 def mouths():
     """the five mouths: chosen on the page, saved, on every cut of the eyes and in every view, under the ink and in a fight"""
     h = PC(BUILD, native=ALL); A = h.api; B, M = A.B, A.M
@@ -575,6 +594,22 @@ def changes():
             before = A.B.save_text(); h.G.on_leave()
             h2 = PC(BUILD, native=ALL, store=h.store, start=h.now); assert h2.api.B.save_text() == before
     print('changes: %d screens, everybody can be kept or changed' % n)
+
+
+def fetched():
+    """the pictures of a fight are fetched while the page before it is read: how many files its first look still has to open"""
+    h = PC(BUILD, native=ALL); A = h.api; born(h, 2, 'selk', 'harpoon'); T = A.T; late = {}
+    for n in JOIN + KNOW['walk']: T.join(n)
+    for row in KNOW['fights']:
+        id = row.split('/')[0]
+        if id == 'yard': continue
+        for n in T.D.party.values(): T.S.hp[n] = 40; T.S.wound[n] = None
+        show(h, KNOW['hub'][0]); A.P.let_go(); l = A.B.hook.fight(id)
+        while A.P.ahead(l): pass
+        h.wholes.clear(); A.L.fight(id, True); A.H.refresh(True); h.run(1500); h.trouble(); assert A.screen() == 'fight', id
+        late[id] = sum(w[0] == 'p' for w in h.wholes); A.G.S = None; T.S.fighting = None; A.set_screen('read')
+    assert max(late.values()) <= 2 and sum(late.values()) <= 3, late
+    print('fetched before a fight: %d fights, and %d files that their first look had to open' % (len(late), sum(late.values())))
 
 
 def room():
@@ -1038,7 +1073,7 @@ def slow(n):
 
 
 # in pieces, each in a process of its own: what one of them has held is given back before the next begins (0.10.0 ran out of memory here)
-FIRST = 'parish choosing thirsty who_does_what mouths dressed poses yard by_the_hour asking every_blow three_tellings who_comes ends puts_down ahead said begins joining changes explained places room'
+FIRST = 'parish choosing thirsty who_does_what mouths dressed poses figures yard by_the_hour asking every_blow three_tellings who_comes ends puts_down ahead fetched said begins joining changes explained places room'
 LOOKED = 'crowd', 'every_page', 'every_screen'
 if __name__ == '__main__':
     q, t = 'quick' in sys.argv, time.time()

@@ -842,7 +842,8 @@ def poses():
     for f in ('low', 'light'):
         h.api.intro(f); h.api.H.refresh(True); h.run(1500); press(h, -1); m += alike(h, h.api.G.S)
     near = art.nearest(); assert near[0] > .12, near
-    print('poses: %d figures in the pictures and %d in two fights, each with its own; the two nearest on the board are %s and %s, %.2f apart' % (n, m, near[1], near[2], near[0]))
+    mine = art.player(); assert mine[0] > .15, mine
+    print('poses: %d figures in the pictures and %d in two fights, each with its own; the two nearest on the board are %s and %s, %.2f apart, and of the player %s and %s, %.2f' % (n, m, near[1], near[2], near[0], mine[1], mine[2], mine[0]))
 
 
 if __name__ == '__main__':

@@ -45,6 +45,7 @@ packer.boards(pk, sorted(set(re.findall(r"slab = '(\w+)'", act))))
 called = dict(l.split() for l in table('pics').read_text().split('\n') if l and l[0] != '#')
 packer.look_art(pk, sorted(n[1:] for n in called if n[0] == 'f'), sorted(set(re.findall(r"(\w+) = 'f", re.search(r'D\.faces = (.*)', day)[1]))) + [f for f in faces if (ROOT / 'sealed/workshop/img' / ('lk_m_%sa.png' % f)).exists()] + ['you%d' % i for i in range(4)])
 packer.mask_props(pk)
+packer.you(pk, build)
 # what is said in fights: the Lab's lines, but for its own people, and those of the later acts, which are read when one of their fights begins
 lab = re.compile(r'(hall|porter|lend|treasurer|guest|understudy|clock|sheeted|lanternmouth)\.')
 (build / 'said.txt').write_text('\n'.join(l for l in (ROOT / 'apps/lab/words.txt').read_text().split('\n') if l and not lab.match(l)))
