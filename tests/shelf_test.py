@@ -294,6 +294,36 @@ def every_screen():
     assert dear[0][0] <= 150000, dear[:6]
 
 
+def mouths():
+    """the five mouths: chosen on the page, saved, on every cut of the eyes and in every view, under the ink and in a fight"""
+    h = PC(BUILD, native=ALL); A = h.api; B, M = A.B, A.M
+    A.begin(); B.S.name, B.S.mark = 'Wyn', 'heron'; dear = 0
+    def at(c): B.go(c); A.H.refresh(True); h.run(1500); h.trouble(); return h.shot()
+    assert B.S.mouth == 1 and B.load_text(re.sub('mouth=.*\n', '', B.save_text())).mouth == 1, 'an old save has the mouth it always had'
+    for eyes in range(1, 5):
+        B.S.eyes = eyes; looks = {c: set() for c in ('0B01', '0B02', '0B04')}
+        for i in (2, 3, 4, 5, 1):
+            at('0B01'); spots = [q for q in A.U.hits.values() if q[4] == 46 and q[2] > 300]; assert len(spots) == 5
+            q = spots[i - 1]; dear = max(dear, h.cost(lambda: h.tap(int(q[1] + 30), int(q[2] + 20)))); h.run(1500); h.trouble(); assert B.S.mouth == i
+            assert B.load_text(B.save_text()).mouth == i
+            for c in looks: looks[c].add(at(c).crop((0, 60, 484, 520 if c != '0B01' else 290)).tobytes())
+        assert all(len(v) == 5 for v in looks.values()), 'two of them look the same'
+    # with a prop and with ink: neither takes the mouth away, and what is drawn across it lies on it
+    for i in range(2, 6):
+        B.S.mouth, B.S.prop, B.S.ink = i, 1 + i % 6, ''; M.leave(); a = at('0B02').crop((42, 128, 442, 528))
+        m, want = (Image.open(ROOT / ('sealed/workshop/img/mo%df%s.png' % (i, x))).convert('L') for x in 'ma')
+        on = Image.new('L', (400, 400), 255); a = a.convert('L').point(lambda v: 255 if v > 127 else 0)
+        assert Image.composite(a, on, m).tobytes() == Image.composite(want, on, m).tobytes(), 'mouth %d is not on the mask' % i
+        dear = max(dear, h.cost(lambda: h.stroke([(200, 400), (240, 402), (280, 400)])))
+        assert a.tobytes() != h.shot().crop((42, 128, 442, 528)).convert('L').point(lambda v: 255 if v > 127 else 0).tobytes()
+    B.S.prop, B.S.ink = 0, ''; born(h); A.T.join(JOIN[0]); brink(h); press(h, -1); assert A.screen() == 'fight'; seen = set()
+    A.G.sel = 2
+    for i in range(1, 6): B.S.mouth = i; A.G.changed(); A.H.refresh(True); h.run(1500); h.trouble(); seen.add(h.shot().crop((0, 700, 484, 804)).tobytes())
+    assert len(seen) == 5, len(seen)
+    assert dear <= 150000, dear
+    print('mouths: 5 on 4 cuts of the eyes, saved, with ink, with a prop and in a fight; dearest %d' % dear)
+
+
 def dressed():
     """the six things that can be fixed to your mask: chosen, taken off, saved, over the ink, and wherever the mask is"""
     h = PC(BUILD, native=ALL); A = h.api; B, M = A.B, A.M
@@ -1008,7 +1038,7 @@ def slow(n):
 
 
 # in pieces, each in a process of its own: what one of them has held is given back before the next begins (0.10.0 ran out of memory here)
-FIRST = 'parish choosing thirsty who_does_what dressed poses yard by_the_hour asking every_blow three_tellings who_comes ends puts_down ahead said begins joining changes explained places room'
+FIRST = 'parish choosing thirsty who_does_what mouths dressed poses yard by_the_hour asking every_blow three_tellings who_comes ends puts_down ahead said begins joining changes explained places room'
 LOOKED = 'crowd', 'every_page', 'every_screen'
 if __name__ == '__main__':
     q, t = 'quick' in sys.argv, time.time()
@@ -1026,6 +1056,6 @@ if __name__ == '__main__':
     for part in [FIRST.split()] + [[n, l] for l in '012' for n in LOOKED] + [['tellings'], ['wild', 'slow']]:
         if subprocess.run([sys.executable, __file__] + ['quick'] * q + ['only'] + part).returncode: sys.exit('failed: ' + ' '.join(part))
     # and once more with letters as wide as the widest lines on the reader (pc.WIDER): a word lay under the mask on 0B02
-    for part in ['choosing thirsty dressed who_comes said changes joining places'.split()] + [[n, '0'] for n in LOOKED]:
+    for part in ['choosing thirsty mouths dressed who_comes said changes joining places'.split()] + [[n, '0'] for n in LOOKED]:
         if subprocess.run([sys.executable, __file__] + ['quick'] * q + ['only'] + part, env=dict(os.environ, WIDER='1.04')).returncode: sys.exit('failed with wider letters: ' + ' '.join(part))
     print('all passed in %d s' % (time.time() - t))

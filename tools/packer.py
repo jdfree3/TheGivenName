@@ -311,7 +311,10 @@ def look_art(pk, faces=(), small=None):
 
 
 def mask_props(pk):
-    """what the player can fix to their mask. pr1l0, pr1l1: the first of them, on the mask held level, in pieces of 96"""
+    """the mouths the player can cut, and what they can fix to their mask. pr1l0, pr1l1: the first of them, on the mask held level, in pieces of 96"""
+    for n in range(1, 6):
+        for v in 'ludfsi' if n > 1 else 'i':               # mo2l0: the second mouth, on the mask held level. The first is in the pictures
+            pk.figure('mo%d%s%s' % (n, v, '' if v in 'si' else '0'), pic('mo%d%sa' % (n, v)), pic('mo%d%sm' % (n, v)))
     for n in range(1, 7):
         for v in 'ludf':
             a, m = pic('pr%d%sa' % (n, v)), pic('pr%d%sm' % (n, v))

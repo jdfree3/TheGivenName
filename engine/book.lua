@@ -10,7 +10,7 @@ local W = 480
 
 ------------------------------------------------------------------ the telling: everything that is saved
 function B.fresh()
-  return { at = B.start, leaf = 1, name = '', mark = '', eyes = 4, prop = 0, ink = '', flags = {}, hist = {}, trail = {}, secs = 0, times = {}, roll = 0, plus = 0, need = 0 }
+  return { at = B.start, leaf = 1, name = '', mark = '', eyes = 4, mouth = 1, prop = 0, ink = '', flags = {}, hist = {}, trail = {}, secs = 0, times = {}, roll = 0, plus = 0, need = 0 }
 end
 -- plain: no bone. clear: an empty white or black frame before a new page, against shadows of the last one
 B.set = { lessons = true, codes = true, live = false, size = 'medium', quotes = 'auto', plain = false, clear = 'none', steps = false, slot = 1 }
@@ -19,7 +19,7 @@ local function words(t) local o = {}; for k, v in pairs(t) do o[#o + 1] = k .. '
 local function clean(s) return (tostring(s or ''):gsub('[%c]', ' ')) end
 function B.save_text()
   local s, o = B.S, { 'v=1' }
-  for _i, k in ipairs({ 'at', 'leaf', 'name', 'mark', 'eyes', 'prop', 'ink', 'roll', 'plus', 'need' }) do o[#o + 1] = k .. '=' .. clean(s[k]) end
+  for _i, k in ipairs({ 'at', 'leaf', 'name', 'mark', 'eyes', 'mouth', 'prop', 'ink', 'roll', 'plus', 'need' }) do o[#o + 1] = k .. '=' .. clean(s[k]) end
   o[#o + 1] = 'secs=' .. math.floor(s.secs)
   o[#o + 1] = 'flags=' .. words(s.flags)
   o[#o + 1] = 'hist=' .. table.concat(s.hist, ',')
@@ -35,7 +35,7 @@ function B.load_text(t)
   if k.v ~= '1' or k['end'] ~= '1' or not k.at then return nil end
   local s = B.fresh()
   for _i, n in ipairs({ 'at', 'name', 'mark', 'ink' }) do s[n] = k[n] or '' end
-  for _i, n in ipairs({ 'leaf', 'eyes', 'prop', 'roll', 'plus', 'need', 'secs' }) do s[n] = tonumber(k[n]) or s[n] end
+  for _i, n in ipairs({ 'leaf', 'eyes', 'mouth', 'prop', 'roll', 'plus', 'need', 'secs' }) do s[n] = tonumber(k[n]) or s[n] end
   for _i, w in ipairs(list(k.flags)) do local a, b = w:match('^(.-):(%-?%d+)$'); if a then s.flags[a] = tonumber(b) end end
   for n, x in pairs(B.extra) do if k[n] then s[n] = x.unpack(k[n]) end end
   s.hist, s.trail, s.times = list(k.hist), list(k.trail), list(k.times)

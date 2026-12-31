@@ -85,7 +85,7 @@ def given():
     o = [h.shot()]
     def at(code): B.go(code); h.api.H.refresh(True); h.run(1500); h.trouble(); o.append(h.shot())
     press(h, 1); o.append(h.shot())
-    B.S.name = 'Wyn'; B.S.prop = 2
+    B.S.name = 'Wyn'; B.S.prop = 2; B.S.mouth = 5
     B.go('0B02'); h.api.H.refresh(True); h.run(1500)
     h.stroke(circ(165, 335, 40, .85)); h.stroke(circ(165, 335, 18, 1)); press(h, 4); h.stroke([(292, 210), (300, 250), (290, 300), (300, 350)])
     o.append(h.shot())

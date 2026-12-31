@@ -5,10 +5,10 @@
 .page 01 kind=eyes
 .tag a The salt out here is so white that a week of looking at it makes you blind.
 .tag b So everybody wears a mask. Children wear plain ones.
-.tag c At twenty one you make your own, out of whalebone. How do you cut the eyes?
+.tag c You cut your own at twenty one, out of whalebone. Which eyes, and which mouth?
 .tag e And what do you fix to it?
-.tag note Tap one to try it on. Tap a prop a second time to take it off. All of this only changes how you look.
-.tag d The mark on it is not up to you. Somebody who knows you has to paint that.
+.tag note This only changes how you look. Tap a prop again to take it off.
+.tag d The mark on it is not up to you. Somebody who knows you paints that.
 .turn 02 Hold still
 
 .page 02 kind=draw
