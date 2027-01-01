@@ -60,3 +60,8 @@ nb2 s5_nb2
 tb s5_tb
 ed s5_ed
 ed2 s5_ed2
+dogs s6_rf1
+tolls s6_rf2
+net s6_rf3
+leg s6_rf4
+pipe s6_rh1

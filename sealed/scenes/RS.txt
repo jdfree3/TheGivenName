@@ -3,7 +3,9 @@
 .plate rs
 
 .page 01 Y
-You see her masts an hour before you see the rest of her. She is a warship, with seventy four guns, and she is standing on the bare floor of the sea, with timbers under her arms to hold her up, and every rope on her coiled as if there were going to be a wind. Her paint is fresh, and somebody is polishing the bell. It looks as if nobody has told her.
+You have come for the telescope. The captain of the _Resolve_ has the best one there is, they told you at the Ribs, and it is the only way to get a better look at that line without walking up to it.
+
+You see her masts an hour before you see the rest of her. She is a warship, with seventy four guns, and she ran aground here on the night that the sea went. That was eleven years ago. Her crew have never left her. They have propped her up with timbers, they paint her every spring, and each of her ropes is coiled, as if there were going to be a wind.
 .turn 02
 
 .plate none
@@ -12,141 +14,143 @@ A row of small flags goes up.
 
 “They want to know who we are,” says Merrin, who can read flags. That row comes down, and a longer one goes up. “They want to know who we are, please.”
 
-You have no flags, so you wave. On the deck somebody in a very large hat lifts a trumpet and says something long. None of it gets as far as you.
-
-Then a boy comes down a rope over the side and walks the whole way out across the salt to where you are standing, in no hurry, counting his steps.
+You have no flags, so you wave. On the deck a man in a very large hat shouts something through a trumpet, and you are too far off to hear a word of it. In the end a boy climbs down a rope over the side, and walks all the way out across the salt to ask you himself.
 .turn 03
 
 .face pip Pip Lacey
 .page 03
-“Captain’s compliments,” says the boy, “and who goes there?” He has it by heart. He is about eleven, and his hat is a paper boat.
+“Captain’s compliments,” says the boy, “and who goes there?” He has learned it by heart. This is Pip Lacey, the ship’s boy. He is about eleven, and his hat is a boat, folded out of paper.
 
-He looks along the row of you, at your boots, and when he gets to Jory’s he stops. There is water coming out of the lace holes. He looks at it like somebody who has been told a good deal about dogs, and is seeing one.
-* “Friends.” | 04 | set pip_friend 1
-* “What do people usually say?” | 05
-* “We’d like to look through your telescope.” | 06 | set asked_glass 1
+He looks along the row of you until he gets to Jory’s boots, where there is water running out of the lace holes. He has heard all about the drowned. He has never met one by daylight.
+* “We’re friends. We’d like to come aboard.” | 04 | set pip_friend 1
+* “What happens to people who aren’t friends?” | 05 | set pip_powder 1
+* “We’ve come to look through your telescope.” | 06 | set asked_glass 1
 
 .plate none
 .page 04
 “I’ll ask,” says Pip Lacey.
 
-He walks all the way back and goes up the rope, and has a talk with the very large hat, which bends down, and thinks, and says something. Then he comes down the rope again and walks all the way out, counting.
+He walks all the way back, goes up the rope, and has a talk with the man in the very large hat. Then he comes down the rope again and walks all the way out.
 
-“He says, any particular sort?” says Pip.
+“He says, what sort of friends?” says Pip.
 
-You tell him you have only got the one sort.
+You tell him that you have only got the one sort.
 
-“That’s what I said you’d say,” says Pip. He seems pleased with you. It has saved him a walk.
+“That’s what I said you’d say,” says Pip. He had told them so already, to save himself another walk. “You’re to come to dinner.”
 .turn 11
 
 .page 05
-“They mostly say don’t shoot,” says Pip Lacey. “We wouldn’t, though. We’ve got the guns. But the captain’s saving the powder, for when it matters.”
+“We shoot them,” says Pip Lacey. He thinks about that. “We never have, though. We’ve got the guns, but the captain’s saving the powder, for when it matters.”
 
-He hears what he has said. He looks at Jory, who is the nearest, and comes up close to him, and pulls at his wet sleeve.
+Then it comes to him that he has just told strangers that the guns will not go off. He comes up close to Jory, who is the nearest, and pulls at his wet sleeve.
 
 “You didn’t get that from me,” says Pip.
 
-Jory says he is very good at not telling people things. It is most of what he does.
+Jory promises. He has not told anybody anything for forty years, he says, and it is no trouble.
+
+“You’d better come to dinner,” says Pip.
 .turn 11
 
 .page 06
-“Everybody does,” says Pip, with pride. “It’s the best one there is. You can see the day after tomorrow in it.”
+“Everybody does,” says Pip, with pride. “It’s the best one there is. The captain looks through it every day, at noon.”
 
-Then he looks over his shoulder. The line is just behind the ship, from here, as if somebody had ruled her off.
+Then he turns around to see if anybody on the ship is watching him. From here the line runs straight across behind her masts, as if somebody had put a pen through them.
 
-“I’m not to say what’s in it,” says Pip Lacey. “I’m to say it is not an observation.” He does not know what that means, and looks at you to see if you do.
+“He writes down what he saw,” says Pip Lacey, much lower, “and then he crosses it out. He won’t say why. You’re to come to dinner, and after that he’ll show you.”
 .turn 11
 
 .page 11
-You walk in with him, and he counts. From underneath, she goes up like a street. There is a rope down the side of her, with a knot at every foot, and a row of faces along the top, to see how you get on.
+You walk in with him. From underneath, the ship goes up like the side of a street. There is a rope hanging down it, with a knot at every foot, and a row of faces along the top, to see how you get on.
 
-“There was a ladder,” says Pip Lacey. “They took it away, the first winter. Nobody was using it.” He goes up the rope the way that other boys go up stairs. “You can have the chair,” he calls down. “It’s what they had for the piano.”
+“There used to be a ladder,” says Pip Lacey. “They took it away the first winter. Nobody was using it.” He goes up the rope the way that other boys go up stairs. “You can have the chair,” he calls down. “It’s what they had for the piano.”
 * Climb the rope, as if you did it every day. | 12 | check grace haul 13 13
 * Be pulled up in the chair. | 14
 
 .page 12
-You do not look down, and you do not look up either. You look at the ship. There is a line of old green on the planks, well over your head, where the water used to come to, and you go past it.
+You do not look down, and you do not look up either. You look at the ship. There is a line of old green on the planks, well above the ground, where the water used to come to, and you climb past it.
 
-“Oh, very nice,” says somebody, at the top. Two of them shake your hand. The very large hat, away at the back, is lifted an inch, and put down again as if nothing had happened.
+“Oh, very nice,” says somebody at the top. Two of the crew shake your hand. Away at the back the very large hat is lifted an inch, and put down again as if nothing had happened.
 
 The others come up in the chair.
 .set re_tull +1
 .turn 07
 
 .page 13
-Halfway up, the rope goes around, and so do you. You see the ship. You see the floor of the sea. You see the ship. It goes on for longer than you would have thought a rope could.
+Halfway up, the rope begins to turn, and so do you. You see the ship. You see the floor of the sea. You see the ship. It goes on for longer than you would have thought a rope could.
 
 They let down the chair, and somebody gets you into it with a hook.
 
-They do not laugh. They have been very well brought up, though one of them does have to go and stand behind the mast.
+The crew do not laugh. They have been very well brought up, though one of them does have to go and stand behind the mast.
 .set life_you -2
 .item A fall | It has cost you two life.
 .turn 07
 
 .page 14
-It is an ordinary kitchen chair, with a rope to each leg. Four people pull, and they have a song to pull to. You go up past a line of old green on the planks, where the water used to come to.
+It is an ordinary kitchen chair, with a rope to each leg. Four of the crew pull, and they have a song to pull to. You go up past a line of old green on the planks, where the water used to come to.
 
-Hedra comes last, with her arms folded, looking straight in front of her, like somebody being delivered.
+Hedra comes last, with her arms folded, looking straight in front of her, like something that is being delivered.
 
-“The piano played the whole way up,” says Pip. He had it from his mother.
+“The piano played the whole way up,” says Pip. His mother told him.
 .turn 07
 
 .page 07
-You are piped aboard, by an old man with a bald head and white whiskers, who does it with his eyes shut.
+An old man with white whiskers blows a whistle for each of you as you step over the rail. That is Mr Hobb, and that is how visitors are welcomed on a warship. He does it with his eyes shut, to get it right.
 
-The ship leans. You do not notice until you have both feet on the deck, and your hat slides off. It is only by about as much as a picture that nobody has got around to putting straight, and it goes all through the ship. There are ninety people in her crew, and every one of them is standing at a slant to match, all the same way, like trees on a cliff.
+The ship leans. She came down on one side when she ran aground, and she has stayed that way, by about as much as a picture that nobody has got around to putting straight. There are ninety people in her crew, and every one of them stands at a slant to match, all the same way, like trees on a cliff.
 
-?own_egg You catch the hat by the brim, with the egg still in it.
+Your hat slides off, and you catch it by the brim.
 
-An hour from now you will be doing it as well.
+?own_egg The egg is still in it.
 .turn 08
 
 .face trewin Miss Trewin
 .page 08
-“Trewin. First lieutenant,” says a woman with a spirit level on her brow. When she turns to look at you the bubble hardly moves. “You are dining with Captain Tull. He has been laying the table since he saw your dust.”
+“Trewin, first lieutenant,” says a woman who wears a spirit level across the brow of her mask. “You are dining with Captain Tull. He has been laying the table since he saw your dust.”
 
-She walks you a little to one side.
+?asked_glass “The boy tells me that you asked for the telescope,” says Miss Trewin. “The captain will show it to you himself, after dinner.”
 
-“He cannot bear it if nobody is talking,” says Miss Trewin. “If there should be a silence, would one of you say something? It need not be good.”
+She takes you a little to one side. “He cannot bear it when nobody is talking,” she says. “If there should be a silence at dinner, would one of you please fill it? It need not be good.”
 
-?asked_glass “You asked the boy about the telescope,” says Miss Trewin. “He told all of us. It is on the upper deck.”
+The line is behind her, all along the horizon. Everybody on deck is standing with their back to it.
 
-Behind her is the line, and she sees you look at it. “We do not call it anything,” she says. “It has not been reported.”
+“We do not mention that,” says Miss Trewin, who has seen where you are looking. “On this ship nothing has happened until somebody reports it to me, and I write it in the log. Nobody has reported that.”
 .turn ON Have a look around
 
 .plate rs2
 .page 10 kind=hub
-?!again&!dined&!rs_done Everything that could roll has been tied down, and somebody tidies the knots.
+?!again&!dined&!rs_done You have the run of the ship until dinner. Everything that could roll has been tied down.
 
-?!again&dined&!rs_done Ninety people have their backs to the line, and are all very busy.
+?!again&dined&!rs_done All ninety of the crew have their backs to the line, and are very busy.
 
-?again&!rs_done&!met_ansty Somebody has polished the bell again since you went by.
+?again&!rs_done&!met_ansty Somebody is polishing the ship’s bell, and leaning, to do it.
 
 ?again&!rs_done&met_ansty&!met_pip You have stopped noticing which of you is walking uphill.
 
-?again&!rs_done&met_ansty&met_pip&!dined Through the cabin window you can see somebody straightening a fork.
+?again&!rs_done&met_ansty&met_pip&!dined Through the cabin window you can see the captain, straightening a fork.
 
 ?again&!rs_done&met_ansty&met_pip&dined A man goes by with a mop, at a slant, singing under his breath.
 
 ?rs_done Everybody goes by the captain’s door on their toes.
 * The surgeon, waving to you | 20 | if !met_ansty | at 40 250
 * The surgeon | 24 | if met_ansty | at 40 250
-* The old man with the whistle | 26 | if !met_hobb | at 420 210
+* Mr Hobb, with a plate | 26 | if !met_hobb | at 420 210
 * Mr Hobb | 27 | if met_hobb | at 420 210
-* The boy, high up in the rigging | 30 | if !met_pip | at 318 176
+* Pip, up in the rigging | 30 | if !met_pip | at 318 176
 * Pip Lacey | 34 | if met_pip | at 318 176
-* The low side of the deck, where the water runs | 37 | if !rs_water&!dined&!rs_done | at 160 262
+* The low side of the deck, which is wet | 37 | if !rs_water&!dined&!rs_done | at 160 262
 * Miss Trewin | 36 | if dined
 * Dinner with the captain | 40 | if !dined&!rs_done | at 228 130
-* Take the middle watch tonight | 60 | if bill_seen&!rs_done
+* Stay up tonight, for the middle watch | 60 | if bill_seen&!rs_done
 
 .plate rs
 .page 95 kind=hub
-?!again&with_tull The captain waits for you, down on the salt, with his back turned. He is on leave. “You have the ship,” they say to one another up here, now and then, for practice.
+?!again&with_tull The captain waits for you, down on the salt, with his back to the ship. He is on leave, and it would not be fair to look.
 
-?!again&!with_tull The ship goes on without him. “You have the ship,” they say to one another, now and then, for practice.
+?!again&!with_tull The crew are painting the side of the ship. They have got as far as the captain’s window, and are going around it.
 
-?again Ninety people are leaning on the rail, all the same way, and not one of them is looking at the line.
+?again&with_tull Ninety people are at the rail, all leaning the same way, looking at the line.
+
+?again&!with_tull Ninety people are very busy, all leaning the same way. Not one of them is looking at the line.
 * The surgeon | 20 | if !met_ansty | at 120 130
 * The surgeon | 24 | if met_ansty | at 120 130
 * Mr Hobb | 26 | if !met_hobb | at 200 96
@@ -156,14 +160,14 @@ Behind her is the line, and she sees you look at it. “We do not call it anythi
 
 .face ansty Mr Ansty
 .page 20
-“You are limping,” says the surgeon, with his whole heart in it.
+“You are limping,” says the surgeon, full of hope.
 
-You are not. He looks along at the next of you, hopefully. “Is that a cough?”
+You are not. He looks along at the next of you. “Is that a cough?”
 
-He has seven saws, and a clean apron, and a round glass on his brow to see down people’s throats with, and nobody has been properly ill on the _Resolve_ for eleven years. “They fall over, now and then,” says Mr Ansty. “But they have got so good at it.”
+His name is Mr Ansty. He has seven saws, and a clean apron, and a round glass on the brow of his mask to see down people’s throats with, and it is eleven years since anybody on the _Resolve_ was properly ill. “They fall over, now and then,” says Mr Ansty. “But they have got so good at it.”
 .set met_ansty 1
 * Let him examine everybody. | 21 | if !rs_mended | set rs_mended 1 life +30 bag_bandage +1
-* “What was the last real emergency you had?” | 22
+* “When did you last have a real emergency?” | 22
 * Tell him that you are all very well. | ON
 
 .page 21
@@ -175,11 +179,11 @@ By the end every one of you has got a bandage on, some of them for things that h
 .turn 24
 
 .page 22
-“The night that we went aground,” says Mr Ansty, without having to think, and gets down the book. “Now, that was a night. I had forty one. It was collarbones, mostly, and wrists, and a tooth. I never once sat down.”
+“On the night that we ran aground,” says Mr Ansty at once, and he gets his casebook down off the shelf. “She hit the sand, and it threw the whole crew out of their hammocks. I had forty one of them in here before breakfast. It was collarbones, mostly, and wrists, and a tooth, and at six there was a baby. I never once sat down.”
 
-He turns the book around, so that you can enjoy it as well. Beside every collarbone he has put the time, in red. The first one of them is at ten minutes to four in the morning.
+He turns the book around, so that you can enjoy it as well. Beside each bone he has written the time that it was broken, in red. The first is a collarbone, at ten minutes to four in the morning.
 .set saw_book 1
-* “Did they all come to you together?” | 23
+* “Did they all come in together?” | 23
 * “It must have been a dreadful night.” | 25
 
 .page 25
@@ -187,166 +191,176 @@ He turns the book around, so that you can enjoy it as well. Beside every collarb
 .turn 24
 
 .page 23
-“No. That is a curious thing,” says Mr Ansty. “They came by themselves, one after another, and each of them shut the door. ‘I was on the floor with my arm broken,’ they say, ‘and I could still hear water.’ Well, you cannot have it both ways. She went aground because the sea had gone. So they think they must have dreamed it.”
+“No, and that is a curious thing,” says Mr Ansty. “They came in one at a time, and each of them shut the door behind them. ‘I was lying there with my arm broken,’ they said, ‘and I could still hear the sea.’ Well, that cannot be right. We ran aground when the sea went. Everybody knows that. So each of them thinks it was a dream.”
 
-He leans over. “I have had that from all forty one,” says Mr Ansty. “And every one of them asked me not to tell the others. So I never have.”
+He leans over. “I have had it from all forty one,” says Mr Ansty, “and every one of them asked me not to tell the others. So I never have.”
 .set saw_shut 1
-* Ask Merrin what time the sea went out, that morning. | 29 | if !knows_hour
-* Tell him that you will not tell anybody. | 24
+* Ask Merrin what time the sea went, that morning. | 29 | if !knows_hour
+* Promise him that you will not tell anybody. | 24
 
 .face merrin Merrin Lisk
 .page 29
-“Five fourteen,” says Merrin. She does not need to look that one up.
+“Five fourteen,” says Merrin. She was up in her lighthouse that morning, and she wrote it down.
 
-You do the sum, and so does she. The first collarbone was at ten minutes to four. There was an hour of sea left, then, and more, and it was all still there, right under the ship, when she stopped.
+You do the sum, and so does she. The first bone was broken at ten minutes to four. The sea did not go until nearly an hour and a half after that. So there was still plenty of water under the _Resolve_ when she hit the sand.
 
-“So it wasn’t the water going,” says Merrin. “She was on the sand first.” She looks up through the hatch, at all of those people, standing at a slant. “They’ve each got a bit of it,” she says. “They each think it’s only them.”
+“It wasn’t the sea going that did it,” says Merrin, very low. “Somebody ran her aground first.” She looks up through the hatch, at the crew, standing at their slant. “They’ve each got a bit of it. And they each think it’s only them.”
 .set knows_hour 1 note_hour 1
-.item Ten minutes to four | The _Resolve_ ran aground more than an hour before the sea left.
+.item Ten minutes to four | The _Resolve_ ran aground more than an hour before the sea went, and nobody has ever reported it.
 .turn ON
 
 .face ansty Mr Ansty
 .page 24
 ?poorly “Oh,” says Mr Ansty, when he sees the state of you. “Oh, you poor things.” He cannot keep the joy out of it.
 
-?!poorly&!rs_mended “Nothing at all?” says Mr Ansty. “Not even a tickle?”
+?!poorly&!rs_mended “And you are all quite certain that you are well?” says Mr Ansty. “There is not even a tickle?”
 
 ?!poorly&rs_mended Mr Ansty goes along the row of you, admiring his bandages. He moves one of them a little to the left.
 * Let him examine everybody. | 21 | if !rs_mended | set rs_mended 1 life +30 bag_bandage +1
-* “What was the last real emergency you had?” | 22 | if !saw_shut
+* “When did you last have a real emergency?” | 22 | if !saw_shut
 * Ask about a word. | ask:ansty
 * Leave him to his saws. | ON
 
 .face hobb Mr Hobb
 .page 26
-This is Mr Hobb, the bosun, and he is putting a plate of ship’s biscuit down on the step by the wheel. He puts four on it, and a cup of water next to it. Then he moves the plate around, until it is straight with the planks.
+?!bill_seen Mr Hobb is the bosun, and has the crew to look after. He is putting a plate down on the step by the wheel, with four ship’s biscuits on it, and a cup of water next to it. He turns the plate until it is straight with the planks.
 
-“That’s for the rats,” says Mr Hobb.
+?!bill_seen “That’s for the rats,” says Mr Hobb.
 
-You say you did not know there were rats.
+?!bill_seen You say that you did not know there were rats.
 
-“There aren’t any,” says Mr Hobb. “They went when the water did.” He turns the cup, so that the handle is facing out. “It’s always gone by the morning,” he says. “They wash it up after. I’ve never known a rat do that.”
+?!bill_seen “There aren’t any,” says Mr Hobb. “They went when the sea did.” He turns the cup, so that the handle is facing out. “But it’s always eaten by the morning, and somebody’s washed the plate. I’ve never known a rat do that.”
+
+?bill_seen Mr Hobb is the bosun, and has the crew to look after. He has a plate in one hand and a cloth in the other. “I put a few biscuits out at night,” says Mr Hobb, “for the rats.”
+
+?bill_seen He sees how you are looking at him.
+
+?bill_seen “There aren’t any rats,” says Mr Hobb. “They went when the sea did. I know quite well who it is.” He holds the plate up to the light. “I’ve never had to wash it yet.”
+
+He looks at Jory’s wet boots, and finds him a biscuit as well.
 .set met_hobb 1
 .turn ON
 
 .page 27
-?!again&!rs_done “I pipe them aboard,” says Mr Hobb, “and I pipe them ashore. I’ve piped nobody ashore for eleven years. You’ll tell me if you’re going, won’t you?”
+?!again&!rs_done “I whistle people aboard,” says Mr Hobb, “and I whistle them ashore. I’ve whistled nobody ashore for eleven years. You’ll tell me when you’re going, won’t you?”
 
 ?again&!rs_done Mr Hobb has the whistle out, and is going over it with a bit of flannel.
 
-?rs_done&!tull_blown “There was a wobble, on the last bit,” says Mr Hobb. He means the whistle. “I don’t think the captain noticed.”
+?rs_done&!tull_blown “There was a wobble in it, when I whistled the captain ashore,” says Mr Hobb. “I don’t think he noticed.”
 
-?rs_done&tull_blown “The captain has his dinner sent in, now,” says Mr Hobb. “I stand outside the door for a bit. He doesn’t talk to it.”
+?rs_done&tull_blown “The captain has his dinner sent in, now,” says Mr Hobb. “I stand outside the door for a bit. There’s nobody talking.”
 * Ask about a word. | ask:hobb
 * See what he has to sell. | shop:hobb
 * Leave him to it. | ON
 
 .face pip Pip Lacey
 .page 30
-Pip Lacey is astride a spar, over nothing, and has been saving something up.
+Pip Lacey is sitting astride a spar, over nothing. He has been saving up a question.
 
-“Were you there,” says Pip, “when she floated?” He pats the ship. “I was born the night she stopped. They all say it. They say there was water under her, and she stood on it.” He looks hard at you, to see if you are going to laugh. “She’s eighteen hundred tons,” says Pip. “I asked.”
+“Did you ever see her float?” says Pip, and he pats the ship. “I never did. I was born the night she stopped. They all say that there used to be water under her, and she sat on the top of it.” He looks hard at you, to see if you are going to laugh. “She’s eighteen hundred tons,” says Pip. “I asked.”
 .set met_pip 1
-* “It’s true. The water held her up.” | 31 | set pip_told 1
+* “It’s true. Water can hold up a ship.” | 31 | set pip_told 1
 * “To be honest, I find it hard to believe, too.” | 33 | set pip_honest 1
-* “Would you like to see something that lives in it?” | 96 | by fish A fish | set own_fish 0 fish_pip 1 re_tull +2
-* “Find me a saucer, and I’ll show you.” | 32 | if water>2 | set water -1 float_pip 1 re_tull +1
+* “Would you like to see something that lives in water?” | 96 | by fish A fish | set own_fish 0 fish_pip 1 re_tull +2
+* “Find me a saucer, and I’ll show you how.” | 32 | if water>2 | set water -1 float_pip 1 re_tull +1
 
 .page 31
-“That’s what everybody says,” says Pip, politely. “Did you see underneath? Or only the top?”
+“That’s what everybody says,” says Pip, politely. “Did you see underneath her, though? Or only the top?”
 
 It was only the top, you have to tell him.
 
-“Nobody ever saw underneath,” says Pip Lacey, and writes something on his cuff. “I’ve asked all ninety.”
+“Nobody ever saw underneath,” says Pip Lacey, and he writes that on his cuff. “I’ve asked all ninety.”
 .turn ON
 
 .page 33
-“Don’t you?” says Pip. He had thought he was the only one. He moves up, so that there is room for you on the spar.
+“Do you?” says Pip. He had thought he was the only one. He moves up, so that there is room for you on the spar.
 
-“What I think,” says Pip, and looks around to see who is near, “is that they were all a lot younger. And it was dark.”
+“What I think,” says Pip, and he looks around to see who is near, “is that they were all a lot younger. And it was dark.”
 .turn ON
 
 .plate none
 .page 32
-You pour in a dram. The others look somewhere else while you do it, because it is a dram.
+Pip climbs down, and is back in a minute with a saucer. You put it on the deck, and pour a dram of water into it. It is a dram that you may want later, and the others look somewhere else while you do it.
 
-Pip takes the paper boat off his head and holds it over the saucer. Then he finds he cannot do it, and gives it to you, and you do it.
+Pip takes the paper boat off his head and holds it over the saucer. Then he finds that he cannot do it, and gives it to you, and you put it down on the water.
 
 It sits there. It turns around a little, by itself.
 
-Pip gets down, until he has one eye level with the water, and looks along the top, and then underneath. He is quiet for so long that Hedra comes over to see what is wrong with him. The captain has stopped as well, on his way to the wheel. He is standing behind her with his hat off.
+Pip gets down until he has one eye level with it, and looks along the top of the water, and then underneath. He is quiet for so long that Hedra comes over to see what is wrong with him. A door has opened, and the captain has come out, and is standing behind her with his hat off.
 
-“There’s nothing holding it,” says Pip Lacey.
+“There’s nothing holding it up,” says Pip Lacey. “Only the water.”
 .turn 35
 
 .page 35
-He drinks the water, because it is water, and puts the boat back on his head. It has gone soft down one side.
+He drinks the water, so as not to waste it, and puts the boat back on his head. It has gone soft down one side.
 
-“It’d have to be a much bigger saucer,” says Pip. He looks along the ship, the whole length of her, and then out over the rail, at the line. You see his eyes go from the one to the other, and back.
+“You’d need a much bigger saucer, for her,” says Pip. He looks along the whole length of the ship. Then he looks out over the rail, at the line, and back at the ship.
 
 “Oh,” says Pip.
 
-He slides down off the spar. For the rest of the day he goes around the outside of the ship, pulling at the timbers that hold her up, one after another, to find out which of them would come away.
+After that he goes around the outside of the ship, pulling at the timbers that prop her up, to find out which of them would have to come away first if she floated.
 .turn ON
 
 .face pip Pip Lacey
 .page 34
-?float_pip&!rs_done “I’ve told four people,” says Pip. “Mr Hobb says it’s well known. He says they all just forgot to say what it was like.”
+?float_pip&!rs_done “I’ve told four people that she can float,” says Pip. “Mr Hobb says it’s well known. He says they all just forgot to tell me how.”
 
 ?!float_pip&!rs_done “I’m still thinking about it,” says Pip Lacey, from his spar.
 
-?rs_done&!tull_blown “I’m in charge of the telescope,” says Pip. “It’s only until he comes back.” He is standing in front of it with his arms out.
+?rs_done&!tull_blown “I’m in charge of the telescope,” says Pip. “It’s only until the captain comes back.” He is standing in front of it with his arms out.
 
-?rs_done&tull_blown “He let me hold the telescope,” says Pip. “He never lets anybody. He said I might as well learn how.”
+?rs_done&tull_blown “The captain let me hold the telescope,” says Pip. “He never lets anybody. He said I might as well learn how.”
 * “Find me a saucer, and I’ll show you how a ship floats.” | 32 | if !float_pip&water>2&!rs_done | set water -1 float_pip 1 re_tull +1
 * Ask about a word. | ask:pip
 * Leave him to it. | ON
 
 .face trewin Miss Trewin
 .page 36
-?!rs_done&!saw_level “It is so that I know how far we lean,” says Miss Trewin. She has seen you looking at the level. “For eleven years it has stood at the same mark.”
+?!rs_done&!saw_level Miss Trewin has seen you looking at the spirit level on her mask. “It tells me how far the ship leans,” she says. “For eleven years the bubble has stood at the same mark.”
 
-?!rs_done&!saw_level&!asked_level It did not sound like the end of the sentence.
+?!rs_done&!saw_level&!asked_level She has taken a breath to go on, and then she does not go on.
 
-?!rs_done&!saw_level&asked_level She finds she has to look at something behind her.
+?!rs_done&!saw_level&asked_level She finds something behind her that she has to look at.
 
-?!rs_done&saw_level “It has not gone back,” says Miss Trewin.
+?!rs_done&saw_level “The bubble has not gone back,” says Miss Trewin.
 
-?rs_done&!tull_blown “I have the ship,” says Miss Trewin. She has had her for eleven years, and is trying to say it as though it were new.
+?rs_done&!tull_blown “I have the ship,” says Miss Trewin. She has had some practice, and she is trying to say it as though it were new.
 
-?rs_done&tull_blown “The captain is at his desk,” says Miss Trewin. “He is quite well. We are all quite well.” She looks at you, for a moment, like anybody. “It wanted saying,” she says. “I only wish it had not been said to him.”
-* “And now?” | 38 | if !saw_level&!asked_level&!rs_done | check voice persuade 13 39 | set asked_level 1
-* Ask where the water on this deck runs down to. | 37 | if !rs_water
+?rs_done&tull_blown “The captain is at his desk,” says Miss Trewin. “He is quite well. We are all quite well.” She looks at you, for a moment, like anybody. “Somebody had to report it,” she says. “I only wish that it had been him.”
+* “Has the bubble moved lately?” | 38 | if !saw_level&!asked_level&!rs_done | check voice persuade 13 39 | set asked_level 1
+* Ask why the low side of the deck is wet. | 37 | if !rs_water
 * Ask her for somewhere to sleep. | 58 | if late
 * Ask about a word. | ask:trewin
 * Leave her to it. | ON
 
 .page 38
-She waits until somebody has gone by with a mop.
+She waits until a man with a mop has gone by.
 
-“It moved,” says Miss Trewin. “It was a Tuesday, this month. I was doing my hair.”
+“The bubble moved this month,” says Miss Trewin. “It was a Tuesday. I was cleaning my teeth.”
 
 You ask her which way.
 
-“Up,” says Miss Trewin. “It was only by a hair. She weighs eighteen hundred tons.” She thinks about that. “I went and stood on the other side of the deck,” she says, “in case it was me.”
+“The low side came up,” says Miss Trewin. “It was only by the width of a hair. But the ship weighs eighteen hundred tons, and something lifted her.” She thinks about it. “I went and stood on the other side of the deck,” she says, “in case it was me.”
 
-She has told nobody. She is telling you because you will be going.
+She has not reported it. You are not in the crew, so telling you does not count.
 .set saw_level 1 saw_damp 1
 .turn 36
 
 .page 39
-“And now,” says Miss Trewin, “it is a quarter past.” It is, too.
+“It is a quarter past,” says Miss Trewin, and she shuts her watch. You had not asked her the time.
 
 She has such a straight look that you find you have started to stand up straight yourself, which on this deck is a mistake.
 .turn 36
 
 .plate none
 .page 37
-Whatever is spilled on the _Resolve_ runs down to the one side, where there is a gutter to catch it. It used to be marbles, says the boy who is sweeping, and peas.
+?dined “Go and see for yourselves,” says Miss Trewin. “I have not reported it.”
 
-There is water in it. It is quite clean, and very cold. He tells you it is only the dew, that there never used to be so much of it, and that the captain has it put in a barrel and sends around to ask if anybody has lost any.
+Whatever is spilled on the _Resolve_ runs down to the low side of the deck, where there is a gutter to catch it. There are two inches of water in the gutter, quite clean, and very cold.
 
-You fill your jar, and he does not mind. He has to empty it somewhere, he says, or it gets into the shot.
+“Nobody’s spilled it,” says the woman who is sweeping there. “It comes in the night, and there’s a bit more of it every time.” It is down in the log as dew. They put it in a barrel, and somebody goes around the crew, to ask if anybody has lost any.
+
+You fill your jar, and she holds it for you. It is less for her to carry.
 .set rs_water 1 water +20 saw_damp 1
 .item Twenty drams of water | It settled on the ship in the night.
 .turn ON
@@ -354,11 +368,11 @@ You fill your jar, and he does not mind. He has to empty it somewhere, he says, 
 .face tull Captain Tull
 .page 40
 .set till 18
-“Sit, sit,” says Captain Tull. “Miss Cobb. I should have known you by the arm. Keeper, on my right. You, sir, if you do not mind, on the left. There is a drain.”
+“Sit, sit,” says Captain Tull. “Miss Cobb, here. Keeper Lisk, on my right. You, sir, on the left, if you do not mind. There is a drain.”
 
-Jory sits down over the drain, and is very pleased with it.
+Jory sits down over the drain, with the water running out of his boots, and is very pleased with it.
 
-The captain is close on sixty, in the biggest hat you have ever sat down to eat with. His mask has a mustache, and red cheeks, which the crew put on, the first winter, for a joke. He touches one end of the mustache, very lightly, as you would a medal.
+The captain is close on sixty, in the biggest hat you have ever sat down to eat with. His mask has a mustache on it, and red cheeks. The crew painted them on for a joke, the first winter, while he was asleep, and he has never let anybody take them off.
 
 “Soup,” says Captain Tull.
 
@@ -367,19 +381,19 @@ It is biscuit.
 
 .plate none
 .page 41
-There are eight courses, with a fork for each, and they are all biscuit.
+There are eight courses, with a fork for each, and every one of them is biscuit. It is nearly all that they have left. The captain gives each course its name, and in between he talks, without a stop, about storms.
 
-“I have been afraid of nine storms,” says Captain Tull, over the fish, “and these are their names.” He does it on his fingers. “Old Tom. The Archdeacon. Black Monday. The Long Wet. There were two called Edith. The Carpenter. There was one nobody named, and it had my hat.”
+“There are nine that I have been afraid of,” says Captain Tull, over the fish, and counts them on his fingers. “Old Tom. The Archdeacon. Black Monday. The Long Wet. There were two called Edith. The Carpenter. There was one nobody named, and it had my hat.”
 
-That is eight. He moves his glass in from the edge.
+That is eight. Before he says the last one he moves his glass in from the edge of the table.
 
-“And the Widow Rook,” says Captain Tull. “She blew out every lamp from here to the ice, and left the sea standing about in the streets. I do not say that one twice.”
+“And the Widow Rook,” says Captain Tull. “She blew out every lamp from here to the ice, and left the sea standing about in people’s streets. I do not say that name twice.”
 .set heard_rook 1
 .turn 42
 
 .face tull Captain Tull
 .page 42
-“And what do they make of it, at the Ribs?” says the captain. He does not say of what. The line is behind him, in all of the windows, like a crack across the glass.
+“And what do they make of it, at the Ribs?” says the captain. He does not say of what. But the line is right behind him, in all of the windows, like a crack across the glass.
 
 ?line_said<2 “They say it’s weather,” you tell him.
 
@@ -387,7 +401,7 @@ That is eight. He moves his glass in from the edge.
 
 ?line_said>1&line_said<3 “They say it’s a reef,” you tell him.
 
-?line_said>1&line_said<3 “You go to a reef,” says Captain Tull. “It does not come to you.” Miss Trewin looks into her soup.
+?line_said>1&line_said<3 “You go to a reef,” says Captain Tull. “It does not come to you.” Miss Trewin looks hard at her biscuit.
 
 ?line_said>2&line_said<4 “They say it’s the edge of the world,” you tell him.
 
@@ -401,61 +415,63 @@ That is eight. He moves his glass in from the edge.
 
 ?line_said>4 “Then there is one sensible town left,” says Captain Tull.
 
-And after that nobody says anything at all.
+And after that he has nothing more to say, and nor has anybody else.
 .turn 43
 
 .plate none
 .page 43
-It goes on. The captain looks at his plate, and you see him feel about for another storm, and not find one. All down the table people have stopped with their forks in the air. Miss Trewin is looking at you.
-* Reach across the table for the salt. | 44 | if own_hornbutton
-* “Is there any dessert?” | 48 | if !own_hornbutton | set filled 1
-* “What’s she like to sail?” | 48 | if !own_hornbutton | set filled 2 re_tull +1
-* “I heard there was a tenth storm.” | 56 | if !own_hornbutton | check voice deceive 13 57
-* “My mother sends her regards.” | 48 | if !own_hornbutton | set filled 3
-.covered
+This is the silence that Miss Trewin was afraid of. The captain looks at his plate. You see him try to think of another storm, and not find one. All down the table people have stopped with their forks in the air, and Miss Trewin is looking straight at you.
+* “Is there any dessert?” | 48 | set filled 1
+* “What’s the ship like to sail?” | 48 | set filled 2 re_tull +1
+* Make up a tenth storm for him. | 56 | check voice deceive 13 57
+* “My mother sends her regards.” | 48 | set filled 3
 
 .page 44
-Something drops out of your coat as you reach, lands on its edge, and rolls. On that table everything rolls the same way. It goes past the pepper, and past Merrin’s fork, all the way down, and lies flat in front of the captain.
+You reach across the table for the salt, and something drops out of your coat, lands on its edge, and rolls. On this table everything rolls the same way. It goes past the pepper, and past Merrin’s fork, all the way down, and lies flat in front of the captain.
 
-It is the horn button.
+It is the horn button, the one that came off your mother’s good coat.
 
-He picks it up, holds it to the lamp, and turns it over. Then he looks at the front of your coat, and you see him count the ones that are there.
+He picks it up, holds it to the lamp, and turns it over. Then he looks at the front of your own coat, and you see him count the buttons there.
 
-He does not talk for the whole of the next course, which is the cheese. Miss Trewin takes out her watch.
+He does not say a word for the whole of the next course, which is the cheese. Miss Trewin takes out her watch and looks at it, and then at him.
 .turn 45
 
 .face tull Captain Tull
 .page 45
 “Who does your sewing?” says Captain Tull.
 
-It is such an ordinary thing to ask that somebody at the far end drops a fork from relief. But he has not taken his eyes off you, and he has the button shut up in his hand.
+It is such an ordinary thing to ask that somebody at the far end drops a fork from relief. But he has not taken his eyes off you, and he has the button shut up tight in his hand.
 * “My mother does it.” | 46 | set said_sewing 1 re_tull +1
 * “I do my own.” | 46 | set said_sewing 2
 * “It’s not off this coat.” | 46 | set said_sewing 3 re_tull +1
 
 .page 46
-?said_sewing<2 “Yes,” says the captain. “She would have noticed it was gone. They do.”
+?said_sewing<2 “Yes,” says the captain. “Then she will have noticed that it was gone.”
 
 ?said_sewing>1&said_sewing<3 “Do you?” says the captain. “Then you will know what it came off.” He puts up a hand, before you can tell him. “No,” he says. “I had sooner not hear. It is only that it is a good button.”
 
-?said_sewing>2 “No,” says the captain. “I did not think it was.”
+?said_sewing>2 “No,” says the captain. “I did not think that it was.”
 
-He puts it back in your hand and shuts your fingers over it, one after another. Your mother does just the same.
+He has seen that button before, and he does not say where. He puts it back into your hand, and shuts your fingers over it, one after another.
 
-Then he passes you the salt. A minute later he passes you the salt again. He does not seem to know that he has.
+Then he passes you the salt. A minute later he passes you the salt again.
 .turn 47
 
 .page 48
-?filled<2 “There is always dessert,” says Captain Tull, and he lets out his breath. It is biscuit, with a currant in it, and he sees to it, himself, that you get the currant.
+?filled<2 “There is always dessert,” says Captain Tull, and he lets out his breath. It is biscuit, with a currant in it, and he sees to it himself that you get the currant.
 
-?filled>1&filled<3 “She is a pig,” says Captain Tull. You have never heard it said with so much love. He tells you about it for two courses, and does the noise she makes. All down the table they have put their forks down to listen, and some of them are leaning, first the one way and then the other.
+?filled>1&filled<3 “She is a pig,” says Captain Tull, of his ship. You have never heard it said with so much love. He tells you about it for two courses, and does the noise she makes. All down the table they have put their forks down to listen, and some of them are leaning, first the one way and then the other.
 
-?filled>2 She did no such thing. “That is kind of her,” says Captain Tull. “From where?” You tell him Tolcarrow. “I have seen that,” says the captain. “From the water, going by. There was a lamp on the quay.” He passes you the salt. A minute later he passes you the salt again.
-.turn 47
+?filled>2 Your mother did no such thing. “That is kind of her,” says Captain Tull. “From where?” You tell him Tolcarrow. “I have seen that,” says the captain. “From the water, going by. There was a lamp on the quay.” It keeps him going for two courses.
+
+At the foot of the table Miss Trewin nods to you, by about an inch.
+* Pass him the salt, since he is looking for it. | 44 | if own_hornbutton
+* Go up on deck with him, when he has finished. | 47 | if !own_hornbutton
+.covered
 
 .plate none
 .page 56
-You have never seen a storm. There has been no weather since you were a child. You think of somebody at home.
+You can hardly remember a storm. There has been no weather since you were ten. So you think of Loveday, at home, who gives out the water, and keeps the book.
 
 “We call it Loveday,” you say. “It came on a Monday, with its sleeves rolled up. It went right through the town, and looked in all the pots, and wanted to know who’d left the tap running.”
 
@@ -465,48 +481,52 @@ The whole table has turned around. “Did it have your hat?” says Captain Tull
 
 He looks at his hands. He has got nine fingers up, and he puts up the other one, for you.
 .set re_tull +1 filled 4
-.turn 47
+* Pass him the salt, since he is looking for it. | 44 | if own_hornbutton
+* Go up on deck with him, when he has finished. | 47 | if !own_hornbutton
+.covered
 
 .page 57
-You have never seen a storm. There has been no weather since you were a child. The whole table turns around.
+You can hardly remember a storm. There has been no weather since you were ten. The whole table turns around.
 
 “It was large,” you say.
 
-It is terribly quiet. You see the captain lean forward, wanting it to go well for you with his whole heart. “Was there wind?” says Captain Tull.
+The silence comes back. The captain leans forward, and you can see how much he wants it to go well for you. “Was there wind?” says Captain Tull.
 
 You say there was a good deal.
 
 “There often is,” says the captain, and he pats your arm, and starts to talk about the wind.
 .set filled 5
-.turn 47
+* Pass him the salt, since he is looking for it. | 44 | if own_hornbutton
+* Go up on deck with him, when he has finished. | 47 | if !own_hornbutton
+.covered
 
 .plate rs2
 .page 47
 .set till 20
-After the dessert he takes you up to the highest part of the deck. The telescope has a cover on it, with embroidery, which he takes off, and folds, and puts in his hat.
+After dinner the captain takes your party, and nobody else, up to the highest part of the deck, where the telescope is. It has a cover on it, with embroidery. He takes that off, and folds it, and puts it in his hat.
 
-“You will want to know what it is,” says Captain Tull.
+“You will want to know what the line is,” says Captain Tull. “I have known for some time. I have not told the crew.” He steps back, to make room for you.
 .turn 49 Look
 
 .plate none
 .page 49
 In the glass it is not a line.
 
-It is a wall. It has a top, and that is where the stars stop. It goes straight up from the floor, like the side of a house, and there are gulls all along it, asleep. You move the glass to the left, and there is more, and you move it to the right, and there is more. It is not doing anything. You have the feeling, very strongly, that it has only just stopped.
+It is a wall. It goes straight up from the floor, like the side of a house, and it has a top, which is where the stars stop. There are gulls all along the top, asleep. You move the glass to the left, and there is more of it, and you move it to the right, and there is more. It is not doing anything. You have the feeling, very strongly, that it has only just stopped.
 
 “That is the sea,” says Captain Tull.
 
-He says it quite shortly, as you would say who somebody was, across a street, if you used to know them well.
+He says it quite shortly, as people say the name of somebody they used to know well, when they see them across a street.
 .set line_true 1 note_sea 1
 .turn 51
 
 .face tull Captain Tull
 .page 51
-“I had her in the glass for a week,” says the captain. “She was coming on, at a walk. And then this morning, before it was light, she stopped.”
+“The sea is standing up,” says the captain. “I watched her come toward us for a week, at a walk. And then one morning, before it was light, she stopped, and there she has stayed.”
 
-He holds the log under the lamp. He has written something there, and put his pen through it. “She is waiting for something,” it says.
+He holds the ship’s log under the lamp. He has written, “She is waiting for something,” and has put his pen through it.
 
-“That is not an observation,” says Captain Tull. “But I was at sea for forty years. You get a feeling about people.”
+“That is only a feeling,” says Captain Tull, “and one cannot report a feeling. But I was at sea for forty years. You get to know when somebody is waiting.”
 * “What’s she waiting for?” | 52
 * “Somebody ought to go and ask her.” | 53 | set said_ask 1
 * Ask about a word. | ask:tull
@@ -514,157 +534,171 @@ He holds the log under the lamp. He has written something there, and put his pen
 .page 52
 ?own_hornbutton He looks at the pocket that you put the button in.
 
-?!own_hornbutton He looks at you, and then at your coat, and then somewhere over your head.
+?!own_hornbutton He takes some time over that.
 
-“I should think,” says Captain Tull, with a good deal of care, “that she would know it if she saw it.”
+“I should think,” says Captain Tull, with a good deal of care, “that the sea would know it if she saw it.”
 
-He gets the cover out of his hat, puts it on the glass, and ties it at the bottom, in a bow. He wishes you a good night three times, and then he goes in.
+You wait for him to say what “it” is. He gets the cover out of his hat, puts it back on the telescope, and ties it at the bottom, in a bow. He wishes you a good night three times, and then he goes in.
 .turn 54
 
 .page 53
-“Yes,” says Captain Tull. “Somebody ought. I think so whenever I look.”
+“Yes,” says Captain Tull. “Somebody ought to. I think so whenever I look at her.”
 
-He looks along the deck, at his ninety people. They are putting everything away, in case of weather.
+He looks along the deck, at his crew. They are tying everything down for the night, in case of weather, as they have every night for eleven years.
 
-“It is a question of who has the watch,” says Captain Tull. He gets the cover out of his hat, puts it on the glass, and ties it at the bottom, in a bow. He wishes you a good night three times, and then he goes in.
+“But I have the ship, you see,” says Captain Tull. He gets the cover out of his hat, puts it back on the telescope, and ties it at the bottom, in a bow. He wishes you a good night three times, and then he goes in.
 .turn 54
 
 .face trewin Miss Trewin
 .page 54
-Miss Trewin is at the foot of the steps, with a book under her arm. She waits until his door is shut.
+Miss Trewin is at the foot of the steps, with a book under her arm. She waits until the captain’s door is shut.
 
-“He sleeps very badly,” says Miss Trewin. “I have not noticed it.”
+“He sleeps very badly,” she says. “I have not reported it.”
 
-Then she looks up and down the deck.
+She looks up and down the deck, and then she opens the book.
 
-“I should like to show you something,” she says. “I have not shown it to anybody else, because then it would have to be reported.”
+“I should like you to see this,” says Miss Trewin. “I cannot show it to anybody in the crew. They would have to report it as well.”
 .set dined 1
 .turn 50
 
 .page 50
-It says who has to be up on deck, at what hour of the night.
+It is the watch bill. It says who has to be up on deck, at each hour of the night, to look out, and to strike the bell.
 
-“I have nobody for the middle watch,” says Miss Trewin. “That is midnight until four. I have left it blank for eleven years.”
+“I have nobody for the middle watch,” says Miss Trewin. “That is from midnight until four. We ran aground in the middle watch. The captain had it himself that night, and since then I have not liked to ask anybody. I have left it blank for eleven years.”
 
-It is not blank. Somebody has signed for every night of it, though there are no names. There is a cross, and a thumb, and an anchor, drawn with some care, and they have dried white at the edges, as salt water does.
+It is not blank. Somebody has signed for every night of it. There are no names, only marks, a cross, and a thumb, and an anchor that was drawn with some care, and the ink has dried white at the edges, as salt water does.
 
-“There are forty of them, and they take turns,” says Miss Trewin. “I have never had a crew that would do that.”
+“They are drowned sailors,” says Miss Trewin. “They come up the side at two in the morning, four at a time, and they are off home by four. I lie awake and count the feet.”
+
+On one Sunday there is only a wet place, the shape of a hand put down flat, which has not dried. Somebody has drawn an egg next to it, rather well. “I do not know who that was,” says Miss Trewin. “They have not been back.”
 .turn 55
 
 .page 55
-She turns to a Sunday, not long ago, and moves the lamp nearer.
+“But they come at two,” says Miss Trewin, “and somebody is up there from midnight. I hear him walk to the wheel. He is there every night. It is somebody in slippers.”
 
-There is no cross here. There is a wet place, the shape of a hand put down flat, and it has not dried. Beside it is a drawing of an egg, and it is really quite good.
+She looks at the captain’s door, and then she looks at you.
 
-“Our bosun puts food out for them,” says Miss Trewin. “He thinks that I do not know. That Sunday the hen had laid.”
-
-She shuts the book. “I should like to know who is standing my watch,” she says. “If I go and look, it has to go in the log. But you would only be telling me.”
+“If I went to see who it was, I should have to report it,” she says. “I cannot do that to him. But you are not in my crew. If you were to stay up tonight, and I asked you in the morning what you had seen, you could tell me as much of it as you liked. I would write that down. Then it would have happened, and something could be done about it.”
 .set bill_seen 1 note_bill 1
-* “We’ll stay up and see, tonight.” | 60
-* “Not tonight.” | ON
+* “We’ll stay up tonight, and see who’s there.” | 60
+* “Not tonight.” | 59
+
+.page 59
+“Of course,” says Miss Trewin. “It has kept for eleven years.”
+
+She shuts the book, and puts it back under her arm. “I shall be on deck,” she says, “if you change your mind.”
+.turn ON
 
 .plate none
 .page 58
 .set sleep 1 water +6
-Below decks there are ninety hammocks, in rows. The ship leans, but a hammock hangs as it likes, and this is the one time in the day when anybody on the Resolve is upright.
+Below decks there are ninety hammocks, in rows. The ship leans, but a hammock hangs as it likes, and this is the one time in the day when anybody on the _Resolve_ is level.
 
-You lie there and listen to them breathe. Sometime after midnight you hear somebody go by, on the deck over your head, in slippers. He walks to the wheel and stops there, and you are asleep before he walks back.
+You lie there and listen to them breathe. Sometime after midnight you hear somebody go by, on the deck over your head, in slippers. He walks as far as the wheel and stops there, and you are asleep before he walks back.
 .turn ON
 
 .page 60
 ?!late You find things to do on the ship until it gets dark. Somebody is always glad of another pair of hands on a rope.
 
 .set till 23
-They have lent you Pip Lacey, to turn the sandglass. He has had to promise to be no trouble.
+So you are to keep the middle watch, from midnight until four, and see who else does. Miss Trewin has lent you Pip Lacey, to turn the sandglass and strike the bell. He has had to promise to be no trouble.
 
-He shows you all where to stand, one of you in front, one behind, and one on either side. “And you look,” says Pip. “If there’s something there, you say what it is. If there’s nothing there, you say all’s well.”
+He shows each of you where to stand. “And then you look,” says Pip. “If somebody asks you how it is, you tell them what you can see. It’s called reporting. It’s got to be true, that’s the only rule.”
 
 ?over_four Whoever is left over gets sent to bed. “Somebody’s got to be asleep,” says Pip, “or it’s not a watch.”
 
 ?pip_friend He has brought you half of his supper, in his hat. “For friends,” says Pip.
 
-“What if there’s nothing there,” says Jory, “and it’s not?”
+?pip_powder “Nobody’s said anything about the powder,” says Pip. “I listened, all through dinner.” He has brought you half of his supper for it, in his hat.
 
-Pip has a good think about it.
+“And how does a watch end?” says Hedra.
 
-“Nobody ever put that,” he says.
+“The next watch comes up at four, and you go to bed,” says Pip Lacey. “Only the drowned ones come first. They come at two.”
 .turn 61
 
 .page 61
-It is very clear, and so cold that the rail burns. Out past it the line is blacker than the sky is, and under your feet there are ninety people asleep.
+It is midnight, and very clear, and so cold that the rail burns. Out beyond it the line is blacker than the sky is, and under your feet there are ninety people asleep.
 
-?pip_honest “You said you don’t believe in it either,” says Pip, very low, so that the ship will not hear. “I’m glad there’s two of us.” He looks at the line. “Only, I think I might be going to.”
+There is somebody at the wheel already. He is in his dressing gown and slippers, and a very large hat. On the step next to him there is a plate, with four biscuits on it.
 
-?pip_told “You said the water held her up,” says Pip. “I tried it with a biscuit. It sank.”
+“Carry on,” says Captain Tull, faintly, and he looks straight in front of him.
 
-?fish_pip He has got the cup inside his coat, to keep it warm. He tells it what time it is.
+“That isn’t the captain,” says Pip, low and fast. “The captain sleeps very well. He tells us so every day, at breakfast.”
 
-“Do you think it goes to bed?” says Pip Lacey. He turns the glass over, and the sand starts again. “I expect it’s got somebody who stays up.”
+?pip_honest “You said you don’t believe ships float either,” says Pip, a good deal later. “I’m glad there’s two of us.” He looks out at the line. “Only I think I’ve started to,” says Pip.
 
-He strikes the bell when it is time, with two fingers, so as not to wake anybody. Mr Hobb’s plate is on its step by the wheel, with the four biscuits on it, and the cup.
+?pip_told “You said that water can hold up a ship,” says Pip, a good deal later. “I tried it with a biscuit. It sank.”
+
+?fish_pip He has got the cup with the fish in it inside his coat, to keep it warm. He tells it what time it is.
 .turn 62
 
 .page 62
-Four bells. That is two o’clock in the morning.
+Pip strikes four bells, with two fingers, so as not to wake anybody. That is two o’clock in the morning.
 
-When the bell has finished there is still a sound, on the outside of the ship, of bare wet feet coming up a ladder that was taken away eleven years ago.
+When the bell has stopped there is another sound, from the outside of the ship. It is bare wet feet, coming up a ladder. The ladder was taken away eleven years ago.
 
-There are four of them, and the water runs off them. Each of them stops at the rail and salutes the flag. The last one has a whistle in his mouth, and what comes out of it is mainly sea.
+Four drowned sailors climb over the rail, with the water running off them. Each of them stops there to salute the flag, and the last one has a whistle in his mouth.
 
-They get into a line and look along the four of you, and you see each of them choose.
+Each of their hats has got the name of a different ship on it. “Those were all lost,” says Jory, very low. “Nobody ever came up to take over from them. So they do it for other people.”
 .turn 63
 
 .page 63
-“Relief,” says the one with the whistle. He was a bosun, once. “You have had it long enough. You can go below.”
+“We have come to take over the watch,” says the one with the whistle. He was a bosun, once. “You have had it long enough. You can go below now, and sleep.” He says it to the four of you, but he is looking past you, at the wheel.
 
-Pip has got in under the wheel. “Don’t let them,” he whispers. “The cook sat up with them once, and he slept for two days.”
+“Don’t let them touch you,” whispers Pip, who has got in under the bell. “They touched the cook, and he slept for two days. You’d miss all of it.”
 
-That is when you see there is somebody at it, in slippers and the hat, who was there before you were.
-
-“Carry on,” says Captain Tull, faintly.
-.lesson They do no harm. Each has come for one of you, and whoever is touched goes below for a turn. Go near yours, choose Talk, and tell it something true about tonight.
-* “Take over what?” | 64 | set asked_watch 1
-* Ring the bell for them, eight times. | 97 | by bell
-* “Watch and watch about. I’ll read you the orders.” | 98 | by pilot
-* “I never got relieved, either.” | 99 | by drowned
-* “We’re all right as we are.” | fight:watch
+Each of them picks out one of you, and comes on across the deck, holding out a hand.
+.lesson They do no harm. Each has come for one of you, and whoever they touch is sent below for a turn. Go near the one who has come for you, choose Talk, and report something that is true tonight. Then it goes home.
+* “Why do you come here?” | 64 | set asked_watch 1
+* Ring the ship’s bell eight times, which ends any watch. | 97 | by bell
+* “Share it with us. I’ll say who stands where.” | 98 | by pilot
+* “Nobody ever came to take over from me, either.” | 99 | by drowned
+* “We’re not tired.” Do not let them take over. | fight:watch
 
 .page 64
-“From the watch,” says the Bosun, as if he were surprised to be asked. “You see that it is kept. Then somebody comes, and you tell him how it was, and you can go and lie down.” There is water running out of his sleeves. “There is nothing in it,” says the Bosun, “as long as somebody comes.”
+“To take over,” says the Bosun, as if he were surprised to be asked. “That is what a watch is. You stand it, and you look, and then somebody comes, and you report to him, and you can go and lie down.” There is water running out of his sleeves. “It is nothing at all,” says the Bosun, “as long as somebody comes.”
 
-Behind him the other three look straight in front of them. There are names on their hats, and they are the names of other ships. It is plain enough that nobody came.
+The other three look straight in front of them.
+
+“On our ships nobody came,” says the Bosun. “We should not like it to happen here.” And he looks at the wheel again.
 .turn fight:watch Take your places
 
 .page 70
-They have gone. Not all of them got back to the rail. Where one did not, there is a wet place on the deck, in the shape of somebody lying down with his arms at his sides. He did it at attention.
+They have gone, but not all of them got back to the rail. Where you cut one down there is a wet place on the deck, in the shape of a sailor, lying at attention.
 
-“He only wanted to let you go to bed,” says Jory to the captain. You have never heard him use that voice.
+“They only wanted to let us go to bed,” says Jory. You have never heard him use that voice.
 
-Mr Hobb has come up, in his nightshirt. He looks at the deck, and at all of you, and does not say anything. The plate is on its step, with the four biscuits still on it, and after a while he carries it below.
+Mr Hobb has come up, in his nightshirt. He looks at the wet place, and at all of you, and he takes care not to look at the wheel. There were four biscuits put out for them on the step, and after a while he carries the plate below.
 
-The captain is still at the wheel. His mouth is open, and for once there is nothing coming out of it.
+The captain has his mouth open, and for once there is nothing coming out of it.
 .set fought_rs 1 re_tull -1
 .turn 76
 
 .page 72
+They have had their reports, and they are going. Three of them are over the rail already, and the Bosun has got one leg across it, when somebody speaks.
+
 “I have the watch,” says Captain Tull.
 
-He has not raised his voice. He has let go of the wheel, and is standing with his heels together, in his slippers. The Bosun turns right around to look at him.
+He has not raised his voice. He is standing with his heels together, in his slippers, and both hands on the wheel. The Bosun takes his leg back, and looks at him.
 
 “Have you, sir?” says the Bosun.
 
-“I had it the night she stopped,” says Captain Tull. “I have never been relieved.”
+“I had it on the night that we ran aground,” says Captain Tull, “and nobody has ever taken over from me.”
 
-The look goes on while the sand runs in Pip’s glass. Then the Bosun salutes. “Very good, sir,” he says. They take a biscuit each, in order of age, and go back over the side. The last of them washes the plate.
-.set talked_rs 1 tull_kept 1
+“Then I have it now, sir,” says the Bosun. He puts one wet hand on the wheel, next to the captain’s, and waits.
+
+It takes until the sand has run out of Pip’s glass. Then there is only the one hand on it.
+
+“Thank you,” says Captain Tull, and he goes in, on his toes. The Bosun stands there until four. When he has gone the wheel is wet, and the plate has been washed.
+.set talked_rs 1 tull_kept 1 tull_slept 1
 .turn 76
 
 .page 74
-“She struck at ten to four,” you say. “The water didn’t go until a quarter past five.”
+“This ship ran aground at ten to four,” you say. “The sea didn’t go until a quarter past five.”
 
-It is a clear night, and it goes all along the deck. The Bosun writes it down. He licks the pencil first, though there is no need. “That is the one,” he says. “We have wanted that one.” They all salute, and go over the side.
+It is a clear night, and your voice goes all along the deck. The Bosun writes it down. He licks the pencil first, though he is wet through. “That is the one,” he says. “We have been waiting for somebody to report that one.” They all salute, and go back over the side.
 
-It is very quiet. There are heads in all the hatches, ninety of them, in nightcaps. They have heard it, every word, and each of them is looking at the one next to them.
+It is very quiet. There are heads in all of the hatches, ninety of them, in nightcaps. They have heard every word of it, and each of them is looking at the one next to them.
 
 The captain has taken his hat off.
 .set talked_rs 1 tull_blown 1
@@ -673,25 +707,31 @@ The captain has taken his hat off.
 .page 73
 You wake up in a hammock, in broad daylight. You have been tucked in, and your boots are side by side underneath you, and somebody has cleaned them.
 
-“You slept right through yesterday,” says Pip Lacey. So that is a day gone. “They put you all to bed. They were ever so careful. Then they did the brass.”
+“They got all four of you,” says Pip Lacey. “They took over the watch, and they put you to bed. They did the captain as well. He said that he wasn’t there, and they said very good, sir, and took his arm.” You have slept right through a day and a night.
 
-There are four new marks in the watch bill, and next to them somebody has drawn a biscuit. It is not as good as the egg. Miss Trewin has kept the place open for you.
+There are four new marks in the watch bill, and next to them somebody has drawn a biscuit. It is not as good as the egg. Miss Trewin has kept the place open, to show you.
 .set lost_rs 1 sleep 1 day +1 hour 9
 .item A lost day | You have all slept as you have not slept for years.
 .turn 80
 
 .page 76
 .set sleep 1
-Pip strikes eight bells at four in the morning, with his whole hand this time. Mr Hobb’s people come up to take over, yawning, with blankets around them, and one of them has brought you something hot.
+?!rang_eight At four in the morning Pip strikes eight bells, with his whole hand this time, and the middle watch is over.
 
-“Anything?” she says.
+?rang_eight Pip says that it cannot be over until it is four. So you all stay where you are until it is, and then he strikes eight bells again, to make it right.
 
-You are not sure what you ought to tell her. “We’re to tell Miss Trewin,” says Jory. The woman nods, takes your place at the rail, and looks out. You sleep for an hour, with your boots on.
+The next watch comes up, yawning, with blankets around them, and one of them has brought you something hot.
+
+?!tull_slept When you look back at the wheel there is nobody there. The captain has gone in, on his toes.
+
+“Anything to report?” says the woman with the hot drink.
+
+“We’re to tell Miss Trewin,” says Jory. The woman nods, and looks at the wheel, and takes your place at the rail. You sleep for an hour, with your boots on.
 .turn 80
 
 .page 77
 .set sleep 1
-Nobody sleeps. They lie in the hammocks, all ninety of them, and you can hear them not doing it.
+Nobody sleeps. The whole crew lie there in their hammocks, and you can hear them not doing it.
 
 In the morning the captain comes up on deck, with his hat on, and straight. He walks past everybody, right up to you.
 .turn 89
@@ -699,23 +739,23 @@ In the morning the captain comes up on deck, with his hat on, and straight. He w
 .face trewin Miss Trewin
 .page 80
 .set till 7
-Breakfast is on the open deck, at a slant. The captain has a biscuit, and is giving it a great deal of attention.
+Breakfast is on the open deck, at a slant, and the whole crew is there. The captain has a biscuit, and is giving it a great deal of attention.
 
-Miss Trewin has the book open. “You had the middle watch,” she says to you, so that everybody can hear. “Anything to report?”
+Miss Trewin has the log open in front of her, and a pen. “You had the middle watch,” she says to you, so that everybody can hear. “Have you anything to report?”
 
-Nobody has been asked that here for eleven years. All along the deck people stop chewing.
-* “The captain was on watch. He was up there before we were.” | 81 | set re_tull +2 tull_kept 1
-* “This ship ran aground an hour before the sea left.” | 84 | if knows_hour | set tull_blown 1
-* “Four of the drowned stood it. One was a bosun.” | 79 | if !fought_rs | set tull_kept 1 told_watch 1
+Nobody has been asked that, about the middle watch, for eleven years. All along the deck people stop chewing. Whatever you say now she will write down, and then it will have happened. Whatever you leave out will not.
+* “The captain was there before us. He has kept that watch himself, all this time.” | 81 | set re_tull +2 tull_kept 1
+* “This ship ran aground an hour before the sea went.” | 84 | if knows_hour | set tull_blown 1
+* “Four of the drowned came, to take over from us.” | 79 | if !fought_rs | set tull_kept 1 told_watch 1
 * “Nothing to report.” | 82 | set tull_kept 1
-* Look at the captain, and wait. | 83
+* Look at the captain, and say nothing. | 83
 
 .page 81
-“The captain had the watch,” you say. “He was up there before we were.”
+“The captain had the watch,” you say. “He was up there before we were. I think that he always is.”
 
 Miss Trewin writes that down. Her pen does not stop, but it goes more slowly. When she gets to the end she goes on looking at it.
 
-Ninety people have turned around to look at the captain. You can only see his neck, but his neck has gone red, to match the cheeks.
+The whole crew has turned around to look at the captain, who tells them at breakfast, every day, how well he slept. You can only see the back of his neck, and it has gone as red as his cheeks.
 
 “A quiet night,” says Captain Tull, to the biscuit.
 
@@ -723,20 +763,20 @@ Mr Hobb goes over with the big pot, fills up the captain’s mug, and puts a han
 .turn 90
 
 .page 82
-Miss Trewin waits. She looks at you over the book for quite long enough. Then she rules a line across the page, very straight, and leaves the place above it empty.
+Miss Trewin waits. She looks at you over the log for long enough to let you change your mind. Then she rules a line across the page, very straight, and leaves the place above it empty.
 
 “Thank you,” says Miss Trewin.
 
-Everybody goes back to chewing. The captain has crumbled his biscuit to nothing. He looks at you, once, across the deck, and looks away. You know something about him. Neither of you is going to say what.
+Everybody goes back to chewing. The captain has crumbled his biscuit to nothing. He looks at you, once, across the deck.
+
+?fought_rs Mr Hobb is looking at the place on the planks where it was wet.
 .turn 90
 
 .plate none
 .page 83
-You do not say anything. It is quite simple, and it is one of the hardest things you have ever done.
+You do not say anything. You look at the captain, and so does everybody else, one after another, to see what you are looking at.
 
-He cannot bear a silence. You see him try to. He looks for a storm. He opens his mouth, and has one, and shuts it again. Somebody puts down a mug. Miss Trewin has not moved, and nor has the pen.
-
-The sun comes over the side. It is just the same length of silence as there was at dinner, and he has got nobody to pass the salt to.
+He cannot bear a silence. He looks for a storm to talk about. He opens his mouth, and has one, and shuts it again. Somebody puts down a mug. Miss Trewin has not moved, and nor has the pen.
 * Go on waiting. | 85 | if knows_hour&re_tull>2&!fought_rs | check nerve endure 13 86 | set waited 1
 * Go on waiting. | 86 | if !knows_hour | set waited 1
 * Go on waiting. | 86 | if knows_hour&re_tull<3 | set waited 1
@@ -745,24 +785,24 @@ The sun comes over the side. It is just the same length of silence as there was 
 
 .face tull Captain Tull
 .page 86
-“A quiet night,” says Captain Tull. It comes out much too loud. “Bells struck. Glass turned. Very good. Carry on.”
+“A quiet night,” says Captain Tull, much too loud. “Bell struck. Glass turned. Very good. Carry on.”
 
-He tells everybody about the weather, of which there is none, until all of the biscuit has gone. Miss Trewin rules a line.
+He tells everybody about the weather, of which there is none, until all of the biscuit has gone. Miss Trewin rules a line, and shuts the log.
 
-But afterward, when they are clearing away the mugs, he stops next to you. He looks out over the rail.
+But afterward, when they are clearing away the mugs, he stops next to you, and looks out over the rail.
 
-“That was civil of you,” says Captain Tull. “I could hear you not saying it.”
+“You saw me at the wheel, and you did not say so,” says Captain Tull. “That was civil of you. I could hear you not saying it.”
 .set re_tull +1 tull_kept 1
 .turn 90
 
 .page 79
-“There were four of them,” you say. “They came up over the side at two o’clock. The one with the whistle was a bosun. They only wanted to be told they could stop.”
+“Four of the drowned came up over the side, at two o’clock,” you say. “One of them was a bosun. They come so that somebody else can go to bed.”
 
-All along the deck people have found something to look at in their mugs. Every one of them has heard the feet.
+All along the deck people have found something to look at in their mugs. Every one of them has heard those feet, night after night, and has never mentioned it.
 
-“Then it is not conversation,” says Miss Trewin. “It is a report.” She finds the column that has been empty for eleven years. She rules it off, and at the top of it she puts a heading, in ink. “The Watch,” it says. She writes “Relieved” underneath, and the time.
+“Then it is not gossip,” says Miss Trewin. “It is a report.” In the log there has been nothing under “Middle watch” for eleven years. “Kept,” she writes, “by four drowned sailors,” and she puts the time.
 
-“They will want to know who by,” says Captain Tull, to his biscuit. He holds out a hand for the pen, and signs it.
+Captain Tull holds out a hand for the pen. He writes, “With the captain’s thanks,” and signs it, and goes back to his biscuit.
 .set re_jory +2 re_tull +1
 .turn 90
 
@@ -771,7 +811,7 @@ All along the deck people have found something to look at in their mugs. Every o
 .set tull_told 1
 “I put her on the sand,” says Captain Tull.
 
-He has got up, so as to say it standing. “It was ten to four. There was plenty of sea. There was an hour of it still to go. I had the watch, and I turned her around, and ran her up on the bank.” He has both hands on the table. “I’ve let you wonder. I had a reason, and I can’t tell you what it was, because it’s not mine.”
+He has got up, so as to say it standing. “It was ten to four. There was plenty of sea. There was an hour of it still to go. I had the watch, and I turned the ship around, and ran her up on the bank.” He has both hands on the table. “I did it on purpose, and I’ve let you wonder. I had a reason, and I can’t tell you what it was, because it’s not my secret.”
 
 He takes off his hat and puts it down by the mugs.
 
@@ -794,31 +834,31 @@ Miss Trewin writes it down, with the time. She picks up his hat and gives it a r
 .turn 90
 
 .page 84
-You say it clearly, so that it can be written down, the ten minutes to four, and the quarter past five.
+You say it clearly, so that it can be written down. The ship ran aground at ten minutes to four, and the sea went at a quarter past five. So it was not the sea that did it.
 
-Ninety people look into their mugs. They all knew. Each of them has known it for eleven years, and has looked after it for him, and has thought nobody else was doing it. Now it is out on the table, with the biscuit.
+Ninety people look into their mugs. Every one of them heard the sea that morning, after the crash, and has gone on telling himself that it was a dream.
 
-Miss Trewin has not written anything. “Thank you,” she says to you, after a time. “That was in order.” It is the coldest thing you have been told since you left home.
+Miss Trewin has not written anything. “Thank you,” she says to you, after a time. “That was in order.”
 
 The captain gets up.
 .turn 89
 
 .page 89
-“Quite right,” says Captain Tull. “Thank you. That is perfectly correct.”
+“Quite right,” says Captain Tull. “Thank you. She was aground before the sea went, and I had the watch. That is perfectly correct.”
 
 He shakes hands with you, properly, twice up and twice down. Then he goes below and shuts his door without any noise at all.
 
-At noon he comes up and measures the line. Miss Trewin salutes him, just as she always has, and so do all the rest. Nobody says anything about it, and nobody is ever going to, and that is the worst of it.
+At noon he comes up and measures the line. Miss Trewin salutes him, just as she always has, and so do all the rest. Nobody says a word to him about it.
 .turn 88
 
 .face trewin Miss Trewin
 .page 88
 .set till 12
-“He was going to come with you,” says Miss Trewin. “He had applied to himself for leave. He had got as far as the second page.”
+“The captain was going to come with you,” says Miss Trewin. “He had written to himself, to ask for leave. He had got as far as the second page.”
 
 She gives you a list of flags, drawn by hand and colored in, and what each of them says.
 
-“He will put a lamp up, at night,” says Miss Trewin. “You can answer it. He told me to say he quite understands if you would sooner not.”
+“He will not come now. But he will put up flags for you by day, and a lamp at night,” says Miss Trewin, “and you can answer them. He told me to say he quite understands if you would sooner not.”
 .set rs_done 1 own_flags 1 note_stayed 1
 .item A list of flags | What each of them says, in colored ink
 .turn ON
@@ -826,24 +866,32 @@ She gives you a list of flags, drawn by hand and colored in, and what each of th
 .face tull Captain Tull
 .page 90
 .set till 8
-An hour later the captain applies to himself, in writing, for leave to go ashore. When he has signed it he passes it over the desk, goes around, sits down, and reads it.
+After breakfast the captain sends for you. The watch bill is open on his desk. For eleven years there have only been wet marks against the middle watch. Now the crew have signed for it, one of them for tonight, and one for tomorrow, all the way down the page and over it.
+
+“It seems that I can be spared,” says Captain Tull. “You will be going to have a look at her, now that you know what she is. I should like to come.”
+
+But nobody may leave the ship without the captain’s leave. So he writes himself a letter, to ask for it, passes it over the desk, goes around, sits down, and reads it.
 
 “Refused,” says Captain Tull.
 
-He goes back around, to ask why. The ship cannot spare him. He appeals, and is very good on the appeal. There is something in it about a line on the horizon, and something about a man’s knees. He goes around and hears himself out, and is moved.
+He goes back around, and appeals. There is something in it about somebody who used to be a friend, and something about a man’s knees. He goes around and hears himself out, and is moved.
 
-“I am to come with you,” he says, “until the longest night. And Miss Trewin must sign it as well.”
+“Granted,” says Captain Tull. “Until the longest night, when she is due.”
 .turn 91
 
 .page 91
 “You have the ship, Miss Trewin,” says the captain.
 
-“Aye aye, sir,” says Miss Trewin, who has had the ship for eleven years.
+“Aye aye, sir,” says Miss Trewin, who has been running it for eleven years.
 
-Mr Hobb blows his whistle. The captain puts one shoe on the bottom of the sea, looks at it, and puts the other one beside it.
+He has got one leg over the rail when he stops. “That line,” says Captain Tull. “I ought to have mentioned it. It is the sea.”
 
-“It is level,” says Captain Tull. He does not seem to care for it. He offers Hedra his arm, and she looks at it, and walks on.
-.set join_tull 1 rs_done 1 note_tull 1
+“Reported,” says Miss Trewin, and she writes it down. All along the deck ninety people turn around, to have a look at it.
+
+Mr Hobb blows his whistle. The captain puts one shoe down on the bottom of the sea, looks at it, and puts the other one beside it.
+
+“It is level,” says Captain Tull. It is a moment before he goes on. He offers Hedra his arm, and she looks at it, and walks on.
+.set join_tull 1 rs_done 1 note_tull 1 line_reported 1
 .item Captain Tull | Comes with you, until the longest night, and will fight at your side.
 * See what he can do. | 92 | if float_pip | set own_paperboat 1
 * See what he can do. | 94 | if !float_pip
@@ -851,93 +899,97 @@ Mr Hobb blows his whistle. The captain puts one shoe on the bottom of the sea, l
 
 .face pip Pip Lacey
 .page 92
-You have gone a good way when you hear somebody running, and counting. It is Pip Lacey, with his hat in his hand, a new one, folded out of a page of the log.
+You have gone a good way when you hear somebody running after you, and counting his steps out loud, so that he will know how far it is. It is Pip Lacey, with a new hat in his hand, folded out of a page of the log.
 
-“You have it,” says Pip. “It’s for if it comes.” He gives it to you. “You’ve got to put it in the right way up,” he says, and watches until it is safe inside your coat.
+“You have it,” says Pip, and gives it to you. “It’s for if the water comes back. You’ve got to put it in the right way up.” He watches until the paper boat is safe inside your coat.
 
 Then he goes back, at a walk, looking up at the ship the whole way.
 .item A paper boat | For if the sea comes.
 .turn 93
 
 .page 94
-You have gone a good way when you hear somebody running, and counting. It is Pip Lacey, holding on to his hat.
+You have gone a good way when you hear somebody running after you, and counting his steps out loud, so that he will know how far it is. It is Pip Lacey, holding on to his hat.
 
-“If you get as far as it,” says Pip, “will you look underneath?” He has turned his back to the line, so as not to be overheard. “Nobody ever has.”
+?!met_pip “They all say that ships used to float,” says Pip. “I never saw it. I was born the night ours stopped.”
 
-You say you will. He makes you say it again and writes that on his cuff.
+“If you find any water that’s deep enough,” says Pip, “will you look underneath a ship for me?” He has turned his back on the _Resolve_, so as not to be overheard. “Nobody ever has.”
+
+You say that you will. He makes you say it again, and writes it on his cuff.
 .set pip_asked 1
 .turn 93
 
 .plate none
 .page 93
-?!with_ruan “Five of us,” says Hedra, looking into the jar.
+?!with_ruan “Five of us,” says Hedra, looking into the water jar.
 
-?with_ruan “Six of us,” says Hedra, looking into the jar.
+?with_ruan “Six of us,” says Hedra, looking into the water jar.
 
 “I don’t need mine,” says Jory. “It only runs out again.”
 
-“I drink very little,” says Captain Tull. “It is a matter of habit.” He has brought a folding chair, and a barometer, and he is still walking at a slant.
+“I have brought my own,” says Captain Tull. He has brought a folding chair as well, and a barometer, and he is still walking at a slant.
 
-It has gone quiet. “What was the worst of them?” says Merrin, who is only being kind. “The storms?”
+It has gone quiet. “What was the worst of them?” says Merrin. “The storms?”
 
 He tells you. It takes an hour.
 * Look at the chart. | chart
-* Go all the way back, for something. | 95 | set hour +1
+* Go back to the ship, for something. | 95 | set hour +1
 
 # more ways with the boy and with the watch
 
 .face pip Pip Lacey
 .page 96
-Jory gets the cup out from under his coat, and takes off the lid.
+Pip comes down to the deck for that. Jory gets the cup out from under his coat, and takes off the lid. The fish is inside.
 
 Pip looks in. He looks for so long that you begin to think that it must have died. But it is going around and around, the way it always does.
 
 “It isn’t standing on anything,” says Pip Lacey.
 
-“No,” says Jory. “They don’t.”
+“No,” says Jory. “They don’t. The water holds them.”
 
-“It’s in the middle.” He puts his finger in the water, up to the first joint, and the fish goes around the finger. You can see him go over the whole of it, the green line on the side of the ship, and the ladder. All his life ninety people have been telling him about it, and he had thought it was manners. The captain has come to look over his shoulder, and has forgotten to say what he came for.
+Pip puts his finger in, up to the first joint, and the fish goes around the finger. The captain has come out to look over his shoulder, and has forgotten to say what he came for.
 
-He looks up, past the masts. There is nothing up there but sky. “It came up to there?” says Pip.
+Then Pip goes to the rail and leans out, until he can see the old green line along the side of the ship. It is a long way above the ground.
+
+“It came up to there?” says Pip.
 .set float_pip 1
 .item The fish | You have given it to Pip Lacey. He is going to need a bigger cup.
 .turn 34 Let him hold it
 
 .plate none
 .page 97
-There is a rule about bells, and it is the same on every ship that there ever was. Every half hour it is one more, and when it gets to eight, the watch is over, and nobody can say that it is not.
+A watch lasts for eight bells, on every ship that there ever was. When the eighth has been struck it is over, and nobody can say that it is not.
 
-{By} [go|goes] to the ship’s bell, and [ring|rings] it. It is only two in the morning. {By} [ring|rings] it eight times.
+It is only two in the morning. {By} [go|goes] to the ship’s bell, and [ring|rings] it eight times.
 
-All four of the drowned stand up straight. You see their shoulders come down, one pair after another. Nobody has rung eight bells for them since their ships went down. It has always been a quarter to something.
+All four of the drowned stand up straight. You see their shoulders come down, one pair after another.
 
-“Is that the time?” says the Bosun. He takes the whistle out of his mouth, and a good deal of the sea comes with it. They each take a biscuit. They go back over the side, talking, as people talk on their way home, and one of them laughs.
+“Is that the time?” says the Bosun. He takes the whistle out of his mouth, and a good deal of the sea comes with it. They each take a biscuit, from a plate that has been left out for them on the step. They go back over the side, talking, as people talk on their way home, and one of them laughs.
 
-Up at the wheel the captain is looking at his watch. He puts it to his ear, and shakes it. Then he puts it away in his pocket.
+Up at the wheel the captain takes out his own watch, and puts it to his ear, and shakes it. Then he lets go of the wheel, and stands and looks at his hands.
 .set talked_rs 1 tull_kept 1 rang_eight 1 re_tull +1 re_jory +1
 .turn 76
 
 .page 98
 “{By} will take the port side,” [you say|says {by}], “and you two have the bow. Bosun, you’ll want the wheel, because you know what to do with one. Two hours on, two hours off, and whoever’s off gets the biscuits.”
 
-It has not crossed anybody’s mind that they might do it together. The Bosun looks at the other three. They look at the biscuits.
+The Bosun looks at the other three. They look at the step, where somebody has put out a plate of biscuits.
 
-So that is how it is done. Eight of you stand the middle watch on the _Resolve_, four who are dry and four who are not. Nobody has to go below who does not want to. The one with no face to speak of teaches Pip a knot. At four bells they change over, and they do it properly, with a salute.
+So that is how it is done. Eight of you stand the middle watch on the _Resolve_, four of yours and four of theirs, and nobody has to go below who does not want to. One of the drowned teaches Pip a knot. In the middle they change over, and they do it properly, with a salute.
 
-“Anything to report?” says the Bosun, when it begins to get light.
+“Anything to report?” says the Bosun, when it is nearly four.
 
-“All’s well,” says Captain Tull, from the wheel. He had forgotten that you can say that when it is true.
+“All is well,” says Captain Tull. He says that every night, at the wheel, to nobody. He is sitting on the step this time, with a biscuit in each hand.
 .set talked_rs 1 tull_kept 1 shared_watch 1 re_tull +2
 .turn 76
 
 .page 99
-You had not planned to say it. They all turn and look at you, and then at your boots, and at the water running out of them.
+You had not planned to say it. The four of them turn and look at you, and then at your boots, and at the water running out of them.
 
 “What ship?” says the Bosun.
 
-You tell him that you do not know. You do not know whose you were. You only know that it was dark, and that there was something that you were supposed to be looking after, and that nobody came.
+You tell him that you do not know. You only know that you drowned, that it was dark, and that there was something that you were supposed to be looking after, and nobody came.
 
-The Bosun takes off his hat. Under it there is hardly anything left of him at all. He puts his cold hand on your shoulder, and turns you around, and points you at the hatch. “I have it now,” he says. “You can go below.”
+The Bosun takes off his hat. He puts his cold hand on your shoulder, and turns you around, and points you at the stairs. “I have it now,” he says. “You can go below.”
 
 So you do, for five minutes. You sit on the bottom step in the dark. When you come up again the four of them have gone, and Pip is standing by the wheel with his mouth open. “They saluted you,” says Pip. “They saluted the place where you’d been.”
 .set talked_rs 1 tull_kept 1 relieved 1 re_jory +2

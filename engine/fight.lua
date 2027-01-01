@@ -145,6 +145,7 @@ function F.take_log(S) local l = S.log; S.log = {}; return l end
 ------------------------------------------------------------------ harm and its consequences
 local function let_go(S, u)                    -- whatever u holds, and whatever holds u
   if u.holds then local t = S.units[u.holds]; if t then t.held = nil end u.holds = nil end
+  if u.side == 2 then for _i, t in ipairs(S.units) do if t.held == u.id then t.held = nil end end end      -- a net can have several of you
 end
 local function freed(S, t)
   if t.held then local h = S.units[t.held]; if h then h.holds = nil end t.held = nil; return true end
@@ -487,7 +488,7 @@ end
 function F.adds(u, attr) return (F.kind(u)[attr] or 0) + (F.kind(u).level or 0) // 2 end
 function F.guard(S, t)
   local r = S.round
-  return F.kind(t).guard + (t.stand == r and (t.stands or 2) or 0) + (t.brace == r and (t.braces or 2) or 0) + (t.shell == r and (t.shells or 4) or 0) + (t.candle == r and (t.candles or 2) or 0) + (t.splint or 0)
+  return F.kind(t).guard + (F.kind(t).den and not t.has and F.kind(t).den or 0) + (t.stand == r and (t.stands or 2) or 0) + (t.brace == r and (t.braces or 2) or 0) + (t.shell == r and (t.shells or 4) or 0) + (t.candle == r and (t.candles or 2) or 0) + (t.splint or 0)
     - (t.cracked or 0) - (t.rust or 0) - (t.side == 2 and S.shown == r and 3 or 0) - (t.open == r and 3 or 0)
 end
 -- what is added besides what they are good at. s: the skill
@@ -1116,7 +1117,7 @@ function F.new(def, depth, seed, party)
     rnd = { seed % 30000 + 1, seed // 7 % 30000 + 1, seed // 49 % 30000 + 1 }, bag = {}, gift = {}, lesson = def.lesson }
   for k, v in pairs(def.bag or {}) do S.bag[k] = v end
   S.rank = def.rank and def.rank ~= 0 and def.rank or nil             -- how far above level 3 this is meant to be: more life, more harm, and better throws for foes
-  S.soft, S.ease, S.all_for = def.soft, def.ease, def.all_for         -- soft: how much of their life and harm foes have here. ease: less on their rolls
+  S.soft, S.ease, S.all_for, S.mild = def.soft, def.ease, def.all_for, def.mild         -- soft: how much of their life and harm foes have here. ease: less on their rolls. mild: how much of their harm, and not of their life
   S.out = def.out and { c = def.out[1], r = def.out[2] } or nil        -- the foot of a stair
   S.rise = def.rise
   S.gaps, S.slab = def.shape and table.concat(def.shape), def.slab      -- squares that are not there, and the picture of what is

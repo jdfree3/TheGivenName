@@ -2,6 +2,13 @@
 
 Newest first. What was decided, why, and what it closes off.
 
+* 2026-12-31. **0.15.0, RS again, and the road.**
+  * RS: the rule of the ship is said on RS08 (nothing has happened until it is reported and logged). Miss Trewin knows perfectly well who stands at the wheel from midnight (RS55). She cannot report him, and wants somebody to who is not in the crew, so that something can be done for him. The captain is at the wheel on every way through (RS61), the drowned say why they come on every way through (RS62), and RS50 says that he had the watch when she struck. Why he comes with you: there turn out to be people who will take the watch (RS90).
+  * Still dark, on purpose: whose the wet hand on the Sunday is (the stranger's, who likes eggs), where the captain has seen the button, and why he put her on the sand.
+  * RS59 is new. RS85 still has his only three shortened words.
+  * Strays are an eighth family. Dogfish (`dogfish`), the net, the conger, and the apprentices, who are Bailiffs. Blind Hounds, Gulpers and Lanternmouths are kept for the Drop.
+  * What the road remembers: `dogs_sat`, `dogs_fed` (the egg), `dogs_dead`, `freed_dogs`; `own_receipt`, `paid_tolls`, `cousin_tolls`, `fought_tolls`, `framed_receipt`; `combs_out`, `left_combs`; `set_leg`, `taught_leg`; `jory_told` (the step that is higher than you remember); `sent_back`, `told_queue`; `gave_thieves`. The next acts may use any of them. The conger was promised a door (`neighbor_conger`).
+  * Nobody on the road says anything about the story that is not known by the first morning.
 * 2026-12-28. **0.10.0, choices.** The plan is `07.md`. What later acts have to know:
   * The *Patience* struck forty years ago with seven aboard and a cat. The lifeboat went over, Jory was lost, a herring boat took the other eleven home, and all of them said that the ship had gone down (Mr Penrose, TO80; `penrose_told` if Jory knows). `crew_boat`: the seven are the lifeboat's crew now and will be wanted when the sea comes in. `crew_town`: they live at number nine. `crew_light`: at Farther Sow. `patience_left` or `patience_missed`: nobody came, twice.
   * Bess Tarry drives the water cart, and is Mrs Grice's sister. `bess_home`, `bess_dead` (a heap of stones and her hat), `robbed_bess`, `bess_alone`. The Reeve's letter (`own_letter`) tells Mrs Grice what to say. The dram stuck to it is the toll.

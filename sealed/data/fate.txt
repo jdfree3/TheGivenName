@@ -87,3 +87,25 @@ RG62	You sit down when you say it, so that she can see that you mean to stay the
 RG63	You point ahead as you say it. She looks along your arm, politely, and then back to where you have been.
 TB17	Somebody holds the gate for you. It is only good manners. They have gone red by the time you are through it.
 TB19	The bottom of the tin is not very well fixed on.
+RF03	You run at them so well that Hedra has to run as well, to see how it comes out.
+RF04	You shout the first thing that comes into your head. It is “dinner.”
+RF14	You happen to know the number of the rule. All four of them stand up straight when they hear it.
+RF15	You are asking a crab whether it is allowed to be a crab. You hear it as you say it.
+RF22	You lie so flat that somebody would have to dust you.
+RF23	You have never sneezed lying down before. It lifts you a good inch.
+RF33	You ask it in the voice that Mrs Grice has for people who say that they are ill.
+RF34	You ask him which leg it is, and you point to one, to be of help.
+RF42	You could be asleep. You have heard of people who walk in their sleep, and they were noisier.
+RF43	You are thinking so hard about not turning around that you walk into Hedra, and turn around.
+RH03	You say it so well that Hedra stands up straighter, and her bad shoulder clicks, and goes back in.
+RH04	You wave to them, to show how well you are. Something in your back gives way.
+RH12	There is a small whistle at the end of each snore. You are quite proud of the whistle.
+RH13	You snore, and you snore again, and both of them were breathing in.
+RH23	A pebble rolls out from under your foot, and you catch it with the other one.
+RH24	You are so busy looking at the eyes that you have not looked at the cart.
+RH32	You stand so still that somebody asks you whether this is the end of the line.
+RH33	You think that something has touched the back of your neck. You would have done better not to think it.
+RH45	He is just about to blow it. He blows, and there is nothing there but his own breath.
+RH49	You had not noticed that it was on a string. It goes away from your hand, and comes back.
+RH54	You ask it as a person asks who has read the book already. It sits up.
+RH55	You had been going to ask something quite different. You cannot now think what.

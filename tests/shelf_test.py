@@ -29,6 +29,8 @@ PEOPLE, TRADES, KNACKS = ('coast', 'selk', 'oak', 'drowned', 'benthe', 'hermit')
 def told(name):                                  # one of the lists of the game, with what the next stage adds to it
     return '\n'.join(q.read_text() for q in (ROOT / 'sealed/data' / name, *([scenes.NEXT / 'data' / name] if scenes.NEXT else [])) if q.exists())
 ENDS = {m[1]: re.findall(r"'([0-9A-Z]{2}\d\d)'", m[2]) for m in re.finditer(r'C\.fights\.(\w+) = \{(.*?\n.*?\n)', told('1.lua') + (told('4.lua') + told('act.lua')))}
+ROAD = {m[1]: re.findall(r"'([0-9A-Z]{2}\d\d)'", m[2]) for m in re.finditer(r"(?m)^fight\('(\w+)', \{(.*)", told('5.lua'))}      # the short ones, on the road
+ENDS.update(ROAD)
 
 
 HOMING = False                                   # tests/aloud.py: a telling that goes home once, in Act One
@@ -44,6 +46,11 @@ def born(h, depth=2, people='coast', trade='bell', knacks=('persuade', 'notice')
     if button: B.S.flags.button = 1
     B.go('1B01'); A.T.S.pend = None if not asks else A.T.S.pend
     A.H.refresh(True); h.run(1500); h.trouble()
+
+
+def quiet(h):
+    """nobody on the road but those of the story: for tests that are about something else"""
+    h.api.T.S.met = h.L.table_from({c: True for c in CODES if c[:2] in ('RF', 'RH')})
 
 
 def show(h, code, leaf=1):
@@ -426,8 +433,8 @@ def begins():
     """whatever the road may bring must be a first page. R203 was one that follows from an answer, and everybody met it with nothing before it"""
     led = {(c['go'] if len(c['go']) == 4 else p[:2] + c['go']): p for p, q in PAGES.items() for c in q['choices']}
     led.update({(q['turn'] if len(q['turn']) == 4 else p[:2] + q['turn']): p for p, q in PAGES.items() if q['turn']})
-    got = [c for c in re.findall(r"\{ '(\w{4})', \d", told('4.lua').split('local MEET')[1].split('function D.road')[0])]
-    assert len(got) > 5, got
+    got = [c for f, end in (('4.lua', 'function D.road'), ('5.lua', 'local FULL')) for c in re.findall(r"\{ '(\w{4})'", told(f).split('local MEET')[1].split(end)[0])]
+    assert len(got) > 5 + len(ROAD), got
     for c in got: assert c in PAGES and c not in led, (c, 'comes after', led.get(c))
     print('begins: %d things that the road may bring, each with its first page' % len(got))
 
@@ -459,7 +466,7 @@ def thirsty():
                         if times == 0:
                             B.S.at = 'HO20'; A.L.to('chart', h.L.table_from({'on': 'sow'})); A.H.refresh(True); h.run(1500); h.trouble(); h.shot()
                             say = h.words(); assert 'would lose %s life' % T.number(life) in ' '.join(say.split()), say
-                        T.walk('sow')
+                        quiet(h); T.walk('sow')
                         assert T.S.short == w and T.S.water == water and all(T.S.hp[q] == was[q] for q in who), 'hurt before anything has said so'
                         B.save(); B.load(); T.wake()
                         T.onward(); code = B.S.at
@@ -520,7 +527,7 @@ def choosing():
         h = PC(BUILD, native=ALL); A = h.api; born(h, 2, 'coast', 'lamp'); T, B = A.T, A.B; T.join('jory'); T.S.pend = None
         for k in ('jory_mask', 'rd_first', 'rd_pillar', 'rd_drip', 'rd_dusk', 'know_cart', 'know_patience'): B.S.flags[k] = 1
         T.S.at, T.S.hour, T.S.day, T.S.water = 'town', 6, day, 90; assert first(T.can_walk(to)), to
-        T.walk(to)
+        quiet(h); T.walk(to)
         if to != 'sow' and day > 2: assert B.S.at == 'FS70', B.S.at; B.go('FS74'); assert getattr(T, 'with')('merrin'); T.S.pend = None; T.onward()
         assert B.S.at == want, (day, to, B.S.at)
     for road in (('town', 'sow', 'anchors', 'ribs'), ('town', 'hollow', 'patience', 'ribs')):
@@ -679,7 +686,7 @@ def explained():
     h = PC(BUILD, native=ALL); A = h.api; born(h)
     has = {l.split('\t')[0] for l in (Path(BUILD) / 'data/terms.txt').read_text().split('\n') if l}
     K, M = A.F.KIND, h.L.eval('GOT and GOT.read or nil')
-    moves = re.findall(r"MOVES\.(\w+)", (told('4.lua') + told('act.lua'))) + ['bailiff', 'caller', 'curate', 'wrecker', 'linkman']
+    moves = re.findall(r"MOVES\.(\w+)", (told('4.lua') + told('5.lua') + told('act.lua'))) + ['bailiff', 'caller', 'curate', 'wrecker', 'linkman']
     lost, n = set(), 0
     for f in A.D.fights.values():
         for u in f.units.values():
@@ -1041,6 +1048,68 @@ def ends():
     if KNOW['ends']: print('ends: %d ways out of a page or a fight, each where it should be' % len(KNOW['ends']))
 
 
+def road():
+    """the short fights (he asked for them on 31 December 2026): one on every walk of two hours or more while there are any left, at an hour that
+    comes neither before you set out nor after what is met next, none when most of you have had enough. Whatever was done on the page before
+    is so when the fight begins. A net can be folded, a pipe can be corked, and a jar that gets away is water gone"""
+    walks = met = 0
+    for late in (False, True):
+        for trade in TRADES[:4]:
+            h = PC(BUILD, native=ALL); A = h.api; born(h, 2, 'coast', trade); T, B = A.T, A.B
+            for n in JOIN: T.join(n)
+            B.S.flags.jory_mask, B.S.flags.rd_first, T.S.level = 1, 1, 3 if late else 1
+            if late: B.S.flags.know_line, B.S.flags.met_dogs, B.S.flags.met_tolls = 1, 1, 1
+            for k in KNOW['full']: B.S.flags[k] = 1 if late or k != 'know_line' else 0
+            T.S.seen = h.L.table_from({k: True for k in T.D.places}); at = [k for k in T.D.places if k not in ('town', 'light2', 'drop', 'resolve', 'haul', 'gully', 'newbottom', 'patience', 'cart')]
+            got = []
+            for i in range(26):
+                to = at[(i + 1) % len(at)] if at[(i + 1) % len(at)] != T.S.at else at[i % len(at)]
+                if T.leg(T.S.at, to) is None: continue
+                T.S.water, T.S.day, T.S.hour = 60, 3 + i, (9, 21 - (T.leg(T.S.at, to)[0] if isinstance(T.leg(T.S.at, to), tuple) else T.leg(T.S.at, to)), 10)[i % 3]
+                for n in T.D.party.values(): T.S.hp[n] = T.max(n)
+                hurt = i > 5 and 'RH01' not in got
+                if hurt: T.S.hp.you = 1
+                out = T.S.hour; hours = T.leg(T.S.at, to)[0] if isinstance(T.leg(T.S.at, to), tuple) else T.leg(T.S.at, to)
+                if not T.walk(to): continue
+                walks += 1
+                due = [B.S.at] + list(T.S.next.values())
+                short = [c for c in due if c[:2] in ('RF', 'RH')]
+                assert len(short) < 2, due
+                full = any(c in ('RD08', 'FS70', 'R220', 'R230') for c in due)
+                if short:
+                    met += 1; got.append(short[0]); assert not full, due
+                    assert out < T.S.meet <= T.S.hour, (out, T.S.meet, T.S.hour, due)
+                    if short[0] == 'RF40': assert T.S.meet % 24 >= 19 or T.S.meet % 24 < 5, T.S.meet
+                    if hurt: assert short[0] == 'RH01', short
+                elif not full and hours >= 2 and i % 3 != 1: assert len(got) >= (8 if not late else 11), (i, due, got)      # nothing is left to meet
+                T.S.next = h.L.table(); T.S.short = None
+            assert len(got) == len(set(got)) == (11 if late else 8), got
+    # how it begins
+    for f in ROAD:
+        for how in range(8):
+            h = PC(BUILD, native=ALL); A = h.api; born(h, 2); [A.T.join(n) for n in JOIN]; A.B.S.flags.rf_how = how
+            A.L.fight(f); A.H.refresh(True); h.run(1500); h.trouble(); S = A.G.S; us, them = [u for u in S.units.values() if u.side == 1], [u for u in S.units.values() if u.side == 2]
+            spots = [(u.c, u.r) for u in S.units.values() if not u.gone]; assert len(spots) == len(set(spots)), (f, how, spots)
+            if how == 1: assert all(u.stun for u in them), f
+            if how == 2: assert all(u.splint == 2 for u in us), f
+            if how == 4: assert len([u for u in them if u.gone]) == int(len(them) > 1), f
+    def fight(f):
+        h = PC(BUILD, native=ALL); A = h.api; born(h, 2); [A.T.join(n) for n in JOIN]; A.B.S.flags.rf_how = 0
+        A.L.fight(f); return h, A, A.F, A.G.S, {u.kind: u for u in A.G.S.units.values()}
+    h, A, F, S, by = fight('conger')
+    by['hull'].c, by['hull'].r = 4, 2; F.their_turn(S); assert S.over == 'won' and by['conger'].gone == 'left', 'corked'
+    h, A, F, S, by = fight('conger'); assert F.guard(S, by['conger']) == 17
+    by['you'].c, by['you'].r = 3, 2; F.their_turn(S); assert by['conger'].has and F.guard(S, by['conger']) == 11, 'it has come out'
+    h, A, F, S, by = fight('net'); net = by['net']; net.c, net.r = 3, 2; by['you'].c, by['you'].r, by['hedra'].c, by['hedra'].r = 2, 2, 4, 2
+    for n in ('you', 'hedra'): F.speak(S, by[n], net, next(iter(F.lines(S, by[n], net).values())))
+    assert S.over == 'won' and net.gone == 'left' and S.folded, 'folded'
+    h, A, F, S, by = fight('net'); net = by['net']; by['you'].held = by['hedra'].held = net.id
+    F.hurt(S, net, 1, by['jory'], 'blade'); assert (by['you'].held is None) != (by['hedra'].held is None), 'one hole, one of you'
+    F.hurt(S, net, 999, by['jory'], 'blade'); assert by['you'].held is None and by['hedra'].held is None
+    h, A, F, S, by = fight('jars'); A.T.S.water = 30; S.carried = 2; A.D.fights.jars.after(h.L.table_from({'over': 'won', 'carried': 2})); assert A.T.S.water == 18 and A.B.S.flags.jars_gone == 2
+    print('road: %d walks and %d short fights on them, and how each of %d begins' % (walks, met, len(ROAD)))
+
+
 def puts_down():
     for close in (False, True):
         h = PC(BUILD, native=ALL); born(h); h.api.T.join(JOIN[0]); brink(h); press(h, -1); A = h.api
@@ -1119,7 +1188,7 @@ def slow(n):
 
 
 # in pieces, each in a process of its own: what one of them has held is given back before the next begins (0.10.0 ran out of memory here)
-FIRST = 'parish choosing thirsty who_does_what mouths dressed poses figures friends bareheaded yard by_the_hour asking every_blow three_tellings who_comes ends puts_down ahead fetched said begins joining changes explained places room'
+FIRST = 'parish choosing thirsty who_does_what mouths dressed poses figures friends bareheaded yard by_the_hour asking every_blow three_tellings who_comes ends road puts_down ahead fetched said begins joining changes explained places room'
 LOOKED = 'crowd', 'every_page', 'every_screen'
 if __name__ == '__main__':
     q, t = 'quick' in sys.argv, time.time()

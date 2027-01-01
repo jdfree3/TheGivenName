@@ -125,6 +125,8 @@ themselves for a walk, `B.carry` wants the things that stand about (a kind with 
 tied on (`B.folk`, `B.tie`), `B.distrain` takes things and does no harm (`B.sit` is everybody's answer to it), and a line with four `corner`s
 comes down when all of them are cut in one turn. `words = 'words2.txt'` on a fight reads a second file of captions for as long as it lasts (`W.more`).
 
+`soft` may be a table, one number for each level, for a fight that can come early or late; with three of you it is a little less. `mild` is how much of their harm there is, and not of their life. A kind with `den` is that much harder to hit until it `has` come out (`figs` is its picture then). Several can be `held` by one foe: they are free when it goes. `road` in the tables of an app may give two pages for one walk, one after the other.
+
 A place can leave squares out: `shape` is five rows of six, with `#` for floor, and `slab` is the name of its picture (`SHAPES` in `boards.py` in the workshop, and `packer.boards`). A building is a unit called `wall`, one for each square.
 
 A fight is a list of units and some ground, as in `apps/lab/app/src/cast.lua`. A foe is an entry in `foes.lua`: `plan` says

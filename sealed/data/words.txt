@@ -171,3 +171,85 @@ shelf.dazed	The Bailiff of the Shelf has found a penny in the wrong column.
 shelf.dead	The Bailiff of the Shelf puts his head down on the book.
 say.unused1	{U} [put|puts] something down on the desk, a present, never opened. The Bailiff of the Shelf looks at the paper, and at {U}, and rules a line, and says that {U} [have|has] paid.
 say.unused2	{U} [hand|hands] over something that {U} never got around to using. “Thank you,” says the Bailiff of the Shelf. He says that he can only take two of you like that. He has to be fair to the others.
+# on the road
+dogfish.snaps.hit	{F} gets {T} by the coat, and then by what is in it.
+dogfish.snaps.hit	{F} takes hold of {T}, and shakes its whole self from side to side.
+dogfish.snaps.miss	{F} goes for {T}, and gets a good mouthful of salt.
+dogfish.snaps.miss	{F} jumps up at {T}. {T} [lift|lifts] an elbow, and it goes by underneath.
+dogfish.comes	{F} comes after {T}, with its nose down.
+dogfish.comes	{F} comes for {T} on its fins, a good deal faster than it looks.
+dogfish.waits	{F} goes around in a ring, and smells where everybody has been.
+dogfish.sits	{F} looks around for somebody to tell it what to do, and there is nobody. It sits down.
+dogfish.runs	{F} finds that it is the only one, and goes off over the ridge.
+dogfish.dazed	{F} is sitting. It is trembling all over, but it is sitting.
+dogfish.dead	{T} lies down on its side, and is a fish again.
+say.sit	{U} [tell|tells] {F} to sit, and it sits. Somebody taught it that, once.
+say.nosit	{U} [tell|tells] {F} to sit. It looks as if it is trying to remember what that was.
+say.chew	{U} [throw|throws] a roll of bandage, a long way. {F} goes after it, and does not mean to bring it back.
+apprentice.nips.hit	{F} gets {T} by the ankle, and writes it down.
+apprentice.nips.hit	{F} takes a piece out of {Ts} boot, and there was some of {T} in it.
+apprentice.nips.miss	{F} makes a grab at {T}, and gets hold of another one by mistake.
+apprentice.nips.miss	{F} snaps at {T}. Its hat comes down over its eyes.
+apprentice.comes	{F} runs at {T}, sideways, holding on to its hat.
+apprentice.comes	{F} is on its way to {T}. It has a good many legs, and not all of them agree.
+apprentice.waits	{F} looks in its book, to see what comes next.
+apprentice.dazed	{F} has taken off its hat, and is looking inside it.
+apprentice.dead	{T} folds up very small, with its hat on top.
+say.papers	{U} [ask|asks] {F} for its papers. It goes home to get them.
+say.nopapers	{U} [ask|asks] {F} for its papers. It has got them on it, and it is delighted.
+say.hat	{U} [tell|tells] {F} that its hat is crooked. It stops, to put it straight, and it cannot see how.
+say.nohat	{U} [tell|tells] {F} that its hat is crooked. “It is meant to be,” says {F}.
+net.settles.hit	The Net comes down over {T}, quite gently, and there are corks bumping all around.
+net.settles.hit	The Net leans over {T}, and then it is on the other side of {T} as well.
+net.settles.miss	The Net comes down where {T} [were|was] standing, and feels about.
+net.settles.miss	The Net comes down over {T}, and there is a hole in just the right place.
+net.tightens	The Net pulls tight.
+net.tightens	The Net draws in, all around, as it was made to.
+net.comes	The Net comes on along the ground toward {T}, with its corks knocking.
+net.comes	The wind gets up behind the Net, and it comes on toward {T}.
+net.waits	The Net stands there, breathing in and out.
+net.dazed	The Net has blown inside out.
+net.dead	The Net goes to pieces. Each of the pieces crawls off a little way by itself.
+say.oneend	{U} [take|takes] hold of one end of it. It wants somebody at the other end, straight across, before the turn is over.
+say.folded	{U} [take|takes] the other end, and they walk in, and hand over the corners, and walk out, and do it again. It is a sheet, after all.
+conger.drags.hit	The Conger comes out, and goes on coming out. It has got {T}.
+conger.drags.hit	The Conger takes hold of {T}, and goes backward with the whole of its weight.
+conger.drags.miss	The Conger shuts its mouth on the air next to {T}. It sounds like a trunk being shut.
+conger.drags.miss	The Conger comes out at {T}, and is too long to stop, and has to fold.
+conger.lurks	The Conger goes back in. You can see two eyes, a long way down.
+conger.lurks	The Conger breathes in, and everybody’s hat leans toward the pipe.
+conger.corked	There is a thump from inside the pipe, and the barrel moves an inch, and stays where it is.
+conger.dazed	The Conger has put its head out, and is looking for whoever knocked.
+conger.dead	The Conger lies down along the road. It takes some time, because there is so much of it.
+say.knock	{U} [knock|knocks] on the pipe. The Conger puts its head out, to see who it is.
+say.noknock	{U} [knock|knocks] on the pipe. Something inside it knocks back.
+filcher.unhooks	{F} picks up a jar, and settles it on his shoulder, as if it were asleep.
+filcher.unhooks	{F} gets his arms around a jar. He does not spill any. He is very good at this.
+filcher.late	{F} bends down for a jar that has gone already.
+filcher.carries	{F} goes for the far side of the road at a run, with his free hand over the cork.
+filcher.carries	{F} makes off with the jar, on his toes, because of the noise.
+filcher.loads	{F} is over the ridge with it. You can hear it slopping, for some way.
+filcher.after	{F} goes for the next jar, looking the other way, so that you will not notice.
+filcher.nears	{F} comes to stand in front of {T}, with the yoke held across.
+filcher.yokes.hit	{F} swings the yoke around, and it finds {T}.
+filcher.yokes.hit	{F} puts his shoulder into {T}. It is a shoulder that has carried water uphill.
+filcher.yokes.miss	{F} swings the yoke around, and has to go around with it.
+filcher.yokes.miss	{F} goes for {T}, and steps in the ring where a jar was.
+filcher.runs	{F} looks at all of you, and at what he has got, which is nothing, and runs.
+filcher.waits	{F} stands still, with his arms out, and hopes that he looks like a post.
+filcher.dazed	{F} has put a hand to the small of his back.
+filcher.dead	{T} lies down in the road with his yoke across him.
+say.seawater	{U} [say|says] that the jar is seawater, and [make|makes] a face. {F} smells the cork, puts it down, and goes home.
+say.noseawater	{U} [say|says] that the jar is seawater. “I’ll chance it,” says {F}.
+say.down	{U} [shout|shouts] at {F} to put it down, and he does, before he has thought about it.
+say.nodown	{U} [shout|shouts] at {F} to put it down. He goes faster.
+say.back	{U} [ask|asks] {F} how his back is. He tells {U}, at some length, with his hand on the place.
+say.noback	{U} [ask|asks] {F} how his back is. “Bad,” says {F}, and comes on.
+keeper.whistles	The Dog Man whistles, and looks at {T}. Both of the dogs look at {T}.
+keeper.whistles	“That one,” says the Dog Man, around the whistle, and nods at {T}.
+keeper.runs	The Dog Man lets go of the strings. He says that they were never his.
+keeper.waits	The Dog Man looks for somebody to whistle at.
+keeper.dazed	The Dog Man has got something in his whistle.
+keeper.dead	{T} sits down in the road, and the whistle goes down with him, on one long note.
+say.whistle	{U} [whistle|whistles], and the dogs stop dead, and look from the one to the other.
+say.nowhistle	{U} [whistle|whistles]. The dogs know it for a stranger’s, and they do not think much of it.

@@ -233,8 +233,10 @@ function T.walk(to)
   local from = S.at
   S.at = to
   local e = D.road
-  if type(e) == 'function' then e = e(S, from, to) elseif S.day == 1 then e = e[S.walks] else e = nil end
-  if e then S.next[1] = e end
+  local more                                   -- there may be two things on one road, one after the other
+  if type(e) == 'function' then e, more = e(S, from, to) elseif S.day == 1 then e = e[S.walks] else e = nil end
+  S.next[1] = e or more
+  if e and more then S.next[2] = more end
   if dry then                          -- a mile short: whatever is met on the way comes before it, and what saves you after
     S.next[#S.next + 1] = 'dry'
   end
@@ -510,6 +512,12 @@ function T.choose(n)                           -- somebody gets up, and whoever 
 end
 -- the fight as it will be: whoever comes and has no place of their own takes that of somebody who stays, and what is done at the camp is told
 function T.cast(def)                         -- def.small: a place with no room for four. The fight says who stands in it
+  if type(def.soft) == 'table' then            -- a fight that can come early or late: how strong they are at each level, and a little less when there are three of you
+    local d = {}
+    for k, q in pairs(def) do d[k] = q end
+    d.soft = def.soft[min(#def.soft, T.S.level or 1)] * (#T.D.party < T.FOUR and 0.85 or 1)
+    def = d
+  end
   if #T.D.party <= T.FOUR or def.small then return def end
   local d, new, named = {}, {}, {}
   for k, v in pairs(def) do d[k] = v end

@@ -1,0 +1,519 @@
+# Short fights on the road, and the other ways through them. When each is met: sealed/data/5.lua
+.scene RF The road
+
+.plate dogs
+.page 01
+Something has been walking behind you since the last ridge. When you stop it stops, and when you go on it goes on. There is one of them in the road, and one on each side of it.
+
+“Dogfish,” says Hedra, without turning her head. “Don’t run.”
+.set met_dogs 1
+.turn 02
+
+.plate none
+.page 02
+They are sharks, but only as big as dogs. The sea went off and left them on the bottom, like everybody else, and they have taught themselves to walk on their fins. They have skins like a nail file, and a great many teeth, and they can smell it when somebody is hurt.
+
+?poorly All three of them have their noses turned toward whichever of you is hurt the worst.
+
+One of them barks. It is not a thing that a fish can do well.
+.lesson They go for whoever has lost the most life. When there is only one of them left it runs.
+* Stand back to back, and let them come. | fight:dogs | set rf_how 2
+* Run at them, shouting. | 03 | check nerve menace 12 04
+* Throw them the egg out of your hat. | 06 | if own_egg | set own_egg 0
+* Tell them to sit. | 05 | by pilot
+* Bark back. | 50 | by selk
+
+.page 03
+You run straight at them, with your arms up, making a noise that you did not know you had. Hedra comes along behind you, out of politeness.
+
+Nobody has ever done that to a dogfish before. The one in the road sits down. The one on the left goes off over the ridge, and does not come back.
+
+That leaves two.
+.set rf_how 4
+.turn fight:dogs Keep going
+
+.page 04
+You run straight at them, with your arms up, shouting. They have been hoping all day that somebody would run.
+
+One of them gets hold of the tail of your coat, and is pulled along behind you for some distance, with its eyes shut.
+.set life_you -2
+.item Bitten | It has cost you two life.
+.turn fight:dogs Shake it off
+
+.page 05
+“Sit,” [you say|says {by}].
+
+It is said in the voice that people use to boats. All three of them sit. So does Jory.
+
+They hold it for as long as they can, trembling all over. Somebody taught them that once, on a deck, and it is years since anybody asked them for it.
+
+“Good,” [you say|says {by}], and they fall over one another.
+
+“I never got mine to do that,” says Hedra.
+
+After that they come along with you for a mile, out in front, as though the road had been their idea. When they stop, they dig. There is water under it.
+.set water +6 dogs_sat 1 re_hedra +1
+.item Six drams of water | They knew where to dig.
+.turn ON
+
+.page 06
+You take the egg out of your hat, and throw it as far as you can. It was brown, and you had got used to it being there.
+
+They go after it, all three of them, in a heap.
+
+From the top of the next ridge you look back. The biggest of them is sitting in the road, looking after you, with yolk on its nose.
+.set dogs_fed 1
+.turn ON
+
+.page 50
+You bark back. You do not know where it comes from. It comes up out of your boots, and there is a great deal of it.
+
+All three of the dogfish lie down flat in the road.
+
+“Seals eat those,” says Hedra, after a while. She is looking at you. “Big seals. I only mention it.”
+
+They go away backward, for the first fifty yards, so as to keep their eyes on you. There is a hole behind the ridge, where they had been digging, with some water at the bottom.
+.set water +5 dogs_barked 1
+.item Five drams of water | They had dug for it, and they did not come back for it.
+.turn ON
+
+.page 07
+That was the last of them. Close up they are not much more than skin and teeth. One of them has got a collar on, with a tag, and the name on the tag has been chewed.
+
+“We used to sell those on the quay,” says Hedra. “Rock salmon, it said on the board.” She has got her knife out. Then she sees that everybody is looking at her, and puts it away again.
+
+Behind the ridge there is a hole that they had dug, with some water in it.
+.set dogs_dead 1 water +5
+.item Five drams of water | They had dug for it.
+.turn ON
+
+.page 08
+They have had enough. They sit down, first the one and then the others, and look at you as if it had been your idea.
+
+“They’re only hungry,” says Jory. He scratches the nearest of them under the chin, and it takes the skin off his fingers. He does not seem to mind.
+
+When you go on they come too, for a mile or so. Then one of them stops, and digs, and looks around at Jory. There is water in the hole.
+.set dogs_sat 1 water +5 re_jory +1
+.item Five drams of water | They knew where to dig.
+.turn ON
+
+.page 09
+You wake up in the road, with something rough going up and down your face. It goes away when you sit up.
+
+They have not eaten you. They have eaten a bandage, and the strap off the water jar, and one of Jory’s boots, and they have brought back the boot.
+.set lost_dogs 1 bag_bandage -1 water -5
+.item A bandage and five drams gone | The water ran out when the strap went.
+.turn ON
+
+.plate tolls
+.page 10
+There is a rope across the road, at about the height of your knees. Behind the rope there are four crabs, and each of them is as big as a cat, and has a limpet on for a hat.
+
+The smallest is holding up a notice. TOLL, it says. 1 DRAM. The 1 has been crossed out, and so has the 2, and so has the 3.
+.set met_tolls 1
+.turn 11
+
+.plate none
+.page 11
+“It is nine now,” says the biggest. It has a very small voice, and is doing what it can with it. “Each.”
+
+“They’re Bailiff’s apprentices,” says Hedra to you. “They get sent out for the day, to practice.”
+
+“It is not practice,” says the one with the notice.
+.lesson All of them go for whoever hurt one of them last. Think about who that had better be.
+* “You can have three. That’s for all of us.” | 12 | if water>5 | set water -3
+* Step over the rope. | 13
+* “Which Bailiff said that you could?” | 14 | check wits lore 12 15
+* “I’m a crab as well. What do you have for me?” | 16 | by hermit
+* Ring the bell, as if it were time to go in. | 51 | by bell
+
+.page 12
+They whisper about it. Three is less than nine. But nobody has ever offered them anything at all before.
+
+“You will have to have a receipt,” says the biggest. It turns out that none of them has ever made one, and the other three stand around it, and tell it how to spell you.
+
+They let down the rope. When you look back, from the top of the ridge, they are sitting in a ring around three drams of water, looking at it.
+.set own_receipt 1 paid_tolls 1
+.item A receipt | It says PAYED, and there is a drawing of you.
+.turn ON
+
+.page 13
+You step over it.
+
+There is a silence. “They cannot do that,” says the smallest. “It is a rope.” The biggest gets out a book, and goes through it from the one end to the other, and there is nothing in it about people who step over.
+
+So it shuts the book, and they come for your ankles.
+.turn fight:tolls
+
+.page 14
+All four of them stop moving.
+
+“It is only for practice,” says the biggest, in the end. “We were just going to take it down.”
+
+They take it down, and coil it, not very well. You have gone about a hundred yards when there is a noise of small feet behind you. It is the one with the notice, and it has brought you the tin.
+
+“You need not tell the Bailiff,” it says.
+.set water +4 shamed_tolls 1
+.item Four drams of water | It was all that they had taken.
+.turn ON
+
+.page 15
+“This one,” says the smallest, and it turns the notice around. There is a seal on the back, and a signature, and a stamp. Under the stamp it says that anybody who asks is to pay double.
+
+“That is eighteen,” says the biggest. “Each.” It gives your ankle a nip, to show that it means it.
+.set life_you -1
+.item A nip | It has cost you one life.
+.turn fight:tolls “We’re not paying that.”
+
+.page 16
+You open the door of your stove, and look out.
+
+They look at the stove. “Cousin,” says the biggest, after some time, and it takes off its hat. They have never met anybody who had done so well.
+
+All of them want to see inside, and you let them have a turn each. The smallest asks how you came by it. You tell it that the stove was lying there, and nobody was using it. It writes that down, and puts a line under it.
+
+They will not hear of your paying. They make you take what is in the tin.
+.set water +5 cousin_tolls 1 re_hedra +1
+.item Five drams of water | It was all that they had taken.
+.turn ON
+
+.page 51
+{By} [take|takes] out the bell, and [ring|rings] it slowly, as people ring it for coming in.
+
+Eight eyes go up on stalks. “That is dinner,” says the smallest.
+
+“It is not dinner time,” says the biggest.
+
+{By} [ring|rings] it again. They hold out for about as long as anybody ever has. Then all four of them are off, sideways, as fast as they can go, and they have left behind the rope, and the notice, and the tin.
+.set water +5 rang_tolls 1
+.item Five drams of water | It was in the tin.
+.turn ON
+
+.page 17
+There are some hats lying in the road. They hardly weigh anything.
+
+Hedra picks one up by the brim, looks at it, and puts it down again where it was. “They send them out too young,” she says.
+
+There is water in the tin. Nobody wants to be the one who picks it up, and in the end Jory does.
+.set fought_tolls 1 water +5 re_jory -1
+.item Five drams of water | It was in the tin.
+.turn ON
+
+.page 18
+One of them has gone home for its papers, and the rest have gone to see what is keeping it. The rope is still there. It has been tied with a good deal of care, and it comes undone as soon as you touch it.
+
+Jory picks up the notice, and stands it against a stone, where people will see it. “They’ll want to start again,” he says.
+
+They have forgotten the tin.
+.set chased_tolls 1 water +5
+.item Five drams of water | It was in the tin.
+.turn ON
+
+.page 19
+You wake up in the road, with the rope around your ankles, tied in a bow. There is a paper on your chest. It has a nine on it for each of you, one under the other, and at the bottom they have added them up. They have made it eight.
+.set lost_tolls 1 water -8
+.item Eight drams gone | They took it out of the jar themselves.
+.turn ON
+
+.plate net
+.page 20
+Something is coming along the floor of the sea, with the wind behind it. It is as tall as you are, and gray, and you can see the horizon through it. There is a knocking noise, as if somebody were shaking a bag of corks.
+
+“That’s a net,” says Hedra. “Get down.”
+.set met_net 1
+.turn 21
+
+.plate none
+.page 21
+It was lost over the side of a boat, thirty years ago, and nobody ever told it to stop. It has been going along the bottom ever since, by itself, fishing.
+
+There is a boot in it, and a bottle, and the bones of a good many fish. And there is a man in it, upside down, with a tray around his neck.
+
+“Good day,” says the man. “Combs?”
+
+?with_merrin “Not today, thank you,” says Merrin, before she has thought.
+.lesson It comes down over somebody, and over anybody next to them. Each blow that lands lets one of them out. Or two of you can fold it up: stand on either side of it, and take hold of an end each.
+* Get him out of it. | fight:net
+* Lie down flat, and let it go over you. | 22 | check grace sneak 12 23
+* Set light to the bottom of it. | 24 | by lamp
+* Put a harpoon through the top, and sit on the line. | 52 | by harpoon
+
+.page 22
+All of you lie down, with your faces in the salt. It goes over you. It takes some time, and it feels like being looked through by somebody with cold fingers, for something better.
+
+Then it has gone by.
+
+“Never mind,” says the man with the combs, from farther and farther away. “It’s been a slow day.”
+
+Jory gets up, and watches until there is nothing left to see. “We could’ve,” he says.
+.set left_combs 1 re_jory -1
+.turn ON
+
+.page 23
+All of you lie down, with your faces in the salt. It goes over Hedra, and it goes over Jory. Then it gets to you, and finds the end of your scarf.
+
+It stops there, to see what it has caught.
+.set rf_how 5
+.turn fight:net
+
+.page 24
+{By} [hold|holds] the lamp to the bottom of it. An old net is mostly tar. It goes up one knot at a time, quite slowly, until there is a hole in the middle as big as a man, and he drops through it, on to his tray.
+
+The rest of it goes off across the flat with its edges alight, still fishing. You can see it for a long way.
+.set burned_net 1
+.turn 28
+
+.page 52
+{By} [throw|throws] the harpoon through the top of it, and [sit|sits] down on the line.
+
+The net goes on until it gets to the end of the rope. Then it stands there, pulling, like a dog that has seen another dog. The man climbs down it, hand under hand, with the strap of the tray in his teeth.
+
+After a quarter of an hour it has tired itself out. Hedra rolls it up, and puts it under her arm.
+.set own_net 1
+.item A net | Somebody would give good water for it.
+.turn 28
+
+.page 25
+What is left of it goes off across the flat, in pieces, and each of the pieces is still looking for something.
+
+The man sits up in the road. The first thing he does is to count his combs.
+.set cut_net 1
+.turn 28
+
+.page 26
+There is nothing to it, once there are two of you. You walk in, and hand over the corners, and walk out, and do it again, as people do with a sheet. When it is small enough it stops pulling. By the end it is the size of a pillow, and quite quiet, and there is a man sitting in the road next to it.
+
+“Thirty years,” says Hedra, and she gives it a pat. “It only wanted somebody to bring it in.”
+.set own_net 1 re_hedra +1
+.item A net, folded | Somebody would give good water for it.
+.turn 28
+
+.page 28
+He has been in there since Tuesday, says the man, and he has sold two. “But you do meet people,” he says. He gives you a comb, and will not take anything for it.
+
+?!met_leg “There’s a man lying in the road, farther on, with a bad leg,” he says, when he has got his tray straight. “I’d go around him. On Monday it was the other leg.”
+
+?met_leg “I was making for the town,” he says, when he has got his tray straight. He looks at where he is. “It was going the other way.”
+.set own_comb 1 combs_out 1
+.item A comb | It is bone, and hardly bent at all.
+.turn ON
+
+.page 27
+You wake up a mile and a half from where you were. All of you are there, in a row. It has carried each of you along for a while, and put you down again when it got full.
+
+“It doesn’t keep anything,” says the man with the combs, as it goes off with him. “I think it only likes the company.”
+.set hour +1 left_combs 1
+.item An hour | That is how long it takes to walk back to the road.
+.turn ON
+
+.plate leg
+.page 30
+A man is lying in the road, holding on to his leg.
+
+“Oh, thank goodness,” says the man. “I’ve been here for hours, and nobody’s come by. I think it’s broken. If one of you could just get down here, and take hold of me.”
+.set met_leg 1
+.turn 31
+
+.plate none
+.page 31
+There are two big rocks behind him, one on each side of the road. His boots are very clean.
+
+?combs_out “On Monday it was the other leg,” the man with the combs had told you.
+
+Hedra is not looking at the man at all. She is looking at the rocks.
+.lesson They are Wreckers, and they do this for a living. One who is badly hurt runs, and so does the last of them. Or choose Talk, and offer him a better price.
+* Get down, and help him. | 32 | set re_jory +1
+* “Which leg is it?” | 33 | check wits notice 12 34
+* Go around him, by the next ridge. | 36
+* “Let’s have a look at it.” | 35 | by bone
+* “You want to get some dirt on those boots.” | 53 | by wreck
+
+.page 32
+You get down, and put an arm under his shoulders. He takes hold of you around the neck, quite hard, and he has stopped groaning.
+
+“Got one,” he says, over your shoulder, and two more of them come out from behind the rocks.
+
+“I do feel bad about it,” says the man, into your ear, “when they’re nice.”
+.set rf_how 6
+.turn fight:leg
+
+.page 33
+“The left,” says the man. He looks down. He has got hold of the right.
+
+He moves his hands across. “It goes from the one to the other,” he says.
+
+Behind one of the rocks somebody says a short word. “I told him,” says somebody behind the other rock. “I said to write it on his hand.” They are still talking about it when you get there.
+.set rf_how 1
+.turn fight:leg
+
+.page 34
+“It’s both of them,” says the man, and he takes hold of the other one as well. He is good at this. You have bent down to look before you can stop yourself, and he has got you by the collar.
+.set rf_how 6
+.turn fight:leg
+
+.page 35
+{By} [kneel|kneels] down, and [go|goes] along it with two thumbs, from the hip to the ankle. There is nothing wrong with it.
+
+There is something wrong with the other one. It has been out at the knee since he was nine. {By} [take|takes] hold of it, and [turn|turns] it, and there is a noise like a cork.
+
+The man gets up. He walks to the one rock, and then he walks to the other. He does it again, faster. “I’ve been lying on the wrong one,” he says.
+
+The two behind the rocks have come out to see. One of them has got a shoulder.
+.set set_leg 1 water +8 re_jory +1
+.item Eight drams of water | They talked it over, and that is what they thought was fair.
+.turn ON
+
+.page 36
+You go around him, by way of the next ridge. There is a good deal of loose stone on it. He turns his head, to watch you go by.
+
+“That’s not very nice,” he calls, across the valley. “I might really have been hurt.”
+
+Jory looks back three times. “He might, though,” says Jory.
+.set hour +1 around_leg 1
+.item An hour | It is a long ridge.
+.turn ON
+
+.page 53
+The man stops groaning, and looks at his boots.
+
+“I said that,” says one of the rocks.
+
+It is a pity to see a thing done badly. {By} [show|shows] them where to lie, so that people have the light in their eyes, and which leg, and how to leave one shoe a little way off, where somebody will come to it first and begin to worry. All three of them are very grateful. They fill your jar for you, out of somebody else’s.
+
+Hedra does not speak to anybody until the next ridge.
+.set water +10 taught_leg 1 re_hedra -1
+.item Ten drams of water | You did not ask whose it was.
+.turn ON
+
+.page 37
+Behind the rocks there is a fire, with a pot on it, and three stools, and a long row of boots, in every size. The man with the leg wears whichever pair came last.
+
+“Those are all off people who stopped to help,” says Jory. He looks along the row for some time. Then he turns the boots around, one after another, until they are pointing the way that people were going.
+.set fought_leg 1 water +5 bag_bandage +1
+.item Five drams, and a bandage | They had it by the fire.
+.turn ON
+
+.page 38
+They have gone. You can hear them, for a good way, arguing about whose turn it is to have the leg.
+
+They went in a hurry, and they have left their water behind, and a roll of bandage, which was for the look of it.
+.set chased_leg 1 water +5 bag_bandage +1
+.item Five drams, and a bandage | It has never been used.
+.turn ON
+
+.page 39
+You wake up lying in the road, in the place where he was lying. They have taken some of your water, and your boots. They have left you another pair, which are too small, and very clean.
+
+Somebody is coming along the road, a long way off. You sit up, and wave, and he goes around you by the next ridge.
+.set lost_leg 1 water -8
+.item Eight drams gone | It was as much as they could carry.
+.turn ON
+
+.page 40
+When it is dark on the road Hedra counts you. She does it every hour, by putting a hand on each of your hats. She has just done it, and now she is doing it again, from the other end.
+
+“There’s three too many,” says Hedra, not very loudly.
+
+You have been walking in a line, and it is a while since anybody looked behind them. Somebody has got hold of the tail of Jory’s coat. There is somebody behind that one, holding on, and somebody behind that.
+
+“I thought it was one of you,” says Jory.
+.set met_sixth 1
+.turn 41
+
+.page 41
+They are Callers, who are drowned people, sent on ahead of the sea, to fetch somebody home. It is a long way to come in the dark, and you had looked as if you knew the road.
+
+“Please go on,” says the one with hold of Jory. “We did not like to interrupt.” The water is running out of its sleeve, and into his pocket.
+.lesson Each of them has come for one of you, and goes for nobody else. Let yours come up to you, choose Talk, and answer it, and it goes home.
+* Go on walking, and say nothing. | 42 | check nerve endure 12 43
+* “Who have you come for?” | 44
+* Ask Jory to have a word with them. | 46 | if re_jory>1
+* Turn the lamp around. | 45 | by lamp
+* “You’re going the wrong way.” | 54 | by drowned
+
+.page 42
+You go on, and so do they. Nobody looks around, and nobody walks any faster. You had not known how loud it is, not to say something.
+
+Somewhere after the second ridge Jory puts a hand behind him. There is nothing there but coat.
+
+Hedra goes back to look. There are three rows of wet footprints in the road, as far as the top of the rise, and there they stop. A good deal of water has run down into the wheel rut.
+.set water +6 walked_callers 1
+.item Six drams of water | It is perfectly good water.
+.turn ON
+
+.page 43
+You do very well for half a mile. Then the one behind you treads on your heel, and you say, “Sorry.”
+
+“Not at all,” says the Caller, very much pleased. “We were not sure that you could hear us.” It lets go of the coat in front of it, and holds out its hand.
+.turn fight:sixth
+
+.page 44
+“We had a name,” says the one at the front. “We have put it down somewhere.” It begins to go through its pockets, and there is nothing in any of them but water.
+
+“It will be one of yours,” says the second one. “You would know it, if we said it.” So they say names, all three of them at once, to see if anybody looks up. It is quite a long list. One of the names is Cobb.
+
+“That’s enough,” says Hedra.
+.set rf_how 1 asked_callers 1
+.turn fight:sixth
+
+.page 45
+{By} [turn|turns] the lamp around, and [hold|holds] it up.
+
+They put their hands over their eyes. They are only three people in wet clothes. One of them is quite young, and has got odd gloves on. Each of them looks down, to see what it has been holding on to.
+
+“I am so sorry,” says the first. “We thought that it was the rope.”
+
+They ask if they might walk in front, where the light is. So they do, for an hour, and they are no trouble at all. When the road turns they go straight on, and the ruts are full of water, all the way back.
+.set water +6 lit_callers 1
+.item Six drams of water | It is perfectly good water.
+.turn ON
+
+.page 46
+“They’re only behind,” says Jory. “It’s easily done.” He drops back along the line, and you can hear him in the dark, talking to them quite quietly, as people talk to a horse.
+
+After a time somebody laughs, and it is not Jory.
+
+When he comes back he is by himself, and a good deal wetter than he was. “They wanted to know if you get used to it,” says Jory. “Coming home.”
+
+“What did you say?” says Hedra.
+
+“I said there’s a step,” says Jory, “and it’s higher than you remember.”
+.set jory_told 1 re_jory +1
+.turn ON
+
+.page 54
+“It’s behind you,” you tell them. You could not say how you know. It is only that one side of your face is always colder than the other.
+
+All three of them turn their heads, to feel it.
+
+“So it is,” says the first. They turn around, so that the last of them is in front, and take hold of one another’s coats. “Are you not coming?” it says to you, over its shoulder.
+
+“Not yet,” you say.
+
+“No,” says the Caller. “It is early.”
+.set sent_back 1 re_jory +1
+.turn ON
+
+.page 47
+There are three wet places in the road. After a while they run together. Hedra fills the jar, and she does not look at anybody while she does it.
+
+Jory wrings out the tail of his coat, where they had hold of it. After that he walks at the back.
+.set fought_sixth 1 water +5 re_jory -1
+.item Five drams of water | It is perfectly good water.
+.turn ON
+
+.page 48
+“We shall be getting along,” says the last of them. They go off across the flat, one behind another, holding on, like people who have stayed rather late at a party.
+
+Hedra puts a hand on each of your hats, all along the line, and this time it comes out right. Where they were standing the ruts are full of water.
+.set talked_sixth 1 water +5
+.item Five drams of water | It is perfectly good water.
+.turn ON
+
+.page 49
+You wake up in the dark, on the wrong side of the ridge, with your boots full of water. They had got you as far as this, all in a row, hand in hand, before they lost the way themselves.
+
+Somebody has tucked your scarf in. Somewhere to the left you can hear Hedra, counting.
+.set hour +1 lost_sixth 1
+.item An hour | That is how long it takes until the count comes right.
+.turn ON

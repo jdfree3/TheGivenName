@@ -1,0 +1,513 @@
+# More short fights on the road, and the other ways through them. When each is met: sealed/data/5.lua
+.scene RH The road
+
+.plate none
+.page 01
+Two gentlemen in black have been walking along the top of the ridge beside you, for some miles, at just your pace, with their hands behind their backs. They are gulls.
+
+“Curates,” says Hedra, without turning her head. “Whatever you do, don’t limp.”
+
+A Curate is as tall as a man. It can tell when somebody is poorly, and then it comes, and waits. It is very patient about it, and it has always brought a clean cloth.
+
+“We could not help noticing,” one of them calls down, “that not all of you are quite well.”
+.set met_ridge 1
+.lesson They go for whoever has less than half of their life, and for nobody else. When nobody has, they only wait, and after a few turns they go home.
+* “We’re all very well, thank you.” | 03 | check voice deceive 13 04
+* Sit down, and bandage whoever needs it. | 05 | if bag_bandage>0 | set bag_bandage -1
+* “You could carry our bags, while you wait.” | 09
+* “Come down here, then.” | fight:ridge | set rf_how 2
+
+.page 03
+“We are glad to hear it,” says the Curate. It does not sound glad.
+
+All of you walk as well as you have ever walked. Jory skips. It goes on like that for a mile and a half, until the two of them stop, and talk it over behind their hands, and turn back.
+
+Then everybody sits down.
+.set fooled_ridge 1 life +2
+.item A good sit down | It has given each of you two life.
+.turn ON
+
+.page 04
+“We’re all very well, thank you,” you call up to them, and you walk into a rock.
+
+“Ah,” says the Curate, with the greatest kindness, and they come down.
+.turn fight:ridge
+
+.page 05
+You sit down in the middle of the road, and Hedra does it, with the end of the bandage in her teeth. The two of them come a good deal nearer, so as to see.
+
+“That is very neat,” says one of them, when she has tied the knot. It sounds like somebody who has dressed for a party, and come on the wrong day.
+
+They lift their hats. Then they go back up on to the ridge, and sit there with their backs to you.
+.set life +7 mended_ridge 1
+.item Seen to | It has given each of you seven life.
+.turn ON
+
+.page 09
+They look at one another. It is not what they are for. But it is a long road, and they were going to walk along it in any case.
+
+So two gulls in black carry your bags for you. Every mile or so one of them asks how everybody is feeling. “Better,” you say, because there is nothing on your back. “Better than I was.”
+
+They get quieter and quieter. In the end they put down the bags, and wipe their hands on the cloth, and say that they had really better be getting back.
+.set hour +1 life +4 carried_ridge 1
+.item Nothing to carry | It has given each of you four life, and it has taken an hour. They do not walk fast.
+.turn ON
+
+.page 06
+There are a good many black feathers. One of them had a clean bandage in its pocket, all this time, and had not mentioned it.
+
+“I never know what to say over one,” says Hedra. “It was always them that said it.”
+.set fought_ridge 1 bag_bandage +1
+.item A bandage | It is a very clean one.
+.turn ON
+
+.page 07
+The taller one takes out a watch, and shows it to the other. “We have another call to make,” it says.
+
+They shake hands with each of you, and hold on for a moment, as people do when they are guessing what something weighs.
+
+“You have our card,” says the shorter one. You feel in your pocket, and you have.
+.set waited_ridge 1
+.turn ON
+
+.page 08
+You wake up in a row, on your backs, with your hands folded. Somebody has put your masks straight, and there is singing.
+
+You sit up.
+
+“Oh,” says the Curate, and it shuts the book. It is a good deal put out. They had only got as far as the second verse.
+.set lost_ridge 1 hour +1
+.item An hour | It is a long service.
+.turn ON
+
+.page 10
+You have all sat down for ten minutes, because Hedra says so. There is enough water now to fill three jars, and she has stood them in a row, where she can see them.
+
+When you open one eye there are two men bending over the jars. Each of them has a wooden yoke across his shoulders, with nothing hanging from it yet. They are Water Thieves, who carry off other people’s, and get paid for it by the jar.
+
+“I took you for asleep,” says the nearer one. He sounds hurt about it.
+.set met_jars 1 jars_gone 0
+.lesson Each of them picks up a jar, and makes for the far side, on the right. Do him any harm at all, and he puts it down. Each jar that gets away is six drams.
+* “Put that down.” | fight:jars
+* Shut the eye again, and snore. | 12 | check wits deceive 12 13
+* “You’d better have a drink, while you’re here.” | 14 | set water -4
+* Have a word with the water. | 18 | by tide
+
+.page 12
+You shut the eye again, and snore. So does Hedra, who has never once been asleep when she had her eyes shut.
+
+“Careful,” whispers the one to the other. “There’s people sleeping.” They both bend down, with their backs to you, to get their arms around a jar.
+.set rf_how 1
+.turn fight:jars Get up
+
+.page 13
+You shut the eye again, and snore. It is not your best work.
+
+“Nobody snores like that,” says the nearer one, and takes hold of a jar.
+.turn fight:jars
+
+.page 14
+It goes very quiet.
+
+“We’ve not had one since yesterday,” says the nearer one, in the end. “You carry it all day, and you’re not allowed.” They drink it standing up, out of the lid, and each of them looks the other way while his friend has his.
+
+Then they wipe the lid, and put it back. “You don’t want to leave them like that,” the nearer one says to Hedra. “Anybody could walk off with them.” He shows her how to put a cord through the handles, and around her foot.
+
+They go away with nothing on their yokes.
+.set gave_thieves 1 re_jory +1
+.turn ON
+
+.page 18
+{By} [say|says] something to the jars, quite low, as people do to a cat that has got up on a roof.
+
+Something knocks, on the inside of the nearest cork. Then it knocks on the next one. All three of the jars begin to rock, and lean over, toward the sound of it.
+
+“We’ll leave you that one,” says the nearer thief. They leave all three of them, and one of the yokes as well, and they do not go around things on their way.
+.set own_yoke 1 called_jars 1
+.item A water yoke | It is for two buckets.
+.turn ON
+
+.page 15
+?!jars_gone There were three jars in the road, and there are three jars in the road. Hedra counts them all the same, and stands there with a hand on the one in the middle.
+
+?jars_gone Hedra counts the jars. Then she counts the rings in the salt, where the jars had been standing. “That’s {gone} drams,” says Hedra, and she does the sum again, in case.
+
+One of them has left his yoke behind. It is worn quite smooth in the middle, by somebody’s neck.
+.set fought_jars 1 own_yoke 1
+.item A water yoke | It is for two buckets.
+.turn ON
+
+.page 16
+They have gone home. The last you hear of them is the one telling the other that he had said so, he had said they were only pretending.
+
+They have left a skin of water under a rock, and it is not yours. They had already been to see somebody else.
+.set talked_jars 1 water +6
+.item Six drams of water | It was somebody’s.
+.turn ON
+
+.page 17
+You wake up, and this time you really had been asleep. There are three rings in the salt, where the jars were standing. They have been tipped out into something, and stood in a row again, a little farther off, with the corks beside them.
+
+It is only the water that they get paid for.
+.set lost_jars 1 water -16
+.item Sixteen drams gone | They could not get at the last of it.
+.turn ON
+
+.plate pipe
+.page 20
+There is a length of iron pipe beside the road, as wide as a barrel. It used to be the end of somebody’s drain. People have put up notices in front of it. DO NOT SIT HERE, says the first one, and a little farther off there is another, which says, NOR HERE.
+
+Something in the pipe breathes out.
+.set met_conger 1
+.turn 21
+
+.plate none
+.page 21
+“That’s a conger,” says Hedra. “It’s an eel. There’ll be about eighteen feet of it, and only the front’s any trouble.”
+
+A handcart has been left in front of the pipe, in a hurry. It has two full jars on it, and a hat, and there is an empty barrel standing next to it.
+
+?with_merrin Merrin goes back and reads the notices again, in case there is one about carts.
+
+You look at the jars. From inside the pipe a pair of eyes looks at you.
+.lesson It comes out for anybody who is within 2 squares, and pulls them in. When there is nobody it goes back, and in there it is hard to hurt. Or push the barrel up against the front of the pipe.
+* Go and get the jars. | fight:conger
+* Go and get them, on the tips of your toes. | 23 | check grace sneak 13 24
+* Leave them where they are. | 22 | set re_hedra +1
+* Put an arm in the pipe, and pull. | 25 | by fist
+* Knock, and ask if it is damp in there. | 29 | by hermit
+
+.page 22
+You go by on the other side of the road, holding on to your hats. The pipe breathes in, and all of your coats blow toward it.
+
+“That’s the first sensible thing that anybody’s done all week,” says Hedra, when you are well past. She looks back at the cart, all the same.
+.set left_cart 1
+.turn ON
+
+.page 23
+You go in on the tips of your toes. The eyes are looking straight at you, and they do not blink, and you are standing next to the cart before it comes to you that a fish never does. It is asleep.
+
+You carry out the one jar, and then you go back for the other. You leave the hat.
+.set water +12 quiet_cart 1
+.item Twelve drams of water | You did not breathe until the second jar.
+.turn ON
+
+.page 24
+You go in on the tips of your toes, and you get as far as the cart, and put a hand on it. It has a bell on the handle.
+.set rf_how 7
+.turn fight:conger
+
+.page 25
+{By} [roll|rolls] up a sleeve, and [put|puts] an arm into the pipe, up to the shoulder, and [feel|feels] about.
+
+“Got him,” [you say|says {by}].
+
+After that there is a good deal of pulling, in both directions, and then it comes out all at once, like a cork. Eighteen feet of eel lies there in the road, in front of everybody, and does not know where to look. When it has got its breath it goes back in, at the other end.
+.set water +12 pulled_conger 1 re_hedra +1
+.item Twelve drams of water | Nobody was in your way any more.
+.turn ON
+
+.page 29
+You knock. One householder can always talk to another.
+
+It is very damp, it turns out, and there is a draft, and people will come and sit down on the front step. You tell it about your stove. You tell it that what it wants is a door.
+
+It thinks about that. Then it puts its nose out, as far as the cart, and pushes the whole thing over to you. It never wanted the cart. It would have given it to anybody who asked.
+.set water +12 neighbor_conger 1
+.item Twelve drams of water | You have promised to look out for a door.
+.turn ON
+
+.page 26
+It lies along the road, and around the bend in it, and there is still some of it in the pipe.
+
+You get the jars down off the cart. Jory goes around, and takes in the notices, and puts them in a pile. He hangs the hat on the end of the pipe, where somebody would see it, if they came back.
+.set fought_conger 1 water +12
+.item Twelve drams of water | It came off the cart.
+.turn ON
+
+.page 27
+Something thumps against the inside of the barrel, and then again, not so hard. After that it only breathes.
+
+You get the jars down off the cart, and Jory finds a bit of chalk there. He thinks for a while. Then he writes OCCUPIED on the barrel, and underlines it.
+.set corked_conger 1 water +12
+.item Twelve drams of water | It came off the cart.
+.turn ON
+
+.page 28
+You wake up in the road, in a row, rather wet. It has had hold of every one of you, and it has not cared for any of you.
+
+It has pulled the front of the cart into the pipe, as far as the wheels, and there it has stuck. Both of the jars have gone.
+.set lost_conger 1 life -2
+.item Chewed | It has cost each of you two life.
+.turn ON
+
+.page 30
+The fog comes down all at once, as it does out here, like a lid. When you can see your own feet again there are some people standing at the side of the road, in a line, one behind another. They have their backs to you, and they are waiting for something.
+
+“Excuse me,” says Jory to the last of them, from habit, and goes around.
+
+They are salt, all of them, right through. They are Pillars, and they have been standing there since the week that the sea went.
+.set met_queue 1
+.turn 31
+
+.page 31
+You had counted three. You count them again, and there are still three, but all of them are a step nearer to you.
+
+“Nobody blink,” says Hedra.
+
+?with_merrin “I’ve had the practice,” says Merrin, who has kept a light.
+.lesson They only move when nobody is looking at them. Keep somebody looking at each, and mind the fog, because nobody can see into it.
+* Go by with your backs together. | fight:queue | set rf_how 2
+* Stand at the end of the line, and wait your turn. | 32 | check nerve endure 12 33
+* Go and see what there is at the front of it. | 34 | by benthe
+* Have the fog taken away. | 38 | by rain
+
+.page 32
+You stand at the end of the line, and the others stand behind you. It is surprising how soon it feels like your place.
+
+After a time the one in front of you has moved up by one, and so you move up by one. You did not see it happen. It goes on like that for an hour, and you get to know the back of somebody’s collar very well.
+
+Then there is nobody in front of you. There is only the road, and the fog is behind you. When you look back the three of them have gone around to the end of the line, to wait again.
+.set hour +1 queued 1
+.item An hour | You waited your turn.
+.turn ON
+
+.page 33
+You stand at the end of the line. Then you cannot help it, and you lean out, to see how many there are in front of you.
+
+There is nobody in front of you. They are all behind.
+.turn fight:queue
+
+.page 34
+You can see quite well in a fog. You walk along to the front of the line, and there is nothing there. There is a post, with a hook on it, where somebody used to hang up a notice.
+
+So you walk back again, and tell them, one at a time, exactly. “It’s gone,” you tell them. “It’s due back on the longest night, at four in the morning. You needn’t stand.”
+
+When you have gone on a little way you hear them sitting down behind you, all along the road, one after another. It takes quite a long time. There were a good many more than three.
+.set told_queue 1 re_hedra +1
+.turn ON
+
+.page 38
+{By} [lick|licks] a finger, and [hold|holds] it up, and [have|has] a word with somebody. The fog is picked up by one corner, like a cloth, and taken away.
+
+They look a good deal smaller in the light. They are three old people in their good coats, who have been out in all weathers. Each of them has got a parcel under one arm, done up with string, about as big as a sandwich.
+
+Hedra touches her hat to them, and you all go by. Nobody minds if you blink.
+.set cleared_queue 1 re_hedra +1
+.turn ON
+
+.page 35
+There are three heaps of salt at the side of the road, in a line.
+
+Good salt costs money, and nobody likes to say so. In the end Hedra gets down, with a bag, and takes some from the edge of the last one, and says “Excuse me” to it first.
+.set fought_queue 1 bag_salt +1
+.item A bag of salt | It is very good salt.
+.turn ON
+
+.page 36
+They have gone. You did not see them go, because in the end somebody blinked, and it was all that they had been waiting for.
+
+There is a parcel lying where the last of them stood, done up with string. It is a sandwich. It has been there for eleven years, and it is as hard as a brick, and all of it is salt.
+.set talked_queue 1 bag_salt +1
+.item A bag of salt | Hedra has got a hammer.
+.turn ON
+
+.page 37
+You wake up on your feet. You are standing at the side of the road, in a line, with the others behind you, and all of you have got very stiff.
+
+The fog has gone, and so have they. They have left you to keep their place.
+.set hour +2 lost_queue 1
+.item Two hours | You had not noticed them going by.
+.turn ON
+
+.page 40
+A man is standing in the middle of the road, with a whistle in the corner of his mouth. On each side of him there is a dogfish, sitting, on a string.
+
+“They don’t bite,” says the man. He looks at your water. “Not unless I ask them to. It’s ten drams, for me not to ask.”
+
+?dogs_sat You have met one of them before. It is sitting up as straight as it can.
+
+?dogs_fed You have met one of them before. It has got up, and is looking at your hat.
+.set met_keeper 1
+.lesson The dogs go for whoever he whistled at last. When he is gone, they sit down.
+* “No.” | fight:keeper
+* Pay him. | 42 | if water>12 | set water -10
+* Get the whistle out of his mouth. | 45 | check grace sneak 14 49
+* “Sit,” you say, to the one that knows you. | 43 | if dogs_sat
+* Hold out your hat to it. | 44 | if dogs_fed
+
+.page 42
+He holds out a jar, and you fill it for him. He is quite polite about it. The dogs watch the water go in.
+
+“Pleasure,” says the man, and moves to one side. When you look back he is having a drink, and he has not given them any.
+
+Jory goes back, with a dram in the lid. He is a long time about it, because there are two of them, and they take turns.
+.set paid_keeper 1 re_jory +1
+.turn ON
+
+.page 43
+It is sitting already. It sits harder.
+
+The man whistles. It looks at him, and it looks at you, and it stays where it is. The other one looks at the first one, and does what it does.
+
+He whistles until he is quite out of breath. “I’ve only had them a week,” says the man, and he gives you the strings.
+
+You untie them. They are gone before you have got to your feet again. They are back before you have got to the next ridge, to show you where there is some water.
+.set water +8 freed_dogs 1 re_jory +1
+.item Eight drams of water | They knew where to dig.
+.turn ON
+
+.page 44
+You take off your hat, and hold it out. There is no egg in it. But there was one in it for a long time.
+
+The dogfish puts its whole head in the hat. The man whistles, and all that comes out of the hat is breathing. He pulls at the string, and the string breaks.
+
+It comes with you as far as the next ridge, wearing the hat. There you get the hat back, and it goes off by itself, to see what there is. The other one has gone home with the man. For a long time you can hear him telling it what a good dog it is.
+.set hat_dog 1 re_hedra +1
+.turn ON
+
+.page 45
+You walk up to him, as if you were going to pay, and put out your hand, and the whistle is in it.
+
+The dogs look at him. Then they look at you.
+
+“That’s mine,” says the man, but it is the dogs that he says it to, and they do not see it that way. He goes off across the flat, quite fast, and they go after him, to find out why he is running.
+.set own_whistle 1 took_whistle 1
+.item A whistle | Whoever has it on their cord starts every fight faster.
+.turn ON
+
+.page 49
+You walk up to him, as if you were going to pay, and put out your hand, and he blows the whistle in your ear.
+.set life_you -1
+.item Ringing | It has cost you one life.
+.turn fight:keeper
+
+.page 46
+The whistle is lying in the road. It has been bitten. Behind a rock there are nine jars, and each of them has got somebody else’s name on it.
+
+“He never gave them any,” says Jory. He is looking at the strings.
+.set fought_keeper 1 water +8
+.item Eight drams of water | You have left the names on.
+.turn ON
+
+.page 47
+The man has gone off across the flat, holding up his trousers. It turns out to have been the same string.
+
+The dogs have stayed. They sit there in the road, one beside the other, and wait for somebody to say something.
+
+“Good dogs,” says Jory.
+
+They walk behind you for the rest of the way, and whenever you look around they sit.
+.set freed_dogs 1 re_jory +1 water +5
+.item Five drams of water | They knew where to dig.
+.turn ON
+
+.page 48
+You wake up in the road, with a string around your wrist, and the other end of it tied to a stone. The bow is very neat.
+
+He has taken ten drams, and he has not taken eleven. “I said ten,” says a note, under the stone.
+.set lost_keeper 1 water -10
+.item Ten drams gone | It was what he had asked for.
+.turn ON
+
+.page 50
+?!fought_tolls There is a rope across the road again, and you know the hats behind it.
+
+?fought_tolls There is a rope across the road again. There are some new hats behind it.
+
+They have brought somebody. It is a crab as well, but it is as big as a pony, and it has a desk. That is a Bailiff’s Man.
+
+“Is that them?” says the Bailiff’s Man.
+
+“That is them,” says the smallest, from behind the notice.
+.set met_office 1
+.turn 51
+
+.page 51
+?paid_tolls “I am told that these ones paid,” says the Bailiff’s Man. “It has never been known. I have come to see it for myself.” It looks at you with both eyes, one after the other.
+
+?cousin_tolls “I am told that there is a stove,” says the Bailiff’s Man, “and that the stove is a cousin.”
+
+?fought_tolls “I am told that there were some hats,” says the Bailiff’s Man, “and that there are not so many now.”
+
+?!paid_tolls&!cousin_tolls&!fought_tolls “I am told that there was a rope,” says the Bailiff’s Man, “and that it was not respected.”
+
+It turns over a page. “It comes to twelve drams, today,” it says, “with the desk.”
+.lesson The Bailiff’s Man takes hold of you first, and squeezes afterward. The small ones go for whoever hurt one of them last.
+* Show it the receipt. | 52 | if own_receipt | set own_receipt 0
+* Pay it. | 53 | if water>14 | set water -12
+* “What does it say in there about ropes?” | 54 | check wits lore 14 55
+* “We’re not paying.” | fight:office
+* Ask after its mother. | 59 | by hermit
+
+.page 52
+It holds the receipt up to the light. It reads the front, and then it reads the back. It counts the legs in the drawing.
+
+“PAYED,” says the Bailiff’s Man, and something has happened to its voice. It looks around for the one who wrote it. “This is your own work?”
+
+“The other ones helped with the spelling,” says the biggest apprentice.
+
+The Bailiff’s Man opens the desk, and puts the receipt inside the lid, where it will see it every day. It says that you are to have the tin. It says that a day like this ought to be marked in some way.
+.set water +10 framed_receipt 1
+.item Ten drams of water | It was in the tin.
+.turn ON
+
+.page 53
+It counts the water out loud, twice, and the apprentices count under their breath, and get to twelve at different times.
+
+“You see?” it says to them. “One asks, and one is pleasant about it, and one has a desk.” They all write that down.
+
+They let you by. When you look back they have put up the rope again, and are taking turns at being the desk.
+.set paid_office 1
+.turn ON
+
+.page 54
+It looks it up. It takes some time over it, because it is an honest crab. “‘A rope may be put across a road,’” it reads out, “‘if there is somebody at each end, to hold it, who has been told what it is for.’”
+
+It looks along the rope to the one end. It is tied to a rock.
+
+“Did anybody tell the rock?” says the Bailiff’s Man.
+
+The apprentices look at the rock. You go around the desk, and nobody stops you, and when you are nearly at the ridge you can hear one of them telling it.
+.set told_rock 1 re_hedra +1
+.turn ON
+
+.page 55
+“It says that anybody who asks is to pay double,” says the smallest, before the book is even open. And it does say that. It is on the first page.
+
+“That is twenty four,” says the Bailiff’s Man, and it moves the desk to one side, so as not to get anything on it.
+.turn fight:office
+
+.page 59
+You ask after its mother.
+
+The Bailiff’s Man puts down its pen. She has moved, it says. She has got a teapot now, with a view, and she will not hear a word against it, and none of them can get her to say what is wrong with the spout. You tell it about your own aunt, and the boot.
+
+It is some time before anybody remembers the rope. The smallest gets the tin, and holds it out to you, for the journey.
+.set water +6 family_office 1
+.item Six drams of water | It is for the journey.
+.turn ON
+
+.page 56
+The desk has gone over, and there are papers blowing about. The ones on top have got your names on them. The rest are drawings. They are all of the sea, and there is a small crab somewhere in every one.
+
+Jory goes after them, and gets most of them back, and puts them under a stone.
+.set fought_office 1 water +8
+.item Eight drams of water | It was in the bottom drawer.
+.turn ON
+
+.page 57
+“That appears to be in order,” says the Bailiff’s Man. It is a little out of breath.
+
+It folds up the desk, and gets it on to its back, and what is left of the apprentices get in line behind it, with the smallest one last. You can hear it, all the way up the ridge, asking them what they have learned.
+.set settled_office 1 water +5
+.item Five drams of water | They have forgotten the tin.
+.turn ON
+
+.page 58
+You wake up with a ticket tied to one of your boots. LOT ONE, it says. There is a ticket on everybody. Hedra is LOT TWO, and she is not at all pleased.
+
+They have taken the twelve drams. Then it seems that they tried to lift you.
+.set lost_office 1 water -12
+.item Twelve drams gone | It was what you owed, with the desk.
+.turn ON

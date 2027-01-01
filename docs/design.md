@@ -401,6 +401,18 @@ On 28 December 2026 Josh said that the game felt railroaded, without much real c
 
 A choice need not be large. It has to be true: something is different afterward, and somebody says so.
 
+## On the road
+
+On 31 December 2026, with the chapter aboard the Resolve behind him, Josh wrote that there had only been one fight so far, and that there should be more and smaller ones while traveling. Most of the fights of the act can be talked away before they begin, and the others lay in places he had not been to yet. From 0.15.0:
+
+- **One on every walk of two hours or more,** in both halves of the act, until there are none left. Not on a walk that has a fight of the story on it, and not when most of you have had enough for one day. It is never a matter of luck.
+- **Short.** Two to four rounds, three or four foes with little life, or one with a trick to it. They hit three quarters as hard as anybody else, because there is more road after them.
+- **Each has a page first, with a way around it.** Something to pay, something to try, and something that only one trade or people can do. What is tried and fails still counts: they are ready for you, or have hold of you already. What works may mean that they are not ready, or that there is one fewer.
+- **Some of them remember.** What was done on one road is known on another.
+- **There is something in it.** Water mostly, or a bandage, or a thing to sell. Losing costs some water, or an hour, and never more than that.
+- **New creatures,** four of them so far. They are an eighth family: what the sea left on the bottom when it went, and what has become of it since.
+- They grow with you (`soft` has a number for each level), so that the ones not met early can be met late.
+
 ## The party
 
 There are eight companions, one for each of the first eight trades. Four fight at a time, you included. The rest stay at camp and have a life there.
@@ -532,7 +544,7 @@ Each stage is a build that Josh plays before the next one is finished. How the w
 | 3, Practice Shore | A whole invented day | Passed 25 December. He stopped five times and was never lost |
 | 4, The first ninety minutes | The true start of the game | Taken as passed on 27 December, when he asked for the next stage |
 | 6, Late rules | Everything the later acts need, in Given Lab | Built early, because none of it needs the story. Given Lab 0.9.0. Still wanted: a few sessions in the drill hall on the reader |
-| **5, Act One** | The rest of the act: eleven scenes, nine fights, levels 2 to 4, about 40,000 words and three to four hours | **Sent on 27 December, in A Name Given 0.7.0, and 0.7.1 the same evening. 0.8.0 has all of its text loosened, in 0.8.1 everybody who joins has a page that says so, and 0.9.0, on 28 December, has every page written again so that it says what happens. 0.9.1, the same day, says what thirst costs, and 0.10.0 gives it real choices: three ways through every main scene, answers for who you are, companions who act on it, and two roads through the first half. From 0.10.1 the picture stays on every leaf, and 0.11.0, on 29 December, stops explaining what the pages already show, and mends the page of the town, which could be left with no answers on it. 0.11.1, that evening, has the line for the name and what is said about it on one leaf, and room for the reader's own letters, which can be a little wider than the PC's. 0.12.0, on 30 December, adds the five mouths, and 0.13.0, that evening, draws the player on the board: each people with the tool of each trade, and what is fixed to the mask. 0.14.0, the same night, gives a friend whose trade is changed the tool of the new one, and shows Jory from behind until he has a mask.** It can be played from end to end, and goes on from his save. It passes when he says so |
+| **5, Act One** | The rest of the act: eleven scenes, nine fights, levels 2 to 4, about 40,000 words and three to four hours | **Sent on 27 December, in A Name Given 0.7.0, and 0.7.1 the same evening. 0.8.0 has all of its text loosened, in 0.8.1 everybody who joins has a page that says so, and 0.9.0, on 28 December, has every page written again so that it says what happens. 0.9.1, the same day, says what thirst costs, and 0.10.0 gives it real choices: three ways through every main scene, answers for who you are, companions who act on it, and two roads through the first half. From 0.10.1 the picture stays on every leaf, and 0.11.0, on 29 December, stops explaining what the pages already show, and mends the page of the town, which could be left with no answers on it. 0.11.1, that evening, has the line for the name and what is said about it on one leaf, and room for the reader's own letters, which can be a little wider than the PC's. 0.12.0, on 30 December, adds the five mouths, and 0.13.0, that evening, draws the player on the board: each people with the tool of each trade, and what is fixed to the mask. 0.14.0, the same night, gives a friend whose trade is changed the tool of the new one, and shows Jory from behind until he has a mask. 0.15.0, on 31 December, has the chapter aboard the Resolve written again, after he could not follow it, and puts eleven short fights on the road.** It can be played from end to end, and goes on from his save. It passes when he says so |
 | 7, Act Two | 85,000 words | Not begun |
 | 8, Acts Three and Four | 50,000 words and eight endings | Not begun |
 | 9, The whole book | Balance, the deepest setting, the lock screen, the second telling | Not begun |

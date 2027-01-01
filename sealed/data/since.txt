@@ -63,6 +63,7 @@ sq_cry	HA	-
 sq_found	CB	-
 waved_line	2A	-
 pip_friend	RS	-
+pip_powder	RS	-
 said_ask	RS	-
 ha_end	HA	The Haul Out, since you were there
 moved_peg	R2	One peg, one yard to the left
@@ -78,3 +79,10 @@ told_joke	CB	-
 asked_reeve_out	RD	-
 pointed_back	RD	-
 filled_cist	TO	-
+dogs_sat	RF	-
+dogs_fed	RF	-
+paid_tolls	RF	-
+cousin_tolls	RF	-
+fought_tolls	RF	-
+combs_out	RF	-
+tull_slept	RS	-

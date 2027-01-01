@@ -1,6 +1,6 @@
 # the middle watch
 f.hand	A Hand	theirs,drowned	One of the drowned, off some other ship. It has come to take over from one of you, and only that one, and it does no harm. If that one tells it something true about tonight, it goes back over the side.
-f.bosun	The Bosun	theirs,drowned	He has come to take over from you. There is something about this ship that nobody ever reported, and he will not go until somebody does. Any of you can do that, from 3 squares away, and there is a way of doing it without words.
+f.bosun	The Bosun	theirs,drowned	He has come to take over from you. There is something about this ship that nobody has ever reported, and he will not go until somebody does. If you know what it is, say it, from 3 squares away. If you do not, look at the captain and say nothing, one of you after another, and leave it to him.
 f.captain	Captain Tull		He is at the wheel, in his slippers. He cannot bear it when nobody is talking.
 m.relieves	Takes over	standin	It touches the one that it came for, and does no harm. That one has to go below, and until the end of the next turn it stands in their square and fights on your side. If all of you are below at once, you have lost.
 m.signs	Signs		When it changes back it signs the list, and does nothing else that turn.
@@ -22,11 +22,11 @@ f.skin	A peg		There is a skin on it, and it belongs to somebody who is asleep in
 f.brother	The Brother	theirs	He washes the skins, and he has begun to wonder about them. Talk to him, and he may sit down and leave you alone.
 f.skinner	Mr Sayle	theirs,line	He takes your skills from you, and hangs them on his line. He hits 3 harder for each one that is hanging there. If you have enough water he will sell you all the skins, and the more you have taken down, the less he asks.
 f.corner	A corner	line	One of the four corners that hold up the line. What he takes from you hangs here.
-m.unhooks	Takes one	carried	He takes a skin off its peg. He will need another turn, or two, to get it to the cart.
-m.loads	The cart	carried	He puts it in the cart, and it is gone for tonight. Then he comes back for another.
+m.unhooks	Takes one	carried	He picks one up. He will need another turn, or two, to get it to the far side.
+m.loads	Away	carried	He gets away over the far side with it, and it is gone. Then he comes back for another.
 m.yokes	The yoke		About {n} harm to somebody beside him.
 m.hangs	Hangs it up	line	About 7 harm to somebody beside him, and 3 more for each thing that is hanging. If it lands, one of their three buttons comes off, and is hung on a corner of the line.
-t.carried	Carried off		Every other turn a thief goes for one of you, and the rest of the time he goes for the pegs. The cart is on the far side of the board.
+t.carried	Carried off		Every other turn a thief goes for one of you, and the rest of the time for what he has come to take. He gets away with it over the far side of the board, on the right. Do him any harm at all, and he puts it down.
 t.line	The line		It is tied up at four corners. Stand beside a corner to take down what is hanging there, and whoever lost it has it back. When nothing is hanging from a corner you can cut it. Cut all four in one turn, and the line comes down on him, and you have won. If you cut fewer, he ties them up again.
 s.cutline	Cut	line,action	Cut one corner of the line, if you are beside it and nothing is hanging there. There is no roll. Nothing can be hung there until he has tied it up again.
 # Cabbage Street, the road, and the desk
@@ -51,3 +51,23 @@ m.bills	A bill		About 10 harm to somebody beside him.
 m.charges	Charges it	account	He does 12 harm to whichever of you has the most life, and has not paid yet. If you are still standing after that, you have paid.
 t.account	The account		He writes down all the harm that you do to him. When it comes to 12 he charges it to one of you, and that one has paid. If you are beside him you can pay another way: hand over something that you were given and never used. He only takes two like that. When all of you have paid he shuts the book, and you have won.
 s.takedown	Take down	line,action	Take what is hanging there, if you are beside it. There is no roll. Whoever it came off has it back at once.
+# on the road
+f.dogfish	A Dogfish	theirs	A shark, but only as big as a dog, and it walks on its fins. It can smell who is hurt, and goes for whoever has lost the most life. When there is only one of them left it runs.
+m.snaps	Snaps		About {n} harm to somebody beside it.
+m.sits	Sits		There is nobody left to tell it what to do. It will be gone as soon as your turn is over.
+f.apprentice	An Apprentice	theirs	A Bailiff’s apprentice, as big as a cat. There is not much life in it. All of them go for whoever hurt one of them last, so think about who that is to be.
+m.nips	Nips		About {n} harm to somebody beside it.
+f.net	The Net	theirs,heavy,held,folding	It was lost off a boat, and has gone on fishing by itself. It comes down over somebody, and over anybody next to them. Every blow that lands makes a hole in it, and lets one of you out.
+m.settles	Comes down	held,folding	About {n} harm to somebody beside it. If it lands they are held, and so is anybody next to them.
+m.tightens	Pulls tight	held	{n} harm to everybody that it is holding. There is no roll.
+t.folding	Folding it		Two of you stand on either side of it, straight across from one another. Tap it, choose Talk, and take hold of an end, both in the same turn. Then it is only a net.
+f.conger	The Conger	theirs,heavy,piped	An eel, in a pipe. It is about eighteen feet long. It never leaves the pipe, but it comes out for anybody who is within 2 squares.
+m.drags	Drags you in	piped	About {n} harm to somebody within 2 squares, and they are pulled one square nearer.
+m.lurks	Goes in	piped	There is nobody near enough. It goes back in, and there it is 6 harder to hit.
+t.piped	The pipe		When it is in its pipe it is 6 harder to hit. It comes out when somebody is within 2 squares, or when you knock. Push the empty barrel up against the front of the pipe, and it cannot come out at all.
+f.jar	A jar		Your water, or some of it. If he gets over the far side with it, on the right, that is six drams gone.
+f.filcher	A Water Thief	theirs	He picks up a jar, and runs for the far side, on the right. If you do him any harm at all, he puts it down.
+f.keeper	The Dog Man	theirs,whistled	He keeps two dogfish, on strings, and does not like to get near anybody himself.
+m.whistles	Whistles	whistled	He looks at one of you, and the dogs go for that one until he whistles again.
+t.whistled	The whistle		The dogs go for whoever he whistled at last. When he is gone they sit down.
+f.hull	An empty barrel	piped	Stand beside it, tap it, and push. It goes one square, away from you. An eel cannot push it back.

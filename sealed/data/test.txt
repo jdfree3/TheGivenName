@@ -24,3 +24,10 @@ ends NB41//dead/NB42 NB41//left/NB43 NB41//lost/NB45 R223//dead/R226 R223//lost/
 only fought_raft,sang_raft,whale_rain,raft_heard,raft_stood,lost_raft,whale_called bess_home,bess_lost,bess_alone,bess_dead,robbed_bess told_red,kept_red town_glad,dot_cold,reeve_sent crew_boat,crew_town,crew_light,crew_loose,patience_missed,patience_left
 only friend_ho,killed_ho,gone_ho,chased_ho,desk_ho dibble_fed,dibble_ring,dibble_sad bess_known,bess_hat lied_merrin,sow_missed asked_chair,held_chair hid_stranger,told_jory caller_home,asked_reeve_out,pointed_back,lamp_sat
 implies bess_hat=bess_dead saw_blank=note_blank
+# short fights on the road (5.lua), early and late
+place RF=anchors RH=ribs
+fights dogs/1/jory dogs/2/jory/merrin dogs/4/jory/merrin tolls/1/jory tolls/2/jory/merrin tolls/4/jory/merrin net/1/jory net/2/jory/merrin net/4/jory/merrin leg/1/jory leg/2/jory/merrin leg/4/jory/merrin
+fights sixth/1/jory sixth/2/jory/merrin sixth/4/jory/merrin ridge/1/jory ridge/3/jory/merrin jars/1/jory jars/2/jory/merrin jars/4/jory/merrin conger/1/jory conger/2/jory/merrin conger/4/jory/merrin
+fights queue/2/jory/merrin queue/4/jory/merrin keeper/2/jory/merrin keeper/4/jory/merrin office/2/jory/merrin office/4/jory/merrin
+ends RF04//dead/RF07 RF04//left/RF08 RF04//lost/RF09 RF13//dead/RF17 RF13//left/RF18 RF13//lost/RF19 RF23//dead/RF25 RF23//left/RF26 RF23//lost/RF27 RF34//dead/RF37 RF34//left/RF38 RF34//lost/RF39 RF43//dead/RF47 RF43//left/RF48 RF43//lost/RF49 RH04//dead/RH06 RH04//left/RH07 RH04//lost/RH08
+ends RH13//dead/RH15 RH13//left/RH16 RH13//lost/RH17 RH24//dead/RH26 RH24//left/RH27 RH24//lost/RH28 RH33//dead/RH35 RH33//left/RH36 RH33//lost/RH37 RH49//dead/RH46 RH49//left/RH47 RH49//lost/RH48 RH55//dead/RH56 RH55//left/RH57 RH55//lost/RH58

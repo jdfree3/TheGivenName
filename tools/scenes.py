@@ -158,7 +158,7 @@ def sets(a, where):
 def KEYS(memo=[]):
     """whoever and whatever can stand in front of an answer without a label: trades, peoples, companions and goods"""
     if not memo:
-        t = ''.join((ROOT / 'sealed/data' / f).read_text() for f in ('1.lua', '2.lua', '4.lua'))
+        t = ''.join((ROOT / 'sealed/data' / f).read_text() for f in ('1.lua', '2.lua', '4.lua', '5.lua'))
         memo.append(set(re.findall(r"(?m)^  (\w+) = \{ (?:only|fig) ", t)) | set(re.findall(r"(?m)^G\.(\w+) = ", t)) | set(re.findall(r"person\('(\w+)'", t)))
     return memo[0]
 
@@ -248,7 +248,7 @@ def check(scenes, pics=None, start=('0A01',), known=()):
             if re.search('["\']', plain) and k in 'plic=?':
                 bad.append((p['code'], 'straight quote'))
             for v in re.findall(r'\{(\w*)\}', t):
-                if v not in ('name', 'mark', 'roll', 'plus', 'need', 'total', 'water', 'clock', 'said', 'Said', 'left', 'took', 'skins', 'ott', 'thirst', 'but', 'by', 'By', 'bys', 'Bys', 'he', 'He', 'him', 'himself', 'his', 'His'):
+                if v not in ('name', 'mark', 'roll', 'plus', 'need', 'total', 'water', 'clock', 'said', 'Said', 'left', 'took', 'skins', 'gone', 'ott', 'thirst', 'but', 'by', 'By', 'bys', 'Bys', 'he', 'He', 'him', 'himself', 'his', 'His'):
                     bad.append((p['code'], 'unknown {}'))
             if k in '?~':
                 asked |= set(re.findall(r'[a-z_]\w*', t.split('\t')[0]))
@@ -279,7 +279,7 @@ def check(scenes, pics=None, start=('0A01',), known=()):
 def starts():
     """the pages that the game's own tables send people to: places, roads, camp, the ends of fights"""
     out = ['0A01', '1B02', '1B03']
-    for p in [ROOT / ('sealed/data/%d.lua' % i) for i in (1, 2, 4)] + ([NEXT / 'data/act.lua'] if NEXT else []):
+    for p in [ROOT / ('sealed/data/%d.lua' % i) for i in (1, 2, 4, 5)] + ([NEXT / 'data/act.lua'] if NEXT else []):
         if p.exists():
             out += re.findall(r"'([0-9A-Z][0-9A-Z]\d\d)'", p.read_text())
     return out

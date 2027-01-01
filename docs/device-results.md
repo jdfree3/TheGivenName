@@ -383,3 +383,11 @@ A photo of 0B02, and “Cut off at the top.” The sentence over the mask took t
 Measured on the three photos of that evening, straightened: the letters are Bitter at about 22 px (small) and 26 px (medium), with whole pixels between them. On the average a line is as long as in DejaVu Serif at 19 and 23 px, which the tests use. One line by itself may be up to 4 in 100 longer or shorter. This one had 8 px to spare in 424, which is 2 in 100.
 
 From 0.11.1 the tests of the game run a second time with every line 4 in 100 longer (`WIDER=1.04`, in `tests/pc.py`). That found the word at once, and six more places with too little room, none of them seen by him so far: the trades on 1A04, the words over the fire where you choose who comes, two callings, a camp, and two places that ran to a second leaf. All have room now. In a fight nothing needed it: what does not fit there ends in “more” and can be tapped.
+
+## Aboard the Resolve (31 December 2026, 15:30)
+
+“I just finished the resolve and got captain tull. The writing was very unclear and confusing for that whole section. There has also only been one fight so far this game. There needs to be more smaller encounters when traveling.”
+
+What was wrong with the chapter: each page could be read, and the chapter could not be followed. What everybody aboard goes by was never said outright, three of the facts it rests on stood each on a page that one player in three opens, and the person who asks for something did not say what she knew already. It was written again, given to a fresh reader, and mended from their list. House style rule 23 came out of it.
+
+What was done about the fights: see On the road in the [design](design.md#on-the-road). Most of those before that point can be talked away before they begin, and the later ones are in places that he has not been to yet.

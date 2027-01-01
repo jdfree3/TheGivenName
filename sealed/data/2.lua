@@ -144,7 +144,7 @@ G.stays = { name = 'Whalebone stays', low = 'the stays', kind = 'Armor', slot = 
 G.brass = { name = 'Diver’s brass', low = 'the brass', kind = 'Armor', slot = 'worn', price = 16, pic = 'lbrass', guard = 6, move = 2, short = 'Guard 6. Two squares a walk', facts = { 'Guard 6', 'Two squares a walk' },
   text = { 'Everything that is said to you in it sounds like good news from a long way off.', 'Whoever wears it walks two squares, and not three.' } }
 G.cork = { name = 'A net cork', low = 'the cork', kind = 'For the cord', slot = 'cord', price = 4, pic = 'lcork', light = true, short = 'Up again, the first time', facts = { 'Once a fight' },
-  text = { 'It is the last one in Tolcarrow. Mr Tidy used to have two gross of them.', 'The first time its owner goes under in a fight, they come straight up again with 1 life.' } }
+  text = { 'There used to be two gross of these in any shop. They were for holding up a net.', 'The first time its owner goes under in a fight, they come straight up again with 1 life.' } }
 G.whistle = { name = 'A bosun’s whistle', low = 'the whistle', kind = 'For the cord', slot = 'cord', price = 6, pic = 'lwhistle', quick = true, short = 'One more action at the start', facts = { 'Once a fight' },
   text = { 'You jump when you hear it, and you have never been in a navy.', 'Its owner has one more action in the first round of every fight.' } }
 G.rope = { name = 'A good rope', low = 'the rope', kind = 'A useful thing', price = 4, pic = 'lrope', facts = { 'Helps' },

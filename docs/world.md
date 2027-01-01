@@ -90,7 +90,7 @@ Each has a standing with you from minus 3 to 3, a side to take, and something it
 
 ## Bestiary
 
-Seven families of four kinds each. Every family has a rule you can learn, and a way past it that is not a fight.
+Eight families of about four kinds each. Every family has a rule you can learn, and a way past it that is not a fight.
 
 | Family | Kinds | The rule | The other way |
 |---|---|---|---|
@@ -100,6 +100,7 @@ Seven families of four kinds each. Every family has a rule you can learn, and a 
 | Pillars, salt that was a person | Pillar, Bride, Cellar, Looker On | Move only between your page and the next | Do not turn your back, which means do not end the turn with nobody facing |
 | Wreckers, who are people | Wrecker, Linkman, Skinner, Water Thief | Fight for profit and run at a loss | Money, shame, or a better offer |
 | The Drop’s own | Lanternmouth, Gulper, Blind Hound, Old Glove | Find you by light or by sound, never both | Put it out, or be quiet |
+| Strays, what the sea left behind, making do | Four, best met without being told | They are hungry, or doing what they were made for. None of them is angry | Give them something to do, or something to eat |
 | Weather, what the sea left running | Rip, Undertow, Fogbank, Ninth Wave | Not alive. Moves the ground and not you | Stand somewhere else |
 
 A sample entry, as the game prints it:

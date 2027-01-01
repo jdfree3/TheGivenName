@@ -49,7 +49,7 @@ The game that Josh has must stay buildable at any time, with its saves, in case 
 
 ## What you get with each build
 
-* The package, named like `A Name Given 0.14.1.xtapp`, and a preview picture of safe screens only.
+* The package, named like `A Name Given 0.15.0.xtapp`, and a preview picture of safe screens only.
 * What to try, and how long it should take.
 * What changed, in words that give nothing away: "31 scenes added, 4 rewritten after the cold read."
 * What was only tested on the PC.

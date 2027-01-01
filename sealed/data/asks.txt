@@ -129,6 +129,7 @@ tull	biscuit,soup,dinner,food,pudding,supper		“One gets to know them,” says 
 tull	?		“I should have to look that up,” says Captain Tull. He sounds as if he would enjoy it.
 tull	?		“Ah,” says Captain Tull, who has not the least idea, and he tells you about something else.
 trewin	captain,tull,sleep,slippers,wheel		“He is a very good captain,” says Miss Trewin. “There has been nothing to try it on, since the sea left.”
+trewin	[line_reported]sea,line,it,horizon,wall		“It has been reported,” says Miss Trewin, and shows you. She has underlined it, with a ruler. “I had always thought that it would be a longer entry.”
 trewin	sea,line,it,horizon,wall		“It has not been reported,” says Miss Trewin. “If it had been reported I should have to do something.”
 trewin	aground,sand,struck,night,ten to four,log,bank		“It says in the log that the sea went out from under us,” says Miss Trewin. The log is under her arm. She does not open it. “He wrote that himself,” she says. “It is not quite the handwriting that he generally has.”
 trewin	hobb,mr hobb,biscuit,plate,rats		“I count the biscuit,” says Miss Trewin. “It is four short, every morning. I put down rats.” 

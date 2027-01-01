@@ -180,7 +180,7 @@ local function disc(gg, x, y, n)               -- a number for the plate
 end
 -- no two in a fight stand alike. Those who come in numbers are drawn three ways, and take them in turn
 local THREE = { '', 'b', 'c' }
-local WAYS = { [4] = THREE, [6] = THREE, [12] = THREE, [19] = { '', 'b', 'c', 'd' }, [29] = { '', 'b', 'c', 'd' }, [43] = { '', 'b', 'c', 'd' }, [46] = { '', 'b', 'c', 'd' }, [36] = THREE, [38] = { '', 'b' }, [53] = THREE, [5] = { '', 'b' }, [7] = { '', 'b' } }       -- 19: a hand, where somebody has gone under
+local WAYS = { [4] = THREE, [6] = THREE, [12] = THREE, [19] = { '', 'b', 'c', 'd' }, [29] = { '', 'b', 'c', 'd' }, [43] = { '', 'b', 'c', 'd' }, [46] = { '', 'b', 'c', 'd' }, [36] = THREE, [38] = { '', 'b' }, [53] = THREE, [5] = { '', 'b' }, [7] = THREE, [55] = THREE, [56] = { '', 'b', 'c', 'd' } }       -- 19: a hand, where somebody has gone under
 local function shape(S, u, right)
   local look = not u.under and u.kind and F.kind(u).look        -- the player: a picture for every people with every trade. And companions who were given another
   if look then return 'y' .. look .. (right and 'r' or '') end

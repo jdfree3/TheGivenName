@@ -111,7 +111,7 @@ local function after_fight(gave_up)
   T.S.fighting, dkept = nil, nil
   G.S = nil; G.free(); W.more(nil)
   if f.after then f.after(S) end               -- what was said there, for the pages
-  B.go(not won and f.lost or dead == 0 and T.page(f.talked) or f.won)
+  B.go(not won and f.lost or dead == 0 and T.page(f.talked) or T.page(f.won))
   screen = 'read'; L.read()
 end
 Te.yard(require('yard'), function(k) B.go(k == 'done' and '1B02' or '1B03'); screen = 'read'; L.read() end)

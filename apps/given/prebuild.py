@@ -31,7 +31,9 @@ for src, name in (('1', 'cast'), ('2', 'day'), ('3', 'yard')):
 cast, day = (SEALED / '1.lua').read_text(), (SEALED / '2.lua').read_text()
 act = (SEALED / '4.lua').read_text()                 # an act adds its places, people and fights to those before it
 (build / 'src/act.lua').write_text(act)
-more = "require('act')(D, C)\n"
+road = (SEALED / '5.lua').read_text()                # short fights between one place and the next
+(build / 'src/road.lua').write_text(road)
+more = "require('act')(D, C)\nrequire('road')(D, C)\n"
 if NEXT and (NEXT / 'act.lua').exists():
     (build / 'src/next.lua').write_text((NEXT / 'act.lua').read_text())
     act, more = act + (NEXT / 'act.lua').read_text(), more + "require('next')(D, C)\n"
@@ -40,7 +42,7 @@ assert day.rstrip().endswith('return D')
 faces = sorted(set(re.findall(r"^D\.faces\.(\w+) = 'f", act, re.M)))
 day += act
 pk = packer.Pack(build, ours=(1, 2, 8, 20))
-packer.fight_art(pk, both=(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 20, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 49, 51, 52, 53), one=(16, 19, 21, 22, 41, 42, 47, 50))
+packer.fight_art(pk, both=(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 20, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 49, 51, 52, 53, 55, 56, 57, 58, 59), one=(16, 19, 21, 22, 41, 42, 47, 50, 62, 63))
 packer.boards(pk, sorted(set(re.findall(r"slab = '(\w+)'", act))))
 called = dict(l.split() for l in table('pics').read_text().split('\n') if l and l[0] != '#')
 packer.look_art(pk, sorted(n[1:] for n in called if n[0] == 'f'), sorted(set(re.findall(r"(\w+) = 'f", re.search(r'D\.faces = (.*)', day)[1]))) + [f for f in faces if (ROOT / 'sealed/workshop/img' / ('lk_m_%sa.png' % f)).exists()] + ['you%d' % i for i in range(4)])
